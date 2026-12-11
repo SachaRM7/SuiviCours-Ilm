@@ -30,11 +30,13 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D020 | Actée (11 décembre 2026) | Le propriétaire valide P03-A et la cartographie consolidée des besoins et usages Q-A01–07, avec synthèse et critères, et autorise explicitement le lancement P03-B. Les besoins confirmés ne valident ni réalisation technique, ni priorités de livraison, ni navigation, ni DA. D016 à D019 maintenues. [Synthèse P03-A](design/P03-A-BESOINS-USAGES.md#11-consolidation-de-p03-a--proposition-de-clôture). |
 
-| D021 | Actée (11 décembre 2026) | Q-B01 : le propriétaire retient explicitement M1, architecture par destinations explicites (Accueil, Cours, Recherche, Révisions, Carnet ; contrôle en accès secondaire), comme base de conception mobile et ordinateur. Alternatives M2 (bibliothèque et recherche globale, quatre destinations) et M3 (intentions, trois destinations) comparées sur 11 tâches fictives, non retenues et conservées dans l'historique. Libellés finaux, présentation, détails et Q-B02–05 restent à arbitrer. Aucun écran, schéma technique, DA, dépendance ou mise en service approuvé. [Comparaison et choix](design/P03-B-ARCHITECTURE-NAVIGATION.md). |
+| D021 | Actée, partiellement remplacée par D022 (11 décembre 2026) | Q-B01 : le propriétaire retient explicitement M1, architecture par destinations explicites (Accueil, Cours, Recherche, Révisions, Carnet ; contrôle en accès secondaire), comme base de conception mobile et ordinateur. Alternatives M2 (bibliothèque et recherche globale, quatre destinations) et M3 (intentions, trois destinations) comparées sur 11 tâches fictives, non retenues et conservées dans l'historique. Libellés finaux, présentation, détails et Q-B02–05 restent à arbitrer. Aucun écran, schéma technique, DA, dépendance ou mise en service approuvé. [Comparaison et choix](design/P03-B-ARCHITECTURE-NAVIGATION.md). |
+
+| D022 | Actée (11 décembre 2026) | Révision de Q-B01 : le propriétaire demande l'accueil au centre de la navigation mobile, Cours et Révisions à gauche, Carnet et une autre destination à droite ; barre de recherche indépendante en haut à droite. M1-R remplace la composition initiale M1 (D021) sans abandonner le principe des destinations explicites ni la supervision en arrière-plan. Cinquième destination (Q-B01bis), ordre exact au sein de chaque paire, adaptation ordinateur, libellés et rendu restent ouverts. Aucun choix de DA, schéma technique, implémentation ou déploiement. [P03-B § 11](design/P03-B-ARCHITECTURE-NAVIGATION.md#11-révision-du-modèle-m1--m1-r-d022-11-décembre-2026). |
 
 ## Questions ouvertes
 
-- Identité visuelle, nom final, libellés/présentation de navigation et organisation interne M1 (Q-B02–05).
+- Identité visuelle, nom final, cinquième destination M1-R (Q-B01bis), libellés/présentation, adaptation ordinateur et organisation interne (Q-B02–05).
 - Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?

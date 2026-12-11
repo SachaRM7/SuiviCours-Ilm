@@ -1,6 +1,6 @@
 # P03-B — Architecture de l'information et navigation
 
-Date : 11 décembre 2026. Base de conception : `9f79d4846531ae72f281721fb1ce186615af218b`. P03-A validé par le propriétaire (D020) ; modèle M1 retenu le 11 décembre 2026 (Q-B01/D021). P03-B reste en cours pour les arbitrages Q-B02 à Q-B05 et la consolidation. Aucun libellé final, rendu visuel, direction artistique, schéma de données, technologie ou fonctionnalité supplémentaire n'est validé. Ce document est une architecture fonctionnelle et des parcours sur papier, pas un prototype exécuté.
+Date : 11 décembre 2026. Base de conception : `9f79d4846531ae72f281721fb1ce186615af218b`. P03-A validé par le propriétaire (D020) ; architecture par destinations explicites conservée, mais composition M1 initiale partiellement remplacée par M1-R (Q-B01/D022) : accueil central, cours et révisions à gauche, carnet et une destination à définir à droite, recherche indépendante en haut à droite. P03-B reste en cours : cinquième destination et Q-B02 à Q-B05 à arbitrer, puis consolidation. Aucun libellé final, rendu visuel, direction artistique, schéma de données, technologie ou fonctionnalité supplémentaire n'est validé. Ce document est une architecture fonctionnelle et des parcours sur papier, pas un prototype exécuté.
 
 ## 1. Objectif, périmètre et sources
 
@@ -74,7 +74,7 @@ Distinguer ce graphe conceptuel de la navigation : aucun graphe global interacti
 
 Tous les intitulés, placements et nombres de destinations sont des propositions. Le critère principal est la facilité de réaliser les activités confirmées ; aucun nouveau contenu, usage ou classement n'est exigé. Les vues de détail sont partagées entre les entrées, pas dupliquées.
 
-### M1 — Destinations explicites (retenu par D021)
+### M1 — Destinations explicites (composition historique D021, partiellement remplacée par D022)
 
 Mobile : cinq destinations stables sur la barre principale de l'espace d'étude ; accès profil/contrôle en haut ou depuis une action clairement identifiée. Desktop : même cinq destinations en barre latérale, recherche également accessible par commande explicite/clavier à étudier, espace central adapté au contenu.
 
@@ -243,19 +243,21 @@ Le tableau relie chaque besoin de A à une surface ou règle commune et son lot 
 
 ## 8. Arbitrages proposés et suite
 
-- Q-B01 : **Actée le 11 décembre 2026 (D021)**. Le propriétaire retient M1 — Destinations explicites : cinq destinations d'étude (Accueil, Cours, Recherche, Révisions, Carnet), contrôle en accès secondaire. M2/M3 sont conservés comme alternatives étudiées non retenues. Ce choix n'approuve ni DA, libellés finaux, forme définitive des contrôles, ni schéma technique. Voir § 10.
+- Q-B01 : **Précisée le 11 décembre 2026 (D022)**. Le propriétaire conserve le principe des destinations explicites mais modifie la composition : accueil central, cours et révisions à gauche, carnet et une autre destination à droite ; barre de recherche indépendante en haut à droite, hors navigation principale. M1 initial (D021) est partiellement remplacé, M2/M3 restent les alternatives historiques non retenues en tant que modèles complets. La cinquième destination (Q-B01bis), l'ordre exact dans chaque paire, les libellés, la DA et la présentation desktop restent à arbitrer. Voir § 11.
 - Q-B02 : préciser la vue d'entrée de Cours/Bibliothèque : modules actifs en premier avec filtres professeur/discipline ; ou regroupement principal par discipline/professeur. Les modules existants et liens historiques restent accessibles. Aucune classification automatique de disciplines non validée.
 - Q-B03 : arbitrer carnet/favoris : espace personnel commun avec deux vues (recommandation), ou accès distincts ; aucune transformation automatique des favoris en notes ou fiches.
 - Q-B04 : confirmer la hiérarchie des surfaces de recherche et de vocabulaire : accès transversal et contextuel, vue de vocabulaire dédiée ou intégrée selon besoins. Préserver accès existants ; les détails de résultats, filtres et règles FR/AR en B/C.
 - Q-B05 : préciser visibilité des accès secondaires (hors ligne, contrôle, sauvegarde, progression et exports), sans les ajouter systématiquement comme destinations principales. Les politiques offline, synchro, restauration, notifications, permissions et coûts ne sont pas décidées ici.
 
-Priorité immédiate : qualifier Q-B02 (entrée de l'espace Cours), puis affiner Q-B03–05 avec le propriétaire sur la base M1 retenue ; éviter de rouvrir les points déjà confirmés. P03-C/D/E non engagés. Après arbitrage, consolider le dossier B, routes fonctionnelles, tests de parcours à effectuer et critères avant de marquer B validé. D016–D020 maintenues.
+Priorité immédiate : qualifier Q-B01bis (cinquième destination de M1-R), puis reprendre Q-B02 et Q-B03–05 avec le propriétaire ; éviter de rouvrir les points déjà confirmés. P03-C/D/E non engagés. Après arbitrage, consolider le dossier B, routes fonctionnelles, tests de parcours à effectuer et critères avant de marquer B validé. D016–D020 maintenues.
 
 ## 9. État de livraison
 
-Trois modèles, taxonomie de 18 familles d'objets, parcours mobiles/desktop et 11 tâches illustratives, comparaison qualitative, stratégie de recherche, compatibilité de toutes les routes recensées, traçabilité B-A01…37 et EX-01…24. D021 acte le choix M1 ; les arbitrages internes Q-B02–05 restent ouverts. Statut P03-B **En cours — modèle retenu, organisation interne à arbitrer**. P03-A validé ; P03-C à F à faire. Aucun code, fichier applicatif, mockup haute fidélité, prototype, test physique, test d'accessibilité, accès aux cours privés, traitement de cours, achat ou déploiement.
+Trois modèles, taxonomie de 18 familles d'objets, parcours mobiles/desktop et 11 tâches illustratives, comparaison qualitative, stratégie de recherche, compatibilité de toutes les routes recensées, traçabilité B-A01…37 et EX-01…24. D021 acte le choix initial M1 ; D022 remplace partiellement sa composition et conserve les destinations explicites. Statut P03-B **En cours — composition centrale actée, cinquième destination et organisation interne à arbitrer**. P03-A validé ; P03-C à F à faire. Aucun code, fichier applicatif, mockup haute fidélité, prototype, test physique, test d'accessibilité, accès aux cours privés, traitement de cours, achat ou déploiement.
 
-## 10. Choix de modèle acté et prochain arbitrage (11 décembre 2026)
+## 10. Choix initial de modèle et options pour Q-B02 (historique du 11 décembre 2026)
+
+La composition initiale décrite ci-dessous est partiellement remplacée par D022 ; voir § 11. Les options relatives à Q-B02 demeurent ouvertes.
 
 Q-B01 : le propriétaire retient explicitement M1 — Destinations explicites. D021 passe de proposition à actée. L'analyse comparative des § 3–4 demeure la trace des alternatives étudiées avant la décision. M2 et M3 ne constituent plus des modèles concurrents à instruire par défaut ; ils peuvent rester des références ponctuelles d'ergonomie sans changer l'architecture choisie. M1 fournit les cinq destinations d'étude stables, une recherche indépendante et un accès secondaire à la supervision ; mobile et ordinateur partagent ces destinations. La présentation de navigation, son adaptation responsive et ses états en lecture seront à concevoir et recetter, notamment aux phases P05/P07/P08/P09/P12. Préserver les règles de continuité et la couverture des 37 entrées et 24 scénarios.
 
@@ -272,3 +274,38 @@ Tous les modèles ci-dessous préservent les mêmes professeurs, disciplines si 
 Recommandation proposée : B02-A, avec vues/filtres alternatifs par professeur et discipline, car Q-A02 confirme notamment la préparation du prochain cours et la recherche transversale dispose déjà de sa destination indépendante. Ne pas imposer cette vue par défaut avant accord. Les options ne suppriment aucun accès de l'existant ; les intitulés, statut de module, choix des regroupements, contenu hors ligne et modes exacts de filtrage restent à préciser. Aucun test de parcours ou mesure réelle réalisé.
 
 Prochaine qualification : Q-B02. P03-B reste en cours, Q-B03–05 et consolidation à suivre. P03-C non engagé.
+
+## 11. Révision du modèle M1 — M1-R (D022, 11 décembre 2026)
+
+Le propriétaire corrige explicitement la composition de navigation après son premier accord sur M1. D021 reste applicable au principe de destinations explicites et à la séparation du contrôle, mais sa liste initiale (dont Recherche en onglet) et sa disposition ne sont plus la référence active. D022 prévaut pour la composition mobile. Le modèle révisé est nommé M1-R pour la traçabilité, non comme nom de produit.
+
+### 11.1. Exigences de navigation confirmées
+
+- Cinq emplacements principaux : Accueil au centre, Cours et Révisions à gauche, Carnet et une cinquième destination non définie à droite.
+- Barre de recherche en haut à droite, indépendante de la barre de navigation. Recherche reste une surface fonctionnelle transversale avec requête, résultats, provenance et état propres ; elle n'est plus un onglet principal.
+- Centre de contrôle en arrière-plan, selon D005/D021 ; aucun nouvel onglet de supervision validé.
+- L'ordre exact dans les paires de gauche et de droite, les icônes, libellés finaux, emplacement du profil, rendu de l'accueil central et adaptation desktop ne sont pas explicitement décidés. Les exemples ci-dessous sont schématiques ; aucun bouton flottant, relief, taille, couleur, animation ou style imposé.
+
+```text
+App Ilm                             [ Rechercher ]
+                   Contenu
+
+[ Cours ] [ Révisions ] [ ACCUEIL ] [ Carnet ] [ ? ]
+```
+
+Le placement Cours puis Révisions et Carnet puis ? est une proposition de lecture de gauche à droite, non un arbitrage fin. À tester sur mobile étroit, reflow, clavier et VoiceOver : recherche visible et compréhensible, champ compact/extension éventuelle sans occulter le contenu, retour au contexte, distinction recherche locale et globale. Sur ordinateur, conserver les mêmes intentions fonctionnelles et la recherche indépendante ; comparer une navigation centrale horizontale et une adaptation desktop cohérente, sans décider une barre latérale ou une disposition différente par défaut. En lecture immersive, traiter la visibilité et la récupération des accès explicitement ; aucun geste exclusif.
+
+### 11.2. Q-B01bis — Cinquième destination à choisir
+
+| Candidat | Utilité au regard des besoins validés | Risque / alternative |
+|---|---|---|
+| Vocabulaire | Accès transversal FR/AR/translittération, sens et occurrences ; préserve une fonction existante (B-A09/B-A14/B-A19, route historique /vocabulaire). Complète le Carnet (sélection personnelle) et les Révisions (activité d'apprentissage). | Ne pas réduire tout le savoir à des mots ; les termes restent accessibles par recherche et depuis les cours. |
+| Connaissances / Explorer | Consultation des notions, disciplines, thèmes et liens entre cours (B-A18–20), indépendante de la sélection personnelle du carnet. | Chevauchement possible avec Recherche et Cours ; requiert une taxonomie claire, aucune classification doctrinale imposée. |
+| Progression | Bilan des activités, difficultés, acquis évalués et continuité (B-A16/17/30). | Redondance possible avec Révisions ; éviter de transformer l'application en tableau de scores. |
+| Calendrier / Programme | Préparation et repérage des séances (B-A02, Q-A02). | L'accueil et Cours couvrent déjà ces intentions ; ne pas créer un agenda général ni écran de suivi pendant le cours. |
+
+Recommandation proposée : Vocabulaire, car il s'agit d'une capacité existante, distincte du carnet et utile à la consultation FR/AR ; aucune cinquième destination n'est validée par la recommandation. Il est également possible de retenir un autre espace après examen de son utilité, ou de revoir le nombre de destinations si le propriétaire le demande. Les notions et sources restent accessibles indépendamment de ce choix.
+
+### 11.3. Conséquences sur la comparaison et la suite
+
+Les décomptes de § 4 concernent les trois modèles historiques ; ils ne sont pas des mesures de M1-R. Sur le papier, T1 conserve quatre actions si la recherche en haut à droite ouvre directement le champ global, comme M2 ; confirmer l'accès hors accueil, la conservation de la requête et le retour depuis un lecteur. Les autres chemins de M1 restent des hypothèses tant que la cinquième destination et l'organisation interne ne sont pas fixées. Aucun nouveau total de parcours ni amélioration mesurée revendiqués. Refaire la matrice en consolidation B avec la disposition retenue, les cas sans raccourci et les routes de l'existant. Q-B04 ne doit pas redemander la position de la recherche déjà actée ; il affinera seulement ses surfaces, vocabulaire et recherche locale. Q-B02 reste ouverte et sera reprise après Q-B01bis. D016/D018/D019/D020 maintenues ; aucun code, accès privé, test réel ou déploiement.

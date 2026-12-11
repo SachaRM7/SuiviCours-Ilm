@@ -169,6 +169,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-B](design/P03-B-ARCHITECTURE-NAVIGATION.md) : décision et limites précisées, trois options pour Q-B02 (entrée par modules, professeurs, disciplines) avec recommandation modules d'abord, non actée. Aucun classement doctrinal imposé.
 - Plan, roadmap, registre, README, vision et journal actualisés. P03-B reste en cours ; Q-B02–05 ouverts. P03-C non engagé. Aucun choix de DA, schéma technique, prototype, test, accès privé, code ou déploiement.
 
+## 2026-12-11 — J0026 : révision de la composition de navigation (D022)
+
+- Le propriétaire corrige le modèle M1 : accueil au centre, Cours et Révisions à gauche, Carnet et une destination à définir à droite, barre de recherche indépendante en haut à droite. D022 actée ; D021 partiellement remplacée pour la composition, principe de destinations explicites et séparation du contrôle maintenus.
+- P03-B mis en cohérence avec M1-R ; comparaisons historiques conservées, Q-B01bis ouvert (Vocabulaire, Connaissances/Explorer, Progression, Calendrier proposés, Vocabulaire recommandé sans validation). Ordre exact au sein des paires et adaptation ordinateur non arrêtés. Q-B02–05 restent ouverts. Recalcul des parcours après consolidation ; aucun test réalisé.
+- Vision, README, plan, roadmap, registre, journal actualisés. P03-B en cours, P03-C non engagé. Aucun choix artistique, technique, accès privé, code, achat ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
