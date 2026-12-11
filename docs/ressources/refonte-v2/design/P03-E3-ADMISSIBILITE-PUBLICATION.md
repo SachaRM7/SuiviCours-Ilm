@@ -1,6 +1,6 @@
 # P03-E.3 — Rigueur religieuse, admissibilité et publication contrôlée
 
-12 décembre 2026. **En cours — Q-E03 ouverte.** D018/D019 actées, D044 valide P03-D, D045/IM2 et D046/AU2 actées. [Plan E](P03-E-PLAN.md), [E.2](P03-E2-PRODUCTION-SUPPORTS.md), [pipeline](../03-PIPELINE.md). Ce contrat fonctionnel ne détermine ni l'autorité doctrinale d'une IA, ni un protocole de vérification déjà opérationnel, ni un schéma technique, ni des accès ou dépenses.
+12 décembre 2026. **Livré pour consolidation — Q-E03 actée (PU2/D047, 12 décembre 2026).** D018/D019 actées, D044 valide P03-D, D045/IM2 et D046/AU2 actées. [Plan E](P03-E-PLAN.md), [E.2](P03-E2-PRODUCTION-SUPPORTS.md), [pipeline](../03-PIPELINE.md). Ce contrat fonctionnel ne détermine ni l'autorité doctrinale d'une IA, ni un protocole de vérification déjà opérationnel, ni un schéma technique, ni des accès ou dépenses.
 
 ## 1. Objectif et dépendances
 
@@ -45,7 +45,7 @@ Contrôles structurels déterministes et examen sémantique/source complémentai
 | Fiche, schéma ou exercice invalide / référence au mauvais passage | Écarter le résultat affecté, reprendre le contrôle ciblé ; autres résultats indépendants accessibles. |
 | Version source corrigée après publication | Identifier les dérivés affectés, suspendre ou requalifier leur statut courant, conserver historique et observations sans les attribuer à la nouvelle version. |
 
-## 5. Q-E03 — Granularité de publication des supports partiellement admissibles
+## 5. Q-E03 — Granularité de publication des supports partiellement admissibles (comparaison historique ; PU2 retenu D047)
 
 D018/D019 règlent déjà le principe : seuls supports admissibles, autres disponibles, isolement des incertitudes réelles et sollicitation nécessaire. Il reste à déterminer si un support mixte peut être lui-même publié dans une version partielle cohérente. Les deux options n'autorisent aucune publication trompeuse ni suppression d'une condition/exception substantielle ; mêmes critères, traces et droits. Les cas non affectés sont publiés indépendamment dans les deux options.
 
@@ -56,7 +56,7 @@ D018/D019 règlent déjà le principe : seuls supports admissibles, autres dispo
 
 Exemple fictif A : fiche avec trois explications autonomes fidèles et un encadré IA indépendant nécessitant une preuve manquante. PU1 attend la correction de la fiche ; PU2 peut publier la version cohérente sans encadré, clairement partielle. Exemple B : la partie manquante contient la condition indispensable d'une règle ; aucun modèle ne publie la règle amputée. Exemple C : référence bibliographique simplement absente, enseignement clair ; aucun modèle ne retarde le support pour ce seul motif. Exemple D : deux exercices indépendants sur dix dépendent d'un passage ambigu ; les huit autres peuvent être proposés si admissibles ; la séance d'exercices ne doit pas être présentée comme exhaustive ou complète. Les unités exactes, granularité d'implémentation et preuve de séparabilité restent à qualifier.
 
-PU2 recommandée pour B-A06/23, D018/D019, AU2 et UX-01/09, mais non actée. Ne pas imposer des alertes permanentes ou une grille de jobs au lecteur ; A1 fournit le détail à la demande. Les limites nécessaires à une interprétation correcte restent visibles même dans export/offline ; l'étudiant ne doit pas valider chaque support. Les cas de véritable intervention et canaux relèvent E.4/E.5. **Q-E03 : PU1 — Publication par support entièrement admissible, ou PU2 — Publication par support ou partie cohérente contrôlée ?**
+PU2 recommandée pour B-A06/23, D018/D019, AU2 et UX-01/09, mais non actée. Ne pas imposer des alertes permanentes ou une grille de jobs au lecteur ; A1 fournit le détail à la demande. Les limites nécessaires à une interprétation correcte restent visibles même dans export/offline ; l'étudiant ne doit pas valider chaque support. Les cas de véritable intervention et canaux relèvent E.4/E.5. **Q-E03 (arbitrage historique, résolu par D047) : PU1 — Publication par support entièrement admissible, ou PU2 — Publication par support ou partie cohérente contrôlée ?**
 
 ## 6. États et contrôles futurs
 
@@ -70,9 +70,17 @@ PU2 recommandée pour B-A06/23, D018/D019, AU2 et UX-01/09, mais non actée. Ne 
 | CPUB-06 | Enrichissement non étayé / divergence documentée | Isoler ajout non admissible ; préserver enseignement et divergence étayée sans arbitrage doctrinal. |
 | CPUB-07 | Sortie malformée, tronquée, incohérente ou contrôle non exécuté | État non admissible distinct d'un zéro réel ou de l'absence de besoin, reprise ciblée. |
 | CPUB-08 | Support entièrement admissible | Publier dans S1/H2 selon droits, provenance/version et état réel. |
-| CPUB-09 | Support mixte avec partie isolable | PU1/PU2 selon arbitrage, contrôle de cohérence et limite explicite. |
+| CPUB-09 | Support mixte avec partie isolable | PU2 selon conditions § 7, contrôle de cohérence et limite explicite ; repli PU1 si non séparable. |
 | CPUB-10 | Aucun résultat admissible ou contexte indispensable manquant | Suspendre le dérivé concerné, expliquer le motif, ne pas fabriquer de contenu ou de complétude. |
 | CPUB-11 | Nouvelle version, correction ou restauration | Requalifier dépendants, préserver versions/observations, pas de substitution silencieuse. |
 | CPUB-12 | Réutilisation, export, recherche ou hors ligne | Respecter droits, statut, contexte, version et limites ; ne pas réintroduire élément écarté ni simuler synchronisation. |
 
-Contrôles futurs : absence de référence vs preuve indispensable ; homonymes, variantes et correspondance partielle ; source non consultée et citation inventée ; divergence sans erreur de capture ; ambiguïté sur condition/exception ; ajout indépendant vs dépendance substantielle ; exactitude des statuts A-21/22 ; couverture, FR/AR, visuel/exercices F2, version et restauration A-14/25, déduplication et reprise, exports/recherche et droits U3, non-propagation et retour A1. Prévoir cas positifs/négatifs, contrôle de séparabilité PU2 si retenue, revue de preuves et recette sur données autorisées, T01/T04/T05/T06/T07/T08/T09, P09/P12 et CR2/D-F03. Aucun test exécuté. E.4–E.6 à faire ; F pré-cadré jusqu'à consolidation E.
+Contrôles futurs : absence de référence vs preuve indispensable ; homonymes, variantes et correspondance partielle ; source non consultée et citation inventée ; divergence sans erreur de capture ; ambiguïté sur condition/exception ; ajout indépendant vs dépendance substantielle ; exactitude des statuts A-21/22 ; couverture, FR/AR, visuel/exercices F2, version et restauration A-14/25, déduplication et reprise, exports/recherche et droits U3, non-propagation et retour A1. Prévoir cas positifs/négatifs, contrôle de séparabilité PU2, revue de preuves et recette sur données autorisées, T01/T04/T05/T06/T07/T08/T09, P09/P12 et CR2/D-F03. Aucun test exécuté. E.4 engagé ; voir § 7. E.5–E.6 à faire ; F pré-cadré jusqu'à consolidation E.
+
+## 7. Q-E03 actée — Publication par support ou partie cohérente contrôlée (D047, 12 décembre 2026)
+
+Le propriétaire retient PU2 ; PU1 reste l'alternative historique et un repli obligatoire lorsque la séparabilité n'est pas établie. Publier les supports entiers admissibles ou une version partielle contrôlée en elle-même, seulement si l'isolement du contenu non admissible ne change ni sens, attribution, conditions, exceptions ni contexte indispensable. Une lacune substantielle suspend le résultat affecté ; ne jamais publier une règle amputée ni laisser une affirmation écartée réapparaître dans un exercice, recherche, export, visuel ou cache hors ligne. Indiquer sobrement les limites nécessaires, rendre le détail accessible A1 et conserver original, preuves effectivement consultées, versions et dépendances. Une partie cohérente publiée ne vaut pas support complet, ni vérification religieuse globale.
+
+D018/D019 : absence de référence externe seule non bloquante pour enseignement clair ; ajouts et ambiguïtés réelles traités séparément ; aucune sollicitation de routine. Requalification ciblée si source/correction change, conservation des observations et historiques ; aucun écrasement ou remplacement silencieux d'une étude en cours. CPUB-01–12 maintenus, preuve de séparabilité et contrôles de § 6 à qualifier T01/T04/T05/T06/T07/T08/T09 et P09/P12. Aucun score de fiabilité, protocole technique, seuil, accès aux sources, coût ou contrôle effectivement validé.
+
+E.3 livré pour consolidation E.6 ; [E.4 exceptions et reprises](P03-E4-EXCEPTIONS-REPRISES.md) engagé, Q-E04 ouverte. Aucun code, test, accès privé, appel Claude, dépense ni déploiement.

@@ -348,6 +348,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Référentiel et instructions, sections pertinentes des documents de pilotage, du pipeline, P03-A/C/D, E.2, audit A-14/21/22/25 consultés ; D016 et CR2/D-F03 maintenus. Base `19e0f5ea75927c5ba2ea651a673a60520dd70752`, travaux F parallèles préservés. Aucun accès privé, nouvelle recherche externe, test, source religieuse consultée ni contenu réel.
 - README, vision, pipeline, roadmap, registre, journal, plans et E.2/E.3 actualisés. E.1/E.2 livrés pour consolidation ; E.3 en cours, E.4–E.6 à faire ; F pré-cadré. Aucun appel Claude, dépense, code, migration ou déploiement.
 
+## 2026-12-12 — J0051 : publication par partie cohérente PU2 (Q-E03/D047) et engagement E.4
+
+- Le propriétaire retient PU2. D047 actée ; PU1 alternative historique et repli si séparation non admissible. E.3 § 7 : version partielle cohérente contrôlée, limite explicite, aucun sens/attribution/condition/exception/contexte indispensable perdu ; original, versions, preuves et observations préservés, pas de propagation par dérivés/recherche/export/offline. CPUB-01–12 maintenus, preuve de séparabilité et contrôles futurs.
+- [E.4](design/P03-E4-EXCEPTIONS-REPRISES.md) : trois conduites proposées (résolution autonome, isolement, intervention nécessaire), critères d'escalade, reprise durable sous droits/limites, résultat externe incertain et absence de répétition aveugle, arbitrage et abstention, douze états EXC ; AR1 factuel / AR2 assisté avec proposition opérationnelle argumentée (recommandation non actée). Q-E04 ouverte. D018/D019 maintenues ; aucun arbitrage doctrinal autonome ni permission/dépense nouvelle.
+- Référentiel et instructions, sections pertinentes documents de pilotage, pipeline, E.3, P03-A/C et audit A-13/14/16/17/21–25 consultés ; D016 et CR2/D-F03 maintenus. Base `6b0ea555cb8536b548cc41785215d2f38983d362`, travaux F préservés. Aucun accès privé, nouveau benchmark, source religieuse consultée, test ou contenu réel.
+- README, vision, pipeline, roadmap, registre, journal, plans et E.3/E.4 actualisés. E.1–E.3 livrés pour consolidation ; E.4 en cours, E.5–E.6 à faire ; F pré-cadré. Aucun appel Claude, dépense, code, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
