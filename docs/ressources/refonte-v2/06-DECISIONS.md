@@ -40,9 +40,11 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D025 | Actée (11 décembre 2026) | Q-B03 : un espace Carnet avec deux vues distinctes Connaissances et Favoris (B03-A). Recueil unifié B03-B non retenu comme organisation principale. Préserver la distinction entre sauvegarde rapide de passages et recueil personnel, leurs liens à l'origine/version et l'export ; aucune conversion automatique de favoris, obligation de classement, forme d'entrée ou implémentation validée. Vocabulaire reste la destination distincte du lexique global selon D023 ; détails d'accès en Q-B04. [P03-B § 14](design/P03-B-ARCHITECTURE-NAVIGATION.md#14-q-b03--carnet-à-deux-vues-d025-11-décembre-2026). |
 
+| D026 | Actée (11 décembre 2026) | Q-B04 : recherche globale avec résultats regroupés par nature de contenu (B04-A). Regroupement principalement par module/séance B04-B non retenu ; conserver contexte, provenance, accès direct au cours/passage/version, et recherche FR/AR/translittération. D022/D023/D025 maintenues ; catégories précises, ordre, filtres, déduplication, indexation et comportement hors ligne à concevoir et tester. D018/D019 applicables ; aucune recherche extérieure en temps réel, technologie ou implémentation validée. [P03-B § 15](design/P03-B-ARCHITECTURE-NAVIGATION.md#15-q-b04--recherche-globale-par-nature-de-contenu-d026-11-décembre-2026). |
+
 ## Questions ouvertes
 
-- Identité visuelle, nom final, frontière Carnet/Vocabulaire et condition D023, libellés/présentation, adaptation ordinateur et organisation interne (Q-B04–05 ; présentation détaillée de Cours et Carnet à concevoir selon D024/D025).
+- Identité visuelle, nom final, frontière Carnet/Vocabulaire et condition D023, libellés/présentation, adaptation ordinateur et organisation interne (Q-B05 ; présentation détaillée de Cours, Carnet et Recherche à concevoir selon D024–D026).
 - Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?

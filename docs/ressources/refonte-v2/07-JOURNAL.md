@@ -193,6 +193,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - P03-B § 14 : limites, provenance/version, export et contrôles EX-13/23 ; préparation de Q-B04 (résultats par nature ou par cours/séance, recherche globale et accès contextuel au vocabulaire), avec références documentaires P02-B. Aucun nouveau benchmark ou test réel. D022 (placement indépendant de la recherche) non rouvert.
 - Vision, README, plan, roadmap, registre, journal actualisés. P03-B en cours, Q-B04–05 ouverts. P03-C non engagé ; aucun code, accès privé, achat ou déploiement.
 
+## 2026-12-11 — J0030 : recherche globale par nature de contenu (Q-B04/D026)
+
+- Q-B04 : le propriétaire retient la recherche globale et le regroupement par nature de contenu. D026 actée (B04-A) ; alternative par module/séance conservée dans l'historique, provenance et accès aux passages maintenus. Catégories, ordre, index, filtres et déduplication non arrêtés ; aucune recherche externe en temps réel présumée.
+- P03-B § 15 : règles de contexte, FR/AR, admissibilité D018/D019 et contrôles futurs ; préparation de Q-B05 (accès secondaires contextuels et point stable de gestion, ou gestion principalement centralisée), référence aux sources déjà documentées P02-A/B/D. Aucun nouveau benchmark ni test réel.
+- Vision, README, plan, roadmap, registre, journal actualisés. P03-B en cours ; Q-B05 dernière qualification avant consolidation. P03-C non engagé. Aucun code, accès privé, achat ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
