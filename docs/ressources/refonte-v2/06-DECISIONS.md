@@ -26,6 +26,8 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D018 | Actée (11 décembre 2026) | Q-A06 : publication partielle contrôlée des seuls supports admissibles, isolement des éléments incertains, avertissement du propriétaire uniquement si son intervention est nécessaire. Alternatives de blocage systématique de toute la séance et d'alerte à chaque incertitude non retenues par défaut. D010 et D016 maintenues ; critères d'admissibilité, dépendances, modalités de reprise/alerte et droits à préciser en P03-E/T04/T05/T06/T07/T09. Aucun déploiement, accès ni relance payante autorisés. [Détail](design/P03-A-BESOINS-USAGES.md#86-publication-partielle-contrôlée-et-intervention-exceptionnelle--q-a06-confirmée). |
 
+| D019 | Actée (11 décembre 2026) | Précision de D010 et D018 à la demande du propriétaire : l'enseignement du professeur auquel il accorde sa confiance est la référence pédagogique du cours. Une parole clairement enseignée ne doit pas être classée incertaine, bloquée ni exclue des supports fidèles du seul fait d'une référence bibliographique absente ou non retrouvée. La vérification externe complète le cours ; elle ne doit pas être confondue avec la fidélité de la transcription ou l'autorité pédagogique. Séparer et contrôler les apports IA, conserver les attributions et les divergences, ne jamais inventer une référence ou une preuve. Isolement réservé aux incertitudes réelles et aux dérivés non admissibles, intervention seulement si nécessaire. D019 prévaut sur toute interprétation incompatible de D018 ; détails et tests à instruire en P03-E/T04/T05/T06/T07/T09. [Pipeline](03-PIPELINE.md). |
+
 ## Questions ouvertes
 
 - Identité visuelle, nom final et navigation.

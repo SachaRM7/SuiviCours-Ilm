@@ -31,7 +31,7 @@ Ne pas prétendre que l'enregistrement démarre tout seul : les modalités exact
 
 Préserver les cours, artefacts, références, images, vocabulaire, marques de révision et historiques existants. Éviter les migrations destructives. Maintenir une PWA mobile-first et une expérience ordinateur cohérente. Toute refonte d'architecture ou migration d'infrastructure doit être justifiée et validée ; Firebase est conservé comme hypothèse de départ.
 
-Respecter les exigences de rigueur religieuse : séparer les paroles du professeur et les enrichissements, signaler les incertitudes, citer uniquement des références réellement vérifiées, ne pas inventer de citations. L'automatisation ne doit pas transformer un résultat IA en autorité religieuse.
+Respecter les exigences de rigueur religieuse : restituer fidèlement l'enseignement du professeur choisi comme référence d'étude, séparer ses paroles des enrichissements, signaler les véritables ambiguïtés de transcription ou d'attribution, et ne jamais inventer ni qualifier de vérifiée une référence documentaire non effectivement consultée. L'absence de référence bibliographique explicitée ou retrouvée ne rend pas incertaine une parole clairement enseignée et ne constitue pas à elle seule un motif de blocage. La recherche documentaire complète l'enseignement sans soumettre chaque proposition à une validation doctrinale par l'IA. D010, D018 et D019 s'appliquent conjointement.
 
 ## Non-objectifs au démarrage
 

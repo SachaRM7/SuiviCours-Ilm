@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A en cours, Q-A01–06 qualifiées ; publication partielle contrôlée actée (D018). Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A en cours, Q-A01–06 qualifiées ; publication partielle contrôlée actée (D018), confiance pédagogique précisée (D019). Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 

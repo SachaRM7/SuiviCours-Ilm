@@ -144,6 +144,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-A](design/P03-A-BESOINS-USAGES.md) : besoins B-A06/22/23/24 précisés, EX-15 à EX-17 proposés. Préservation de l'original, provenance, dépendances, requalification et absence de propagation trompeuse ; aucun critère technique définitif ni mécanisme de notification validé. Pipeline cible mis en cohérence avec D018.
 - Plan, roadmap, décisions et journal actualisés. P03-A reste en cours ; Q-A07 dernière qualification prévue. P03-B non engagé. Aucun accès privé, test d'intégration, traitement de cours, code, achat ou déploiement.
 
+## 2026-12-11 — J0022 : précision de la confiance pédagogique (D019)
+
+- Le propriétaire demande explicitement de ne pas classer les paroles du professeur comme incertaines du seul fait d'une référence non précisée. D019 actée : distinction entre fidélité à l'enseignement, provenance et vérification documentaire indépendante ; la confiance pédagogique accordée par le propriétaire n'est pas une preuve bibliographique. La recherche complémentaire ne doit pas se substituer à l'enseignant.
+- D018 maintenue avec cette précision. P03-A, besoins B-A06/10/14/23, Q-A06 et scénarios EX-15/18–20 mis en cohérence ; vision, pipeline, instructions agents et contrat de qualité pédagogique P02-C précisés. Les références non retrouvées ne bloquent pas les dérivés fidèles au cours ; les ambiguïtés réelles et ajouts IA insuffisamment étayés restent contrôlés.
+- Plan, roadmap, registre et journal actualisés. Q-A07 reste à instruire ; P03-A en cours. Aucun nom de professeur ni détail privé de cours ajouté au dépôt public. Aucun code, contrôle de source réel, test, accès privé ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
