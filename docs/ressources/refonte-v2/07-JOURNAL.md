@@ -362,6 +362,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Référentiel et instructions, sections pertinentes des documents de pilotage, du pipeline, E.4, P03-A/B/C, pré-inventaire F et audit A-18/19 consultés ; D016 et D018/D019 maintenus. Base `0c6519e354dbb34ce40f102410bfc584c3ad990f`, travaux F préservés. Aucun accès privé, benchmark, test ou notification.
 - README, vision, pipeline, roadmap, registre, journal, plans et E.4/E.5 actualisés. E.1–E.4 livrés pour consolidation ; E.5 en cours, E.6 à faire ; F pré-cadré. Aucun appel Claude, dépense, code, migration ou déploiement.
 
+## 2026-12-12 — J0053 : notifications NO2 (Q-E05/D049) et consolidation P03-E
+
+- Le propriétaire retient NO2. D049 actée ; NO1 repli si information proactive désactivée. E.5 § 8 : disponibilité regroupée et facultative, changements significatifs, périodes de tranquillité, sollicitation actionnable AR2 distincte, confidentialité et repli interne. CT-01–12 maintenus ; aucun canal, seuil, fréquence, droit ou budget fixé.
+- [E.6](design/P03-E-CONSOLIDATION.md) livrée : D045–D049, chaîne fonctionnelle, contrats de fidélité, PU2, reprise et AR2, NO2, droits et coûts ; 20 parcours PE et correspondance des 60 états de E.1–E.5 avec les parcours et repères CR2 (contrôle documentaire des IDs : 60 attendus, 60 retrouvés, aucun manquant/supplémentaire ; pas de recette). Traçabilité des besoins et scénarios A, surfaces B/C/D et réserves IF2/NT2/CR2 F ; critères et reports T01–T09 et phases visuelles. D050 proposée.
+- Référentiel et instructions, sections pertinentes des documents de pilotage, du pipeline, E.1–E.5, P03-A/C et préparation F.3/F.4, clôture audit D016 consultés. Base `436e343492fa05282bf493e9cebfa85e6fc55ef3`. Aucune nouvelle observation externe ni test de connecteur, aucune donnée privée ou preuve religieuse consultée. Les réserves techniques restent ouvertes.
+- README, vision, pipeline, roadmap, registre, journal, plans et E.5/E.6 actualisés. E.1–E.5 livrés pour consolidation ; E.6 livrée pour validation. F.4 finale et P03 non clos, travaux F préservés ; attendre validation explicite E puis réconciliation. Aucun appel Claude, notification, dépense, code, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

@@ -1,6 +1,6 @@
 # P03-E.5 — Centre de contrôle, notifications, permissions et coûts
 
-12 décembre 2026. **En cours — Q-E05 ouverte.** D018/D019, D044, D045/IM2, D046/AU2, D047/PU2 et D048/AR2 actées. [Plan E](P03-E-PLAN.md), [E.4](P03-E4-EXCEPTIONS-REPRISES.md), [pipeline](../03-PIPELINE.md). Ce contrat propose l'expérience et les frontières de supervision ; aucun droit effectif, canal activé, seuil, budget, modèle, architecture, outil de notification ni implémentation validé.
+12 décembre 2026. **Livré pour consolidation — Q-E05 actée (NO2/D049, 12 décembre 2026).** D018/D019, D044, D045/IM2, D046/AU2, D047/PU2 et D048/AR2 actées. [Plan E](P03-E-PLAN.md), [E.4](P03-E4-EXCEPTIONS-REPRISES.md), [pipeline](../03-PIPELINE.md). Ce contrat propose l'expérience et les frontières de supervision ; aucun droit effectif, canal activé, seuil, budget, modèle, architecture, outil de notification ni implémentation validé.
 
 ## 1. Objectif et dépendances
 
@@ -27,7 +27,7 @@ Les événements de production ordinaires (micro-étapes, retry réussi, format 
 
 Différencier notification d'information (facultative, sans tâche à accomplir) et sollicitation actionnable (décision réellement nécessaire). Regrouper les événements d'un même cours lorsqu'utiles ; éviter notifications redondantes Dot/application, rappel répétitif après report et alerte par support. Respecter les fenêtres privées, l'écoute exclusive Q-A03 et les périodes de tranquillité ; différer les informations ordinaires. Une exception urgente n'autorise pas de dépasser des permissions ni de contourner un choix de silence ; la politique d'urgence, les canaux, les délais et leurs replis restent à qualifier. Ne pas promettre push PWA/iOS, envoi Dot ou synchronisation multiappareil avant essais T02/T03/T08/T09/P09/P12. Prévoir accès interne en cas de canal indisponible. Aucun contenu religieux privé, transcription, secret ou détail personnel sur écran verrouillé par défaut ; accès au détail après authentification, destination et version revalidées.
 
-## 4. Q-E05 — Notifications de disponibilité
+## 4. Q-E05 — Notifications de disponibilité (comparaison historique ; NO2 retenu D049)
 
 Les deux options préservent la visibilité H2/S1 et le centre de contrôle, les alertes pour véritables interventions avec dossier AR2, le silence pendant l'étude et l'écoute, le respect des autorisations, l'absence de doublons et de notifications techniques ordinaires. Les alertes actionnables restent distinctes des informations. L'arbitrage concerne uniquement l'information proactive de disponibilité, pas les droits du Dot, la fréquence exacte, le moyen d'envoi ou le budget.
 
@@ -38,7 +38,7 @@ Les deux options préservent la visibilité H2/S1 et le centre de contrôle, les
 
 Exemples fictifs : cours et exercices prêts après une séance → NO1 disponibilité H2/S1 ; NO2 message d'information unique si activé, au moment autorisé. Un complément documentaire isolé sans action nécessaire → pas d'alerte dans les deux options ; éventuel état partiel visible. Nouveau support utile publié ultérieurement → NO2 regroupement ou nouvelle information uniquement si le changement est significatif et autorisé. Rattachement ambigu nécessitant une décision → sollicitation distincte, dossier AR2 dans les deux options. Aucun événement ou notification de test créé.
 
-NO2 recommandée pour B-A22, D005/D006 et UX-09, non actée. Les critères de nouveauté significative, regroupement, fréquence, canal, confidentialité, répétition, acquittement et périodes de silence restent à qualifier. **Q-E05 : NO1 — Disponibilité dans l'application, alertes actionnables uniquement, ou NO2 — Information de disponibilité regroupée et alertes actionnables ?**
+NO2 recommandée pour B-A22, D005/D006 et UX-09, non actée. Les critères de nouveauté significative, regroupement, fréquence, canal, confidentialité, répétition, acquittement et périodes de silence restent à qualifier. **Q-E05 (arbitrage historique, résolu par D049) : NO1 — Disponibilité dans l'application, alertes actionnables uniquement, ou NO2 — Information de disponibilité regroupée et alertes actionnables ?**
 
 ## 5. Permissions et limites de délégation (contrat proposé)
 
@@ -66,7 +66,7 @@ Propositions pour T04/T09 : plafond de dépense sur période définie, limite pa
 |---|---|---|
 | CT-01 | Surveillance connue, dernière observation | Source, fenêtre autorisée et fraîcheur ; distinguer non observé, non exécuté, panne et accès retiré. |
 | CT-02 | Import et traitement en cours | États réels distincts, détail à la demande ; aucune micro-notification ordinaire. |
-| CT-03 | Publication complète ou partielle | Disponibilité H2/S1, limite PU2 explicite ; NO1/NO2 selon arbitrage. |
+| CT-03 | Publication complète ou partielle | Disponibilité H2/S1, limite PU2 explicite ; NO2 selon conditions § 8, NO1 repli si informations désactivées. |
 | CT-04 | Aucun résultat pertinent / élément isolé | Absence de besoin, panne ou blocage distincts ; journal, aucune sollicitation artificielle. |
 | CT-05 | Exception actionnable | Dossier AR2/AR1 repli, preuve, action et conséquences ; notification autorisée dédupliquée. |
 | CT-06 | Notification différée, refusée, indisponible ou lue | État de livraison réellement connu, accès interne, lecture distincte de résolution ; pas de répétition automatique non autorisée. |
@@ -77,4 +77,12 @@ Propositions pour T04/T09 : plafond de dépense sur période définie, limite pa
 | CT-11 | Pause, reprise, secours et historique | État durable, actions et conséquences réelles, droits/versions et coûts recontrôlés, aucun écrasement. |
 | CT-12 | Hors ligne, état partiel ou erreur d'accès | Fraîcheur et périmètre réels, droits locaux U3 ; pas d'action distante simulée ni dépense implicite à reconnexion. |
 
-Contrôles à qualifier : fraîcheur, panne de surveillance, publication partielle et retour lecture stable, doublons et regroupement, canal absent ou révoqué, quiet hours et notification hors cours, écran verrouillé et accès privé, intervention AR2 et abstention, droit insuffisant et appel direct MCP/backend, absence de configuration et secrets, coût estimé/réel/inconnu, demandes concurrentes et plafond, résultat tardif, pause/reprise, sauvegarde distincte et hors ligne. Relier EX-01/02/06/07/08/12/15–24, A-18/19 et D016, T01/T02/T03/T04/T05/T07/T08/T09, P09/P12, CR2. Aucun test exécuté, aucune notification ni action effective. Réconcilier SF-27–29 avec F.4 après validation E. E.6 à faire ; choix exacts de budget et droits soumis à validation explicite lors de leur qualification, indépendamment de Q-E05.
+Contrôles à qualifier : fraîcheur, panne de surveillance, publication partielle et retour lecture stable, doublons et regroupement, canal absent ou révoqué, quiet hours et notification hors cours, écran verrouillé et accès privé, intervention AR2 et abstention, droit insuffisant et appel direct MCP/backend, absence de configuration et secrets, coût estimé/réel/inconnu, demandes concurrentes et plafond, résultat tardif, pause/reprise, sauvegarde distincte et hors ligne. Relier EX-01/02/06/07/08/12/15–24, A-18/19 et D016, T01/T02/T03/T04/T05/T07/T08/T09, P09/P12, CR2. Aucun test exécuté, aucune notification ni action effective. Réconcilier SF-27–29 avec F.4 après validation E. E.6 livrée pour validation ; choix exacts de budget et droits soumis à validation explicite lors de leur qualification, indépendamment de D049.
+
+## 8. Q-E05 actée — Information de disponibilité regroupée et alertes actionnables (D049, 12 décembre 2026)
+
+Le propriétaire retient NO2. Disponibilité H2/S1 inchangée ; après activation volontaire, informer proactivement de supports réellement utilisables, y compris publication partielle significative et explicitée, regrouper les événements utiles et respecter les périodes/moments/canaux autorisés, écoute exclusive et étude non interrompue. NO1 reste un repli si l'information ordinaire est désactivée. Ne pas notifier chaque étape, artefact ou correction mineure, ni une référence bibliographique absente seule, une divergence ou une difficulté non actionnable. Les demandes réellement nécessaires restent distinctes, avec dossier AR2, respect report/abstention, confidentialité par défaut, déduplication et repli dans l'application si canal absent. Distinguer notification lue, livraison réellement connue, intervention et résolution. Ne pas contourner droits ou silence ; aucun canal, fréquence, règle d'urgence ou seuil de nouveauté arrêté.
+
+CT-01–12 maintenus ; qualifications § 7, T02/T03/T04/T08/T09/P09/P12 et CR2. La matrice fonctionnelle de permissions et le contrat de coûts restent à qualifier et autoriser séparément, sans pouvoir, budget ou dépense nouveau. Aucun accès, notification ou surveillance réelle activés.
+
+E.5 livré pour consolidation ; [E.6 référence consolidée](P03-E-CONSOLIDATION.md) livrée pour validation (D050 proposée). F.4 finale attend validation E et réconciliation. Aucun code, test, appel Claude, dépense, migration ou déploiement.
