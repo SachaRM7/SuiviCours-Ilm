@@ -12,8 +12,8 @@ Sources : [P03-A](P03-A-BESOINS-USAGES.md), [M1-R validé](P03-B-CONSOLIDATION.m
 
 | ID | Périmètre | Livrable / critère de sortie | État |
 |---|---|---|---|
-| P03-C.1 | Accueil, préparation, reprise | [Hiérarchie des activités et états](P03-C1-ACCUEIL-REPRISE.md), comparaison H1/H2/H3, arbitrage Q-C01, conditions de reprise et contrôles | En cours : propositions livrées, Q-C01 à qualifier |
-| P03-C.2 | Modules, séances, choix libre/guidage | Parcours Cours → module → séance → support, états actif/à venir/terminé, accès aux supports, préparation, filtres, choix libre/guidé et retour ; D024 | À faire |
+| P03-C.1 | Accueil, préparation, reprise | [Hiérarchie des activités et états](P03-C1-ACCUEIL-REPRISE.md), comparaison H1/H2/H3, arbitrage Q-C01, conditions de reprise et contrôles | Livré pour consolidation : H2 retenu (D029), règles de coexistence et reprise proposées ; tests à effectuer |
+| P03-C.2 | Modules, séances, choix libre/guidage | [Parcours et alternatives de première ouverture](P03-C2-MODULES-SEANCES.md), D024, choix libre/guidé, accès directs et états | En cours : Q-C02 ouverte |
 | P03-C.3 | Lecteur et supports visuels | Lecture FR/AR, sommaire, réglages, sélection, original/versions, tableaux et graphiques, outils contextuels, états et gestes ; ne pas choisir la DA ni le moteur T06 | À faire |
 | P03-C.4 | Approfondissement et capitalisation | Recherche par nature, résultats et retours, sources religieuses, vocabulaire, favoris/Connaissances, liens et provenance, distinction des contenus IA ; D019/D025/D026 | À faire |
 | P03-C.5 | Continuité et portabilité | Reprise sur deux appareils, consultation hors ligne, téléchargement et exports contextuels, échecs et limites ; garde-fous privés ; D027/Q-A07 | À faire |

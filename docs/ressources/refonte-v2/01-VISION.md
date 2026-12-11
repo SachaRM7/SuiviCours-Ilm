@@ -19,7 +19,7 @@ Ne pas prétendre que l'enregistrement démarre tout seul : les modalités exact
 
 ## Périmètre fonctionnel
 
-- Accueil orienté apprentissage : reprise, prochaines séances, révisions et nouveautés pertinentes.
+- Accueil orienté apprentissage : suggestion principale contextualisée, explicable et facultative (H2/D029), accès stables à la reprise, aux prochaines séances, aux révisions et nouveautés pertinentes. Les règles détaillées de suggestion restent à concevoir.
 - Parcours de cours et modules ; modules en priorité à l'ouverture de Cours, avec filtres par professeur et discipline (D024). Lecture agréable sur mobile et ordinateur ; accès au texte original et aux versions.
 - Bibliothèque et recherche transversale ; français, arabe et translittération.
 - Révisions actives : cartes, quiz, vocabulaire, suivi des acquis et recommandations automatiques selon les acquis et difficultés. Méthodes pédagogiques à concevoir et valider avant implémentation.

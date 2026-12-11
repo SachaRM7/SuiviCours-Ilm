@@ -211,6 +211,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [Plan P03-C](design/P03-C-PLAN.md) : découpage de travail proposé C.1–C.6, périmètre, dépendances et critères de sortie ; [C.1](design/P03-C1-ACCUEIL-REPRISE.md) : trois hiérarchies H1 reprise dominante, H2 suggestion contextualisée et accès stables (hypothèse recommandée), H3 préparation temporelle dominante ; 12 situations, coexistence, parcours de reprise et contrôles. Q-C01 ouverte, aucun modèle adopté unilatéralement. Références P02-A/B/D/E et constats P01 relus ; aucun nouveau benchmark externe ou test d'usage.
 - AGENTS.md, README, vision, roadmap, registre, plan P03, journal et statut des documents B actualisés. P03-B validé, P03-C en cours, P03-D non engagé. Aucun choix de DA, schéma technique, seuil de recommandation, prototype exécuté, accès privé, code, achat ou déploiement.
 
+## 2026-12-11 — J0033 : accueil contextuel H2 (Q-C01/D029) et engagement C.2
+
+- Le propriétaire retient explicitement H2. D029 actée ; suggestion contextualisée et accès stables, H1/H3 conservés comme alternatives historiques. C.1 § 7 : propositions d'éligibilité, coexistence et reprise, sans ordre de priorité, seuils, algorithme ni personnalisation arrêtés. D018/D019 et M1-R maintenus.
+- [C.2 modules/séances](design/P03-C2-MODULES-SEANCES.md) créé : filtres et contexte module selon D024, accès aux supports/versions, deux voies libres/guidage, liens directs, comparaison S1 sommaire éditorial et S2 lecteur d'abord sur première ouverture générique (Q-C02 ouverte), états et contrôles. S1 recommandée comme hypothèse, non actée. Références documentaires P02-A/B/C/D, P01 et P03-A/B relues ; pas de nouveau benchmark ni test.
+- Plan P03-C, plan P03, roadmap, registre, README, vision et journal actualisés. C.1 livré pour consolidation C.6 ; C.2 en cours ; P03-C reste en cours, D/E non engagés. Aucun choix artistique/technique, test physique, prototype exécuté, donnée privée, code, dépense ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

@@ -46,9 +46,11 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D028 | Actée (11 décembre 2026) | Le propriétaire valide explicitement P03-B et la [référence fonctionnelle consolidée M1-R](design/P03-B-CONSOLIDATION.md), et autorise P03-C (parcours d'étude, lecture, bibliothèque et approfondissement). Six qualifications D022–D027 actées ; Vocabulaire est la cinquième destination dans le périmètre actuel D023/D025. Comparaisons historiques, 11 tâches révisées, compatibilité et couverture documentaire des 37 entrées et 24 scénarios ; détails, tests et choix techniques reportés. Aucun écran final, implémentation, accès privé, dépense ou déploiement validé. D016–D020 maintenues. [Plan P03-C](design/P03-C-PLAN.md). |
 
+| D029 | Actée (11 décembre 2026) | Q-C01 : le propriétaire retient H2 — Accueil contextuel : suggestion principale adaptée à une situation réelle, explicable et facultative, avec accès stables à la reprise, préparation, nouveautés et révisions. H1/H3 non retenus comme hiérarchie générale. Ne pas réorganiser en permanence les accès ni imposer d'activité. Conditions exactes, priorité entre candidats, seuils, personnalisation, présentation, notifications et algorithme restent à concevoir et tester. D022–D028 et D018/D019 maintenues. [C.1 § 7](design/P03-C1-ACCUEIL-REPRISE.md#7-q-c01-actée--accueil-contextuel-h2-d029-11-décembre-2026). |
+
 ## Questions ouvertes
 
-- Identité visuelle, nom final, condition D023 maintenue si le périmètre du carnet change, libellés/présentation, adaptation ordinateur, emplacement du menu et détails des surfaces D024–D027 à concevoir en P03-C–F puis phases visuelles ; Q-C01 (hiérarchie de l'accueil) ouverte.
+- Identité visuelle, nom final, condition D023 maintenue si le périmètre du carnet change, libellés/présentation, adaptation ordinateur, emplacement du menu et détails des surfaces D024–D027 à concevoir en P03-C–F puis phases visuelles ; H2 retenu D029, règles détaillées de suggestion à instruire ; Q-C02 (première ouverture volontaire d'une séance) ouverte.
 - Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?
