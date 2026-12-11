@@ -1,6 +1,6 @@
 # P03-C.3 — Lecteur éditorial, français/arabe et supports visuels
 
-11 décembre 2026. **En cours — comparaison L1/L2 et Q-C03 ouverte.** D028 valide M1-R ; D029 retient H2 ; D030 retient S1. [Plan P03-C](P03-C-PLAN.md), [C.1](P03-C1-ACCUEIL-REPRISE.md), [C.2](P03-C2-MODULES-SEANCES.md). Ce document propose des contrats de parcours et d'interaction, non un design system, une direction artistique, une spécification de renderer ou un composant implémenté. Exemples fictifs sans contenu privé.
+11 décembre 2026. **Livré pour consolidation P03-C — L1 retenu (D031, Q-C03).** D028 valide M1-R ; D029 retient H2 ; D030 retient S1. [Plan P03-C](P03-C-PLAN.md), [C.1](P03-C1-ACCUEIL-REPRISE.md), [C.2](P03-C2-MODULES-SEANCES.md). Ce document propose des contrats de parcours et d'interaction, non un design system, une direction artistique, une spécification de renderer ou un composant implémenté. Exemples fictifs sans contenu privé.
 
 ## 1. Objectif et dépendances
 
@@ -54,7 +54,7 @@ L'ordre et le regroupement exact des outils ne sont pas arrêtés. Aucun menu ra
 
 Deux alternatives sur les mêmes contenus et accès. Le texte, les liens de provenance, les fonctions et la sécurité sont identiques. L'arbitrage concerne uniquement la présence des commandes pendant la lecture, pas leur rendu graphique ni les gestes définitifs.
 
-L1 — Lecteur immersif à outils révélables : conserver un retour et un accès explicite aux commandes essentielles dans un bandeau compact. Les outils secondaires (sommaire, recherche locale, réglages, autres supports, export et historique selon hiérarchie à préciser) sont révélés à la demande. Possibilité d'un mode d'immersion qui réduit le bandeau si l'accès aux commandes reste explicite et accessible ; toucher une zone neutre peut être un raccourci facultatif, jamais le seul. Actions sur passage (sources, terme, favori) contextuelles ; texte sélectionnable. Inspiration Apple Books/Kobo ; bénéfice attendu : place et continuité de lecture, faible encombrement. Risque : découvrabilité et actions supplémentaires ; vérifier accès en une action aux outils fréquents, retour stable, clavier/VoiceOver, petite largeur et absence de conflit avec sélection ou liens.
+L1 — Lecteur immersif à outils révélables (retenu par D031) : conserver un retour et un accès explicite aux commandes essentielles dans un bandeau compact. Les outils secondaires (sommaire, recherche locale, réglages, autres supports, export et historique selon hiérarchie à préciser) sont révélés à la demande. Possibilité d'un mode d'immersion qui réduit le bandeau si l'accès aux commandes reste explicite et accessible ; toucher une zone neutre peut être un raccourci facultatif, jamais le seul. Actions sur passage (sources, terme, favori) contextuelles ; texte sélectionnable. Inspiration Apple Books/Kobo ; bénéfice attendu : place et continuité de lecture, faible encombrement. Risque : découvrabilité et actions supplémentaires ; vérifier accès en une action aux outils fréquents, retour stable, clavier/VoiceOver, petite largeur et absence de conflit avec sélection ou liens.
 
 L2 — Lecteur d'étude à commandes visibles : conserver pendant la lecture un bandeau compact regroupant retour, sommaire, recherche locale et réglages, avec accès visible aux autres outils ; sur grand écran, un panneau de contexte peut rester ouvert si demandé. Les actions de passage restent contextuelles. Inspiration Readwise/LiquidText (outils et contexte à proximité), sans prétendre reproduire leur comportement exact. Bénéfice attendu : accès identifiable sans révélation préalable, utile pour alterner lecture et approfondissement ; risque : encombrement sur iPhone, lecture de moins de texte et surcharge. Réduire les commandes si zoom/reflow, sans en rendre certaines inaccessibles.
 
@@ -79,7 +79,7 @@ Détail contextuel              Détail contextuel
 
 L1 proposée comme base de travail, car Q-A02 confirme lecture en mobilité/temps libres et B-A07/UX-04 donnent priorité au texte. L2 est une alternative plausible si l'étude alternant constamment entre outils et texte prime. Les deux doivent rendre les actions accessibles à une main, au clavier et à la synthèse vocale. Ne pas compter les actions théoriques comme une mesure de temps, et ne pas imposer le modèle avant Q-C03. Sur ordinateur, une variante à panneau contextuel reste à examiner quel que soit le choix mobile, sans décider un écran différent.
 
-**Q-C03 : L1 — outils révélables à la demande, ou L2 — outils courants visibles en permanence ?**
+**Q-C03 : L1 retenu explicitement par le propriétaire (D031, 11 décembre 2026).** L2 reste une alternative historique pour la hiérarchie des commandes ; une adaptation desktop à contexte ouvert sur demande n'est pas exclue.
 
 ## 5. Lecture française/arabe et interactions (critères proposés communs)
 
@@ -118,4 +118,23 @@ Proposition commune : distinguer support autonome, visuel intégré et lien vers
 
 Recette P09/P12 et T06/T08 : vérifier EX-03/04/06/08/09/10/11/13/18–23 et défauts A-03/A-28/A-29/A-30/A-32. Comparer L1/L2 sur mêmes supports fictifs (titre long, FR/AR mixte, texte long, source liée, tableau, visuel, ancienne version), largeur réduite et ordinateur. Vérifier confort de lecture, accès fréquent aux outils, trouvabilité sans apprentissage de geste caché, maintien du contexte, nombre d'actions et temps réellement observés seulement lorsque le prototype est exécuté ; aucun chiffre UX mesuré aujourd'hui. Préserver D016 avant migration, données, versions et sauvegarde. Aucun accès privé, DA, schéma technique, renderer, prototype exécuté, code, achat ou déploiement.
 
-Q-C03 ouverte, C.3 en cours. Après réponse, préciser les interactions nécessaires et poursuivre C.4 ; les arbitrages détaillés, maquettes, motion et tests restent aux jalons prévus. C.1/C.2 livrés pour consolidation ; P03-D/E non engagés.
+Q-C03 qualifiée par D031. C.3 livré pour consolidation C.6, compléments § 8 ; C.4 engagé. Les arbitrages détaillés, maquettes, motion et tests restent aux jalons prévus. C.1/C.2 livrés pour consolidation ; P03-D/E non engagés.
+
+## 8. Q-C03 actée — Lecture immersive à outils révélables (D031, 11 décembre 2026)
+
+Le propriétaire retient explicitement L1. L2 n'est pas retenu comme modèle de présence permanente des commandes pendant la lecture. Cette décision porte sur le principe d'immersion, pas sur un menu à trois points définitif, une barre flottante, un menu radial, une gestuelle, une animation, une pagination ou une technologie. Le retour et un accès explicite aux outils restent disponibles ; les gestes peuvent compléter les commandes mais jamais constituer l'unique accès. M1-R, H2 et S1 restent les références ; ouvrir un support ciblé ne doit pas imposer de retour au sommaire S1.
+
+### 8.1. Contrat d'interaction proposé
+
+| État du lecteur | Action et comportement attendu | Retour / garde-fou |
+|---|---|---|
+| Lecture nominale | Contenu significatif visible, commandes essentielles discrètes, accès aux outils secondaires sur demande. | Pas de rangée permanente encombrante ; accès explicite même lorsque les outils sont réduits. |
+| Outils ouverts | Sommaire interne, recherche locale, réglages, autres supports, export, original et versions selon hiérarchie à concevoir. | Fermer ou annuler sans modifier la position, la version, la sélection ou la reprise. Focus rendu au déclencheur si pertinent. |
+| Terme ou passage sélectionné | Actions contextuelles adaptées aux liens réels, dont consultation d'une source/terme, favori et conservation choisie ; marques à revoir historiques préservées. | Ne pas détourner la sélection native, ne pas déclencher une action involontaire ; C.4 précise les parcours. Notes et surlignage supplémentaires restent ouverts (B-A12). |
+| Détail ou réglage ouvert | Consulter ou modifier uniquement le réglage choisi ; garder l'origine et pouvoir revenir. | Retour au passage/à la position ; changement de taille de texte réancré, pas de simple conservation d'un pixel. |
+| Support visuel | Affichage adapté, agrandissement local si nécessaire, accès à l'équivalent textuel et téléchargement. | Pas de blocage global des gestes/zoom ; alternatives accessibles et retour à la vue d'origine. |
+| État secondaire | Erreur, accès refusé, ancienne version, indisponibilité locale, publication partielle distingués. | D018/D019 : ne pas masquer une parole clairement enseignée uniquement faute de référence ; ne pas exposer un dérivé non admissible comme fait. |
+
+Le regroupement précis des outils fréquents, la conservation éventuelle d'un outil épinglé, la visibilité du bandeau en immersion, la disposition mobile/desktop et le comportement de fermeture restent à concevoir. Hypothèse desktop : profiter de l'espace pour afficher un détail sur demande sans imposer un panneau permanent à tous les lecteurs. Les maquettes devront représenter outils fermés, ouverts, détails imbriqués, sélection, zoom, titres longs, clavier et VoiceOver ; le motion P08 devra préciser transitions, interruption et retour, sans modifier le contenu sous le doigt. Aucun choix de DA, police ou moteur T06.
+
+Les critères FR/AR, provenance, zoom, accessibilité, supports visuels, exports et reprise des § 5–7 restent applicables. L'audit A-03/A-28/A-29/A-30/A-32 reste ouvert ; aucun test n'a été exécuté. C.3 est livré pour consolidation, non une recette de lecteur. [C.4 approfondissement et capitalisation](P03-C4-APPROFONDISSEMENT-CARNET.md) engagé ; Q-C04 ouverte. D016/D018/D019 maintenues.

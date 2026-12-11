@@ -50,9 +50,11 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D030 | Actée (11 décembre 2026) | Q-C02 : le propriétaire retient S1 — Sommaire éditorial de la séance à l'ouverture générique, choix libre des supports disponibles et étude guidée facultative. S2 lecteur d'abord non retenu comme porte d'entrée générique ; préserver les accès directs lors d'une reprise ou d'un lien ciblé, sans sommaire intermédiaire obligatoire. D018/D019/D022–D029 maintenues. Ordre des supports, composants, formats, rendu et pédagogie détaillés restent à concevoir et tester. [C.2 § 7](design/P03-C2-MODULES-SEANCES.md#7-q-c02-actée--sommaire-éditorial-de-la-séance-d030-11-décembre-2026). |
 
+| D031 | Actée (11 décembre 2026) | Q-C03 : le propriétaire retient L1 — Lecture immersive, outils à la demande. Contenu prioritaire, accès explicite au retour et aux outils, commandes secondaires révélables, actions contextuelles ; L2 non retenu comme modèle de commandes permanentes. Préserver sélection, zoom, FR/AR, ancre/version, accès aux autres supports et exports. Aucun menu, geste exclusif, pagination, DA, adaptation desktop ou moteur décidé. D018/D019/D022–D030 maintenues ; détails et tests aux jalons prévus. [C.3 § 8](design/P03-C3-LECTEUR-SUPPORTS-VISUELS.md#8-q-c03-actée--lecture-immersive-à-outils-révélables-d031-11-décembre-2026). |
+
 ## Questions ouvertes
 
-- Identité visuelle, nom final, condition D023 maintenue si le périmètre du carnet change, libellés/présentation, adaptation ordinateur, emplacement du menu et détails des surfaces D024–D027 à concevoir en P03-C–F puis phases visuelles ; H2 retenu D029, règles détaillées de suggestion à instruire ; S1 retenu D030 pour la première ouverture volontaire ; Q-C03 (présence des commandes de lecture) ouverte.
+- Identité visuelle, nom final, condition D023 maintenue si le périmètre du carnet change, libellés/présentation, adaptation ordinateur, emplacement du menu et détails des surfaces D024–D027 à concevoir en P03-C–F puis phases visuelles ; H2 retenu D029, règles détaillées de suggestion à instruire ; S1 retenu D030 pour la première ouverture volontaire ; L1 retenu D031 ; Q-C04 (ouverture des détails depuis le lecteur) ouverte, modalités de capitalisation à préciser.
 - Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?

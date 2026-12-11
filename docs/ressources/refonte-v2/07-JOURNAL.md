@@ -223,6 +223,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [C.3 lecteur/visuels](design/P03-C3-LECTEUR-SUPPORTS-VISUELS.md) créé : hiérarchie fonctionnelle et outils, comparaison L1 (immersion/outils révélables, hypothèse recommandée) et L2 (outils courants visibles), Q-C03 ouverte ; critères FR/AR, zoom, bidi, sélection, version, retours, familles graphiques et 9 états de contrôle. Sources P02-B/C/D, P03-A/B et audit P01 relues ; aucun nouveau benchmark externe ou test d'usage. B-A12 notes/surlignage non décidé, accès historiques préservés, T06/T08/D016 maintenus.
 - Vision, README, plan P03-C, plan P03, roadmap, registre, journal actualisés. C.2 livré pour consolidation C.6 ; C.3 en cours ; P03-D/E non engagés. Aucun choix supplémentaire acté, DA, renderer, test physique, prototype exécuté, accès privé, code, dépense ou déploiement.
 
+## 2026-12-11 — J0035 : lecture immersive L1 (Q-C03/D031) et engagement C.4
+
+- Le propriétaire retient L1. D031 actée ; L2 conservé comme alternative historique. C.3 § 8 : contrat proposé des outils à la demande et du retour, sélection/zoom, provenance, états et supports visuels. Aucune forme de menu, geste exclusif, DA ou technologie décidés. D018/D019 et M1-R maintenus ; A-03/A-28/A-29/A-30/A-32 restent ouverts.
+- [C.4 approfondissement/carnet](design/P03-C4-APPROFONDISSEMENT-CARNET.md) créé : contrats de recherche par nature, vocabulaire et sources contextuelles, distinction Favoris/Connaissances, provenance, comparaison A1 (détail contextuel puis fiche complète, hypothèse recommandée) et A2 (page de détail directe), Q-C04 ouverte. Notes/surlignages et modalités de capitalisation non décidés ; acquis de révision préservés. Références P02-B/D, P03-A/B et pipeline relues, aucun nouveau benchmark externe ni consultation de source religieuse réelle.
+- Vision, README, plan P03-C, plan P03, roadmap, registre, journal actualisés. C.3 livré pour consolidation C.6 ; C.4 en cours. P03-D/E non engagés. Aucun test physique, prototype exécuté, accès privé, code, dépense ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
