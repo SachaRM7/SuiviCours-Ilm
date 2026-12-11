@@ -235,6 +235,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - C.4 § 8.2 : préparation de Q-C04bis (K1 sélection simple, K2 recueil flexible, K3 fiche assistée à la demande à instruire). K2 proposée, non actée. Distinction Carnet/Favoris/Vocabulaire préservée ; pas de rédaction ou classement obligatoire, nouvelle génération ni annotation du lecteur validés. Sources P02-B et besoins Q-A04/Q-A07 relus ; aucun nouveau benchmark, test ou consultation religieuse réelle.
 - Vision, README, plan P03-C, plan P03, roadmap, registre, journal actualisés. C.4 reste en cours ; C.5/C.6 et P03-D/E non engagés. Aucun accès privé, code, prototype exécuté, dépense ou déploiement.
 
+## 2026-12-11 — J0037 : recueil flexible et assistance facultative (Q-C04bis/D033)
+
+- Le propriétaire retient K2 + K3 facultatif. D033 actée ; K1 inclus comme conservation simple sans appel IA. C.4 § 9 : parcours d'ajout, organisation facultative, fiche assistée sur demande à partir de passages choisis, attribution, provenance/version, contrôle d'admissibilité, conservation volontaire et états. Ne pas étendre le recueil automatiquement ni introduire un arbitrage religieux routinier. D018/D019 et M1-R maintenus.
+- Pipeline cible complété : K3 est une fonction distincte du pipeline autonome de cours, Claude API cible unique, périmètre de données, droits/coûts, reprise et preuve à instruire en P03-E/T04/T05/T06/T08/T09. Aucune génération, activation ou dépense autorisée. Références P02-B/C et exigences P03-A/B relues ; aucun nouveau benchmark, essai ou vérification religieuse réelle.
+- Q-C04ter proposée : N1 conservation seule, N2 surlignage facultatif, N3 surlignage et notes contextuelles facultatifs hors séance. K2 ne décide pas les annotations attachées au texte ; marques historiques à revoir préservées. N3 recommandation conditionnelle, aucune nouvelle fonctionnalité d'annotation actée.
+- Vision, README, plan P03-C, plan P03, roadmap, registre, journal, pipeline et C.4 actualisés. C.4 reste en cours, C.5/C.6 et P03-D/E non engagés. Aucun accès privé, appel Claude, code, test, achat ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
