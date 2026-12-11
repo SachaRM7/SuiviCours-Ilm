@@ -1,6 +1,6 @@
 # P03-B — Architecture de l'information et navigation
 
-Date : 11 décembre 2026. Base de conception : `9f79d4846531ae72f281721fb1ce186615af218b`. P03-A validé par le propriétaire (D020) ; première proposition comparative P03-B livrée pour arbitrage. Aucun modèle de navigation, nom d'onglet définitif, direction artistique, schéma de données, technologie ou fonctionnalité supplémentaire n'est validé. Ce document est une architecture fonctionnelle et des parcours sur papier, pas un prototype exécuté.
+Date : 11 décembre 2026. Base de conception : `9f79d4846531ae72f281721fb1ce186615af218b`. P03-A validé par le propriétaire (D020) ; modèle M1 retenu le 11 décembre 2026 (Q-B01/D021). P03-B reste en cours pour les arbitrages Q-B02 à Q-B05 et la consolidation. Aucun libellé final, rendu visuel, direction artistique, schéma de données, technologie ou fonctionnalité supplémentaire n'est validé. Ce document est une architecture fonctionnelle et des parcours sur papier, pas un prototype exécuté.
 
 ## 1. Objectif, périmètre et sources
 
@@ -74,7 +74,7 @@ Distinguer ce graphe conceptuel de la navigation : aucun graphe global interacti
 
 Tous les intitulés, placements et nombres de destinations sont des propositions. Le critère principal est la facilité de réaliser les activités confirmées ; aucun nouveau contenu, usage ou classement n'est exigé. Les vues de détail sont partagées entre les entrées, pas dupliquées.
 
-### M1 — Destinations explicites (candidat recommandé)
+### M1 — Destinations explicites (retenu par D021)
 
 Mobile : cinq destinations stables sur la barre principale de l'espace d'étude ; accès profil/contrôle en haut ou depuis une action clairement identifiée. Desktop : même cinq destinations en barre latérale, recherche également accessible par commande explicite/clavier à étudier, espace central adapté au contenu.
 
@@ -95,7 +95,7 @@ Profil    : contrôle / exceptions / paramètres / sauvegarde
 
 Atout : les cinq intentions sont repérables sans connaître la structure des cours. La recherche, un usage principal confirmé, possède une destination et un état propres. Le carnet n'est pas enfoui dans la bibliothèque. Risques : densité de cinq libellés sur petit écran, navigation trop visible dans le lecteur, chevauchement Accueil/Révisions si les contenus sont copiés ; traiter par liens vers les mêmes surfaces, ergonomie et état conservé. Ne pas ajouter un sixième onglet de supervision. En phase P05/P07 tester cibles et libellés accessibles, zoom et reflow, sans préjuger du rendu final.
 
-### M2 — Bibliothèque unifiée, recherche transversale
+### M2 — Bibliothèque unifiée, recherche transversale (alternative non retenue)
 
 Mobile : quatre destinations stables ; une entrée de recherche globale visible dans l'en-tête des destinations, distincte de la recherche locale. Desktop : quatre destinations en barre latérale et champ/commande globale, mêmes résultats et liens. Recherche reste une surface à part entière, même sans onglet.
 
@@ -113,7 +113,7 @@ Accueil / Révisions / Carnet / Profil : comme M1
 
 Atout : barre moins chargée, recherche disponible depuis plusieurs espaces, cohérence d'une bibliothèque éditoriale ; même profondeur théorique que M1 si le champ global est toujours découvert. Risques : recherche et recherche locale confondues, action dans un en-tête moins persistante qu'une destination, perte de l'état de recherche ou double UI dans les petits écrans. Ne pas la réduire à une loupe cachée ou à un raccourci clavier ; préserver recherche accessible et résultat indépendant.
 
-### M3 — Navigation par intentions
+### M3 — Navigation par intentions (alternative non retenue)
 
 Mobile : trois destinations, Aujourd'hui, Explorer, Étudier. Explorer rassemble recherche, bibliothèque et carnet ; Étudier rassemble révision recommandée, reprise et parcours guidés. Desktop : les mêmes trois sections avec sous-destinations explicites. Le détail de séance permet toujours le libre/guidé, quel que soit le point d'entrée.
 
@@ -243,14 +243,32 @@ Le tableau relie chaque besoin de A à une surface ou règle commune et son lot 
 
 ## 8. Arbitrages proposés et suite
 
-- Q-B01 : choisir le modèle M1, M2 ou M3 comme architecture fonctionnelle de base, éventuellement avec ajustements explicites. Recommandation M1 ; M2 reste l'alternative directe. Ce choix n'approuve ni DA, nombre/forme définitifs des contrôles, ni schéma technique.
+- Q-B01 : **Actée le 11 décembre 2026 (D021)**. Le propriétaire retient M1 — Destinations explicites : cinq destinations d'étude (Accueil, Cours, Recherche, Révisions, Carnet), contrôle en accès secondaire. M2/M3 sont conservés comme alternatives étudiées non retenues. Ce choix n'approuve ni DA, libellés finaux, forme définitive des contrôles, ni schéma technique. Voir § 10.
 - Q-B02 : préciser la vue d'entrée de Cours/Bibliothèque : modules actifs en premier avec filtres professeur/discipline ; ou regroupement principal par discipline/professeur. Les modules existants et liens historiques restent accessibles. Aucune classification automatique de disciplines non validée.
 - Q-B03 : arbitrer carnet/favoris : espace personnel commun avec deux vues (recommandation), ou accès distincts ; aucune transformation automatique des favoris en notes ou fiches.
 - Q-B04 : confirmer la hiérarchie des surfaces de recherche et de vocabulaire : accès transversal et contextuel, vue de vocabulaire dédiée ou intégrée selon besoins. Préserver accès existants ; les détails de résultats, filtres et règles FR/AR en B/C.
 - Q-B05 : préciser visibilité des accès secondaires (hors ligne, contrôle, sauvegarde, progression et exports), sans les ajouter systématiquement comme destinations principales. Les politiques offline, synchro, restauration, notifications, permissions et coûts ne sont pas décidées ici.
 
-Priorité immédiate : obtenir un choix M1/M2/M3, puis affiner les choix B02–B05 ensemble avec le propriétaire sur la base de cette architecture ; éviter de lancer une série de questions sur des points déjà confirmés. P03-C/D/E non engagés. Après arbitrage, consolider le dossier B, routes fonctionnelles, tests de parcours à effectuer et critères avant de marquer B validé. D016–D020 maintenues.
+Priorité immédiate : qualifier Q-B02 (entrée de l'espace Cours), puis affiner Q-B03–05 avec le propriétaire sur la base M1 retenue ; éviter de rouvrir les points déjà confirmés. P03-C/D/E non engagés. Après arbitrage, consolider le dossier B, routes fonctionnelles, tests de parcours à effectuer et critères avant de marquer B validé. D016–D020 maintenues.
 
 ## 9. État de livraison
 
-Trois modèles, taxonomie de 18 familles d'objets, parcours mobiles/desktop et 11 tâches illustratives, comparaison qualitative, stratégie de recherche, compatibilité de toutes les routes recensées, traçabilité B-A01…37 et EX-01…24. D021 est une proposition de choix M1 et non une décision. Statut P03-B **En cours — comparaison livrée, arbitrages ouverts**. P03-A validé ; P03-C à F à faire. Aucun code, fichier applicatif, mockup haute fidélité, prototype, test physique, test d'accessibilité, accès aux cours privés, traitement de cours, achat ou déploiement.
+Trois modèles, taxonomie de 18 familles d'objets, parcours mobiles/desktop et 11 tâches illustratives, comparaison qualitative, stratégie de recherche, compatibilité de toutes les routes recensées, traçabilité B-A01…37 et EX-01…24. D021 acte le choix M1 ; les arbitrages internes Q-B02–05 restent ouverts. Statut P03-B **En cours — modèle retenu, organisation interne à arbitrer**. P03-A validé ; P03-C à F à faire. Aucun code, fichier applicatif, mockup haute fidélité, prototype, test physique, test d'accessibilité, accès aux cours privés, traitement de cours, achat ou déploiement.
+
+## 10. Choix de modèle acté et prochain arbitrage (11 décembre 2026)
+
+Q-B01 : le propriétaire retient explicitement M1 — Destinations explicites. D021 passe de proposition à actée. L'analyse comparative des § 3–4 demeure la trace des alternatives étudiées avant la décision. M2 et M3 ne constituent plus des modèles concurrents à instruire par défaut ; ils peuvent rester des références ponctuelles d'ergonomie sans changer l'architecture choisie. M1 fournit les cinq destinations d'étude stables, une recherche indépendante et un accès secondaire à la supervision ; mobile et ordinateur partagent ces destinations. La présentation de navigation, son adaptation responsive et ses états en lecture seront à concevoir et recetter, notamment aux phases P05/P07/P08/P09/P12. Préserver les règles de continuité et la couverture des 37 entrées et 24 scénarios.
+
+### Q-B02 — Vue d'entrée de Cours (propositions à arbitrer)
+
+Tous les modèles ci-dessous préservent les mêmes professeurs, disciplines si renseignées, modules et séances. Ils ne créent pas de copie des cours ni de classement doctrinal automatique. L'arbitrage concerne seulement la vue d'entrée et les chemins principaux de consultation.
+
+| Option | Organisation à l'ouverture de Cours | Atout / limite |
+|---|---|---|
+| B02-A — Modules d'abord | Modules en cours en premier ; accès à tous les modules, statuts actif/à venir/terminé et filtres professeur/discipline ; module > séance > support. | Favorise la préparation et la reprise ; pour un corpus ancien important, les filtres et regroupements devront être suffisamment clairs. |
+| B02-B — Professeurs d'abord | Liste des professeurs ; professeur > modules > séances ; autres filtres et accès transversal. | Préserve naturellement la provenance de l'enseignement et l'organisation historique ; ajoute un niveau pour ouvrir un module connu, surtout avec peu de professeurs. |
+| B02-C — Disciplines d'abord | Liste des disciplines renseignées ; discipline > modules, avec identification du professeur > séances ; accès aux modules non classés. | Favorise l'exploration thématique ; dépend d'une taxonomie à valider et peut rallonger le parcours de préparation. Ne pas imposer de discipline à chaque cours. |
+
+Recommandation proposée : B02-A, avec vues/filtres alternatifs par professeur et discipline, car Q-A02 confirme notamment la préparation du prochain cours et la recherche transversale dispose déjà de sa destination indépendante. Ne pas imposer cette vue par défaut avant accord. Les options ne suppriment aucun accès de l'existant ; les intitulés, statut de module, choix des regroupements, contenu hors ligne et modes exacts de filtrage restent à préciser. Aucun test de parcours ou mesure réelle réalisé.
+
+Prochaine qualification : Q-B02. P03-B reste en cours, Q-B03–05 et consolidation à suivre. P03-C non engagé.

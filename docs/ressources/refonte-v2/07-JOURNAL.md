@@ -163,6 +163,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - AGENTS.md, README, plan, roadmap, décisions, journal et statut P03-A actualisés. P03-B en cours : choix de modèle puis arbitrages B02–B05 et consolidation. P03-C non engagé.
 - Aucun nouveau benchmark externe, test d'usage, prototype, écran final, choix technique, donnée privée, code, achat, accès ou déploiement. Longueurs de parcours proposées, non mesurées en situation réelle.
 
+## 2026-12-11 — J0025 : choix de navigation M1 (Q-B01)
+
+- Le propriétaire retient explicitement M1 — Destinations explicites. D021 actée ; cinq destinations d'étude, supervision en accès secondaire, mêmes destinations fonctionnelles mobile/ordinateur. M2/M3 conservés comme alternatives comparées non retenues. D016–D020 maintenues.
+- [P03-B](design/P03-B-ARCHITECTURE-NAVIGATION.md) : décision et limites précisées, trois options pour Q-B02 (entrée par modules, professeurs, disciplines) avec recommandation modules d'abord, non actée. Aucun classement doctrinal imposé.
+- Plan, roadmap, registre, README, vision et journal actualisés. P03-B reste en cours ; Q-B02–05 ouverts. P03-C non engagé. Aucun choix de DA, schéma technique, prototype, test, accès privé, code ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

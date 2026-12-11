@@ -40,4 +40,4 @@ Respecter les exigences de rigueur religieuse : restituer fidèlement l'enseigne
 
 Pas de refonte précipitée du code, pas de copie visuelle de Flo, pas de choix arbitraire de palette ou de mascotte, pas de migration de données ou de déploiement sans validation. Pas d'ajout de fonctionnalités purement décoratives au détriment de l'étude.
 
-Le nom commercial définitif, la direction artistique, le système de navigation, les types exacts d'exercices et la politique d'arbitrage restent à définir.
+Le modèle de navigation M1 — destinations explicites est retenu (D021) : Accueil, Cours, Recherche, Révisions, Carnet ; centre de contrôle en accès secondaire. Les libellés finaux, la présentation et l'organisation interne restent à arbitrer en P03-B et à concevoir aux phases suivantes. Le nom commercial définitif, la direction artistique, les types exacts d'exercices et la politique détaillée d'arbitrage restent à définir.

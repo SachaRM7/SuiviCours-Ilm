@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A validé (D020), P03-B engagé et comparaison de trois modèles livrée ; D018/D019 maintenues. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A validé (D020), P03-B en cours, M1 retenu (D021), organisation interne à arbitrer ; D018/D019 maintenues. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -47,7 +47,7 @@ P01-A a livré l’inventaire et une recette avec authentification fictive en é
 | Sous-lot | Livrable | État |
 |---|---|---|
 | P03-A | [Besoins et usages](design/P03-A-BESOINS-USAGES.md) : cartographie de 37 entrées, Q-A01–07 qualifiées, 24 scénarios et synthèse de clôture | Validé |
-| P03-B | [Architecture de l'information et navigation](design/P03-B-ARCHITECTURE-NAVIGATION.md) : 3 modèles, taxonomie, 11 tâches, recherche, compatibilité et arbitrages | En cours |
+| P03-B | [Architecture de l'information et navigation](design/P03-B-ARCHITECTURE-NAVIGATION.md) : M1 retenu (D021), comparaison de 3 modèles, taxonomie, 11 tâches et arbitrages Q-B02–05 | En cours |
 | P03-C | Parcours d'étude, lecture, bibliothèque et approfondissement | À faire |
 | P03-D | Parcours pédagogiques, révisions et progression | À faire |
 | P03-E | Expérience d'automatisation et traitement des exceptions | À faire |
@@ -71,7 +71,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P03-B : [comparaison des architectures](design/P03-B-ARCHITECTURE-NAVIGATION.md) livrée pour arbitrage. P03-A validé D020 ; choix M1/M2/M3 à qualifier (proposition D021), puis autres arbitrages B02–B05 et consolidation. P03-C non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
+P03-B : [architecture et navigation](design/P03-B-ARCHITECTURE-NAVIGATION.md), M1 retenu par D021. P03-A validé D020 ; Q-B02 (entrée de Cours) prochaine qualification, puis Q-B03–05 et consolidation. P03-C non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
 
 ## Critères transversaux
 
