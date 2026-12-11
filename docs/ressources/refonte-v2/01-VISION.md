@@ -20,7 +20,7 @@ Ne pas prétendre que l'enregistrement démarre tout seul : les modalités exact
 ## Périmètre fonctionnel
 
 - Accueil orienté apprentissage : reprise, prochaines séances, révisions et nouveautés pertinentes.
-- Parcours de cours et modules ; lecture agréable sur mobile et ordinateur ; accès au texte original et aux versions.
+- Parcours de cours et modules ; modules en priorité à l'ouverture de Cours, avec filtres par professeur et discipline (D024). Lecture agréable sur mobile et ordinateur ; accès au texte original et aux versions.
 - Bibliothèque et recherche transversale ; français, arabe et translittération.
 - Révisions actives : cartes, quiz, vocabulaire, suivi des acquis et recommandations automatiques selon les acquis et difficultés. Méthodes pédagogiques à concevoir et valider avant implémentation.
 - Consultation libre des supports, notamment visuels, et parcours d'étude guidé facultatif ; préparation des séances et recherche ponctuelle ; aucune interaction ordinaire avec App Ilm pendant le cours.

@@ -181,6 +181,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - P03-B § 12 : vérification HIG Apple (juin 2026), transcription WWDC26, exemples Kitchen Stories et Robinhood récompensés puis documentés à d'autres dates, Apple Books et Things. Distinguer onglet, bouton et champ ; la récompense ne prouve pas l'optimalité du pattern. La recommandation initiale était insuffisamment reliée aux preuves et alternatives. D022 reste actée. Capture Stanford PDF indisponible via outil, non comptée comme preuve visuelle ; FAQ éditeur suffisante. Aucun test d'application ou observation directe.
 - Exigences de méthode renforcées dans 04-DESIGN-UX : justifier les arbitrages structurants par sources, alternatives, bénéfices et limites, préciser les niveaux de preuve et les contrôles futurs. Vision, README, plan, roadmap, registre, journal et P03-B actualisés. Q-B02–05 restent ouverts, P03-C non engagé. Aucun choix technique, code, accès privé ni déploiement.
 
+## 2026-12-11 — J0028 : entrée de Cours par modules (D024)
+
+- Q-B02 : le propriétaire retient les modules en priorité et les filtres par professeur et discipline. D024 actée, option B02-A ; alternatives conservées, aucune duplication ni hiérarchie obligatoire par professeur/discipline. Tri, présentation et comportement détaillé à préciser.
+- P03-B § 13 : chemin principal et limites, justification reliée aux références déjà documentées Things/Readwise de P02, propositions Q-B03 (deux vues Carnet/Favoris ou recueil unifié), inspirées des mécanismes de provenance de Readwise/Zotero sans les assimiler à des tests. La séparation de travail Carnet/Vocabulaire selon D023 est maintenue, aucune organisation détaillée du carnet validée.
+- Plan, roadmap, registre, README, vision et journal actualisés. P03-B en cours ; Q-B03 prochaine qualification. Aucun nouveau benchmark, prototype, test, accès privé, code ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

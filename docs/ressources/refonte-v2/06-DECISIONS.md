@@ -36,9 +36,11 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D023 | Préférence conditionnelle actée (11 décembre 2026) | Q-B01bis : le propriétaire retient Vocabulaire si le lexique n'est pas déjà inclus dans le Carnet ; sinon Connaissances. La cartographie actuelle distingue B-A09/B-A32/B-A33 : Vocabulaire est donc la cinquième destination de travail, sous réserve de confirmer la frontière carnet/lexique en Q-B03/Q-B04. Connaissances est l'alternative conditionnelle, pas un sixième onglet. D022 maintenue ; aucun détail d'organisation, taxonomie, écran ou implémentation validé. [P03-B § 12](design/P03-B-ARCHITECTURE-NAVIGATION.md#12-vérification-ciblée-de-la-recherche-et-préférence-conditionnelle-q-b01bis-11-décembre-2026). |
 
+| D024 | Actée (11 décembre 2026) | Q-B02 : modules en priorité à l'ouverture de Cours, filtres par professeur et discipline. Option B02-A retenue, sans navigation préalable obligatoire par professeur ou discipline. Modules actifs au premier plan dans cette option, accès aux modules à venir/terminés et liens historiques maintenus ; modalités de tri, présentation et filtres à préciser en P03-C. Pas de classement doctrinal automatique ni vue interchangeable supplémentaire décidés. [P03-B § 13](design/P03-B-ARCHITECTURE-NAVIGATION.md#13-q-b02--modules-en-priorité-d024-11-décembre-2026). |
+
 ## Questions ouvertes
 
-- Identité visuelle, nom final, frontière Carnet/Vocabulaire et condition D023, libellés/présentation, adaptation ordinateur et organisation interne (Q-B02–05).
+- Identité visuelle, nom final, frontière Carnet/Vocabulaire et condition D023, libellés/présentation, adaptation ordinateur et organisation interne (Q-B03–05 ; présentation détaillée de Cours à concevoir selon D024).
 - Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?
