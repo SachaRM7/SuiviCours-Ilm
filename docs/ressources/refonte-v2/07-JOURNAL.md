@@ -76,6 +76,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Plan et roadmap actualisés ; P02-A en cours, P02-B/C/D/E à faire, P03/P04 non engagés. Aucun nouveau choix de DA, navigation ou pédagogie, aucun code, accès privé, achat ou déploiement.
 - Suite : enrichir P02-A en états et interactions, puis étudier les autres axes.
 
+## 2026-12-11 — J0011 : deuxième passe P02-A et recherche P02-B
+
+- Reprise vérifiée au commit `7cab065b935f65854949febfbca3345b33e5052f`. Recherche documentaire publique : Structured, Things et HIG (navigation, état vide, chargement) ; matrice de dix situations et cinq modèles de navigation dans [P02-A](design/P02-A-ACCUEIL-IMMERSION.md).
+- [P02-B](design/P02-B-LECTURE-BIBLIOTHEQUE.md) : sept nouvelles applications (Apple Books, Kobo, Readwise Reader, Quran.com, Zotero, Obsidian, LiquidText), Things en référence transversale ; captures publiques de quatre produits examinées ; sources Apple et W3C, critères proposés de lecture FR/AR, provenance, recherche et accessibilité.
+- P02-A/B livrés pour validation lors de P02-E ; P02-C prochain lot, P02 reste en cours. Aucun choix majeur acté ; aucun test externe sur appareil, aucune certification d'accessibilité, aucun asset propriétaire copié, aucune modification applicative ni action de production. Les références et limites sont consignées dans les dossiers.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

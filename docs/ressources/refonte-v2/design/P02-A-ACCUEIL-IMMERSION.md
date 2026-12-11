@@ -1,6 +1,6 @@
 # P02-A — Accueil, immersion, identité et navigation quotidienne
 
-Date de consultation : 11 décembre 2026. Première collecte et analyse comparative (11 produits et 1 référence normative de conception, Apple HIG). P02-A en cours, P02-B/C/D/E non engagés. Aucun choix de DA, d'architecture de navigation ou de mécanisme pédagogique acté.
+Date de consultation : 11 décembre 2026. Première collecte et analyse comparative (11 produits et 1 référence normative de conception, Apple HIG). P02-A : deux passes documentaires, à valider dans la synthèse P02-E. Les autres axes sont suivis dans P02-PLAN.md. Aucun choix de DA, d'architecture de navigation ou de mécanisme pédagogique acté.
 
 ## 1. Problème à résoudre
 
@@ -50,6 +50,49 @@ Comparer par intention : comprendre l'état actuel, choisir une prochaine action
 
 ## 5. Priorités de complément
 
-La recherche publique de cette première passe donne un corpus initial, pas une recette UX. Approfondir les variantes d'accueil (aucun cours prévu, cours arrivé, révisions dues, reprise, chargement, erreur), les mécanismes de navigation et de retour, la composition visuelle mobile/desktop et les transitions sur des preuves publiques accessibles. Utiliser des exemples non sensibles et datés. Les sources de lecture, apprentissage et motion/automatisation seront développées dans P02-B/C/D et croisées en P02-E. Ne pas arrêter une DA, une taxonomie ou une pédagogie ici.
+La recherche publique de cette première passe donne un corpus initial, pas une recette UX. Les variantes d'accueil et de navigation sont approfondies dans la deuxième passe ci-dessous ; les transitions seront croisées en P02-D. Utiliser des exemples non sensibles et datés. Les sources de lecture, apprentissage et motion/automatisation seront développées dans P02-B/C/D et croisées en P02-E. Ne pas arrêter une DA, une taxonomie ou une pédagogie ici.
 
 Aucun travail applicatif ; les orientations restent des propositions issues de la recherche. P02 reste en cours.
+
+## 6. Deuxième passe — états, navigation, priorités et reprise (11 décembre 2026)
+
+Sources complémentaires consultées (niveau D : documentation, pas manipulation directe) :
+- [Structured — Getting Started, édition 2 septembre 2026](https://help.structured.app/en/articles/380546) : timeline quotidienne, dates sélectionnables, passage horizontal entre semaines, vue jour/semaine/mois, boîte d'éléments sans date.
+- [Things — Scheduling To-Dos](https://culturedcode.com/things/support/articles/2803579/) et [Today / Upcoming / Anytime / Someday](https://culturedcode.com/things/support/articles/4001304/) : séparation entre pertinence immédiate et disponibilité future, possibilité de conserver ou déplacer un élément plutôt que d'imposer sa réalisation.
+- [Things — Quick Find](https://culturedcode.com/things/support/articles/2803584/) et [gestes](https://culturedcode.com/things/support/articles/2803582/) : recherche de destination par nom, recherche élargie dans le contenu, accès clavier et gestes documentés. Le geste n'est pas à reproduire tel quel.
+- [Apple HIG — Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars?changes=_5), [Loading](https://developer.apple.com/design/human-interface-guidelines/loading), [Writing](https://developer.apple.com/design/human-interface-guidelines/writing) : navigation stable même à vide, libellés, badges réservés aux informations pertinentes, chargement progressif, états vides utiles et erreurs actionnables.
+
+### Matrice d'états à explorer en P03 (hypothèses H, pas une spécification de navigation)
+
+| Situation | Information utile / traitement proposé | Action d'étude et alternatives | Garde-fou / test futur |
+|---|---|---|---|
+| Séance prévue aujourd'hui | Repère horaire contextualisé et lien au module, préparatifs éventuels | Reprendre la dernière lecture ou préparer une séance ; consulter la bibliothèque | Date, fuseau, changement d'heure, séance déplacée/annulée, heure passée (A-09) |
+| Séance terminée, transcription pas encore disponible | État d'attente discret si utile, sans faux pourcentage ni promesse d'heure | Continuer à étudier les contenus existants | Distinguer détection, attente, transcription absente et erreur ; aucune fausse disponibilité |
+| Cours en traitement | Présenter seulement un statut compréhensible ; lien vers détails si souhaité | Reprendre une autre séance, réviser | Un job ne doit pas bloquer l'accueil ; échec et reprise clairement distingués (A-23/24) |
+| Nouveau cours prêt | Présentation du contenu publié et de ses éventuelles limites | Découvrir le cours ; différer et le retrouver facilement | Distinguer disponibilité, provenance et vérification effective (A-15/21/22) |
+| Lecture interrompue | Reprise au passage et à la version pertinentes | Reprendre ; ouvrir le sommaire ou choisir un autre cours | Après changement de taille/police, retour, actualisation ou mise à jour de version ; pas de saut silencieux de passage |
+| Révisions dues | Proposition d'activité dimensionnée, raison intelligible | Démarrer, choisir un thème, différer | Aucun score de maîtrise basé sur la seule consultation ; priorisation à définir en P03 |
+| Pas de séance ni de révision due | Accueil calme qui ne simule pas une urgence | Explorer, reprendre volontairement une activité | Ne pas forcer une série quotidienne ou créer des tâches artificielles |
+| Bibliothèque vide | Expliquer comment un premier cours peut apparaître, sans bouton technique imposé | Découvrir la structure ou saisir/importer si explicitement souhaité | Pas de données de démonstration confondues avec de vraies connaissances ; ne pas masquer les destinations |
+| Exception réellement actionnable | Message spécifique, objet concerné et raison de l'intervention | Examiner seulement si nécessaire ; poursuivre les autres cours | Aucune publication trompeuse ; accès à la preuve, possibilité de retour ; pas de couleur seule pour le statut |
+| Données partielles, réseau faible ou indisponible | Afficher ce qui est connu, fraîcheur et limite de synchronisation ; erreur explicite | Lire uniquement les éléments réellement accessibles ; réessayer | Ne jamais transformer une panne en « rien à réviser » ou « aucun cours ». Cache privé et offline à arbitrer/tester (A-32) |
+
+Ces situations peuvent coexister. Hypothèse : une action d'étude principale et une information d'automatisation secondaire séparée, avec exceptions critiques visibles sans déplacer systématiquement la reprise. La règle de priorité (date, révision, reprise, exception) reste à définir avec l'utilisateur en P03 ; pas de score opaque ni de notification par étape technique.
+
+### Navigation et continuité (comparaison, non arrêtée)
+
+| Modèle de référence | Atout | Risque de transfert | Vérification future |
+|---|---|---|---|
+| Destination stable (HIG) | Repères persistants, état de section conservé | Trop d'onglets pour une app personnelle, confusion destination/action | Aller-retour accueil/lecture/recherche, position conservée ; onglet vide explicite |
+| Navigation temporelle (Structured) | Changement de date et repères temporels | Confondre planning et progression d'étude | Changement de semaine par geste ET commande explicite ; retour à aujourd'hui ; fuseau |
+| Vue d'attention quotidienne (Things) | Sélection contextualisée, contenu futur non envahissant | Assimiler étude à une liste d'obligations | Aucun cours prévu, élément reporté, plusieurs activités en concurrence |
+| Accès rapide (Things Quick Find) | Destination et recherche sans revenir à l'accueil | Action cachée par geste, recherche envahissante en lecture | Accès visible et clavier, restauration requête et position, FR/AR |
+| Surfaces d'immersion (Portal, Gentler Streak, Tide) | Atmosphère et continuité visuelle | Illustration trop haute, gêne de contraste ou de chargement | Même action et sens en mouvement réduit, en écran étroit, sans asset chargé |
+
+### Critères de passage à la synthèse
+- Les états principaux de journée, reprise, nouveauté, révision et exception ont une réponse à évaluer, plus les états de chargement/vide/erreur.
+- Le corpus associe repères de temps, attention, atmosphère et navigation ; les limites de chaque transfert sont explicites.
+- Aucune hiérarchie définitive, nombre d'onglets, règle de recommandation ou identité graphique décidés.
+- Les interactions externes n'ont pas été testées en conditions réelles ; P02-D complétera les sources de mouvement et gestes. Les tests de parcours sont reportés à P09/P12 et non prétendus réalisés.
+
+Statut : recherche documentaire P02-A livrée pour revue de synthèse P02-E ; validation utilisateur non acquise.

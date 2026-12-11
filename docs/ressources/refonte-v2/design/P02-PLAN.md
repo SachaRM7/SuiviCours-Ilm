@@ -4,9 +4,9 @@ Statut : en cours. Objectif : constituer un corpus argumenté de références tr
 
 ## Lots proposés
 
-- P02-A : accueil, immersion, identité et navigation quotidienne — **En cours** : [première collecte et analyse comparative](P02-A-ACCUEIL-IMMERSION.md), 11 produits et une référence HIG. Approfondissement des états et interactions à poursuivre.
-- P02-B : lecture éditoriale, bibliothèque, recherche, français/arabe et accessibilité.
-- P02-C : apprentissage actif, mémorisation, progression et visualisation des connaissances.
+- P02-A : accueil, immersion, identité et navigation quotidienne — **À valider en P02-E** : [deux passes documentaires](P02-A-ACCUEIL-IMMERSION.md), 11 produits, HIG, matrice d'états et modèles de navigation.
+- P02-B : lecture éditoriale, bibliothèque, recherche, français/arabe et accessibilité — **À valider en P02-E** : [corpus et critères de lecture](P02-B-LECTURE-BIBLIOTHEQUE.md), 7 nouvelles applications, une référence transversale et recommandations W3C/Apple.
+- P02-C : apprentissage actif, mémorisation, progression et visualisation des connaissances — **À faire, prochain lot**.
 - P02-D : motion, gestes, états secondaires et supervision discrète des automatismes.
 - P02-E : synthèse comparative, principes transférables, limites et recommandations pour P03.
 
