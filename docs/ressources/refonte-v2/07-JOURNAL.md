@@ -328,6 +328,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [F.3](design/P03-F3-COUVERTURE-RECETTE.md) créé : neuf groupes RC de travail, matrices 37 besoins/24 scénarios, conditions de passage D016, réserves E et IM-01–12 ; Q-F03 ouverte (CR1/CR2, CR2 hypothèse recommandée). Sources A/B/C/D/F, E.1/plan E, clôture P01 et 04-DESIGN-UX consultées de manière ciblée ; aucun nouveau benchmark, test produit ni contrôle physique.
 - README, roadmap, registre, plan P03, plan F, F.1/F.2 et journal actualisés. Aucune clôture E/F, DA, choix technique, code, accès privé, dépense, migration ou déploiement.
 
+## 2026-12-12 — J0049 : création contextuelle IM2 (Q-E01/D045) et engagement E.2
+
+- Le propriétaire retient IM2. D045 actée ; IM1 alternative historique. E.1 § 4 : rattachement existant prioritaire, création unique de séance dans module existant seulement sous conditions établies, pas de professeur/module nouveau ni élargissement de surveillance, attente/arbitrage ciblé, original/version et reprise. IM-01–12 maintenus, T01/T02/T03/T09 à qualifier.
+- [E.2](design/P03-E2-PRODUCTION-SUPPORTS.md) : familles de résultats, socle fidèle et dérivés contextualisés, dépendances, D018/D019, indépendance K3/R3, douze états GP, comparaison AU1 compléments à la demande / AU2 production proactive contextualisée (recommandation non actée), Q-E02 ouverte. Aucun quota, modèle, coût, ordre technique ni format final décidé.
+- Référentiel et instructions, sections pertinentes des documents de pilotage, du pipeline, P03-C/D et audit P01-A.1 consultés ; A-13/14/16/17/21/22/23/25 et D016 restent ouverts. Reprise initiale a9c491506322c28f6bd2898412b6d252b760f185 ; écriture réconciliée sur `301119830315f6a3a7851a6defb6d0d589e0f0c8`, travaux F parallèles préservés.
+- README, vision, pipeline, roadmap, registre, journal, plans et E.1/E.2 actualisés. E.1 livré pour consolidation, E.2 en cours, E.3–E.6 à faire. Aucun nouveau benchmark externe, test, accès privé, appel Claude, achat, activation, code, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

@@ -20,7 +20,7 @@ L'orchestrateur ne doit pas être indispensable à chaque opération déjà déc
 ## Flux cible
 
 1. Détection d'une transcription disponible. Fenêtres de surveillance et calendrier configurables côté privé ; arrêter la recherche de la séance une fois importée. Vérifier la compatibilité effective du Dot et du MCP.
-2. Import du texte intégral, métadonnées utiles, provenance et identifiant externe ; association à un professeur/module/séance ; en cas d'ambiguïté, mise en attente plutôt que mauvais classement.
+2. Import du texte intégral, métadonnées utiles, provenance et identifiant externe ; association à un professeur/module/séance existants ; IM2/D045 : créer une séance unique dans un module existant si aucune fiche ne correspond et que la source, l'identité, l'absence de doublon et la politique privée autorisent la création. Aucune création automatique de professeur/module. En cas d'ambiguïté, mise en attente plutôt que mauvais classement. Voir [E.1 § 4](design/P03-E1-IMPORT-RATTACHEMENT.md#4-q-e01-actée--rattachement-et-création-contextuelle-contrôlée-d045-12-décembre-2026).
 3. Déduplication idempotente et conservation immuable de l'original. Enregistrement de l'événement d'import et lancement durable du pipeline.
 4. Correction fidèle Claude : ne pas inventer, ne pas modifier le sens, préserver la distinction entre interventions et signaler les véritables ambiguïtés de transcription ou d'attribution. Ne pas traiter une absence de référence externe comme une incertitude de transcription ou un défaut de l'enseignement (D019).
 5. Structuration, synthèse et extraction des concepts/termes ; résultats structurés validés par schéma.

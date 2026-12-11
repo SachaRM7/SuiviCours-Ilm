@@ -10,8 +10,8 @@ Sources : [pipeline](../03-PIPELINE.md), [P03-A](P03-A-BESOINS-USAGES.md) B-A03/
 
 | Sous-lot | Périmètre et livrable | État |
 |---|---|---|
-| E.1 | [Détection/import/rattachement](P03-E1-IMPORT-RATTACHEMENT.md), contrat de réception, association et secours, IM1/IM2 | En cours, Q-E01 ouverte |
-| E.2 | Production autonome, dépendances, choix selon contenu, génération, rendu, erreurs, coût, indépendance K3/R3 | À faire |
+| E.1 | [Détection/import/rattachement](P03-E1-IMPORT-RATTACHEMENT.md), contrat de réception, association et secours, IM1/IM2 | Livré pour consolidation, IM2 retenu (D045) |
+| E.2 | [Production autonome des supports](P03-E2-PRODUCTION-SUPPORTS.md), dépendances, sélection contextualisée, AU1/AU2, rendu et indépendance K3/R3 | En cours, Q-E02 ouverte |
 | E.3 | Contrôles religieux, provenance, preuve, admissibilité par élément, publication partielle et requalification | À faire |
 | E.4 | Exceptions et reprises ciblées, action humaine, motif/preuve/choix, abstention et non-duplication | À faire |
 | E.5 | Centre de contrôle, notifications, permissions, journal, coûts et limites | À faire |
