@@ -33,6 +33,15 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Aucun test nouveau, aucun code modifié, aucun déploiement, aucune intervention sur les données. P01 demeure en cours ; P00 reste à valider.
 - Base consultée : `d4655f9f85a5e98382ff2e044157d9bc3d46a8d9`. Prochain geste : lancer la mission dans Codex puis examiner les preuves produites.
 
+## 2026-12-11 — J0005 : livraison documentaire P01-A
+
+- Base auditée : `refonte/v2` sur `9ac1e0ed342f7fcf869580a43a4e1f1e790a0415`. Lecture intégrale d’`AGENTS.md` et du dossier de refonte avant investigation.
+- [Synthèse](02-AUDIT.md) actualisée et cinq rapports liés. Deux captures de lecture sur données fictives. Roadmap et index documentaire actualisés.
+- Lint, typecheck, build et syntaxe du backend réussis. Auth/Firestore/Storage en émulateurs et recette Chromium à deux tailles. Markdown, ZIP et PDF testés sur fixtures. `npm test` indisponible ; rechargement hors ligne en échec.
+- Risques prioritaires : références résiduelles et statut exact en cas d’incertitude, validation contournée par les états de workflow ordinaires, historique susceptible d’écrasement, ZIP partiel, données dérivées conservant un état à jour après édition.
+- Aucun test de production, aucun déploiement, aucune génération IA. Restent notamment concurrence, audit iPhone/Safari, restauration complète, IAM et contrats externes. Le registre des décisions reste applicable sans nouvel arbitrage.
+- P01-A passe de **À faire** à **À valider** ; P01 reste **En cours**, P02 **À faire**. Prochaine action : revue indépendante de ChatGPT et validation finale par le propriétaire.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

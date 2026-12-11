@@ -31,4 +31,4 @@ Ce dossier est la source de vérité versionnée pour la refonte. Les conversati
 
 ## État de reprise
 
-Cadrage initial documenté ; audit statique partiel réalisé. Aucun écran V2, connecteur MCP, pipeline Claude exclusif, migration de données ou déploiement V2 n'est livré. La prochaine étape est l'audit approfondi du produit authentifié et de ses parcours, puis la recherche de références.
+Cadrage initial documenté. [P01-A](02-AUDIT.md#11-décembre-2026--p01-a-audit-de-référence) est livré pour revue indépendante avec cinq rapports et une recette isolée. P01 reste en cours jusqu’à la revue et aux vérifications indispensables. P02 reste à faire.

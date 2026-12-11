@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — cadrage et audit statique initial. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — livraison documentaire P01-A, revue indépendante attendue. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -25,11 +25,11 @@ Dernière mise à jour : 11 décembre 2026 — cadrage et audit statique initial
 
 | Sous-lot | Responsable | Livrable | État |
 |---|---|---|---|
-| P01-A | Codex | [Mission d'audit technique et fonctionnel](missions/P01-A-AUDIT-CODEX.md) : inventaire, preuves, tests isolés, rapports | À faire |
+| P01-A | Codex | [Mission d'audit technique et fonctionnel](missions/P01-A-AUDIT-CODEX.md) : inventaire, preuves, tests isolés, [cinq rapports](02-AUDIT.md#11-décembre-2026--p01-a-audit-de-référence) | À valider |
 | P01-B | ChatGPT, avec aide de Codex et du propriétaire si nécessaire | Analyse indépendante des parcours, de l'ergonomie et de l'expérience pédagogique ; contrôle des lacunes visuelles et des tests réels | À faire |
 | P01-C | ChatGPT + propriétaire | Revue croisée, arbitrages, validation des preuves et des limites résiduelles avant P02 | À faire |
 
-Ce découpage est une proposition opérationnelle ; aucune mission n'est réputée exécutée. L'audit physique et l'accès authentifié restent à vérifier. P01 n'est pas validé.
+P01-A a livré l’inventaire et une recette avec authentification fictive en émulateur. La recette physique, les vérifications restantes et la revue indépendante relèvent de P01-B et P01-C. P01 reste **En cours**.
 
 ## Axe technique transversal
 
@@ -49,7 +49,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P01 : terminer l'audit statique, vérifier le comportement authentifié et établir la matrice des parcours et états. Constituer un environnement de recette sans exposer de données personnelles ; ne pas déclencher le workflow de déploiement existant. Ensuite engager P02 avec références approfondies, sans arrêter la direction artistique par défaut.
+P01 : relire les preuves P01-A, vérifier les écarts UX sur appareils physiques, puis examiner les risques d’intégrité, de sauvegarde et d’autorisation avant validation. P02 demeure **À faire**.
 
 ## Critères transversaux
 
