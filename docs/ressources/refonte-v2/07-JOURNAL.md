@@ -101,6 +101,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - P02 et ses cinq sous-lots livrés pour validation. Proposition D017 enregistrée ; P03 reste à faire. Les choix majeurs restent ouverts et les contrôles D016 maintenus.
 - Plan, roadmap, registre, README et exigences design reliés à la synthèse. Aucun nouveau benchmark externe ni test physique/technique, aucune DA, solution pédagogique ou technologie sélectionnée, aucun code, accès privé ou déploiement.
 
+## 2026-12-11 — J0015 : validation P02 et lancement P03-A
+
+- Accord explicite du propriétaire : P02 et les dix principes directeurs validés, lancement P03-A autorisé. D017 passe de proposition à actée ; P02-A/B/C/D/E validés comme recherche, non comme solutions définitives. D016 maintenue.
+- Reprise vérifiée au commit `a4387169a57b0027a40b5a6ea22676ef292a0879`. [Plan P03](design/P03-PLAN.md) et [première cartographie P03-A](design/P03-A-BESOINS-USAGES.md) créés : 30 besoins B-A01…B-A30, trois intentions fondamentales, situations et responsabilités, critères, acquis, sept arbitrages et traçabilité EX-01…10.
+- Besoin central confirmé par cadrage ; usages concrets, fréquence, ordre des activités et préférences détaillées restent à qualifier. P03-A en cours ; P03-B à faire. Aucune hypothèse d'usage transformée en décision.
+- AGENTS.md, README, exigences design, plan P02, synthèse P02-E, roadmap, décisions et journal mis en cohérence. Aucune donnée personnelle de cours publiée, aucun test, changement applicatif, achat, choix de technologie ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

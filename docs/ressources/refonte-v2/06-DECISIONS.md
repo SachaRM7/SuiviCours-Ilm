@@ -22,7 +22,7 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D016 | Actée (11 décembre 2026) | Validation P00 et P01 (A, A.1, B, C), report des contrôles résiduels aux jalons de la [revue de clôture](audit/P01-BC-CLOTURE.md), lancement P02. Les défauts produit restent ouverts ; aucun accès privé ou déploiement autorisé par cette décision. |
 
-| D017 | Proposition (11 décembre 2026) | Valider P02 comme recherche documentaire de référence, retenir les dix principes UX-01 à UX-10 comme cadre de conception et engager P03 selon le [découpage proposé](design/P02-E-SYNTHESE.md). Aucune validation implicite de DA, navigation, pédagogie détaillée, technologie, politique de publication, dépenses ou déploiement. D016 reste applicable. Accord propriétaire attendu. |
+| D017 | Actée (11 décembre 2026) | Le propriétaire valide P02 comme recherche documentaire de référence et les dix principes UX-01 à UX-10 comme cadre de conception ; il autorise explicitement le lancement P03-A. Le [découpage proposé de P03](design/P03-PLAN.md) structure la conception ; les solutions et lots suivants restent à instruire. Aucune validation implicite de DA, navigation, pédagogie détaillée, technologie, politique de publication, dépenses ou déploiement. D016 reste applicable. |
 
 ## Questions ouvertes
 

@@ -1,0 +1,156 @@
+# P03-A — Besoins, intentions et usages
+
+Date : 11 décembre 2026. Base consultée : `a4387169a57b0027a40b5a6ea22676ef292a0879`. Statut : première cartographie documentée, P03-A en cours. Les dix principes UX-01…UX-10 ont été validés par le propriétaire (D017) ; aucun comportement précis, choix de navigation, règle pédagogique, politique de publication, DA ou technologie nouvelle n'en découle automatiquement.
+
+## 1. Objet et preuve
+
+Objectif : décrire ce que l'étudiant veut accomplir et dans quelles situations, indépendamment de l'écran qui l'accueillera. Le besoin central confirmé est d'assister aux cours, écouter, comprendre, étudier et réviser, sans prendre en charge la fabrication ordinaire des supports. La production autonome doit servir l'apprentissage, et l'étudiant doit garder une maîtrise suffisante de son patrimoine et des exceptions. Ce besoin découle des échanges de cadrage et de D001/D002/D005–D010, pas d'une enquête d'usage instrumentée.
+
+Sources : [vision](../01-VISION.md), [audit et acquis](../02-AUDIT.md), [parcours existants](../audit/P01-A-PARCOURS-UX.md), [complément P01-A.1](../audit/P01-A1-COMPLEMENT.md), [pipeline cible](../03-PIPELINE.md), [synthèse et principes P02-E](P02-E-SYNTHESE.md), [registre](../06-DECISIONS.md). Les dossiers P02-A/B/C/D restent la justification des pistes. Les échanges de cadrage ont été réexaminés pour distinguer l'objectif déclaré des propositions. Aucune transcription réelle, identité personnelle, donnée d'utilisation, fréquence mesurée, détail de planning ou note privée n'est publiée ici.
+
+### Qualifications utilisées
+
+- C (confirmé) : intention ou exigence expressément actée dans le cadrage ou D017. Le moyen précis peut rester à concevoir.
+- E (existant à préserver) : capacité ou donnée recensée en P01, pas preuve que le propriétaire l'utilise fréquemment ni qu'elle est techniquement fiable.
+- H (hypothèse) : besoin d'usage, préférence ou moyen proposé à confronter à l'utilisateur ou à un prototype. H ne signifie pas que la fonctionnalité est validée.
+- P0 : besoin structurant ou garde-fou indispensable à la conception ; P1 : capacité importante à concevoir/maintenir ; P2 : expérimentation ou usage occasionnel proposé. Priorités de conception proposées, indépendantes d'un ordre de livraison. Les fonctions existantes ne peuvent être supprimées sur la seule base de ce classement.
+
+Aucune mesure d'usage (nombre d'ouvertures, durée, mode de lecture préféré, rythme réel de révision) n'est disponible ici. Les fréquences mentionnées désignent des occasions typiques, jamais des observations. L'application vise un usage personnel ; aucun besoin d'espace professeur collaboratif, de réseau social ou de gestion d'autres étudiants n'est confirmé.
+
+## 2. Activités fondamentales et responsabilités
+
+Trois intentions de haut niveau :
+
+- Étudier : écouter, comprendre, lire, clarifier et approfondir.
+- Assimiler : rappeler, reformuler, réactiver et consolider sans fausse mesure de maîtrise.
+- Capitaliser : conserver, organiser et retrouver un patrimoine personnel fidèle à l'origine au fil des séances.
+
+La préparation et la reprise traversent ces intentions. L'automatisation n'est pas une quatrième activité quotidienne obligatoire ; c'est un service au profit des trois. La supervision est une responsabilité occasionnelle du propriétaire, sans confusion avec l'étude.
+
+| Acteur / posture | Finalité | Limites |
+|---|---|---|
+| Étudiant | Consulter, comprendre, mémoriser et retrouver ; choisir librement une activité | Aucun geste ordinaire de génération, classement ou validation globale obligatoire |
+| Propriétaire (même utilisateur dans le périmètre actuel) | Paramétrer, contrôler, corriger, arbitrer et préserver les données lorsque nécessaire | Permissions, coûts, modifications majeures, migration et suppression restent soumis aux règles validées ; pas de création automatique d'un rôle multi-utilisateur |
+| Professeur / intervenants | Fournissent la matière enseignée lors de la séance | Aucun compte, outil de saisie ou participation du professeur présupposé ; l'IA ne parle pas en son nom |
+| Système et agents | Granola fournit la transcription, Dot orchestre via MCP, backend durable et Claude produisent les supports sous contrôles | Capacités à tester, pas de promesse d'enregistrement autonome ni de publication de contenu incertain ; le Dot ne possède pas une autorité générale |
+
+## 3. Cartographie du cycle de vie d'une séance
+
+| Moment / situation | Ce que l'étudiant cherche | Ce que le système doit permettre | Ce qu'il ne doit pas imposer |
+|---|---|---|---|
+| Avant | Retrouver la dernière séance et les connaissances utiles ; connaître la prochaine séance si pertinente | Contexte du module, reprise, date et état exacts | Créer chaque cours manuellement, préparer une liste de tâches de production |
+| Pendant | Écouter et comprendre ; éventuellement retrouver une notion antérieure ou noter une interrogation (H) | Accès rapide non intrusif ; préserver l'enregistrement/transcription source lorsqu'ils existent | Éditer une transcription au fil du cours ; manipuler des prompts ; exiger une saisie parallèle |
+| Après, en arrière-plan | Ne pas s'occuper de la fabrication des supports | Détection, import, association, traitement, contrôle et publication selon règles approuvées ; état durable et reprise | Ouvrir l'app pour lancer chaque étape ; vérifier à la main chaque sortie ordinaire ; notification par micro-étape |
+| Découverte | Comprendre l'essentiel et retrouver le texte du professeur | Synthèse, transcription corrigée, original, vocabulaire, références et autres supports disponibles clairement distingués ; accès immédiat à une lecture | Lire tous les formats dans un ordre imposé ; présenter « prêt » comme preuve de vérification |
+| Approfondissement | Relire un passage, comprendre un terme, comparer ou vérifier une attribution | Accès contextuel au cours, définition, passage et provenance ; revenir au même endroit | Perdre la position, confondre enrichissement et enseignement, inventer une référence |
+| Révision | Essayer de retrouver une connaissance, comprendre l'erreur, reprendre plus tard | Exercices adaptés et feedback, suivi des tentatives, accès au passage ; formats et échéances à valider | Score de compétence religieuse global, culpabilisation, blocage de la bibliothèque, génération systématique de toutes les cartes |
+| À distance de la séance | Retrouver rapidement une connaissance ancienne, sa source et les cours associés | Bibliothèque, recherche FR/AR/translittération, versions, liens, archives, export | Se souvenir du numéro de séance ou du type d'artefact, administrer un graphe manuel |
+| Exception | Comprendre ce qui empêche un résultat fiable, arbitrer seulement si nécessaire | État explicite, détails, action proportionnée, contrôle et historique ; continuer à étudier les autres contenus | Arbitrage redondant, relance opaque et coûteuse, faux succès, destruction de l'original |
+
+Le cycle n'est ni un parcours obligatoire ni une liste d'étapes affichée. Un utilisateur peut lire un ancien cours pendant le traitement d'un nouveau, réviser directement, interrompre ou ne pas utiliser l'application pendant une période.
+
+## 4. Inventaire des besoins
+
+Chaque ID B-Axx est stable. Les critères décrivent le résultat attendu, pas l'interface finale. La colonne preuve sépare besoin acté, acquis historique et hypothèse à vérifier. Les lots B–F reprennent ces IDs sans créer un écran par ligne.
+
+| ID | Besoin / intention | Occasion probable (non mesurée) | Preuve / priorité proposée | Réussite observable et suite |
+|---|---|---|---|---|
+| B-A01 | Comprendre ce qui est pertinent maintenant et choisir une activité | Ouverture de l'application | C (UX-01/03), P0 | Reprise, nouveauté ou révision intelligible ; accès libre aux autres activités. B/C |
+| B-A02 | Préparer une séance en retrouvant son contexte et le cours précédent | Avant une séance | C (vision, UX-03), H pour détail, P1 | Module et séances passées/futures distingués, absence ou déplacement non trompeurs. B/C |
+| B-A03 | Assister au cours sans administration documentaire | Chaque séance | C D005–D008, P0 | Aucun geste de traitement ordinaire exigé de l'étudiant ; capture effective et limites clairement distinguées. E/T02/T09 |
+| B-A04 | Noter une question ou une remarque rapidement sans perdre le fil | Pendant ou après une séance | H, UX-04, P2 | Saisie facultative et indépendante du texte source, reprise au contexte. À confirmer en C |
+| B-A05 | Recevoir le cours associé au bon module automatiquement | Après disponibilité de la transcription | C D006/07, E A-13, P0 | Import unique, original conservé, mauvais rattachement bloqué ou explicité, accès manuel si exception. E/T01/T02/T03 |
+| B-A06 | Accéder aux supports utilisables sans suivre la chaîne de génération | Nouveau cours | C D005/08/09, UX-09, P0 | Publication fidèle à l'état réel, accès direct au contenu, type/provenance/limites visibles. C/E |
+| B-A07 | Lire une synthèse ou le cours complet confortablement | Étude libre ou prolongée | C UX-04/10, E lecteur, P0 | Texte significatif immédiatement accessible, typographie FR/AR et zoom ; navigation non bloquante. C/P05/P09 |
+| B-A08 | Revenir aux paroles exactes du professeur, à l'original et aux versions | Doute, correction, approfondissement | C D010/UX-07, E historique, P0 | Original disponible s'il existe, aucune reconstitution présentée comme originale ; passage/version et limites intelligibles. C/T01/T04 |
+| B-A09 | Comprendre un terme arabe ou translittéré | Lecture/recherche/révision | C vision/UX-04/10, E vocabulaire, P1 | Graphie, sens, contexte et occurrences accessibles ; ambiguïté explicite, pas de fusion abusive. B/C/D |
+| B-A10 | Examiner une référence, citation, origine ou incertitude | Approfondissement/exception | C D010, E sources, P0 | Distinction de l'attribution du professeur et de la consultation documentaire ; accès à la preuve si disponible, absence signalée. C/E/T05 |
+| B-A11 | Retrouver sa place après interruption ou consultation contextuelle | Retour, changement d'écran ou appareil | C UX-08/10, H pour synchronisation détaillée, P0 | Position restaurée pour la version lue ou changement expliqué ; pas de saut silencieux. C/P09 |
+| B-A12 | Annoter, surligner et marquer une notion à revoir | Lecture active | E marques à revoir, H notes/surlignage, P1 | Annotation personnelle distincte, ancre et version, sauvegarde réelle, annulation et retour ; préserver marques existantes. C/D |
+| B-A13 | Choisir le support adapté à l'intention d'étude | Première lecture ou approfondissement | C vision/D009, E synthèse, fiche, image, transcription, P1 | Accès aux formats pertinents sans répéter la même information sous forme de liste technique ; formats exacts ouverts. C/D/T06 |
+| B-A14 | Réviser sans fabriquer soi-même les exercices | Occasion de révision | C vision/UX-05, E cartes/extraits, P0 | Choisir ou démarrer une activité avec contenu contrôlé et source liée, sans travail manuel de production. D/T07 |
+| B-A15 | Tester un rappel ou une compréhension et obtenir une correction utile | Tentative d'exercice | C UX-05, H format détaillé, P0 | Réponse non révélée avant effort quand pertinent, correction justifiée, indice et erreur distingués, retour au cours. D |
+| B-A16 | Réactiver les notions à consolider sans surcharge | Révisions espacées ou libres | C UX-05, H calendrier/algorithme, P1 | Recommandation interprétable, choix de différer ou cibler, file vide distincte d'une panne, reprise possible. D/T07 |
+| B-A17 | Connaître sa progression d'apprentissage sans fausse certitude | Bilan ou choix d'activité | C UX-05, H indicateurs, P1 | Consultation, tentatives, rappel et compréhension évaluée séparés ; pas d'inférence de compétence religieuse globale. D |
+| B-A18 | Retrouver un cours ancien par professeur, module, date, titre ou notion | Navigation et recherche | C vision/UX-06, E bibliothèque/recherche, P0 | Cours identifiable sans connaître son chemin technique ; anciens liens et identifiants préservés ou redirigés. B/C/T01 |
+| B-A19 | Retrouver des passages ou occurrences sur plusieurs cours | Recherche d'une connaissance | C UX-06/10, E recherche partielle, P0 | Requête FR/AR/translittération, résultats contextualisés, provenance et retour ; variantes sans altérer l'original. B/C |
+| B-A20 | Comprendre des relations, distinctions et structures de connaissances | Compréhension et révision | C UX-06/D009, H formes interactives, P1 | Vue adaptée au contenu, liens justifiés, accès textuel équivalent et version ; pas de graphe arbitraire. C/D/T06 |
+| B-A21 | Conserver et réutiliser ses connaissances dans le temps | Consultation ancienne, export, changement de version | C D010, E archives/export MD/ZIP/PDF et images, P0 | Données et choix historiques préservés ; export de consultation intelligible, sauvegarde restaurable distincte, contrôles T01. C/E/T01 |
+| B-A22 | Être informé d'un nouveau cours ou d'une véritable exception | Nouveauté ou anomalie | C D005/UX-09, H canal/cadence, P0 | Événement utile et non redondant, détail accessible, pas de faux état ni contenu privé exposé par défaut. E |
+| B-A23 | Poursuivre l'étude même si une autre séance est bloquée | Traitement/erreur/ambiguïté | C UX-01/07/09, P0 | Éléments disponibles restent accessibles selon politique validée, incertitude isolée, rien n'est déclaré vérifié sans preuve. C/E |
+| B-A24 | Résoudre un rattachement, une source ou un résultat incertain | Exception actionnable | C D010, E décisions manuelles, P0 | Objet, motif, preuves, choix et conséquences compréhensibles ; abstention possible, état versionné. E/T05 |
+| B-A25 | Contrôler traitements, coûts, versions, reprises et paramètres si besoin | Supervision occasionnelle | C vision/UX-09, E traitements/prompts, P1 | Détail et journal accessibles, permissions, état de fraîcheur et relances ciblées ; aucun coût non autorisé. E/T03/T04 |
+| B-A26 | Ajouter ou traiter une séance manuellement si automatisation indisponible | Secours ou ancienne séance | E création/audio/collage/prompts, C préservation, P1 | Possibilité de rattacher un original/texte ou déposer un support sans double import ; conserver l'accès aux parcours manuels utiles, pas d'abandon par défaut. E/T02 |
+| B-A27 | Corriger une erreur, une annotation ou une classification sans perdre l'historique | Correction ou nouvelle source | C D010, E édition/restauration, P0 | Modification versionnée, dérivés obsolètes identifiés, réponse concurrente ou tardive non destructrice, annulation selon contrat. C/E/T01/T08 |
+| B-A28 | Étudier dans les conditions d'accès réelles | Mobile, ordinateur, réseau variable, zoom/clavier | C UX-08/10, E PWA, H offline détaillé, P0 | Même intention réalisable, état vide/chargement/erreur/offline distinct, FR/AR correct, accès aux contenus privés selon politique, aucune page vide silencieuse. B–F/P09/P12 |
+| B-A29 | Garder un contrôle privé sur son corpus et les accès des agents | Paramètres, appareil partagé ou retrait d'accès | C D010/12, E Auth, P0 | Autorité claire, déconnexion/retrait d'accès, notifications/cache/exports et transmission maîtrisés ; ne pas présumer les droits des connecteurs. E/T03/T08 |
+| B-A30 | Retrouver une activité interrompue sans recommencer inutilement | Coupure, retour ultérieur, changement d'appareil | C UX-08/09, H détails, P0 | Lecture, révision, brouillon et traitement ont des états indépendants ; aucune perte silencieuse ni répétition coûteuse non décidée. C/D/E |
+
+Les besoins P0 ne sont pas un périmètre de première version. B-A04/B-A12 (notes/surlignage), B-A16 (ordonnancement), B-A20 (visualisations interactives) et autres modalités H demandent confirmation ou essai. Les capacités existantes B-A21/26/27 restent à préserver même si rarement utilisées.
+
+## 5. Contextes et moments à comparer
+
+Les contextes suivants sont des scénarios fictifs utiles pour tester l'organisation future ; les durées sont des hypothèses de conception, pas un profil d'utilisation réel.
+
+| Contexte | Ce qu'il faut optimiser | Risque de conception | Besoins |
+|---|---|---|---|
+| Quelques instants, retrouver un terme ou un passage | Recherche directe et retour | Obliger à parcourir plusieurs niveaux de bibliothèque | 09, 10, 18, 19 |
+| Courte occasion de révision | Démarrage/reprise sans configuration longue | File imposée ou trop de choix | 01, 14–17, 30 |
+| Étude approfondie d'une séance | Lecture longue et outils contextuels | Interface haute, décor, notifications, perte de place | 07–13, 20 |
+| Préparation d'un cours | Retrouver le contexte et la dernière séance | Agenda complet ou horaire faux | 01–03, 18 |
+| Nouveau cours reçu pendant une autre activité | Continuité, notification proportionnée | Remplacer le contenu courant ou demander de valider la génération | 05, 06, 11, 22, 23 |
+| Plusieurs modules et des connaissances anciennes | Recherche et structure durables | Répétitions, collisions de termes, liens morts | 09, 18–21, 27 |
+| Situation exceptionnelle | Connaître le motif, agir uniquement si requis | Fausses assurances, demande d'intervention à chaque étape | 22–27, 29 |
+| Changement d'appareil, mauvais réseau, lecture agrandie | Continuité, confort et état honnête | Confondre erreur/vide, cacher les limites, cache privé non maîtrisé | 11, 28–30 |
+
+Le mobile doit être conçu pour des interactions brèves **et** une lecture longue ; l'ordinateur ne doit pas être limité à l'administration. Aucun ratio réel entre ces usages n'a été établi.
+
+## 6. Contraintes non négociables et critères transversaux
+
+- Fidélité religieuse et provenance : pas de citation inventée, ne jamais confondre classification/validation technique avec consultation de source, conserver distinction professeur/IA et incertitude ; cas P01 A-15/21/22/25.
+- Intégrité : original, versions et acquis conservés, collisions et écritures partielles/tardives traitées ; sauvegarde privée restaurable avant migration (D016/T01), pas d'assurance fondée sur le ZIP actuel.
+- Autonomie : aucun geste ordinaire de fabrication des supports ; accès manuel de secours et contrôle à la demande ; intégrations non présumées, permissions limitées et coûts autorisés.
+- Identité originale non figurative, contenu prioritaire, interactions fluides non bloquantes, accessibilité et FR/AR ; exigences UX-02/04/08/10. Ne pas réduire l'application à des composants génériques.
+- Confidentialité : aucun contenu réel dans le référentiel public ou les maquettes, pas d'envoi à un fournisseur/agent non autorisé, pas de partage ou contenu sur écran verrouillé par défaut sans politique.
+- Périmètre : ne pas confondre étude individuelle et autorité religieuse ; pas de score global de pratique ou de compétence. Choix pédagogiques spécifiques, politique de publication et éventuels cas d'application restent à arbitrer.
+
+## 7. Continuité de l'existant
+
+L'audit P01 a recensé création manuelle (y compris audio facultatif/multiparties et collage), gestion des prompts et traitements, décisions de source, synthèses, fiches, transcriptions, images, historique et restauration, marques à revoir, vocabulaire et variantes/occurrences, recherche et export. Leur maintien fonctionnel ou un remplacement explicite et validé doit être traçable. Déplacer les fonctions rares au centre de contrôle n'autorise ni suppression ni migration destructive. Conserver URL et liens historiques ou équivalence contrôlée ; conserver la lecture et les exports, séparer l'archive consultable de la stratégie de restauration complète.
+
+## 8. Arbitrages d'usage à confirmer
+
+Les faits déjà actés ne seront pas redemandés. Les questions ci-dessous évitent de projeter les habitudes des produits étudiés sur le propriétaire. Elles peuvent être résolues dans les lots concernés ; seules celles nécessaires à l'organisation des activités devront être éclaircies avant B.
+
+| ID | Inconnue réelle | Pourquoi elle compte | Moment |
+|---|---|---|---|
+| Q-A01 | Après un cours, quelles activités le propriétaire effectue ou souhaite en premier : lire en profondeur, relire une synthèse, travailler les fiches ou réviser activement ? Plusieurs réponses possibles, aucun ordre imposé à ce stade. | Détermine le point d'entrée de l'étude et la hiérarchie des accès | A/B/C |
+| Q-A02 | Quelles occasions d'usage sont les plus importantes : retrouver un terme ponctuellement, étudier longtemps, réviser un peu chaque jour, préparer la séance, autre ? Sur quels appareils pour quelles activités ? | Permet de comparer des architectures sans inventer des fréquences | A/B |
+| Q-A03 | Quel degré de préparation et de prise de notes pendant le cours est souhaité ? Le produit doit-il rester entièrement discret à cet instant ? | Évite d'imposer un second outil pendant l'écoute | A/C |
+| Q-A04 | Quel rôle des annotations, des passages sauvegardés et de la consultation du texte original ? | Établit l'importance des outils contextuels et du carnet | C |
+| Q-A05 | Révision libre, recommandations espacées ou combinaison ; quels types de connaissances et quels modes de réponse conviennent réellement ? | Priorisation des activités, feedback et charge | D/T07 |
+| Q-A06 | Quelles exceptions doivent remonter immédiatement et lesquelles peuvent attendre ? Quel état autorise la lecture d'un support si d'autres sont incertains ? | Décide de l'information, des actions et de la politique de publication, sans fragiliser D010 | E/T05/T09 |
+| Q-A07 | Quelles attentes de consultation hors ligne, de reprise multiappareil et d'exports ? | Arbitrage confidentialité, disponibilité et complexité ; préserver acquis même sans fréquence | C/E/T08 |
+
+Recommandation méthodologique : recueillir d'abord un exemple concret de séance et de révision, sans recopier de contenu ou d'horaire privé dans GitHub. Puis valider la hiérarchie des intentions ; ne pas faire remplir un questionnaire exhaustive de préférences d'interface. Les questions de solution B–E restent ouvertes jusqu'au lot pertinent.
+
+## 9. Scénarios de référence et couverture
+
+| EX de P02-E | Besoins associés |
+|---|---|
+| EX-01 jour de cours / pas de support | B-A01–03, B-A06, B-A22, B-A28 |
+| EX-02 arrivée pendant lecture | B-A05–07, B-A11, B-A22/23/30 |
+| EX-03 lecture FR/AR et retour | B-A07–13, B-A28 |
+| EX-04 retrouver une notion | B-A09/10, B-A18–20 |
+| EX-05 révision, erreur et reprise | B-A14–17, B-A30 |
+| EX-06 référence obsolète | B-A08/10/12/21/24/27 |
+| EX-07 exception, accès ou budget | B-A05, B-A22–27, B-A29/30 |
+| EX-08 lenteur, vide, offline ou erreur | B-A06/11/23/28–30 |
+| EX-09 multiappareil, clavier, zoom | B-A07/11/12/14/19/28/30 |
+| EX-10 ancien cours et export | B-A08/18–21/26/27/29 |
+
+B-A04 (note facultative pendant le cours) complète les scénarios si confirmé. Ne pas demander une action de note ou de correction obligatoire. Les EX seront traités comme scénarios de conception en B–F puis recettés, non comme tests déjà exécutés.
+
+## 10. État de livraison
+
+La première cartographie couvre intentions, moments, 30 besoins identifiés, contextes, contraintes, acquis, questions et scénarios. Le besoin central et les principes sont actés ; la priorité précise des activités, la fréquence et les habitudes ne sont pas observées. P03-A reste en cours jusqu'à qualification des usages avec le propriétaire. Aucun modèle de navigation, nombre d'onglets, écran, choix pédagogique détaillé, DA ou architecture arrêté. P03-B n'est pas engagé. Aucun accès aux données réelles, test de produit, modification applicative ni déploiement.
