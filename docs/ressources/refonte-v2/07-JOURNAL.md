@@ -187,6 +187,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - P03-B § 13 : chemin principal et limites, justification reliée aux références déjà documentées Things/Readwise de P02, propositions Q-B03 (deux vues Carnet/Favoris ou recueil unifié), inspirées des mécanismes de provenance de Readwise/Zotero sans les assimiler à des tests. La séparation de travail Carnet/Vocabulaire selon D023 est maintenue, aucune organisation détaillée du carnet validée.
 - Plan, roadmap, registre, README, vision et journal actualisés. P03-B en cours ; Q-B03 prochaine qualification. Aucun nouveau benchmark, prototype, test, accès privé, code ou déploiement.
 
+## 2026-12-11 — J0029 : Carnet à deux vues (Q-B03/D025)
+
+- Q-B03 : le propriétaire retient un espace Carnet avec deux vues distinctes Connaissances et Favoris. D025 actée (B03-A) ; alternative de recueil unifié conservée dans l'historique. Aucun classement, conversion automatique de favoris ou forme d'entrée imposés. Distinction avec le lexique global D023 maintenue.
+- P03-B § 14 : limites, provenance/version, export et contrôles EX-13/23 ; préparation de Q-B04 (résultats par nature ou par cours/séance, recherche globale et accès contextuel au vocabulaire), avec références documentaires P02-B. Aucun nouveau benchmark ou test réel. D022 (placement indépendant de la recherche) non rouvert.
+- Vision, README, plan, roadmap, registre, journal actualisés. P03-B en cours, Q-B04–05 ouverts. P03-C non engagé ; aucun code, accès privé, achat ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

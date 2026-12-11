@@ -38,9 +38,11 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D024 | Actée (11 décembre 2026) | Q-B02 : modules en priorité à l'ouverture de Cours, filtres par professeur et discipline. Option B02-A retenue, sans navigation préalable obligatoire par professeur ou discipline. Modules actifs au premier plan dans cette option, accès aux modules à venir/terminés et liens historiques maintenus ; modalités de tri, présentation et filtres à préciser en P03-C. Pas de classement doctrinal automatique ni vue interchangeable supplémentaire décidés. [P03-B § 13](design/P03-B-ARCHITECTURE-NAVIGATION.md#13-q-b02--modules-en-priorité-d024-11-décembre-2026). |
 
+| D025 | Actée (11 décembre 2026) | Q-B03 : un espace Carnet avec deux vues distinctes Connaissances et Favoris (B03-A). Recueil unifié B03-B non retenu comme organisation principale. Préserver la distinction entre sauvegarde rapide de passages et recueil personnel, leurs liens à l'origine/version et l'export ; aucune conversion automatique de favoris, obligation de classement, forme d'entrée ou implémentation validée. Vocabulaire reste la destination distincte du lexique global selon D023 ; détails d'accès en Q-B04. [P03-B § 14](design/P03-B-ARCHITECTURE-NAVIGATION.md#14-q-b03--carnet-à-deux-vues-d025-11-décembre-2026). |
+
 ## Questions ouvertes
 
-- Identité visuelle, nom final, frontière Carnet/Vocabulaire et condition D023, libellés/présentation, adaptation ordinateur et organisation interne (Q-B03–05 ; présentation détaillée de Cours à concevoir selon D024).
+- Identité visuelle, nom final, frontière Carnet/Vocabulaire et condition D023, libellés/présentation, adaptation ordinateur et organisation interne (Q-B04–05 ; présentation détaillée de Cours et Carnet à concevoir selon D024/D025).
 - Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?
