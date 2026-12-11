@@ -175,6 +175,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - P03-B mis en cohérence avec M1-R ; comparaisons historiques conservées, Q-B01bis ouvert (Vocabulaire, Connaissances/Explorer, Progression, Calendrier proposés, Vocabulaire recommandé sans validation). Ordre exact au sein des paires et adaptation ordinateur non arrêtés. Q-B02–05 restent ouverts. Recalcul des parcours après consolidation ; aucun test réalisé.
 - Vision, README, plan, roadmap, registre, journal actualisés. P03-B en cours, P03-C non engagé. Aucun choix artistique, technique, accès privé, code, achat ou déploiement.
 
+## 2026-12-11 — J0027 : vérification des patterns de recherche et choix conditionnel de la cinquième destination
+
+- Le propriétaire demande une justification documentée de l'onglet Recherche initial et indique sa préférence conditionnelle : Vocabulaire si non compris dans Carnet, sinon Connaissances. D023 enregistre cette condition ; dans la cartographie actuelle, le lexique global et la collection personnelle sont distincts, Vocabulaire devient la base de travail à confirmer en Q-B03/Q-B04.
+- P03-B § 12 : vérification HIG Apple (juin 2026), transcription WWDC26, exemples Kitchen Stories et Robinhood récompensés puis documentés à d'autres dates, Apple Books et Things. Distinguer onglet, bouton et champ ; la récompense ne prouve pas l'optimalité du pattern. La recommandation initiale était insuffisamment reliée aux preuves et alternatives. D022 reste actée. Capture Stanford PDF indisponible via outil, non comptée comme preuve visuelle ; FAQ éditeur suffisante. Aucun test d'application ou observation directe.
+- Exigences de méthode renforcées dans 04-DESIGN-UX : justifier les arbitrages structurants par sources, alternatives, bénéfices et limites, préciser les niveaux de preuve et les contrôles futurs. Vision, README, plan, roadmap, registre, journal et P03-B actualisés. Q-B02–05 restent ouverts, P03-C non engagé. Aucun choix technique, code, accès privé ni déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

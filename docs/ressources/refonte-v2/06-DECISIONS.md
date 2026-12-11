@@ -34,9 +34,11 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D022 | Actée (11 décembre 2026) | Révision de Q-B01 : le propriétaire demande l'accueil au centre de la navigation mobile, Cours et Révisions à gauche, Carnet et une autre destination à droite ; barre de recherche indépendante en haut à droite. M1-R remplace la composition initiale M1 (D021) sans abandonner le principe des destinations explicites ni la supervision en arrière-plan. Cinquième destination (Q-B01bis), ordre exact au sein de chaque paire, adaptation ordinateur, libellés et rendu restent ouverts. Aucun choix de DA, schéma technique, implémentation ou déploiement. [P03-B § 11](design/P03-B-ARCHITECTURE-NAVIGATION.md#11-révision-du-modèle-m1--m1-r-d022-11-décembre-2026). |
 
+| D023 | Préférence conditionnelle actée (11 décembre 2026) | Q-B01bis : le propriétaire retient Vocabulaire si le lexique n'est pas déjà inclus dans le Carnet ; sinon Connaissances. La cartographie actuelle distingue B-A09/B-A32/B-A33 : Vocabulaire est donc la cinquième destination de travail, sous réserve de confirmer la frontière carnet/lexique en Q-B03/Q-B04. Connaissances est l'alternative conditionnelle, pas un sixième onglet. D022 maintenue ; aucun détail d'organisation, taxonomie, écran ou implémentation validé. [P03-B § 12](design/P03-B-ARCHITECTURE-NAVIGATION.md#12-vérification-ciblée-de-la-recherche-et-préférence-conditionnelle-q-b01bis-11-décembre-2026). |
+
 ## Questions ouvertes
 
-- Identité visuelle, nom final, cinquième destination M1-R (Q-B01bis), libellés/présentation, adaptation ordinateur et organisation interne (Q-B02–05).
+- Identité visuelle, nom final, frontière Carnet/Vocabulaire et condition D023, libellés/présentation, adaptation ordinateur et organisation interne (Q-B02–05).
 - Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?

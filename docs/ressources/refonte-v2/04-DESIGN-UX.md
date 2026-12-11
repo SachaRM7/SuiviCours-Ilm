@@ -23,6 +23,10 @@ Flo inspire la qualité d'immersion, de personnalisation, de hiérarchie, de mou
 
 La recherche documentaire et ses dix principes UX-01…UX-10 sont validés par le propriétaire (D017) : [synthèse P02-E](design/P02-E-SYNTHESE.md). Ils constituent le cadre de [P03](design/P03-PLAN.md). Les priorités, mécanismes et critères détaillés restent à préciser et arbitrer ; aucune solution détaillée ni DA n'est validée par la recherche.
 
+### Justification des arbitrages UI/UX structurants
+
+Suite à la revue P03-B du 11 décembre 2026, toute recommandation structurante de navigation, hiérarchie, interaction ou présentation doit être reliée à des références concrètes (source, surface, date, comportement documenté/observé), à au moins une alternative plausible et aux besoins actés d'App Ilm. Expliquer le bénéfice attendu, les risques et les limites de transfert ; distinguer recommandations de plateforme, prix ou réputation d'un produit, documentation, captures, manipulations et tests mesurés. Un prix, une capture statique ou un décompte théorique d'actions ne démontre pas à lui seul l'efficacité du choix. Si les preuves sont incomplètes, qualifier la proposition d'hypothèse et définir les contrôles ultérieurs sur mobile et ordinateur. Les choix majeurs restent soumis à l'accord du propriétaire. La [revue ciblée P03-B § 12](design/P03-B-ARCHITECTURE-NAVIGATION.md#12-vérification-ciblée-de-la-recherche-et-préférence-conditionnelle-q-b01bis-11-décembre-2026) illustre cette exigence, sans prétendre à un test utilisateur.
+
 ## Conception
 
 1. Cartographier les besoins et les parcours réels, séparer usage d'étude et administration, définir les états et exceptions.
