@@ -102,3 +102,7 @@ P01-A.1 **À valider**. P01 demeure **En cours**. La revue finale doit arbitrer 
 ## Proposition de clôture
 
 Voir [revue P01-B/C](audit/P01-BC-CLOTURE.md) : preuves complémentaires examinées, huit captures inspectées, limites et jalons proposés. Validation propriétaire attendue ; les défauts produit restent ouverts.
+
+## Validation du propriétaire
+
+11 décembre 2026 : P01 validé comme audit de référence, avec report des contrôles selon D016. Les défauts restent ouverts.

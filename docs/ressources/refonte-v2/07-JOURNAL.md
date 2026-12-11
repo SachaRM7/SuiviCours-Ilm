@@ -64,6 +64,11 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [Revue P01-B/C](audit/P01-BC-CLOTURE.md) : recommandation de clôturer l'audit après accord propriétaire et de reporter les vérifications privées/physiques aux jalons bloquants appropriés. P01-B/C à valider, P01 en cours, P02 non engagé.
 - Aucun code, accès de production, déploiement ni choix architectural ou esthétique nouveau.
 
+## 2026-12-11 — J0009 : validation et lancement P02
+
+- Accord explicite du propriétaire : P00/P01 validés, report des contrôles résiduels selon D016, P02 engagé.
+- Plan de recherche créé ; aucune direction artistique ni architecture d'expérience arrêtée. Aucun code ni déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

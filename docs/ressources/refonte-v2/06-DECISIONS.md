@@ -20,6 +20,8 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 | D014 | Proposition | Intégrer Kutub et Qaf pour la recherche de sources sous réserve d'accès et de droits réels. |
 | D015 | Actée (11 décembre 2026) | Utiliser un projet ChatGPT « App Ilm » pour le pilotage, et GitHub comme source de vérité. Le propriétaire a confirmé la configuration du projet et de ses instructions. |
 
+| D016 | Actée (11 décembre 2026) | Validation P00 et P01 (A, A.1, B, C), report des contrôles résiduels aux jalons de la [revue de clôture](audit/P01-BC-CLOTURE.md), lancement P02. Les défauts produit restent ouverts ; aucun accès privé ou déploiement autorisé par cette décision. |
+
 ## Questions ouvertes
 
 - Identité visuelle, nom final et navigation.

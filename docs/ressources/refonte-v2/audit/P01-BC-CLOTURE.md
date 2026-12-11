@@ -22,3 +22,6 @@ Accepter P01-A et A.1 comme audit de référence, P01-B comme revue produit suff
 - P10/T08 : intégrer les scénarios d'intégrité et de provenance en tests de non-régression, sous validation de l'architecture.
 
 En attendant, éviter les régénérations de sources, abandons/recréations et écritures simultanées sur les cours existants lorsque possible ; ne pas assimiler le ZIP à une sauvegarde. Aucun correctif ou déploiement demandé. Les risques critiques restent ouverts comme défauts produit même après validation de l'audit. P02 ne requiert pas de données réelles ni de modification applicative. P01-C reste à valider par le propriétaire ; P00 reste distinctement à valider.
+## Arbitrage acté
+
+11 décembre 2026 : le propriétaire accepte la proposition ci-dessus (D016). P00/P01 validés ; P02 engagé. Aucun contrôle résiduel n'est réputé réalisé.
