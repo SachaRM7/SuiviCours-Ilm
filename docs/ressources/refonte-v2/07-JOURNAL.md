@@ -82,6 +82,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P02-B](design/P02-B-LECTURE-BIBLIOTHEQUE.md) : sept nouvelles applications (Apple Books, Kobo, Readwise Reader, Quran.com, Zotero, Obsidian, LiquidText), Things en référence transversale ; captures publiques de quatre produits examinées ; sources Apple et W3C, critères proposés de lecture FR/AR, provenance, recherche et accessibilité.
 - P02-A/B livrés pour validation lors de P02-E ; P02-C prochain lot, P02 reste en cours. Aucun choix majeur acté ; aucun test externe sur appareil, aucune certification d'accessibilité, aucun asset propriétaire copié, aucune modification applicative ni action de production. Les références et limites sont consignées dans les dossiers.
 
+## 2026-12-11 — J0012 : recherche P02-C
+
+- Reprise vérifiée au commit `f0641ffc4e2765d6f7b7b6136936b24d1fa81237`. [Dossier P02-C](design/P02-C-APPRENTISSAGE-MEMORISATION.md) : cinq publications scientifiques sur les techniques d'apprentissage ; dix nouveaux produits/outils (Anki, RemNote, Brilliant, Khan Academy, Quizlet, Brainscape, Duolingo, NotebookLM, Heptabase, CmapTools), cinq captures publiques examinées.
+- Comparaison des mécanismes de rappel, espacement et feedback, propositions de boucle d'apprentissage, formats d'exercices, progression multidimensionnelle, visualisations et exigences de provenance/version. 28 produits/outils distincts recensés sur A/B/C. Aucun algorithme, format obligatoire, règle pédagogique, modèle ou architecture validé.
+- Plan, roadmap et journal actualisés. P02-C livré pour validation en P02-E ; P02-D prochain lot. Aucun test pédagogique sur App Ilm ni manipulation physique des produits, aucune donnée privée, aucun code ni déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
