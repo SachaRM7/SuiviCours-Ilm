@@ -16,8 +16,10 @@ Sources : [P03-A](P03-A-BESOINS-USAGES.md) (37 besoins et 24 scénarios), [M1-R]
 |---|---|---|
 | F.1 | [Inventaire fonctionnel](P03-F1-INVENTAIRE-ECRANS-ETATS.md) : granularité des surfaces, états et variantes, entrées/retours, réserve D/E ; arbitrage Q-F01 | Livré pour consolidation partielle : IF2/D-F01, SF-01–29, réserves D/E |
 | F.2 | [Parcours et interactions transversales](P03-F2-PARCOURS-INTERACTIONS.md) : navigation, contexte, retours, reprise, états croisés, 13 situations FT ; cohérence mobile/ordinateur | Livré pour consolidation partielle : NT2/D-F02, FT-01–13 |
-| F.3 | [Couverture et critères de recette](P03-F3-COUVERTURE-RECETTE.md) : matrices de travail 37 besoins/24 scénarios, neuf groupes RC, reports T01–T09, réserves E | En cours : Q-F03 ouverte |
-| F.4 | Référence consolidée A–E, arbitrages et preuves documentaires, inconnues et conditions de passage P04 ; validation explicite du propriétaire | À faire, dépend de D/E validés |
+| F.3 | [Couverture et critères de recette](P03-F3-COUVERTURE-RECETTE.md) : matrices de travail 37 besoins/24 scénarios, neuf groupes RC, reports T01–T09, réserves E | Livré pour consolidation partielle : CR2/D-F03, 37 besoins/24 scénarios, neuf RC |
+| F.4 | [Préparation et liste de reprise](P03-F4-PREPARATION-CONSOLIDATION.md) : référence finale A–E, arbitrages et preuves, inconnues, conditions de passage P04 ; validation explicite | Préparation livrée, consolidation finale bloquée par E |
+
+État de reprise : IF2, NT2 et CR2 actées (D-F01–03). IM2/D045 actée, E.2 engagée à la base `d458b7ff9dff1d9bf6079236a3f0427b0f8095eb`. Travail indépendant F terminé ; compléter les réserves et soumettre la référence finale seulement après E.6 validé.
 
 ## Travail parallèle et contrôle de sortie
 

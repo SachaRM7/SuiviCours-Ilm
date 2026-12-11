@@ -1,6 +1,6 @@
 # P03-F.3 — Matrice de couverture et critères de recette
 
-12 décembre 2026. **En cours — Q-F03 ouverte.** D-F01/IF2 et D-F02/NT2 actées. Base réconciliée : `a9c491506322c28f6bd2898412b6d252b760f185`. P03-D validé (D044), E.1 en cours (Q-E01 ouverte). Pré-cadrage parallèle, E non consolidé. Aucun test produit exécuté. Les associations et groupes RC sont un outil de travail proposé, pas une preuve de couverture effective ou une priorité de livraison validée.
+12 décembre 2026. **Livré pour consolidation partielle — CR2 acté (D-F03).** D-F01/IF2 et D-F02/NT2 actées. Base réconciliée : `a9c491506322c28f6bd2898412b6d252b760f185`. P03-D validé (D044), E.1 en cours (Q-E01 ouverte). Pré-cadrage parallèle, E non consolidé. Aucun test produit exécuté. Les associations et groupes RC sont un outil de travail proposé, pas une preuve de couverture effective ou une priorité de livraison validée.
 
 ## 1. Objet et sources
 
@@ -133,3 +133,19 @@ D016 maintenue : A-13/14 (collision/version), A-16/17 (Storage/sauvegarde), A-15
 ID et exigence/scénario/état liés ; commit/version et environnement ; données fictives ou autorisées ; appareil/dimensions/conditions réseau ; préconditions ; action et attendu ; résultat observé et preuve (capture/vidéo, log expurgé, test reproductible, inventaire/empreinte selon le cas) ; statut **non exécuté / réussi / échoué / bloqué / non applicable justifié** ; anomalie, correction, recontrôle et validation distincte. Un résultat n'est réutilisable que si périmètre, variante et critère concordent. Les tests de données sensibles restent privés. Les régressions et états critiques exigent preuves positives et négatives ; aucun report d'un contrôle obligatoire au-delà de son jalon sans nouvel arbitrage explicite compatible avec D016.
 
 Critères de sortie F.3 : Q-F03 arbitrée, 37 IDs de besoins et 24 IDs de scénarios reliés au catalogue de travail ; contrôle de complétude E, des états HC/CP/SU/GD/CF/RV/PR/FE/IM et FT, et des constats P01 avant F.4 ; aucun test produit revendiqué. Aucun code, accès privé, achat, appel IA, migration ou déploiement.
+
+## 7. Q-F03 actée — CR2 (D-F03, 12 décembre 2026)
+
+Le propriétaire retient CR2 — Recette à plusieurs niveaux, reliée aux risques. CR1 conservée comme alternative historique, non retenue comme organisation générale. La matrice centrale relie besoins, scénarios, surfaces, états et variantes à des contrôles identifiés, résultats attendus, preuves et anomalies. Les dossiers spécialisés distinguent revue visuelle par surface, parcours fonctionnels de bout en bout, intégrité, sécurité, fiabilité religieuse et contrôles techniques. Mutualiser une preuve uniquement lorsqu'elle démontre chaque exigence liée dans ses conditions propres ; pas de validation globale par échantillon ou capture unique. Prioriser l'ordre par risque et dépendances sans réduire la couverture. D-F01/D-F02, D016, D018/D019 et D028–D045 maintenues.
+
+| Niveau de contrôle | Preuve attendue au jalon pertinent |
+|---|---|
+| Conception | Contrat, alternatives, référence validée et critères mesurables convenus ; P03/P04–P08. |
+| Visuel et interaction | Comparatifs par surface/état/variante, mêmes données et dimensions, transitions exécutées, accessibilité et écarts corrigés ; P05/P07–P09/P11/P12. |
+| Fonctionnel | Préconditions, scénario, action, résultat attendu/observé, erreurs et reprise ; P09/P10/P12, FT/PC/PD/EX et cas E. |
+| Technique, intégrité et autonomie | Tests reproductibles, cas négatifs, contrats réels autorisés, coûts, provenance, sécurité, non-régression, restauration isolée et traces expurgées ; T01–T09/P10/P12. |
+| Mise en service | Recette, conditions D016, autorisation explicite, sauvegarde/rollback et contrôles réels ; P13. |
+
+Un contrôle non exécuté ou bloqué reste explicitement tel ; un report ne supprime pas l'exigence et ne franchit pas son jalon obligatoire sans arbitrage. Le statut d'un test n'est pas le statut de validation d'une fonctionnalité ni l'autorisation de déployer. Aucun seuil de performance, coût, architecture, outil de test ou priorité de livraison validé par CR2. T07 demeure un chantier dédié (contrats et fiabilité pédagogiques, échelles et agrégation, planification, reprises) avant qualification des comportements F2/G2/R3/P2/I2 ; aucun algorithme décidé.
+
+Contrôle documentaire effectué sur la base initiale 301119830315f6a3a7851a6defb6d0d589e0f0c8 : comparaison des IDs de besoins P03-A et scénarios C.6 avec F.3 (37/37, 24/24, aucun ID manquant), comptage SF-01–29, FT-01–13 et RC-01–09. P02-E § 6 cite A-01–35 sans lacune d'identifiants ; [préparation F.4](P03-F4-PREPARATION-CONSOLIDATION.md) relie ces groupes aux RC et jalons. Ces contrôles ne prouvent ni complétude sémantique ni exécution. Réconciliation sur d458b7ff9dff1d9bf6079236a3f0427b0f8095eb : IM2/D045 actée, E.2 engagée, Q-E02 ouverte. RC-08/IM-01–12 devront inclure création unique sous conditions D045, absence de doublon et refus si conditions non réunies. Les états et arbitrages E ultérieurs restent réservés. F.3 livré pour consolidation partielle ; F.4 préparé, validation bloquée jusqu'à E.

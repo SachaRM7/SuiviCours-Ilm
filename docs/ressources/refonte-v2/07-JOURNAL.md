@@ -335,6 +335,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Référentiel et instructions, sections pertinentes des documents de pilotage, du pipeline, P03-C/D et audit P01-A.1 consultés ; A-13/14/16/17/21/22/23/25 et D016 restent ouverts. Reprise initiale a9c491506322c28f6bd2898412b6d252b760f185 ; écriture réconciliée sur `301119830315f6a3a7851a6defb6d0d589e0f0c8`, travaux F parallèles préservés.
 - README, vision, pipeline, roadmap, registre, journal, plans et E.1/E.2 actualisés. E.1 livré pour consolidation, E.2 en cours, E.3–E.6 à faire. Aucun nouveau benchmark externe, test, accès privé, appel Claude, achat, activation, code, migration ou déploiement.
 
+## 2026-12-12 — J-F04 : CR2 acté (Q-F03/D-F03) et préparation de F.4
+
+- Choix explicite du propriétaire CR2 ; base initiale 301119830315f6a3a7851a6defb6d0d589e0f0c8, changement concurrent détecté avant écriture ; réconciliation sur `d458b7ff9dff1d9bf6079236a3f0427b0f8095eb` (IM2/D045 actée, E.2 en cours). D-F03 actée, CR1 conservée ; F.3 § 7 : matrice centrale, niveaux de preuve, risques et dépendances, T07 maintenu ; F.3 livré pour consolidation partielle.
+- Contrôle documentaire des IDs : 37/37 besoins et 24/24 scénarios présents dans F.3, aucun ID manquant ; SF 29, FT 13, RC 9 ; P02-E § 6 mentionne les 35 constats A-01–35. Aucun test produit ni preuve de complétude sémantique. [F.4 préparation](design/P03-F4-PREPARATION-CONSOLIDATION.md) créée : socle A–F, onze groupes P01 reliés aux RC/jalons, liste de reprise après E.6 ; consolidation finale bloquée par E. Aucun nouveau Q-F04 inventé.
+- Documents de pilotage, F.1–F.3, E.1/E.2/plan E, D.6, P02-E, A, audit et clôture P01 consultés de manière ciblée ; README, roadmap, registre, plan P03, plan F, F.3 et journal actualisés. Aucune validation F/P03, DA, choix technique, code, accès privé, dépense, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
