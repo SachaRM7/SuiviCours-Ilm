@@ -58,6 +58,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Aucun déploiement, accès de production ou appel IA. Restent notamment l’exercice privé de sauvegarde/rétablissement, l’IAM et le runtime Cloud Tasks, Safari/iPhone physique et la revue finale.
 - P01-A.1 **À valider**, P01 **En cours**, P02 **À faire**. Prochaine action : revue des preuves et arbitrage des vérifications restantes par ChatGPT et le propriétaire.
 
+## 2026-12-11 — J0008 : revue de clôture proposée
+
+- Livraison dc22d1c vérifiée, rapport complémentaire et relevés consultés, huit captures mobiles inspectées. Harnais non rejoué indépendamment ; empreinte ZIP annoncée non recalculée.
+- [Revue P01-B/C](audit/P01-BC-CLOTURE.md) : recommandation de clôturer l'audit après accord propriétaire et de reporter les vérifications privées/physiques aux jalons bloquants appropriés. P01-B/C à valider, P01 en cours, P02 non engagé.
+- Aucun code, accès de production, déploiement ni choix architectural ou esthétique nouveau.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

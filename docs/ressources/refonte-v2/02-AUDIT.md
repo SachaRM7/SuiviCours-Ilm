@@ -98,3 +98,7 @@ Revue indépendante des preuves et des gravités. Recette des courses concurrent
 [Galerie Chromium/WebKit](audit/P01-A1-GALERIE.md) · [Harnais reproductible](audit/P01-A1-RECETTE.md) · [Relevés synthétiques](audit/P01-A1-RELEVES.md)
 
 P01-A.1 **À valider**. P01 demeure **En cours**. La revue finale doit arbitrer les contrôles privés, physiques et les vérifications Cloud Tasks qui restent ouverts.
+
+## Proposition de clôture
+
+Voir [revue P01-B/C](audit/P01-BC-CLOTURE.md) : preuves complémentaires examinées, huit captures inspectées, limites et jalons proposés. Validation propriétaire attendue ; les défauts produit restent ouverts.

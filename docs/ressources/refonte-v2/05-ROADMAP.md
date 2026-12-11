@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — complément P01-A.1 livré pour revue finale. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — revue de clôture P01 proposée, arbitrage propriétaire attendu. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -27,8 +27,8 @@ Dernière mise à jour : 11 décembre 2026 — complément P01-A.1 livré pour r
 |---|---|---|---|
 | P01-A | Codex | [Mission d'audit technique et fonctionnel](missions/P01-A-AUDIT-CODEX.md) : inventaire, preuves, tests isolés, [cinq rapports](02-AUDIT.md#11-décembre-2026--p01-a-audit-de-référence) | À valider |
 | P01-A.1 | Codex | [Complément ciblé et preuves](audit/P01-A1-COMPLEMENT.md), données et sources, jobs simulés et galerie UX | À valider |
-| P01-B | ChatGPT, avec aide de Codex et du propriétaire si nécessaire | [Revue indépendante intermédiaire](audit/P01-REVUE-INDEPENDANTE.md) ; analyse des parcours, ergonomie et pédagogie ; couverture visuelle à compléter | En cours |
-| P01-C | ChatGPT + propriétaire | Revue croisée, arbitrages, validation des preuves et des limites résiduelles avant P02 | À faire |
+| P01-B | ChatGPT, avec aide de Codex et du propriétaire si nécessaire | [Revue indépendante intermédiaire](audit/P01-REVUE-INDEPENDANTE.md) ; analyse des parcours, ergonomie et pédagogie ; [revue de clôture proposée](audit/P01-BC-CLOTURE.md) | À valider |
+| P01-C | ChatGPT + propriétaire | Revue croisée, arbitrages, validation des preuves et des limites résiduelles avant P02 | À valider |
 
 P01-A a livré l’inventaire et une recette avec authentification fictive en émulateur. La recette physique, les vérifications restantes et la revue indépendante relèvent de P01-B et P01-C. P01 reste **En cours**.
 
@@ -50,7 +50,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P01 : relire le complément P01-A.1, compléter P01-B, puis mener P01-C avec arbitrage explicite des vérifications résiduelles et des limites d’accès privé et physique. P01-A et P01-A.1 restent à valider. P02 demeure **À faire**.
+P01 : [arbitrage de clôture proposé](audit/P01-BC-CLOTURE.md). Validation propriétaire attendue pour accepter les livrables et reporter explicitement les contrôles privés/physiques aux jalons indiqués. P02 demeure **À faire**.
 
 ## Critères transversaux
 
