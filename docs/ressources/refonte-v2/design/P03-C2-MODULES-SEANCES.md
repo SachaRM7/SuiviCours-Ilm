@@ -1,6 +1,6 @@
 # P03-C.2 — Modules, séances et choix des supports
 
-11 décembre 2026. **En cours — proposition de parcours et Q-C02 ouverte.** D028 valide M1-R ; D029 retient H2. [Plan P03-C](P03-C-PLAN.md) et [C.1](P03-C1-ACCUEIL-REPRISE.md) pour l'accueil. Données de démonstration fictives uniquement. Ce lot définit la navigation interne d'étude et les états, pas une DA, une structure de base, un moteur de rendu, le contenu religieux ou l'algorithme de guidage.
+11 décembre 2026. **Livré pour consolidation P03-C — S1 retenu (D030, Q-C02).** D028 valide M1-R ; D029 retient H2. [Plan P03-C](P03-C-PLAN.md) et [C.1](P03-C1-ACCUEIL-REPRISE.md) pour l'accueil. Données de démonstration fictives uniquement. Ce lot définit la navigation interne d'étude et les états, pas une DA, une structure de base, un moteur de rendu, le contenu religieux ou l'algorithme de guidage.
 
 ## 1. Objectif et dépendances
 
@@ -53,7 +53,7 @@ Un guidage commence seulement sur action de l'étudiant. Il utilise les mêmes s
 
 L'arbitrage concerne l'ouverture générique d'une séance publiée depuis Cours (ou « Découvrir »), lorsque l'utilisateur n'a pas explicitement demandé un support précis ou une reprise. La reprise H2 et les liens profonds vers un support/passage restent directs dans les deux cas. Ne pas rouvrir Q-A01 : consultation libre et guidage sont acquis.
 
-S1 — Séance comme sommaire éditorial : ouvrir une vue compacte présentant sujet, contexte, supports disponibles et action facultative d'étude guidée. Accéder au cours complet, à la synthèse, aux fiches ou schémas sans déroulement imposé. Pas de longue introduction, catalogue de jobs, grille décorative obligatoire ni écran de choix supplémentaire entre Libre/Guidé. Transfert des vues de supports P02-C C-R08, choix de vue P02-B B-R04 ; bénéfice attendu : choix selon le moment, notamment accès direct aux schémas. Risque : une action supplémentaire pour la première lecture si le lecteur est souvent l'intention ; réduire la densité, prévoir liens directs et mesurer la mise à disposition du texte. Reprendre depuis Accueil contourne cette vue.
+S1 — Séance comme sommaire éditorial (retenu par D030) : ouvrir une vue compacte présentant sujet, contexte, supports disponibles et action facultative d'étude guidée. Accéder au cours complet, à la synthèse, aux fiches ou schémas sans déroulement imposé. Pas de longue introduction, catalogue de jobs, grille décorative obligatoire ni écran de choix supplémentaire entre Libre/Guidé. Transfert des vues de supports P02-C C-R08, choix de vue P02-B B-R04 ; bénéfice attendu : choix selon le moment, notamment accès direct aux schémas. Risque : une action supplémentaire pour la première lecture si le lecteur est souvent l'intention ; réduire la densité, prévoir liens directs et mesurer la mise à disposition du texte. Reprendre depuis Accueil contourne cette vue.
 
 S2 — Lecteur en premier : ouvrir directement un support d'entrée disponible (p. ex. synthèse si nouvelle séance, ou texte selon préférence) avec une commande visible vers les autres supports et vers le guidage. Si aucun support d'entrée pertinent, repli sur la liste des supports. Inspiration P02-B B-R01/B-R02 (lecture immédiatement accessible). Bénéfice attendu : lecture rapide ; risque de présumer un format préféré, enfouir les schémas et outils ou faire commencer l'étude sans l'avoir choisi. Ne jamais imposer une synthèse ou le dernier format si indisponible. Aucune préférence de format par défaut confirmée.
 
@@ -76,7 +76,7 @@ Schémas fonctionnels, pas de maquettes ; ordre des familles et libellés illust
 | Reprendre le dernier passage explicitement demandé | Lien direct dans les deux cas | Idem |
 | Publication partielle, format d'entrée indisponible | Afficher les supports admissibles | Repli explicite vers supports disponibles |
 
-S1 proposée, compte tenu de Q-A01 et du besoin de consultation des supports visuels, mais aucune fréquence relative ni préférence de lecture mesurée. S2 est une alternative sérieuse si la lecture directe est prioritaire. Préserver l'exigence P02-B d'un lecteur qui montre du contenu significatif dès son ouverture, quelle que soit la porte choisie. Aucune nouvelle exigence d'écran d'accueil de séance validée. **Q-C02 : S1 ou S2.**
+S1 proposée, compte tenu de Q-A01 et du besoin de consultation des supports visuels, mais aucune fréquence relative ni préférence de lecture mesurée. S2 est une alternative sérieuse si la lecture directe est prioritaire. Préserver l'exigence P02-B d'un lecteur qui montre du contenu significatif dès son ouverture, quelle que soit la porte choisie. Cette comparaison initiale précède l'arbitrage. **Q-C02 : S1 retenu explicitement par le propriétaire (D030, 11 décembre 2026).**
 
 ## 6. États et contrôles futurs
 
@@ -93,4 +93,29 @@ S1 proposée, compte tenu de Q-A01 et du besoin de consultation des supports vis
 
 Contrôles P09/P12 et T08/T06 : retrouver module ancien via filtres et retour ; distinguer calendrier/production/étude ; ouvrir directement une fiche/schéma et un texte significatif sur 390 CSS px et largeur réduite, FR/AR et zoom, clavier/VoiceOver ; absence de chevauchement A-28 ; lien profond avec query/ancre après Auth A-30 ; conserver position/version entre formats, guidage et retour ; lecture hors ligne réelle et erreurs ; export fidèle ; accès aux rayons et archives historiques. Comparer les alternatives sur les mêmes données fictives, ne pas déduire une supériorité du nombre d'actions seul. EX-01–04/08–13/15–23, contrôles D016 maintenus. C.3 traitera la lecture et les représentations, C.4 l'approfondissement, C.5 la continuité, D les activités et E la supervision.
 
-Q-C02 ouverte ; C.2 en cours. C.1 livré pour consolidation ; C.3–C.6 et P03-D/E non engagés. Aucun choix supplémentaire acté, prototype exécuté, test sur appareils, nouvelle recherche externe, accès privé, code, achat ou déploiement.
+Q-C02 qualifiée par D030 ; C.2 livré pour consolidation C.6, avec les compléments du § 7. C.1 livré pour consolidation ; C.3 engagé ; C.4–C.6 et P03-D/E non engagés. Aucun prototype exécuté, test sur appareils, nouvelle recherche externe, accès privé, code, achat ou déploiement.
+
+## 7. Q-C02 actée — Sommaire éditorial de la séance (D030, 11 décembre 2026)
+
+Le propriétaire retient explicitement S1. S2 est conservé comme alternative historique, non retenue pour l'ouverture générique d'une séance. La décision fixe une porte d'entrée éditoriale donnant accès aux supports disponibles et à l'étude guidée facultative, sans imposer de document par défaut ni de choix de mode préalable. Elle ne fixe pas l'ordre visuel des familles, la disposition des composants, les formats finaux, la DA ni la séquence pédagogique.
+
+### 7.1. Contrat fonctionnel et accès directs
+
+| Entrée | Destination de référence |
+|---|---|
+| Ouvrir une séance publiée depuis un module ou Découvrir | Sommaire éditorial de la séance, avec contexte et supports réellement disponibles. |
+| Reprendre depuis H2 ou depuis un module | Support, version, passage ou activité interrompue ; pas de sommaire intermédiaire imposé. |
+| Résultat de recherche, favori, lien vers une source ou exercice | Objet/passage ciblé, avec contexte et retour exact ; accès au sommaire de séance si souhaité. |
+| Préparer une séance future | Contexte de la séance prévue, supports antérieurs admissibles ou module ; ne pas inventer de contenu de la future séance. |
+| Étudier avec guidage | Entrée facultative dans un parcours lié aux mêmes supports ; reprise et sortie explicites ; P03-D définit l'activité pédagogique. |
+| Support ancien ou indisponible | Expliquer la version et les limites ; retour au sommaire ou à une version permise, sans substitution silencieuse. |
+
+Propositions de réalisation fonctionnelle : titre et attribution clairs, accès aux familles cours complet/texte, synthèse et fiche, visuels, sources/termes, original et versions, guidage si disponible. Les types historiques restent préservés ; aucune nouvelle obligation de produire toutes ces familles à chaque séance. Présenter le contenu utilisable plutôt que le nombre d'étapes achevées du pipeline. Les actions secondaires restent contextuelles (D027). Une séance sans support n'est pas une page fictive de lecture ; distinguer attente, indisponibilité, erreur et absence avérée. D018/D019 : supports admissibles accessibles même si un ajout ou une référence externe reste non résolu ; une parole clairement enseignée ne devient pas incertaine par absence de référence bibliographique.
+
+### 7.2. Continuité et contrôle
+
+Conserver filtre et position de la liste de modules/séances au retour ; les références vers un support, passage, source ou version sont stables et préservent les paramètres nécessaires. Ne pas confondre sommaire de séance (S1, choix du support) et sommaire interne du document (C.3, navigation dans le texte). La consultation libre n'est pas bloquée par le guidage. Si l'étudiant quitte un parcours guidé pour lire une fiche ou une source, conserver séparément son état et permettre de reprendre au bon point sans compter l'ouverture du support comme réussite. Les modalités de synchronisation et de requalification restent C.5/D/E/T07/T08. Une génération ou un nouvel export payant ne se déclenche pas simplement parce que le sommaire est ouvert.
+
+Les références et la comparaison du § 2/5 éclairent le choix mais ne démontrent pas sa supériorité mesurée. Les contrôles § 6 sont maintenus, en particulier EX-11 et EX-23 : choisir un support, quitter/reprendre un guidage, ouvrir un passage direct, retrouver le contexte et exporter sans perdre la version. Vérifier également l'absence de doublon de navigation, la publication partielle D018/D019, les cas vides, anciens et locaux. Aucune recette exécutée.
+
+C.2 livré pour consolidation C.6. S1 est acté par D030 ; les solutions détaillées sont proposées, non des écrans finalisés. [C.3 lecteur et supports visuels](P03-C3-LECTEUR-SUPPORTS-VISUELS.md) engagé ; Q-C03 ouverte. Aucun code ni déploiement.

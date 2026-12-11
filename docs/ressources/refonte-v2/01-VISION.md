@@ -23,7 +23,7 @@ Ne pas prétendre que l'enregistrement démarre tout seul : les modalités exact
 - Parcours de cours et modules ; modules en priorité à l'ouverture de Cours, avec filtres par professeur et discipline (D024). Lecture agréable sur mobile et ordinateur ; accès au texte original et aux versions.
 - Bibliothèque et recherche transversale ; français, arabe et translittération.
 - Révisions actives : cartes, quiz, vocabulaire, suivi des acquis et recommandations automatiques selon les acquis et difficultés. Méthodes pédagogiques à concevoir et valider avant implémentation.
-- Consultation libre des supports, notamment visuels, et parcours d'étude guidé facultatif ; préparation des séances et recherche ponctuelle ; aucune interaction ordinaire avec App Ilm pendant le cours.
+- Consultation libre des supports, notamment visuels, et parcours d'étude guidé facultatif ; à l'ouverture générique, sommaire éditorial de la séance (S1/D030), avec accès directs à la reprise et aux liens ciblés. Préparation des séances et recherche ponctuelle ; aucune interaction ordinaire avec App Ilm pendant le cours.
 - Favoris de passages, carnet personnel de connaissances exportable et accès aux sources religieuses associées, avec provenance ; organisation à concevoir.
 - Consultation des cours hors ligne, continuité de progression entre iPhone et ordinateur, PDF des cours/fiches, téléchargement individuel des supports graphiques et sauvegarde complète restaurable distincte des exports de consultation. Besoins confirmés Q-A07 ; périmètres, formats et mécanismes techniques à valider et tester.
 - Centre de contrôle séparé : traitements, état des imports, exceptions, sources, coûts, modèles, historique, relances et paramétrage.

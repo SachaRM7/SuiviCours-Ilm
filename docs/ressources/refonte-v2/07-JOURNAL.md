@@ -217,6 +217,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [C.2 modules/séances](design/P03-C2-MODULES-SEANCES.md) créé : filtres et contexte module selon D024, accès aux supports/versions, deux voies libres/guidage, liens directs, comparaison S1 sommaire éditorial et S2 lecteur d'abord sur première ouverture générique (Q-C02 ouverte), états et contrôles. S1 recommandée comme hypothèse, non actée. Références documentaires P02-A/B/C/D, P01 et P03-A/B relues ; pas de nouveau benchmark ni test.
 - Plan P03-C, plan P03, roadmap, registre, README, vision et journal actualisés. C.1 livré pour consolidation C.6 ; C.2 en cours ; P03-C reste en cours, D/E non engagés. Aucun choix artistique/technique, test physique, prototype exécuté, donnée privée, code, dépense ou déploiement.
 
+## 2026-12-11 — J0034 : sommaire éditorial S1 (Q-C02/D030) et engagement C.3
+
+- Le propriétaire retient S1. D030 actée ; S2 conservé comme alternative historique. C.2 § 7 : contrat d'entrée générique, accès direct sur reprise/lien ciblé, choix libre et guidage facultatif, disponibilité réelle, continuité, provenance, contrôles. Aucun ordre précis ni écran final imposé ; D018/D019 et M1-R maintenus.
+- [C.3 lecteur/visuels](design/P03-C3-LECTEUR-SUPPORTS-VISUELS.md) créé : hiérarchie fonctionnelle et outils, comparaison L1 (immersion/outils révélables, hypothèse recommandée) et L2 (outils courants visibles), Q-C03 ouverte ; critères FR/AR, zoom, bidi, sélection, version, retours, familles graphiques et 9 états de contrôle. Sources P02-B/C/D, P03-A/B et audit P01 relues ; aucun nouveau benchmark externe ou test d'usage. B-A12 notes/surlignage non décidé, accès historiques préservés, T06/T08/D016 maintenus.
+- Vision, README, plan P03-C, plan P03, roadmap, registre, journal actualisés. C.2 livré pour consolidation C.6 ; C.3 en cours ; P03-D/E non engagés. Aucun choix supplémentaire acté, DA, renderer, test physique, prototype exécuté, accès privé, code, dépense ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
