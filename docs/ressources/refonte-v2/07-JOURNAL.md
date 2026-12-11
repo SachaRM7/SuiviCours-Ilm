@@ -254,6 +254,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Q-C05bis proposée : U1 lecture/reprise, U2 lecture active et carnet avec écritures locales, U3 ajoute les activités guidées/révisions préparées ne dépendant pas d'IA en ligne. U3 recommandée sous réserve de qualification ; aucune option actée. D033/D034, D018/D019, séparation des états, droits/conflits/reprise non destructifs et EX-21–23 maintenus. Références documentaires P02-B/C/D et constats P01/A1 relus ; aucun nouveau benchmark ni test. A-32/A-17 et D016/T01 restent ouverts.
 - Vision, README, plans, roadmap, registre, journal et C.5 actualisés. C.5 reste en cours, C.6 et P03-D/E non engagés. Aucun téléchargement, restauration, accès privé, code, appel Claude, dépense ou déploiement.
 
+## 2026-12-11 — J0040 : étude étendue hors ligne (Q-C05bis/D036)
+
+- Le propriétaire retient U3. D036 actée : U1/U2 inclus, lecture/reprise, K2, N3, guidage et révisions préparées compatibles hors ligne ; contenus, droits, dépendances et feedback disponibles localement. U1/U2 restent des replis explicités, pas un remplacement du choix. C.5 § 9 : éligibilité et six états SU de sauvegarde/synchronisation, distinction CP et progression pédagogique, contrôles EX-21/22, pas d'appel IA/traitement externe hors ligne ni de job payant implicite. D035/D033/D034, D018/D019 maintenus.
+- Q-C05ter préparée : E1 supports propres et export personnel séparé ; E2 export propre par défaut avec choix explicite des annotations et périmètre du carnet, recommandation non actée. Sauvegarde complète séparée et acquis historiques préservés ; aucune nouvelle politique de partage, format ou rendu arrêté. Références P02-B/C/D, P03-A/B et rapports P01/A1 relus ; aucun nouveau benchmark, essai ou vérification réelle. A-14/A-17/A-25/A-32 et D016/T01 restent ouverts.
+- C.5, vision, README, plans, roadmap, registre, journal actualisés. C.5 en cours ; C.6 et P03-D/E non engagés. Aucun code, téléchargement, export, restauration, accès privé, appel Claude, dépense ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

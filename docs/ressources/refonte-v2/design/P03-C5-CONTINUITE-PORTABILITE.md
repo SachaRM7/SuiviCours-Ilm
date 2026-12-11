@@ -1,6 +1,6 @@
 # P03-C.5 — Continuité, hors ligne et portabilité
 
-11 décembre 2026. **En cours — O3 retenu (D035, Q-C05) ; Q-C05bis ouverte sur les actions hors ligne.** C.1–C.4 livrés pour consolidation ; D028–D035 actées. [Plan C](P03-C-PLAN.md). Ce lot définit les usages et les états fonctionnels, non la stratégie de cache ou de synchronisation, l'architecture de données, le format final d'export ou une procédure de restauration effectivement exécutée.
+11 décembre 2026. **En cours — O3 (D035) et U3 (D036) retenus ; Q-C05ter ouverte sur les exports et annotations personnelles.** C.1–C.4 livrés pour consolidation ; D028–D036 actées. [Plan C](P03-C-PLAN.md). Ce lot définit les usages et les états fonctionnels, non la stratégie de cache ou de synchronisation, l'architecture de données, le format final d'export ou une procédure de restauration effectivement exécutée.
 
 ## 1. Objectif, besoins et contraintes
 
@@ -55,7 +55,7 @@ Parcours : Cours → module/séance/support → rendre disponible localement sel
 
 ## 5. Synchronisation et continuité multiappareil (propositions)
 
-Conserver séparément position de lecture, état de guidage, tentatives et historique de révision, favoris, connaissances, surlignages, annotations et brouillons personnels. Le besoin de reprise iPhone/ordinateur est confirmé, mais le périmètre exact des écritures et révisions autorisées hors ligne reste à qualifier en Q-C05bis ; ne pas assimiler lecture offline à exécution de toutes les fonctions.
+Conserver séparément position de lecture, état de guidage, tentatives et historique de révision, favoris, connaissances, surlignages, annotations et brouillons personnels. Le besoin de reprise iPhone/ordinateur est confirmé, mais U3 est retenu pour les écritures et révisions compatibles hors ligne (D036, voir § 9) ; ne pas assimiler lecture offline à exécution de toutes les fonctions.
 
 - Reprendre la version et le passage effectivement disponibles ; une ancre de texte n'est pas seulement un pourcentage ou un pixel. Retour depuis source/terme/export ne remplace pas automatiquement la reprise principale.
 - Proposer des états distinguant local enregistré, en attente de synchronisation, synchronisation confirmée, erreur et conflit. Vérifier confirmation effective, non simple absence de spinner ; ne pas afficher de faux « tout est à jour ». Les seuils, fréquence et mécanismes de synchronisation sont ouverts.
@@ -78,9 +78,9 @@ Les exports sont des représentations de consultation et de portabilité, pas de
 
 ## 7. Contrôles futurs et suite
 
-EX-21 : télécharger sur réseau autorisé, vérifier périmètre, fermer/recharger et ouvrir hors connexion sur iPhone/Safari/PWA et ordinateur ; versions, stockage plein, erreurs, droits, contenu partiel, mise à jour et repli. EX-22 : reprendre une lecture et une activité entre appareils, conflit de notes et favoris, reconnexion, ancien document, déduplication des tentatives et reprise explicite ; périmètre des écritures offline à valider. EX-23 : comparer PDF FR/AR, supports graphiques et export de carnet à leurs versions, préserver les liens et vérifier absence de troncature, divulgation personnelle non souhaitée ou fichier manquant silencieux. EX-24 : sauvegarde complète privée et exercice de restauration isolée avec inventaires/empreintes, liens, droits, historique, mesures de reprise et vérification des divergences ; T01 obligatoire avant migration. Préserver les scénarios 24 validés et compléter leurs cas, pas de nouveaux IDs arbitraires.
+EX-21 : télécharger sur réseau autorisé, vérifier périmètre, fermer/recharger et ouvrir hors connexion sur iPhone/Safari/PWA et ordinateur ; versions, stockage plein, erreurs, droits, contenu partiel, mise à jour et repli. EX-22 : reprendre une lecture et une activité entre appareils, conflit de notes et favoris, reconnexion, ancien document, déduplication des tentatives et reprise explicite ; périmètre U3 retenu D036, faisabilité et mécanismes d'écriture offline à valider. EX-23 : comparer PDF FR/AR, supports graphiques et export de carnet à leurs versions, préserver les liens et vérifier absence de troncature, divulgation personnelle non souhaitée ou fichier manquant silencieux. EX-24 : sauvegarde complète privée et exercice de restauration isolée avec inventaires/empreintes, liens, droits, historique, mesures de reprise et vérification des divergences ; T01 obligatoire avant migration. Préserver les scénarios 24 validés et compléter leurs cas, pas de nouveaux IDs arbitraires.
 
-Q-C05 qualifiée par D035 ; voir § 8. Q-C05bis porte sur le périmètre d'étude et d'écritures hors ligne, puis modalités d'export et consolidation selon besoins réellement ouverts. C.5 en cours ; C.6 non engagé, P03-D/E non engagés. Aucun choix d'architecture, service worker, stockage, algorithme, export final, test d'appareil, génération, accès privé, code, dépense ni déploiement.
+Q-C05 et Q-C05bis qualifiées par D035/D036 ; voir § 8–9. Q-C05ter porte sur le périmètre personnel des exports, puis consolidation. C.5 en cours ; C.6 non engagé, P03-D/E non engagés. Aucun choix d'architecture, service worker, stockage, algorithme, export final, test d'appareil, génération, accès privé, code, dépense ni déploiement.
 
 ## 8. Q-C05 actée — Téléchargement mixte et contextuel (D035, 11 décembre 2026)
 
@@ -102,7 +102,7 @@ Les huit états CP-01–08 du § 4 sont maintenus ; distinguer en plus le motif 
 
 Fondement : Q-A02/Q-A07, H2, D027 et B-A28/29/30. Les mécanismes de disponibilité et d'état synchronisé de Dropbox (P02-D D-R07), la distinction des périmètres locaux de Readwise (P02-B B-R03) et la reprise d'Apple Books (B-R01) soutiennent les principes de visibilité et continuité, pas la supériorité mesurée d'O3 ni la faisabilité PWA. O1 est plus prévisible mais demande davantage de préparation, O2 peut charger des contenus moins pertinents ou volumineux. Contrôler EX-21/22 : contenus automatiques vs sélection manuelle, manque d'espace, erreur, fermeture/rechargement hors ligne, reprise, droits, version, retrait local, données non synchronisées. Aucun nouveau benchmark externe ou test exécuté.
 
-### 8.2. Q-C05bis — Jusqu'où pouvoir étudier hors connexion ?
+### 8.2. Q-C05bis — Jusqu'où pouvoir étudier hors connexion ? (comparaison historique ; U3 retenu D036)
 
 Q-A07 confirme la lecture locale et la continuité multiappareil ; D035 précise la préparation des contenus. Il reste à qualifier les actions personnelles et pédagogiques quand le réseau est indisponible. Ne pas rouvrir ces besoins. Tous les modèles conservent la position locale pour reprendre lorsque possible, les données déjà enregistrées et les accès en ligne existants. Aucun ne garantit une fonction dont les contenus/dépendances/droits ne sont pas localement disponibles.
 
@@ -116,4 +116,58 @@ U3 proposée, sous réserve de qualification technique, car Q-A01 confirme le ch
 
 Garde-fous communs : aucun nouvel appel Claude/K3, recherche religieuse externe, traitement de cours, export nécessitant le serveur, nouvelle évaluation IA ou contrôle de droits distant supposé disponible hors ligne. Ne pas transformer une demande d'IA impossible hors ligne en job payant automatique à la reconnexion. Les contenus et activités déjà préparés doivent satisfaire D018/D019, leur version et droits locaux ; ne pas prétendre connaître hors ligne une correction ou révocation non encore reçue. Les règles de recommandations, feedback, annulation, conflits, conservation locale, export et accès privé restent à qualifier. Synchronisation automatique des changements admissibles à la reconnexion proposée, mais pas de garantie d'exécution pendant fermeture de l'app ; états local enregistré/en attente/confirmé/erreur/conflit et reprise non destructive. Si une opération ne peut pas être rendue sûre hors ligne, l'expliquer et préserver les données locales plutôt que simuler sa réussite. EX-21/22/23 à éprouver, aucun test effectué.
 
-**Q-C05bis : U1, U2 ou U3 ?** C.5 demeure en cours ; C.6 et P03-D/E non engagés. Aucun code, téléchargement, accès privé, génération, achat ou déploiement.
+**Q-C05bis : U3 — Étude étendue hors ligne, retenu explicitement par le propriétaire (D036, 11 décembre 2026).** Voir § 9. C.5 demeure en cours ; C.6 et P03-D/E non engagés. Aucun code, téléchargement, accès privé, génération, achat ou déploiement.
+
+## 9. Q-C05bis actée — Étude étendue hors ligne (D036, 11 décembre 2026)
+
+Le propriétaire retient explicitement U3, qui inclut U1 et U2 : consultation et reprise locales, lecture active et recueil personnel, poursuite d'un parcours guidé préparé et révisions/exercices déjà préparés compatibles avec l'absence de réseau. U1/U2 ne constituent plus le périmètre cible complet, mais restent des replis explicites si une dépendance n'est pas disponible ou si les contrôles d'intégrité et de sécurité échouent. Un repli de recette ne remplace pas D036 sans arbitrage. O3/D035, Q-A01/05/07, D027/D031–D034, D010/D016/D018/D019 maintenus. Aucun algorithme pédagogique, moteur de synchronisation, stockage, droit, mode de correction ou implémentation validé.
+
+### 9.1. Éligibilité fonctionnelle
+
+| Action | Condition de disponibilité hors ligne proposée |
+|---|---|
+| Consulter un cours, une fiche, un schéma, un terme ou une source déjà associée | Version, contenu nécessaire et droits locaux effectivement disponibles ; annoncer un périmètre partiel si des ressources manquent. Ne pas simuler une consultation documentaire extérieure. |
+| Reprendre la lecture | Restaurer position/ancre et version connues ; si l'ancre est introuvable, expliquer la limite et offrir un retour au support disponible. |
+| Favoris et Connaissances (K2) | Choisir des objets existants disponibles ; ajouter/retirer, organiser et conserver remarques personnelles selon droits locaux ; enregistrer l'opération sans appel IA, puis synchroniser. |
+| Surlignage et annotations (N3) | Ancre/version identifiables, modification et retrait non destructifs ; sauvegarder la saisie et son attribution personnelle, même si la synchronisation est différée. |
+| Révision ou exercice préparé | Questions, réponses attendues, ressources, règles de correction/feedback et droits localement disponibles ; possibilité de réaliser l'activité sans appel IA. Enregistrer tentative, résultat réellement déterminé, contexte/version, indices et état de reprise. |
+| Parcours guidé préparé | Continuer les étapes compatibles réellement disponibles, préserver l'étape et les réponses ; expliciter une étape nécessitant Internet, ne pas la déclarer accomplie. |
+| Recherche locale | Limiter la recherche aux contenus effectivement indexés et autorisés sur l'appareil, distinguer ce périmètre de la recherche globale ; mécanisme et couverture à qualifier. |
+| Génération K3, nouvelle évaluation IA, recherche externe, traitement du cours | Internet et autorisations nécessaires. Ne pas simuler une réponse ni planifier un appel payant implicite à la reconnexion. |
+| Export | Possible localement seulement si fichier, données et rendu nécessaires disponibles et autorisés ; sinon expliquer la dépendance au serveur. Aucun format ni fonctionnement intégral hors ligne de l'export validé. |
+
+Une activité éligible doit disposer de ses dépendances et d'une persistance locale vérifiée ; une fiche téléchargée ne suffit pas à garantir la disponibilité de tous les exercices associés. Le périmètre pédagogique, les formats, feedback, correction et règles de planification relèvent de P03-D/T07. Une réponse qui nécessite une évaluation IA ne doit pas recevoir un résultat fabriqué localement. Pas de nouvelle notation spirituelle, de mesure de maîtrise fondée sur une simple lecture, ni de génération locale d'IA décidée. Ne pas imposer des formats de quiz ou de flashcards avant D.
+
+### 9.2. Synchronisation et intégrité (contrat fonctionnel à qualifier)
+
+Proposer une synchronisation automatique des changements admissibles lorsque l'application retrouve une connexion et les droits nécessaires, sans intervention ordinaire. Ne pas promettre un transfert pendant fermeture de la PWA ni une durée de synchronisation. Les états ci-dessous sont distincts de CP-01–08 (disponibilité des contenus) et de la réussite pédagogique.
+
+| ID | État proposé | Attendu |
+|---|---|---|
+| SU-01 | Saisie/action en cours | Préserver le brouillon ou la tentative ; ne pas annoncer un enregistrement avant confirmation locale. |
+| SU-02 | Enregistré localement, en attente | Le contenu personnel est effectivement persistant sous les droits applicables ; distinguer ce qui n'est pas encore présent sur l'autre appareil. |
+| SU-03 | Synchronisation en cours | Conserver les changements et permettre de continuer lorsque possible ; pas de faux pourcentage ni d'effacement de la file. |
+| SU-04 | Synchronisé | Accusé effectif de l'opération et cohérence des données pertinentes, non simple connexion retrouvée ; reprise vérifiable sur l'autre appareil. |
+| SU-05 | Échec / accès expiré | Expliquer la limite, conserver les opérations selon politique privée et proposer la reprise autorisée ; pas de fausse réussite, pas de transmission à un autre compte. |
+| SU-06 | Conflit / changement de version | Préserver les contributions, les tentatives et l'ancre originale ; requalification ou choix explicite si nécessaire, sans écrasement silencieux. |
+
+Exigences de recette : identités d'opérations et tentatives stables ; une reprise de synchronisation ne doit pas dédoubler une annotation, un favori ou une tentative ni effacer une modification locale. Préserver une réponse et sa version d'évaluation même si un autre appareil a poursuivi l'étude ; traiter séparément reprise de lecture, progression guidée, événements de révision et patrimoine personnel. Une source corrigée ou un contenu devenu non admissible doit conduire à requalifier le dérivé concerné selon D018/D019 et préserver l'historique, non à recalculer rétrospectivement la réussite ou substituer silencieusement le passage. Hors connexion, la fraîcheur ou la révocation distante peuvent être inconnues ; T03/T08 doivent définir la politique d'accès local, de session, de retrait de téléchargement et de protection des écritures non synchronisées. Aucun changement de compte ne doit exposer les données d'un autre utilisateur. Aucun protocole de résolution (fusion, journal, priorités, tombstones), quota, délai, fréquence ou technologie arrêté.
+
+### 9.3. Contrôles et reports
+
+EX-21/22 : vérifier la fermeture et la réouverture réelle hors ligne, la lecture et reprise, l'ajout et le retrait des éléments K2/N3, la poursuite d'un guidage préparé, la réponse à un exercice local compatible, puis la synchronisation sur un second appareil ; simuler manque d'espace, interruption d'écriture, double envoi, concurrence, erreur de droits et changement de version. Vérifier la distinction entre donnée enregistrée localement et synchronisée, aucune note perdue ni tentative doublement comptée. Tester l'indisponibilité d'une dépendance ou d'une évaluation en ligne sans simuler un résultat ni déclencher une dépense à la reconnexion. Les défauts A-32 et A-14/A-25 sont des preuves d'audit, non des défauts résolus ; A-17 et D016/T01 demeurent applicables pour la sauvegarde. Recette sur iPhone/Safari/PWA et ordinateur aux jalons T07/T08/P09/P12 ; aucun test exécuté ici.
+
+Le transfert des mécanismes de reprise d'Apple Books (P02-B B-R01), de notes et périmètre local de Readwise (B-R03), d'états de synchronisation de Dropbox (P02-D D-R07) et des hypothèses de planification/événements de P02-C § 6 éclaire U3, sans démontrer sa faisabilité sur App Ilm. Sources documentaires relues dans P02, aucune nouvelle observation externe. Les alternatives U1/U2 et leurs limites restent dans § 8.2. La sélection O3, les six états SU et les huit états CP seront repris en consolidation C.6 ; ils ne sont pas un schéma technique.
+
+### 9.4. Q-C05ter — Périmètre des exports personnels (propositions)
+
+Les six besoins de Q-A07 sont déjà confirmés et D027 fixe leurs accès. Ne pas redemander les PDF, les exports graphiques, le carnet ou la sauvegarde restaurable. L'arbitrage restant porte sur la place des annotations et surlignages N3 dans les exports de consultation, et la sélection explicite du contenu personnel. L'original et ses versions restent intacts dans les deux options ; pas de publication externe automatique. La sauvegarde restaurable inclut le patrimoine personnel autorisé (dont N3), indépendamment du choix de présentation des PDF.
+
+| Option | PDF cours et fiche | Carnet / éléments personnels | Atout / limite |
+|---|---|---|---|
+| E1 — Supports propres et export personnel séparé | Exporter la version du support sans les marques et commentaires personnels. | Export du carnet avec choix explicite de périmètre et accès à un export séparé des marques/notes avec liens et provenance. | Lecture et partage du support simplifiés ; consulter notes et cours peut nécessiter deux fichiers. |
+| E2 — Exports personnalisables (recommandation) | Export propre par défaut ; sur choix volontaire, version de consultation incluant les surlignages et/ou les annotations personnelles clairement identifiées. | Export du carnet global ou ciblé, avec possibilité d'inclure explicitement les favoris et annotations associés, ou de conserver uniquement les connaissances choisies ; éviter les duplications et conserver les origines. | Souplesse pour imprimer et relire son étude ; nécessite des règles de placement lisibles, confidentialité, pagination et tests FR/AR. |
+
+Ces deux options ne décident pas des formats de carnet, des gabarits, d'une exportation PDF hors ligne, du rendu des notes dans la marge, d'un nouveau troisième onglet Carnet ou d'une permission de partage. Le PDF annoté, si souhaité, reste une copie de consultation avec remarques personnelles distinctes du texte et du commentaire IA ; ne pas changer la version du cours. Les supports graphiques restent individuellement téléchargeables selon Q-A07. Les acquis MD/ZIP/impression doivent être préservés, et un export partiel ou incomplet doit être signalé (A-17). Ne jamais assimiler PDF/ZIP/carnet exporté à une sauvegarde restaurable ; T01/D016 avant migration, aucune sauvegarde réelle présumée. Le format, les options exactes, le rendu et les vérifications de fidélité relèvent de P05/T06/T08/P12.
+
+Justification du transfert : P03-A § 8.7, D025/D027/D033/D034, P02-B B-R05 [Zotero, lecteur PDF et notes](https://www.zotero.org/support/pdf_reader) et P02-B § 5 (copie/exports, langue et provenance). Zotero documente des annotations liées à leur source et leur export ; il n'établit pas l'optimalité d'un PDF annoté dans App Ilm. E1 limite la divulgation et la complexité, E2 offre la souplesse N3 sans imposer de notes dans un export ordinaire. E2 proposée pour préserver le contrôle du propriétaire. EX-23 : vérifier PDF propre et personnalisé si retenu, origine/version, distinction notes/enseignement, FR/AR, pagination, fichier incomplet, et périmètre du carnet ; EX-24 reste distinct. Aucune nouvelle observation externe ni recette. **Q-C05ter : E1 ou E2 ?** Dernier arbitrage produit identifié de C.5 ; après réponse, engager C.6 et proposer la clôture de P03-C avec les reports explicites. P03-D/E non engagés. Aucun accès privé, téléchargement, export, restauration, code, dépense ou déploiement.
