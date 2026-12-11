@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01 validés, recherches documentaires P02-A/B/C/D livrées pour synthèse. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01 validés, P02-A/B/C/D/E livrés pour validation, P03 non engagé. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -8,7 +8,7 @@ Dernière mise à jour : 11 décembre 2026 — P00/P01 validés, recherches docu
 |---|---|---|---|
 | P00 | Cadrage documentaire | Vision, règles, feuille de route, journal et décisions versionnés | Validé |
 | P01 | Audit complet | Inventaire code, données et parcours ; captures, risques, tests de référence, priorités | Validé |
-| P02 | Recherche UI/UX | Références contextualisées, analyses par parcours et interaction | En cours |
+| P02 | Recherche UI/UX | Références contextualisées, analyses et [synthèse](design/P02-E-SYNTHESE.md) | À valider |
 | P03 | Architecture d'expérience | Parcours cibles, organisation de l'information, boucles d'apprentissage | À faire |
 | P04 | Directions artistiques | 3–5 directions distinctes, sélection explicite | À faire |
 | P05 | Maquettes haute fidélité | Écrans mobiles/desktop et états validés | À faire |
@@ -40,7 +40,7 @@ P01-A a livré l’inventaire et une recette avec authentification fictive en é
 | P02-B | [Lecture, bibliothèque, recherche et FR/AR](design/P02-B-LECTURE-BIBLIOTHEQUE.md) : 7 nouveaux produits, comparaison et critères | À valider |
 | P02-C | [Apprentissage, mémorisation et visualisation](design/P02-C-APPRENTISSAGE-MEMORISATION.md) : 10 nouveaux outils, 5 publications, formats et garde-fous | À valider |
 | P02-D | [Motion, gestes et supervision](design/P02-D-MOTION-SUPERVISION.md) : 5 nouveaux produits/surfaces, références, matrices et critères | À valider |
-| P02-E | Synthèse comparative reliée à P01, arbitrages avant P03 | À faire |
+| P02-E | [Synthèse comparative](design/P02-E-SYNTHESE.md) : principes, priorités, 35 constats reliés et proposition P03 | À valider |
 
 ## Axe technique transversal
 
@@ -60,7 +60,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P02 : [plan de recherche](design/P02-PLAN.md). P02-A/B/C/D documentés et à valider en synthèse ; engager P02-E avant P03. Contrôles résiduels P01 aux jalons D016.
+P02 : [synthèse de clôture](design/P02-E-SYNTHESE.md) livrée. Accord propriétaire attendu (proposition D017) pour valider la recherche et engager P03 selon le découpage proposé. P03 non engagé ; contrôles résiduels P01 aux jalons D016.
 
 ## Critères transversaux
 

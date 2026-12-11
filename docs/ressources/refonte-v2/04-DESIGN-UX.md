@@ -21,6 +21,8 @@ Flo inspire la qualité d'immersion, de personnalisation, de hiérarchie, de mou
 
 Étudier des produits pertinents pour la direction, le motion design, la lecture et l'apprentissage actif. Références de départ : Flo, Apple Books, Headspace, Brilliant. Ce ne sont ni des choix visuels ni une liste exhaustive. Produire un inventaire argumenté par écran et interaction, avec URL, capture autorisée, date, intérêt et limites. Pas de copie directe de contenus propriétaires.
 
+La recherche documentaire est consolidée dans la [synthèse P02-E](design/P02-E-SYNTHESE.md), à valider par le propriétaire (proposition D017). Les principes proposés, priorités, arbitrages et critères sont un cadre pour P03 ; aucune solution détaillée ni DA n'est validée par la livraison de la recherche.
+
 ## Conception
 
 1. Cartographier les besoins et les parcours réels, séparer usage d'étude et administration, définir les états et exceptions.

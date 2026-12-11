@@ -31,4 +31,4 @@ Ce dossier est la source de vérité versionnée pour la refonte. Les conversati
 
 ## État de reprise
 
-Cadrage initial documenté. [P01-A](02-AUDIT.md#11-décembre-2026--p01-a-audit-de-référence) est livré pour revue indépendante avec cinq rapports et une recette isolée. Le [complément P01-A.1](audit/P01-A1-COMPLEMENT.md) apporte des preuves ciblées sur l’intégrité, la restauration, les jobs et l’UX. P00 et P01 validés par le propriétaire ; contrôles résiduels reportés selon D016. P02 engagé : [plan de recherche](design/P02-PLAN.md).
+Cadrage initial documenté. [P01-A](02-AUDIT.md#11-décembre-2026--p01-a-audit-de-référence) est livré pour revue indépendante avec cinq rapports et une recette isolée. Le [complément P01-A.1](audit/P01-A1-COMPLEMENT.md) apporte des preuves ciblées sur l’intégrité, la restauration, les jobs et l’UX. P00 et P01 validés par le propriétaire ; contrôles résiduels reportés selon D016. P02-A/B/C/D/E livrés pour validation : [plan de recherche](design/P02-PLAN.md) et [synthèse de clôture](design/P02-E-SYNTHESE.md). P03 non engagé ; proposition D017 à arbitrer.

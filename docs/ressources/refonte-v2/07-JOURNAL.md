@@ -94,6 +94,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Matrices de mouvements, gestes, supervision et états ; comparaison d'approches Web, règles de non-interruption, critères de performance et recette ; tous les transferts et paramètres restent proposés. Documentation et liens accessibles ; vidéo/démos non visionnées ni exécutées, aucune mesure d'animation externe. Site documentaire Lottie inaccessible lors de cette passe, comparaison à compléter en P08 si pertinent.
 - Plan, roadmap et journal actualisés. P02-D livré pour validation en P02-E ; P02-E prochain lot. Aucun choix majeur, achat, dépendance, test physique, code ou déploiement. Contrôles reportés D016 maintenus.
 
+## 2026-12-11 — J0014 : synthèse P02-E et proposition de clôture
+
+- Reprise vérifiée au commit `8df2ee9a5fc61c946ad224d968b655599a05fa20` ; référentiel, dossiers P02-A/B/C/D, exigences UI/UX, pipeline et rapports P01 consultés pour consolider les recherches.
+- [Synthèse P02-E](design/P02-E-SYNTHESE.md) : 33 produits/surfaces selon les dossiers, 5 publications scientifiques, sélection des références, 10 principes, tensions, priorités proposées, matrice couvrant A-01 à A-35, 6 sous-lots P03 proposés et 10 scénarios de référence.
+- P02 et ses cinq sous-lots livrés pour validation. Proposition D017 enregistrée ; P03 reste à faire. Les choix majeurs restent ouverts et les contrôles D016 maintenus.
+- Plan, roadmap, registre, README et exigences design reliés à la synthèse. Aucun nouveau benchmark externe ni test physique/technique, aucune DA, solution pédagogique ou technologie sélectionnée, aucun code, accès privé ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
