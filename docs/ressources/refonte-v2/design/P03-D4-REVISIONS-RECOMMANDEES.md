@@ -1,6 +1,6 @@
 # P03-D.4 — Révisions recommandées, consolidation et espacement
 
-11 décembre 2026. **En cours — Q-D04 ouverte.** D038 valide P03-C ; D039/F2, D040/G2, D041/R3 actées. [Plan pédagogique](P03-D-PLAN.md), [D.1](P03-D1-FORMATS-EXERCICES.md), [D.2](P03-D2-ETUDE-GUIDEE.md), [D.3](P03-D3-CORRECTION-FEEDBACK.md). Ce lot définit les intentions de révision, la composition des séances et les règles fonctionnelles de recommandation à comparer. Il ne valide ni algorithme, ni dépendance logicielle, ni calendrier fixe, ni DA, ni notification. Exemples fictifs uniquement.
+11 décembre 2026. **Livré pour consolidation P03-D — P2 retenu (D042, Q-D04).** D038 valide P03-C ; D039/F2, D040/G2, D041/R3 actées. [Plan pédagogique](P03-D-PLAN.md), [D.1](P03-D1-FORMATS-EXERCICES.md), [D.2](P03-D2-ETUDE-GUIDEE.md), [D.3](P03-D3-CORRECTION-FEEDBACK.md). Ce lot définit les intentions de révision, la composition des séances et les règles fonctionnelles de recommandation à comparer. Il ne valide ni algorithme, ni dépendance logicielle, ni calendrier fixe, ni DA, ni notification. Exemples fictifs uniquement.
 
 ## 1. Objectif et contraintes
 
@@ -34,7 +34,7 @@ Les sources sont les références scientifiques/produits consignées dans P02-C,
 
 L'accès à une révision libre et ciblée (par module, séance, notion, vocabulaire, marque à revoir) demeure possible. Les filtres exacts et leur présentation restent ouverts ; aucune taxonomie doctrinale créée. Une préparation à un prochain cours peut utiliser des notions déjà enseignées, mais ne doit pas inventer le contenu de la prochaine séance. Les connaissances du carnet peuvent servir de points d'accès à leurs sources admissibles ; une note personnelle ou une proposition K3 ne devient pas automatiquement une réponse de référence. Un utilisateur peut différer, arrêter, reprendre ou choisir une autre activité sans pénalité. Prévoir un volume de pratique soutenable, réglable et intelligible ; aucune quantité quotidienne chiffrée imposée.
 
-## 4. Q-D04 — Organisation des révisions recommandées
+## 4. Q-D04 — Organisation des révisions recommandées (comparaison historique ; P2 retenu D042)
 
 Comparer deux façons de composer l'expérience de révision, toutes deux adaptatives, conformément à Q-A05. Le choix porte sur la présentation et la composition des séances, non le moteur d'espacement. Les deux conservent les activités manuelles, la suggestion H2, l'explication de la recommandation, et les mêmes règles d'admissibilité. Les états de la révision restent indépendants de la disponibilité des supports et de la synchronisation.
 
@@ -47,7 +47,7 @@ Exemple fictif, même situation : A rappelée sans aide lors d'une précédente 
 
 P2 recommandée comme hypothèse : Q-A05 et UX-01/03/05 visent une réduction de la gestion manuelle, H2 propose une action pertinente et F2/G2 permettent plusieurs intentions. P1 fournit une alternative crédible, plus explicite. P02-C § 4/6, les travaux sur pratique distribuée et les mécanismes C-R01/R05/R06/R07 justifient d'explorer l'adaptation et la pratique ciblée, pas de présumer la supériorité de P2. Dans P2, conserver le contexte et l'attribution de chaque question, ne pas mélanger arbitrairement des avis, homonymes ou catégories incompatibles ; ne pas générer une question nouvelle uniquement pour varier les formats.
 
-**Q-D04 : P1 — Révisions recommandées par intention, ou P2 — Séance de révision mixte et contextuelle ?** Les règles de charge, les priorités, le traitement des nouvelles connaissances, le détail des états et le modèle d'espacement seront instruits dans le cadre du choix, sans rouvrir Q-A05. Aucun FSRS ou calendrier chiffré sélectionné.
+**Q-D04 : P2 — Séance de révision mixte et contextuelle, retenu explicitement par le propriétaire (D042, 11 décembre 2026).** Voir § 7. Les règles de charge, priorités et modèle d'espacement restent à qualifier sans rouvrir Q-A05. Aucun FSRS ou calendrier chiffré sélectionné.
 
 ## 5. Entrées de recommandation et garde-fous (propositions)
 
@@ -74,4 +74,29 @@ H2 peut proposer « Réviser » avec une raison pédagogique réelle et une acti
 
 Vérifier EX-14 sur quatre notions (correcte, avec indice, oubliée, jamais évaluée), puis EX-05/06/08/09/11/17–22 : interruption, répétition après révélation, évaluation non déterminable, conflit, charge importante, absence de candidats, perte réseau, reprise U3, version modifiée, requalification et absence de doublons. Vérifier la lisibilité des raisons et de la composition, l'accès libre, la non-culpabilisation, le retour au cours et les états secondaires. T07 mesure et compare les modèles et leur adéquation pédagogique ; T08/P09/P12 qualifient stockage, synchronisation, droits, FR/AR, accessibilité et fluidité. Aucun résultat de test, intervalle optimal, coût, prototype, appel Claude ou fonctionnalité opérationnelle revendiqué.
 
-D.4 en cours, Q-D04 ouverte. D.1–D.3 livrés pour consolidation. D.5/D.6 et P03-E/F non engagés. D016/T01 avant migration ou écriture de masse. Aucun code, accès privé, achat ou déploiement.
+D.4 livré pour consolidation D.6, Q-D04 qualifiée D042. D.1–D.3 livrés pour consolidation. D.5 engagé, Q-D05 ouverte ; D.6 et P03-E/F non engagés. D016/T01 avant migration ou écriture de masse. Aucun code, accès privé, achat ou déploiement.
+
+## 7. Q-D04 actée — Séance de révision mixte et contextuelle (D042, 11 décembre 2026)
+
+Le propriétaire retient explicitement P2. P1 reste une alternative historique, non retenue comme organisation générale ; les trois intentions séparées demeurent disponibles comme accès ciblés. P2 désigne une séance recommandée prête à commencer, combinant découverte, difficultés et consolidation selon les observations pertinentes. Ne pas imposer la présence de chaque intention, une répartition fixe, une durée, une cadence quotidienne ou un ordre de priorité universel. Q-A05, H2, F2, G2, R3, O3/U3, D010/D016/D018/D019 maintenus. Aucun algorithme, quota, intervalle, barème ou appel IA décidé.
+
+### 7.1. Contrat de composition proposé
+
+| Moment | Règle de conception | Limite |
+|---|---|---|
+| Éligibilité | Sélectionner des activités admissibles, avec contexte/version, réponse ou critères et ressources disponibles ; tenir compte des droits et, hors connexion, des dépendances effectivement locales. | Ne pas inclure un dérivé substantiellement affecté, une question contestée non requalifiée ou une activité dont la correction requise est indisponible. D019 : une parole clairement enseignée ne requiert pas de référence externe indépendante. |
+| Découverte | Préparer une première activité pertinente pour une connaissance sans observation d'évaluation. | Absence d'historique différente de difficulté ou oubli ; ne pas inventer d'acquis pour les données héritées. |
+| Renforcement | Revenir sur une erreur, une réponse partielle, un rappel aidé ou une difficulté déclarée ; choisir un retour au cours ou une activité adaptée. | Aide, exactitude, ressenti et méthode R3 distincts ; ne pas pénaliser une interruption, une panne ou un résultat non évaluable. |
+| Consolidation | Réactiver les connaissances déjà travaillées lorsqu'un intervalle et les observations rendent une révision pertinente. | Une réussite récente ne garantit pas un rappel futur ; ne pas transférer la reconnaissance à la capacité de restitution libre. |
+| Composition | Proposer un volume soutenable et un périmètre lisible, ajustables par l'étudiant ; équilibrer les intentions selon les candidats réels, la charge et la pertinence. | Aucun ratio ni volume fixé, pas de remplissage artificiel, de dette punitive ni de répétitions redondantes. Préserver les contextes et éviter le mélange d'avis ou de sens incompatibles. |
+| Démarrage / reprise | Entrée directe depuis Révisions ou H2 si pertinente ; expliquer les raisons, permettre autre sélection, report, arrêt et reprise. | Ne pas masquer les autres accès H2, ne pas recomposer silencieusement l'activité en cours, ne pas déclencher une nouvelle génération sur simple ouverture. |
+
+Exemple fictif EX-14 : A rappelée sans aide, B avec indice, C oubliée, D jamais évaluée. B/C sont des candidats de renforcement selon le contexte et les observations ; A peut être à consolider si l'intervalle est pertinent ; D est candidate à la découverte si le volume le permet. Aucune proportion, échéance ni priorité chiffrée ne découle de cet exemple. Une séance peut ne comporter qu'une intention s'il n'existe pas d'autres candidats utiles. Les accès libres par cours, module, notion, vocabulaire et marque à revoir restent proposés ; leur organisation détaillée reste ouverte. Les exercices choisis proviennent des supports admissibles F2, sans obligation de régénérer des questions pour varier la séance. Une sélection personnelle K2 ou K3 ne constitue pas par elle-même une référence religieuse.
+
+### 7.2. Continuité et qualification du modèle
+
+Conserver le contexte de la séance recommandée et les tentatives effectivement réalisées ; distinguer reprise et nouvelle composition, modification de version et résultat tardif. Un candidat devenu non admissible doit être requalifié de manière ciblée ; permettre de poursuivre les autres activités. U3 : utiliser les contenus préparés compatibles, préciser le périmètre et la fraîcheur des observations locales ; aucune correction distante simulée ni appel payant implicite à la reconnexion. La déduplication et la reprise non destructive C.5/SU doivent être vérifiées. Les dix situations RV-01–10 sont maintenues.
+
+T07 devra comparer des règles simples ajustables et des modèles d'espacement adaptatifs (FSRS est un candidat P02-C pour le rappel par item, pas un choix acté). Les résultats R3, l'historique, l'aide, le format et le type d'évaluation constituent des observations distinctes ; leur traduction en paramètres, les règles de départ avec peu d'historique, le volume, les limites et l'éventuel choix utilisateur sont à instruire. Ne pas supposer qu'un modèle de rappel s'applique tel quel à la reformulation ou à l'application pédagogique. Prévoir des contrôles de charge, dates/fuseaux, annulation et conflits, version modifiée, absence de candidats, retards et reprise offline. Les intervalles ne sont pas fixés ; aucun rappel push ou obligation morale de réviser décidé. Les références et alternatives § 2/4 sont conservées ; elles éclairent l'espacement et la pratique ciblée, sans démontrer l'efficacité de P2. EX-05/06/08/09/11/14/17–22, D016/T01 et contrôles T07/T08/P09/P12 maintenus, non exécutés.
+
+D.4 livré pour consolidation D.6 ; P2 acté et contrat proposé. [D.5 progression et historique](P03-D5-PROGRESSION-HISTORIQUE.md) engagé ; Q-D05 ouverte. D.6 et P03-E/F non engagés. Aucun code, accès privé, appel Claude, achat, test ou déploiement.

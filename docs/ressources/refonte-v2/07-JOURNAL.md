@@ -291,6 +291,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [D.4 révisions](design/P03-D4-REVISIONS-RECOMMANDEES.md) créé : trois intentions (découverte, difficulté, consolidation), comparaison P1 recommandations séparées et P2 séance mixte contextuelle (hypothèse recommandée), dix cas RV, accès libre, observations et reports T07. Q-D04 ouverte ; Q-A05 déjà actée, aucun algorithme ou calendrier sélectionné. Sources P02-C, P03-A/C et règles/pipeline relues ; aucun nouveau benchmark, essai ou correction réelle.
 - Vision, pipeline, README, plans, roadmap, registre, journal, D.3/D.4 actualisés. D.1–D.3 livrés pour consolidation D.6, D.4 en cours, D.5/D.6 et P03-E/F non engagés. Aucun code, accès privé, appel Claude, exercice réel, achat, test ou déploiement.
 
+## 2026-12-11 — J0046 : révision mixte contextuelle P2 (Q-D04/D042) et engagement D.5
+
+- Le propriétaire retient P2. D042 actée ; P1 conservé comme alternative historique, accès ciblés maintenus. D.4 § 7 : composition proposée selon observations et admissibilité, découverte/renforcement/consolidation, charge ajustable sans ratio imposé, contexte, reprise et états RV-01–10. Q-A05, H2, R3, U3, D018/D019 maintenus. Aucun algorithme, quota, calendrier ou score choisi ; qualification T07 à effectuer.
+- [D.5 progression/historique](design/P03-D5-PROGRESSION-HISTORIQUE.md) créé : dimensions indépendantes de consultation, parcours, tentative, rappel/reconnaissance, compréhension et consolidation ; comparaison I1 qualitatif et I2 qualitatif + indicateurs factuels (hypothèse recommandée), distinction des unités/dénominateurs, dix situations PR, historique et reprise. Q-D05 ouverte ; aucune mesure de maîtrise religieuse ni échelle arrêtée. Références P02-C, P03-A/C, D.3/D.4, pipeline et audit P01 relues ; aucun nouveau benchmark ni test.
+- Vision, README, plans, roadmap, registre, journal, D.4/D.5 actualisés. D.1–D.4 livrés pour consolidation D.6, D.5 en cours ; D.6 et P03-E/F non engagés. Aucun code, accès privé, appel Claude, donnée réelle, achat, test ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
