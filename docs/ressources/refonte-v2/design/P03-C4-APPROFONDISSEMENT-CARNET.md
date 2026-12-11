@@ -1,12 +1,12 @@
 # P03-C.4 — Approfondissement, recherche, vocabulaire et carnet
 
-11 décembre 2026. **En cours — A1 retenu (D032, Q-C04), K2 + K3 facultatif retenus (D033, Q-C04bis) ; Q-C04ter sur les annotations de lecture ouverte.** D028 valide M1-R ; D029 retient H2 ; D030 retient S1 ; D031 retient L1. [Plan P03-C](P03-C-PLAN.md), [lecteur C.3](P03-C3-LECTEUR-SUPPORTS-VISUELS.md). Exemples fictifs uniquement. Ce lot définit les accès, liens, opérations de conservation et retours, ainsi que l'expérience facultative de création de fiches personnelles (D033), pas une interface haute fidélité, une taxonomie doctrinale, un moteur de recherche, une implémentation du pipeline ou un accès documentaire réel.
+11 décembre 2026. **Livré pour consolidation P03-C — A1 (D032), K2 + K3 facultatif (D033) et N3 (D034) retenus.** D028 valide M1-R ; D029 retient H2 ; D030 retient S1 ; D031 retient L1. [Plan P03-C](P03-C-PLAN.md), [lecteur C.3](P03-C3-LECTEUR-SUPPORTS-VISUELS.md). Exemples fictifs uniquement. Ce lot définit les accès, liens, opérations de conservation et retours, ainsi que l'expérience facultative de création de fiches personnelles (D033), pas une interface haute fidélité, une taxonomie doctrinale, un moteur de recherche, une implémentation du pipeline ou un accès documentaire réel.
 
 ## 1. Objectif et limites
 
 L'étudiant doit pouvoir comprendre un terme, approfondir une référence, retrouver l'enseignement correspondant, conserver un passage ou une connaissance et revenir à sa lecture sans détour administratif. Les destinations et intentions déjà retenues restent distinctes : D023 Vocabulaire global ; D025 Carnet avec Connaissances et Favoris ; D026 recherche globale par nature, D027 actions contextuelles. Ne pas rouvrir ces choix. D019 protège la restitution fidèle du professeur : l'approfondissement documentaire est complémentaire, non une condition de fiabilité de tout enseignement. D018 limite les sollicitations et isole les dérivés réellement affectés. D010/D016 : original, versions et sauvegarde avant migration.
 
-Besoins B-A08/09/10/11/12/18/19/20/21/27/32/33/36, Q-A02/04/06/07, EX-04/06/13/15–21/23. [P03-A](P03-A-BESOINS-USAGES.md) § 8.4, [M1-R validé](P03-B-CONSOLIDATION.md) § 2–5, [P03-B](P03-B-ARCHITECTURE-NAVIGATION.md) § 14–15, [pipeline D019](../03-PIPELINE.md), [audit P01](../audit/P01-A-PARCOURS-UX.md), [méthode UI/UX](../04-DESIGN-UX.md). Notes/surlignages B-A12 non confirmés comme nouveautés ; marques historiques à revoir préservées.
+Besoins B-A08/09/10/11/12/18/19/20/21/27/32/33/36, Q-A02/04/06/07, EX-04/06/13/15–21/23. [P03-A](P03-A-BESOINS-USAGES.md) § 8.4, [M1-R validé](P03-B-CONSOLIDATION.md) § 2–5, [P03-B](P03-B-ARCHITECTURE-NAVIGATION.md) § 14–15, [pipeline D019](../03-PIPELINE.md), [audit P01](../audit/P01-A-PARCOURS-UX.md), [méthode UI/UX](../04-DESIGN-UX.md). Surlignages et annotations facultatifs hors séance confirmés D034 (B-A12) ; marques historiques à revoir préservées.
 
 ## 2. Sources de conception et alternatives
 
@@ -79,7 +79,7 @@ D025 fixe les deux vues ; ne pas les fusionner. D023 maintient le lexique global
 | Marquer à revoir | Conserver l'acquis historique séparé des favoris, renvoyer vers révisions selon contrat D. | Aucun score d'acquisition déduit du marquage. |
 | Exporter le carnet | Action contextuelle D027, export cohérent de la sélection personnelle et de sa provenance. | Formats, filtres, données liées et comportement offline à préciser C.5 ; ne pas confondre avec sauvegarde complète. |
 
-Un passage peut être lié aux deux vues sans duplication du contenu source ; retirer le favori ne supprime pas automatiquement une connaissance conservée distinctement. Un terme enregistré peut pointer vers le lexique. Si la version source change, conserver l'origine et indiquer la limite ; aucune substitution silencieuse. Les notes/surlignages nouveaux B-A12 restent optionnels et non validés ; ne pas les imposer ni interpréter Q-A04 comme refus. Les modalités de capitalisation sont qualifiées par D033 (K2 + K3 facultatif), voir § 9. Pas de nouvelle IA de questions-réponses, génération automatique du carnet ou classification de jurisprudence décidée.
+Un passage peut être lié aux deux vues sans duplication du contenu source ; retirer le favori ne supprime pas automatiquement une connaissance conservée distinctement. Un terme enregistré peut pointer vers le lexique. Si la version source change, conserver l'origine et indiquer la limite ; aucune substitution silencieuse. Les notes/surlignages B-A12 sont retenus comme outils facultatifs hors séance (D034) ; ne pas les imposer. Voir § 10. Les modalités de capitalisation sont qualifiées par D033 (K2 + K3 facultatif), voir § 9. Pas de nouvelle IA de questions-réponses, génération automatique du carnet ou classification de jurisprudence décidée.
 
 ## 7. États et contrôles futurs
 
@@ -90,7 +90,7 @@ Un passage peut être lié aux deux vues sans duplication du contenu source ; re
 - EX-21/23 : droits et accès réel hors ligne, synchronisation en attente ou échec, export du carnet avec provenance, test d'absence de pertes ou d'attribution trompeuse ; C.5/T01/T08.
 - Ne pas empiler indéfiniment des fenêtres contextuelles ; définir retour et focus stables, gestes locaux et alternative explicite ; P05/P07/P08/P09/P12. Comparaison A1/A2 sur mêmes exemples, aucun test exécuté.
 
-Q-C04 qualifiée par D032 ; Q-C04bis qualifiée par D033 ; Q-C04ter ouverte. C.4 en cours. C.1–C.3 livrés pour consolidation, C.5/C.6 et P03-D/E non engagés. Aucun accès privé, consultation de source religieuse réelle, nouveau benchmark, code, achat, prototype exécuté ou déploiement.
+Q-C04, Q-C04bis et Q-C04ter qualifiées par D032–D034. C.1–C.4 livrés pour consolidation ; C.5 engagé, C.6 et P03-D/E non engagés. Aucun accès privé, consultation de source religieuse réelle, nouveau benchmark, code, achat, prototype exécuté ou déploiement.
 
 ## 8. Q-C04 actée — Consultation contextuelle et approfondissement facultatif (D032, 11 décembre 2026)
 
@@ -152,7 +152,7 @@ Contrôles supplémentaires proposés (affinent EX-13/17/18–20/22/23, sans mod
 
 Fondement : besoins B-A32/33/36, Q-A04/Q-A07 et choix D025/D033. Les références P02-B Readwise, Zotero et Obsidian documentées § 8.2 éclairent K2. P02-C C-R08 [NotebookLM, formats d'étude](https://blog.google/innovation-and-ai/products/gemini-notebook/three-tips-study-gemini-notebook/) et [citation/retour au passage](https://support.google.com/gemininotebook/answer/16179559) documentent la production de supports à partir de sources choisies, avec des limites d'exactitude ; K3 transfère ce principe, sans importer ce service ni attribuer à ses citations une vérification religieuse indépendante. Sources consignées en P02, relues dans le référentiel ; aucune nouvelle observation, consultation religieuse, manipulation ni mesure. K2 seule resterait moins complexe, mais K3 facultatif est explicitement souhaité. La possibilité de réaliser K2 indépendamment limite l'impact des erreurs et indisponibilités de K3. Voir [03-PIPELINE](../03-PIPELINE.md#assistance-à-la-création-de-fiches-personnelles-d033--cible-à-qualifier).
 
-### 9.3. Q-C04ter — Annotations pendant l'étude hors séance (dernier arbitrage de C.4)
+### 9.3. Q-C04ter — Annotations pendant l'étude hors séance (comparaison historique ; N3 retenu D034)
 
 Q-A03 exclut la prise de notes pendant l'écoute du professeur. Q-A04 n'a pas sélectionné le surlignage/les annotations du lecteur comme outils prioritaires ; B-A12 préserve les marques à revoir historiques. K2 permet des remarques sur les entrées personnelles, mais cela ne décide pas d'annotations attachées au texte dans le lecteur. Il s'agit uniquement de préciser l'outillage facultatif après le cours, sans rouvrir le Carnet, les Favoris ou K3.
 
@@ -164,4 +164,26 @@ Q-A03 exclut la prise de notes pendant l'écoute du professeur. Q-A04 n'a pas s�
 
 Proposition N3 si ces outils sont souhaités : disponibles uniquement à la demande selon L1/A1, sans multiplier les commandes permanentes ; jamais prérequis à la production, lecture, guidage ou révision. N1 est une alternative légitime si la priorité est d'éviter toute gestion de notes. N2 permet de conserver de simples repères. Les références documentaires P02-B B-R03/B-R05/B-R07 (Readwise Reader, Zotero, LiquidText ; notamment [Zotero PDF reader](https://www.zotero.org/support/pdf_reader)) établissent des mécanismes de sélection/annotation et retour au contexte ; elles ne démontrent pas un bénéfice d'usage mesuré pour le propriétaire. Contrôler ancre/version, lecture vocale, sélection française/arabe, contraste, annulation/retrait non destructif, requalification lors de changement de version et synchronisation/export C.5. Le nombre de couleurs, le type d'éditeur, l'emplacement des commandes et une éventuelle vue de marques ne sont pas décidés. Ne pas créer un troisième onglet Carnet sans arbitrage. Pas de collecte ou réécriture automatique des annotations par Claude.
 
-**Q-C04ter : N1, N2 ou N3 ?** C.4 demeure en cours ; après qualification de B-A12, livrer C.4 pour consolidation et engager C.5. Aucun code, test, accès privé, achat, appel Claude ou déploiement.
+**Q-C04ter : N3 retenu explicitement par le propriétaire (D034, 11 décembre 2026).** B-A12 est qualifiée ; C.4 livré pour consolidation, voir § 10 ; C.5 engagé. Aucun code, test, accès privé, achat, appel Claude ou déploiement.
+
+## 10. Q-C04ter actée — Surlignage et annotations facultatifs (D034, 11 décembre 2026)
+
+N3 est retenu : lors de l'étude personnelle après le cours, possibilité volontaire de surligner un passage et d'y attacher une remarque personnelle. N1/N2 sont conservés comme alternatives historiques non retenues en tant que périmètre complet. L'étudiant peut toujours lire sans utiliser ces outils. Q-A03 (écoute exclusive pendant la séance), L1 et A1 sont maintenus ; aucune annotation en direct requise, aucun menu permanent supplémentaire.
+
+### Contrat fonctionnel proposé
+
+| Action | Effet distinct | Invariant |
+|---|---|---|
+| Surligner / retirer | Repère visuel personnel sur une sélection | Ne modifie pas le texte ; conserver ancre/version et possibilité de retrait. |
+| Annoter / modifier / retirer | Remarque personnelle rattachée à une sélection ou un passage identifiable | Attribution personnelle explicite, pas de modification du texte enseignant ni enrichissement IA. |
+| Ajouter / retirer un favori | Retrouver un passage rapidement dans Favoris | Ne crée ni surlignage ni fiche de connaissance automatiquement. |
+| Conserver / organiser | Ajouter volontairement un objet au recueil Connaissances (K2), éventuellement commentaire personnel de recueil | Ne crée pas une note dans tous ses passages d'origine ; K3 uniquement sur demande explicite. |
+| Marquer à revoir | Intention de retravailler le contenu, acquis historique | Distinct du favori et du surlignage ; pas de preuve d'acquisition. D/T07 précise la révision. |
+
+Parcours proposé : sélectionner du texte FR/AR par les moyens natifs et accessibles → révéler les actions adaptées → surligner ou rédiger une note si souhaité → confirmer ou annuler → retrouver la même position. Permettre une action contextuelle sur le passage lorsque la sélection native n'est pas possible. L'écriture d'une note ne lance ni génération, ni recherche extérieure, ni transmission de la note à Claude par défaut. La sauvegarde doit distinguer état enregistré, non synchronisé et échec ; préserver la saisie en cas d'interruption. Lors d'une nouvelle version, ne pas réancrer silencieusement une annotation à un autre sens : conserver l'original de l'ancre et la note, indiquer le changement et offrir un retour/choix explicite. Supprimer une marque personnelle ne supprime pas le cours, les autres marques ou l'historique à préserver. Le comportement exact d'annulation, les identifiants et la politique de conservation relèvent de C.5/T01/T08.
+
+Affichage discret des repères, consultation de la note à la demande, éventuel masquage visuel des marques (hypothèse à tester). Couleurs, menus, gestes, éditeur, possibilité de surligner plusieurs passages, accès transversal aux annotations et formats d'export restent à concevoir ; ne pas créer un troisième onglet Carnet sans validation. Export du recueil et des supports : prévoir la distinction entre texte source et annotations personnelles, ne pas inclure automatiquement des remarques privées dans un PDF de consultation ; périmètre explicite à qualifier en C.5.
+
+Sources déjà étudiées P02-B : Readwise Reader (B-R03), [Zotero PDF reader](https://www.zotero.org/support/pdf_reader) (B-R05), [LiquidText](https://www.liquidtext.net/features) (B-R07) documentent sélection/annotations et liens au contexte ; N1/N2 réduisent la complexité, N3 répond au choix explicite. Aucun test comparatif ou nouvelle consultation externe. Contrôles futurs : sélection et copie FR/AR, ancre/version, lisibilité et contraste, clavier/VoiceOver, absence de conflit avec zoom/scroll, interruption de saisie, modification/retrait non destructifs, conflits multiappareils, source corrigée, droits hors ligne et export ; EX-03/06/09/13/21–23. D016/D018/D019/D033 maintenues.
+
+C.4 livré pour consolidation C.6 (A1, K2+K3 facultatif, N3 actés). [C.5 continuité et portabilité](P03-C5-CONTINUITE-PORTABILITE.md) engagé ; Q-C05 porte sur la mise à disposition locale. Aucun code, nouvelle fonctionnalité exécutée, appel Claude, test, accès privé ou déploiement.

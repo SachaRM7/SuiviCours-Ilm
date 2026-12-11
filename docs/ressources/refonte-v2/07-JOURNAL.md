@@ -242,6 +242,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Q-C04ter proposée : N1 conservation seule, N2 surlignage facultatif, N3 surlignage et notes contextuelles facultatifs hors séance. K2 ne décide pas les annotations attachées au texte ; marques historiques à revoir préservées. N3 recommandation conditionnelle, aucune nouvelle fonctionnalité d'annotation actée.
 - Vision, README, plan P03-C, plan P03, roadmap, registre, journal, pipeline et C.4 actualisés. C.4 reste en cours, C.5/C.6 et P03-D/E non engagés. Aucun accès privé, appel Claude, code, test, achat ou déploiement.
 
+## 2026-12-11 — J0038 : annotations facultatives N3 (Q-C04ter/D034) et engagement C.5
+
+- Le propriétaire retient N3. D034 actée ; surlignage et annotations facultatifs après le cours, distinction avec favoris/connaissances/marques à revoir, liens de version et retrait non destructif. C.4 § 10, C.3 et B-A12 mis en cohérence ; 37 entrées/24 scénarios préservés, historique Q-A04 conservé. Aucune génération/transmission de notes implicite, aucun onglet ajouté. C.4 livré pour consolidation, D033 maintenue.
+- [C.5 continuité/portabilité](design/P03-C5-CONTINUITE-PORTABILITE.md) créé : trois options O1/O2/O3 (O3 recommandation de conception non actée), 8 états locaux, contrats proposés de reprise/synchronisation, exports distincts de sauvegarde et contrôles EX-21–24. Q-C05 ouverte ; périmètre des écritures hors ligne reste à arbitrer. Références P02-B/D, P03-A/B, rapports P01/A1 relus ; échec offline A-32 et limites ZIP A-17 non corrigés, D016/T01 maintenus. Aucun nouveau benchmark, test ou restauration réelle.
+- Vision, README, plans, roadmap, registre, journal, cartographie et dossiers C.3/C.4/C.5 actualisés. C.1–C.4 livrés pour consolidation, C.5 en cours, C.6 et D/E non engagés. Aucun accès privé, code, appel Claude, dépense ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
