@@ -88,6 +88,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Comparaison des mécanismes de rappel, espacement et feedback, propositions de boucle d'apprentissage, formats d'exercices, progression multidimensionnelle, visualisations et exigences de provenance/version. 28 produits/outils distincts recensés sur A/B/C. Aucun algorithme, format obligatoire, règle pédagogique, modèle ou architecture validé.
 - Plan, roadmap et journal actualisés. P02-C livré pour validation en P02-E ; P02-D prochain lot. Aucun test pédagogique sur App Ilm ni manipulation physique des produits, aucune donnée privée, aucun code ni déploiement.
 
+## 2026-12-11 — J0013 : recherche P02-D
+
+- Reprise vérifiée au commit `6d01b9d8df96d811b2971eecfbb860a3ec8bb4da`. [Dossier P02-D](design/P02-D-MOTION-SUPERVISION.md) : transcriptions des conférences WWDC 2018/2023, HIG, essais et démos publiques de Kowalski/Freiberg localisés, portfolio Flo/Rive (témoignage non confirmé indépendamment), cinq nouveaux produits/surfaces (Linear, Dropbox, n8n, GitHub Actions, LinkedIn Year in Review) et cinq références réexaminées. 33 produits/surfaces distincts sur A/B/C/D ; candidats Rive/Motion et recommandations Web/WCAG séparés du comptage.
+- Matrices de mouvements, gestes, supervision et états ; comparaison d'approches Web, règles de non-interruption, critères de performance et recette ; tous les transferts et paramètres restent proposés. Documentation et liens accessibles ; vidéo/démos non visionnées ni exécutées, aucune mesure d'animation externe. Site documentaire Lottie inaccessible lors de cette passe, comparaison à compléter en P08 si pertinent.
+- Plan, roadmap et journal actualisés. P02-D livré pour validation en P02-E ; P02-E prochain lot. Aucun choix majeur, achat, dépendance, test physique, code ou déploiement. Contrôles reportés D016 maintenus.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

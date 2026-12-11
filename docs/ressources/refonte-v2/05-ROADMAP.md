@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01 validés, recherches documentaires P02-A/B/C livrées pour synthèse. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01 validés, recherches documentaires P02-A/B/C/D livrées pour synthèse. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -39,7 +39,7 @@ P01-A a livré l’inventaire et une recette avec authentification fictive en é
 | P02-A | [Accueil, immersion, identité et navigation](design/P02-A-ACCUEIL-IMMERSION.md) : 11 produits, recommandations HIG, matrice d'états et navigation | À valider |
 | P02-B | [Lecture, bibliothèque, recherche et FR/AR](design/P02-B-LECTURE-BIBLIOTHEQUE.md) : 7 nouveaux produits, comparaison et critères | À valider |
 | P02-C | [Apprentissage, mémorisation et visualisation](design/P02-C-APPRENTISSAGE-MEMORISATION.md) : 10 nouveaux outils, 5 publications, formats et garde-fous | À valider |
-| P02-D | Motion, gestes, états secondaires et supervision des automatismes | À faire |
+| P02-D | [Motion, gestes et supervision](design/P02-D-MOTION-SUPERVISION.md) : 5 nouveaux produits/surfaces, références, matrices et critères | À valider |
 | P02-E | Synthèse comparative reliée à P01, arbitrages avant P03 | À faire |
 
 ## Axe technique transversal
@@ -60,7 +60,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P02 : [plan de recherche](design/P02-PLAN.md). P02-A/B/C documentés et à valider en synthèse ; engager P02-D, puis P02-E avant P03. Contrôles résiduels P01 aux jalons D016.
+P02 : [plan de recherche](design/P02-PLAN.md). P02-A/B/C/D documentés et à valider en synthèse ; engager P02-E avant P03. Contrôles résiduels P01 aux jalons D016.
 
 ## Critères transversaux
 
