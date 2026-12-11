@@ -90,3 +90,11 @@ Revue indépendante des preuves et des gravités. Recette des courses concurrent
 ## Revue indépendante intermédiaire
 
 [Rapport de revue ChatGPT](audit/P01-REVUE-INDEPENDANTE.md) : livraison vérifiée, six cas exécutés sur le parseur exact, lecture ciblée des risques critiques et inspection des deux captures. Les rapports Codex sont recevables mais la couverture reste à compléter. [Complément P01-A.1 proposé](missions/P01-A1-COMPLEMENT-CODEX.md), sans correction applicative. P01-A à valider ; P01-B en cours ; P01-C à faire.
+
+## Complément P01-A.1 livré pour revue
+
+[Rapport ciblé](audit/P01-A1-COMPLEMENT.md) sur la base `a574741`. Les preuves sous Node 22 confirment l’écrasement de créations et de versions, le recul du compteur, la désynchronisation Storage après une interruption, la validation partielle des sources et le remplacement d’un brouillon par un résultat tardif. La restauration d’un export d’émulateur a préservé les empreintes contrôlées. Le ZIP applicatif reste un export de consultation, avec une omission d’image observée après réponse 404 fictive.
+
+[Galerie Chromium/WebKit](audit/P01-A1-GALERIE.md) · [Harnais reproductible](audit/P01-A1-RECETTE.md) · [Relevés synthétiques](audit/P01-A1-RELEVES.md)
+
+P01-A.1 **À valider**. P01 demeure **En cours**. La revue finale doit arbitrer les contrôles privés, physiques et les vérifications Cloud Tasks qui restent ouverts.

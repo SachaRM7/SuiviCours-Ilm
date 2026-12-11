@@ -50,6 +50,14 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [Mission complémentaire P01-A.1 proposée](missions/P01-A1-COMPLEMENT-CODEX.md). P01-A reste à valider ; P01-B passe en cours ; P01-C et P02 restent à faire.
 - Aucun changement applicatif, génération payante, accès aux données réelles ou déploiement ; aucune décision d'architecture ou DA actée. Prochaine action : preuves ciblées puis revue de clôture.
 
+## 2026-12-11 — J0007 : complément P01-A.1
+
+- Base `a57474116bb993fd67fe017e43a013412bd64c00` après lecture de la revue intermédiaire et de la mission. Code applicatif identique à la base de P01-A.
+- [Complément](audit/P01-A1-COMPLEMENT.md) livré avec preuves Node 22, [galerie](audit/P01-A1-GALERIE.md) de 32 captures fictives et [harnais documentaire](audit/P01-A1-RECETTE.md). Les cinq rapports d’origine restent accessibles.
+- Écrasements de cours et de versions, compteur décroissant, échecs intermédiaires Storage/Firestore, décisions de sources partielles et résultat tardif reproduits. Les scénarios de file utilisent des stubs. Restauration d’émulateur réussie sur les empreintes contrôlées ; ZIP de consultation incomplet.
+- Aucun déploiement, accès de production ou appel IA. Restent notamment l’exercice privé de sauvegarde/rétablissement, l’IAM et le runtime Cloud Tasks, Safari/iPhone physique et la revue finale.
+- P01-A.1 **À valider**, P01 **En cours**, P02 **À faire**. Prochaine action : revue des preuves et arbitrage des vérifications restantes par ChatGPT et le propriétaire.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

@@ -31,4 +31,4 @@ Ce dossier est la source de vérité versionnée pour la refonte. Les conversati
 
 ## État de reprise
 
-Cadrage initial documenté. [P01-A](02-AUDIT.md#11-décembre-2026--p01-a-audit-de-référence) est livré pour revue indépendante avec cinq rapports et une recette isolée. P01 reste en cours jusqu’à la revue et aux vérifications indispensables. P02 reste à faire.
+Cadrage initial documenté. [P01-A](02-AUDIT.md#11-décembre-2026--p01-a-audit-de-référence) est livré pour revue indépendante avec cinq rapports et une recette isolée. Le [complément P01-A.1](audit/P01-A1-COMPLEMENT.md) apporte des preuves ciblées sur l’intégrité, la restauration, les jobs et l’UX. P01 reste en cours jusqu’à la revue et aux vérifications indispensables. P02 reste à faire.

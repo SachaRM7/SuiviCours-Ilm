@@ -8,7 +8,7 @@ Le formulaire `NewCoursePage.tsx` propose un professeur, un module, un numéro e
 
 | Étape | Déclencheur et entrée | Fournisseur/modèle configuré | Sortie, contrôle, sauvegarde |
 |---|---|---|---|
-| Transcription | Déposer/sélectionner audio, relancer la transcription de toutes ses parties, ou coller le texte. Téléversement avant appel. | Groq Whisper Large V3 par défaut, Meta Muse Voice Transcribe en option. Pas de modèle texte de `/prompts` appliqué dans ce chemin ; consigne Whisper côté serveur, biais de vocabulaire pour Muse. | Résultat par partie joint par le client et placé en brouillon. Relecture puis enregistrement Markdown en `transcription_brute`. Multi-parties séquentielles ; reprise automatique par partie absente. |
+| Transcription | Déposer/sélectionner audio, relancer la transcription de toutes ses parties, ou coller le texte. Téléversement avant appel. | Groq Whisper Large V3 par défaut, Meta Muse Voice Transcribe en option. Pas de modèle texte de `/prompts` appliqué dans ce chemin ; consigne Whisper côté serveur, biais de vocabulaire pour Muse. | Résultat par partie joint par le client et placé en brouillon. Relecture puis enregistrement Markdown en `transcription_brute`. Multi-parties séquentielles ; pas de reprise automatique à la partie interrompue. La relance repart de la première partie, comme le confirme le complément P01-A.1 (R-02). |
 | Correction | Texte brut annexé si présent, ou préparation manuelle et collage direct ; vocabulaire de module. | OpenCode Go Qwen 3.8 Max recommandé. | Markdown `transcription_corrigee`, bloc `TERMES_NOUVEAUX` récolté. La sauvegarde marque également la transcription faite. Étape de correction sans original possible. |
 | Synthèse | Correction enregistrée, modèle sélectionnable. | OpenCode Go GLM-5.3 recommandé. | Markdown `synthese` ; `TITRE_COURT` remplace le titre et repasse en attente de validation ; termes extraits de « Points de définition ». |
 | Sources | Synthèse enregistrée, sortie collée ou résultat du job, bouton « Extraire les références ». | OpenCode Go Qwen 3.8 Max recommandé. Aucun appel de recherche documentaire identifié. | Tableau Markdown → documents `references/ref-NN` ; statut exact, paraphrase, allusion, introuvable ; UI de décisions sur texte/source. Aucun artefact du tableau brut publié. Le drapeau d’étape est posé avant parsing et validation. |
@@ -80,3 +80,7 @@ Résultats `0`, `exacte`, `كتاب` (attendu pour le dernier champ : « Documen
 | Graphique par code | Fiche Markdown, prompt image, visionneuse, dépôt et export. | Données de composition non structurées, média raster et dépôt manuel. Préserver les images existantes et leurs décisions, puis préparer une recette distincte de contrat de rendu, sécurité, FR/AR et exports. |
 
 Ces pistes restent des propositions pour revue. Les connexions, coûts et comportements des services cibles n’ont pas été testés.
+
+## Complément P01-A.1
+
+La recette confirme qu’une relance audio repart de la première partie (R-02). Elle confirme aussi le résidu d’un ancien lot, l’écriture partielle ou concurrente des décisions, la non-invalidation après changement de choix et remplacement du brouillon par un résultat tardif. Les tests de handlers et du callable audio utilisent des stubs locaux. [Preuves sources, jobs et audio](P01-A1-COMPLEMENT.md#sources-et-obsolescence)

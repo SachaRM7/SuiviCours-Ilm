@@ -79,3 +79,7 @@ Pour `P` professeurs, `M` modules et `C` cours, appels logiques de collections p
 | Normale · intégrations | Vérifier indépendamment l’accès et les contrats Granola, Dot, Claude, Kutub et Qaf, puis proposer un plan de preuve. Aucune API de ces services, Cloud Tasks, modèle payant ni secret n’apparaît dans les essais. |
 
 P01-A demeure soumis à la revue indépendante. La suite à exécuter appartient à P01, sous réserve de validation des arbitrages et des vérifications sur appareils/services qui restent ouvertes.
+
+## Complément P01-A.1
+
+Les scénarios de données, sources, jobs et export/restauration ont été exécutés sous Node 22. Le [rapport de complément](P01-A1-COMPLEMENT.md) qualifie les trois avis critiques identifiés par npm audit en reliant les dépendances aux chemins d’exécution. Le [harnais documentaire](P01-A1-RECETTE.md) et les [relevés synthétiques](P01-A1-RELEVES.md) sont versionnés pour permettre la revue indépendante.

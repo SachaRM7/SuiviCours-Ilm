@@ -50,3 +50,7 @@ Suppression constatée pour audio, image, marque, brouillon et résultat d’art
 Émulateurs Auth, Firestore et Storage avec comptes fictifs. L’UID de règle seul a été substitué sur copie temporaire. Connexion du propriétaire, écritures et métadonnées image ont réussi. Firestore refuse lecture anonyme/autre compte et écriture autre compte. Storage refuse la lecture de métadonnée anonyme/autre compte (code SDK `storage/unauthorized`). Le contrôle porte sur les règles versionnées, avec cette substitution, et sur les opérations SDK de la recette. Voir [environnement et commandes](P01-A-TESTS-RISQUES.md).
 
 Restent à vérifier sur recette indépendante : concurrence à deux clients, coupure entre Storage et Firestore, formats réels iOS, règles publiées et versions anciennes, cycle de retrait d’un partage, restauration complète, contraintes d’indexation et tailles des gros documents. Aucune donnée ni configuration réelle n’a été lue par les tests.
+
+## Complément P01-A.1
+
+Sur deux sessions isolées, les écrasements A-13/A-14, la régression du compteur, les effets intermédiaires Firestore/Storage (A-16) et les limites de l’export (A-17) ont été reproduits. Une restauration d’export d’émulateur a préservé les empreintes des dix collections et trois objets contrôlés. Les scénarios, les qualifications et le protocole privé proposé sont dans le [complément](P01-A1-COMPLEMENT.md#intégrité-versions-et-sauvegarde).

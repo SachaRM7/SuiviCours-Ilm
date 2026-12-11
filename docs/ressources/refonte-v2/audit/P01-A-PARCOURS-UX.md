@@ -59,3 +59,7 @@ Captures fictives vérifiées visuellement :
 ## Recette à compléter
 
 Appareil physique iPhone/Safari et mode installé, zoom natif et zoom texte, geste du bord et contrôles vocaux. Tester lecteur d’écran, navigation clavier complète, focus après retour, noms des icônes et réductions de mouvement. Vérifier cinq types de documents et leurs états longs, chargement lent, erreurs Firestore/Storage, rendu avec les polices prévues, bidi avec chiffres et parenthèses, sources remaniées et impression/export avec pièces multiples. Exercer les rapports d’erreur des sauvegardes et les conflits de brouillon à deux appareils. Les étapes locales et les limites sont dans [tests et risques](P01-A-TESTS-RISQUES.md).
+
+## Complément P01-A.1
+
+La [galerie élargie](P01-A1-GALERIE.md) réunit 32 captures fictives avec les trois familles de polices fournies localement, dont deux captures du tableau dans WebKit. Le [complément](P01-A1-COMPLEMENT.md#ux-et-dépendances-r-04) documente la lecture longue, le retour clavier, les gestes synthétiques, les états illustrés et le contrôle axe sur les deux moteurs. La recette iPhone physique reste ouverte.
