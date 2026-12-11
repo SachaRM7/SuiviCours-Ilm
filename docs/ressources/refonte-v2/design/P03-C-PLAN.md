@@ -15,7 +15,7 @@ Sources : [P03-A](P03-A-BESOINS-USAGES.md), [M1-R validé](P03-B-CONSOLIDATION.m
 | P03-C.1 | Accueil, préparation, reprise | [Hiérarchie des activités et états](P03-C1-ACCUEIL-REPRISE.md), comparaison H1/H2/H3, arbitrage Q-C01, conditions de reprise et contrôles | Livré pour consolidation : H2 retenu (D029), règles de coexistence et reprise proposées ; tests à effectuer |
 | P03-C.2 | Modules, séances, choix libre/guidage | [Parcours et alternatives de première ouverture](P03-C2-MODULES-SEANCES.md), D024, choix libre/guidé, accès directs et états | Livré pour consolidation : S1 retenu (D030), accès directs et états précisés ; tests à effectuer |
 | P03-C.3 | Lecteur et supports visuels | [Contrats du lecteur, FR/AR, visuels et comparaison L1/L2](P03-C3-LECTEUR-SUPPORTS-VISUELS.md) ; ne pas choisir la DA ni le moteur T06 | Livré pour consolidation : L1 retenu (D031), contrat des outils et critères de lecture ; tests à effectuer |
-| P03-C.4 | Approfondissement et capitalisation | [Contrats de recherche, détails et carnet](P03-C4-APPROFONDISSEMENT-CARNET.md), D019/D025/D026, comparaison A1/A2 | En cours : Q-C04 ouverte |
+| P03-C.4 | Approfondissement et capitalisation | [Contrats de recherche, détails et carnet](P03-C4-APPROFONDISSEMENT-CARNET.md), D019/D025/D026, comparaison A1/A2 | En cours : A1 retenu (D032), contrat de retour ; Q-C04bis capitalisation ouverte |
 | P03-C.5 | Continuité et portabilité | Reprise sur deux appareils, consultation hors ligne, téléchargement et exports contextuels, échecs et limites ; garde-fous privés ; D027/Q-A07 | À faire |
 | P03-C.6 | Consolidation et contrôle | Parcours et états reliés aux besoins, critères et arbitrages, risques et reports, proposition de clôture avant P03-D | À faire |
 

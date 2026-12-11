@@ -229,6 +229,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [C.4 approfondissement/carnet](design/P03-C4-APPROFONDISSEMENT-CARNET.md) créé : contrats de recherche par nature, vocabulaire et sources contextuelles, distinction Favoris/Connaissances, provenance, comparaison A1 (détail contextuel puis fiche complète, hypothèse recommandée) et A2 (page de détail directe), Q-C04 ouverte. Notes/surlignages et modalités de capitalisation non décidés ; acquis de révision préservés. Références P02-B/D, P03-A/B et pipeline relues, aucun nouveau benchmark externe ni consultation de source religieuse réelle.
 - Vision, README, plan P03-C, plan P03, roadmap, registre, journal actualisés. C.3 livré pour consolidation C.6 ; C.4 en cours. P03-D/E non engagés. Aucun test physique, prototype exécuté, accès privé, code, dépense ou déploiement.
 
+## 2026-12-11 — J0036 : consultation contextuelle A1 (Q-C04/D032)
+
+- Le propriétaire retient A1. D032 actée ; A2 conservée comme alternative historique. C.4 § 8.1 : détail court, accès complet, retour au passage/version/focus, gestion des limites et provenance, continuité L1/H2 ; aucun composant, geste ou moteur arrêté. D018/D019 et M1-R maintenus.
+- C.4 § 8.2 : préparation de Q-C04bis (K1 sélection simple, K2 recueil flexible, K3 fiche assistée à la demande à instruire). K2 proposée, non actée. Distinction Carnet/Favoris/Vocabulaire préservée ; pas de rédaction ou classement obligatoire, nouvelle génération ni annotation du lecteur validés. Sources P02-B et besoins Q-A04/Q-A07 relus ; aucun nouveau benchmark, test ou consultation religieuse réelle.
+- Vision, README, plan P03-C, plan P03, roadmap, registre, journal actualisés. C.4 reste en cours ; C.5/C.6 et P03-D/E non engagés. Aucun accès privé, code, prototype exécuté, dépense ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
