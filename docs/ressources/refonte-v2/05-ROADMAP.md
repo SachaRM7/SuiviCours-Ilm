@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01 validés, P02 engagé. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01 validés, première collecte comparative P02-A documentée. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -32,6 +32,16 @@ Dernière mise à jour : 11 décembre 2026 — P00/P01 validés, P02 engagé. Au
 
 P01-A a livré l’inventaire et une recette avec authentification fictive en émulateur. P01 est validé avec report explicite des contrôles résiduels selon D016 ; les défauts produit restent ouverts.
 
+## Découpage de P02
+
+| Sous-lot | Livrable | État |
+|---|---|---|
+| P02-A | [Accueil, immersion, identité et navigation](design/P02-A-ACCUEIL-IMMERSION.md) : première collecte de 11 produits et une référence HIG, analyse et pistes transférables | En cours |
+| P02-B | Lecture éditoriale, bibliothèque, recherche, FR/AR et accessibilité | À faire |
+| P02-C | Apprentissage actif, mémorisation, progression et visualisation des connaissances | À faire |
+| P02-D | Motion, gestes, états secondaires et supervision des automatismes | À faire |
+| P02-E | Synthèse comparative reliée à P01, arbitrages avant P03 | À faire |
+
 ## Axe technique transversal
 
 Les études techniques peuvent se dérouler en parallèle de la conception ; aucun changement de production avant validation.
@@ -50,7 +60,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P02 : [plan de recherche](design/P02-PLAN.md), collecte et analyse de références avant P03. Contrôles résiduels P01 aux jalons D016.
+P02 : [plan de recherche](design/P02-PLAN.md). Première passe P02-A documentée ; compléter les états et interactions, puis P02-B/C/D/E avant P03. Contrôles résiduels P01 aux jalons D016.
 
 ## Critères transversaux
 

@@ -69,6 +69,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Accord explicite du propriétaire : P00/P01 validés, report des contrôles résiduels selon D016, P02 engagé.
 - Plan de recherche créé ; aucune direction artistique ni architecture d'expérience arrêtée. Aucun code ni déploiement.
 
+## 2026-12-11 — J0010 : première collecte P02-A
+
+- Validation D016 et lancement P02 déjà présents et vérifiés au commit `2e11637524db803470388a3092b037fe16639445` ; aucune duplication de décision.
+- Recherche publique réalisée : [P02-A, accueil et immersion](design/P02-A-ACCUEIL-IMMERSION.md), 11 produits de secteurs différents et HIG Apple. Sources officielles/entretiens, aperçus visuels sélectionnés, date, mécanismes, limites, hypothèses de transfert liées à P01. Aucun produit manipulé ni animation testée ; captures publiques parfois historiques, non copiées dans le dépôt.
+- Plan et roadmap actualisés ; P02-A en cours, P02-B/C/D/E à faire, P03/P04 non engagés. Aucun nouveau choix de DA, navigation ou pédagogie, aucun code, accès privé, achat ou déploiement.
+- Suite : enrichir P02-A en états et interactions, puis étudier les autres axes.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

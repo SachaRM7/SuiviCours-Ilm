@@ -4,7 +4,7 @@ Statut : en cours. Objectif : constituer un corpus argumenté de références tr
 
 ## Lots proposés
 
-- P02-A : accueil, immersion, identité et navigation quotidienne.
+- P02-A : accueil, immersion, identité et navigation quotidienne — **En cours** : [première collecte et analyse comparative](P02-A-ACCUEIL-IMMERSION.md), 11 produits et une référence HIG. Approfondissement des états et interactions à poursuivre.
 - P02-B : lecture éditoriale, bibliothèque, recherche, français/arabe et accessibilité.
 - P02-C : apprentissage actif, mémorisation, progression et visualisation des connaissances.
 - P02-D : motion, gestes, états secondaires et supervision discrète des automatismes.
