@@ -266,6 +266,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [C.6 consolidation](design/P03-C-CONSOLIDATION.md) : neuf qualifications D029–D037, 18 parcours détaillés, surfaces et états HC/CP/SU, couverture documentaire vérifiée des 37 IDs de besoins et 24 IDs de scénarios, lien aux dix principes UX, compatibilité M1-R, risques, critères de sortie et reports. Les sources P03-A/B, C.1–C.5, P02-E, P01 et pipeline relues selon périmètre ; aucune nouvelle observation externe ni test utilisateur. P03-A précisé par trace ultérieure D035–D037 sans changer les IDs.
 - C.1–C.5 livrés ; C.6 livré pour validation (D038 proposée), P03-C à valider, P03-D/E non engagés. Vision, README, plans, roadmap, registre, journal actualisés. A-17/A-32 et autres défauts P01 restent ouverts ; D016/D018/D019 maintenues. Aucun code, génération, téléchargement, accès privé, sauvegarde réelle, achat ni déploiement.
 
+## 2026-12-11 — J0042 : validation P03-C et engagement P03-D
+
+- Accord explicite du propriétaire : validation P03-C et de sa référence fonctionnelle consolidée, lancement P03-D. D038 actée ; D016/D018/D019/D028–D037 maintenues. Reprise au commit `38df51e60be54fab39eaa14fa675680fa5646653`.
+- [Plan P03-D](design/P03-D-PLAN.md) créé : six sous-lots proposés D.1–D.6, périmètre, dépendances et critères de sortie. [D.1](design/P03-D1-FORMATS-EXERCICES.md) : huit familles candidates issues de P02-C § 5, matrice nature/intention, contrats proposés de provenance/correction/U3, comparaison F1 socle ciblé et F2 répertoire complet contextualisé, Q-D01 ouverte. F2 recommandée comme hypothèse, non actée. La séance cumulative est une composition, non une neuvième famille. Aucun format ni algorithme choisi unilatéralement.
+- Références P02-C (cinq publications, mécanismes produits), P03-A/B/C, P01, pipeline et règles UI/UX relues ; pas de nouvelle consultation externe ni essai d'efficacité. Exemples fictifs, aucun cours réel. D.1 en cours, D.2–D.6 et P03-E/F non engagés.
+- AGENTS.md, README, vision, roadmap, registre, journal, plans et statut de consolidation C actualisés. P03-C validé, P03-D en cours. Aucun accès privé, code, test, appel Claude, dépense ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

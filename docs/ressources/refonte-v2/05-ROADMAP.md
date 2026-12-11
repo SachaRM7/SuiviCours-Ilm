@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A validé (D020), P03-B validé (D028), M1-R consolidé ; P03-C livré pour validation, D029–D037 actées, C.1–C.5 livrés, C.6 consolidé, D038 proposée ; D018/D019 maintenues. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A validé (D020), P03-B validé (D028), M1-R consolidé ; P03-C validé (D038), D029–D037 maintenues ; P03-D engagé, D.1 en cours (Q-D01 ouverte) ; D018/D019 maintenues. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -48,8 +48,8 @@ P01-A a livré l’inventaire et une recette avec authentification fictive en é
 |---|---|---|
 | P03-A | [Besoins et usages](design/P03-A-BESOINS-USAGES.md) : cartographie de 37 entrées, Q-A01–07 qualifiées, 24 scénarios et synthèse de clôture | Validé |
 | P03-B | [Comparaison et historique](design/P03-B-ARCHITECTURE-NAVIGATION.md), [référence consolidée M1-R](design/P03-B-CONSOLIDATION.md) : D022–D027, 11 parcours révisés, couverture des 37 entrées/24 scénarios, compatibilité et contrôles | Validé |
-| P03-C | [Plan P03-C](design/P03-C-PLAN.md), [C.1 accueil/reprise](design/P03-C1-ACCUEIL-REPRISE.md) : H2 retenu (D029), 12 situations et contrats ; [C.2 modules/séances](design/P03-C2-MODULES-SEANCES.md) : S1 retenu (D030), accès directs ; [C.3 lecteur/visuels](design/P03-C3-LECTEUR-SUPPORTS-VISUELS.md) : L1 retenu (D031) ; [C.4 approfondissement/carnet](design/P03-C4-APPROFONDISSEMENT-CARNET.md) : A1 (D032), K2 + K3 facultatif (D033), N3 (D034) ; [C.5 continuité/portabilité](design/P03-C5-CONTINUITE-PORTABILITE.md) : O3 (D035), U3 (D036), E2 (D037) ; [C.6 consolidation](design/P03-C-CONSOLIDATION.md) : 18 parcours, 37 besoins/24 scénarios, D038 proposée | À valider |
-| P03-D | Parcours pédagogiques, révisions et progression | À faire |
+| P03-C | [Plan P03-C](design/P03-C-PLAN.md), [C.1 accueil/reprise](design/P03-C1-ACCUEIL-REPRISE.md) : H2 retenu (D029), 12 situations et contrats ; [C.2 modules/séances](design/P03-C2-MODULES-SEANCES.md) : S1 retenu (D030), accès directs ; [C.3 lecteur/visuels](design/P03-C3-LECTEUR-SUPPORTS-VISUELS.md) : L1 retenu (D031) ; [C.4 approfondissement/carnet](design/P03-C4-APPROFONDISSEMENT-CARNET.md) : A1 (D032), K2 + K3 facultatif (D033), N3 (D034) ; [C.5 continuité/portabilité](design/P03-C5-CONTINUITE-PORTABILITE.md) : O3 (D035), U3 (D036), E2 (D037) ; [C.6 consolidation](design/P03-C-CONSOLIDATION.md) : 18 parcours, 37 besoins/24 scénarios, D038 actée | Validé |
+| P03-D | [Plan pédagogique D.1–D.6](design/P03-D-PLAN.md), [D.1 répertoire d'exercices](design/P03-D1-FORMATS-EXERCICES.md) : huit familles candidates, comparaison F1/F2, Q-D01 ouverte | En cours |
 | P03-E | Expérience d'automatisation et traitement des exceptions | À faire |
 | P03-F | Consolidation des écrans/états, parcours, décisions et validation | À faire |
 
@@ -71,7 +71,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P03-B et [M1-R](design/P03-B-CONSOLIDATION.md) validés (D028). P03-C engagé : [plan](design/P03-C-PLAN.md) et [C.1](design/P03-C1-ACCUEIL-REPRISE.md), H2 retenu (D029), règles de coexistence/reprise proposées ; [C.2](design/P03-C2-MODULES-SEANCES.md) : S1 retenu (D030), accès directs et états précisés ; [C.3](design/P03-C3-LECTEUR-SUPPORTS-VISUELS.md) : L1 retenu (D031), contrat des outils ; [C.4](design/P03-C4-APPROFONDISSEMENT-CARNET.md) livré pour consolidation : A1 (D032), K2 + K3 facultatif (D033), N3 (D034) retenus ; [C.5](design/P03-C5-CONTINUITE-PORTABILITE.md) livré pour consolidation : O3 (D035), U3 (D036), E2 (D037) retenus. [Référence consolidée P03-C](design/P03-C-CONSOLIDATION.md) livrée pour validation (D038 proposée). Accord explicite attendu avant P03-D. K3 à qualifier en P03-E/T04/T05/T06/T08/T09 sans modifier l'autonomie du pipeline ordinaire. P03-D non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
+P03-B et [M1-R](design/P03-B-CONSOLIDATION.md) validés (D028). P03-C engagé : [plan](design/P03-C-PLAN.md) et [C.1](design/P03-C1-ACCUEIL-REPRISE.md), H2 retenu (D029), règles de coexistence/reprise proposées ; [C.2](design/P03-C2-MODULES-SEANCES.md) : S1 retenu (D030), accès directs et états précisés ; [C.3](design/P03-C3-LECTEUR-SUPPORTS-VISUELS.md) : L1 retenu (D031), contrat des outils ; [C.4](design/P03-C4-APPROFONDISSEMENT-CARNET.md) livré pour consolidation : A1 (D032), K2 + K3 facultatif (D033), N3 (D034) retenus ; [C.5](design/P03-C5-CONTINUITE-PORTABILITE.md) livré pour consolidation : O3 (D035), U3 (D036), E2 (D037) retenus. [Référence consolidée P03-C](design/P03-C-CONSOLIDATION.md) validée (D038). P03-D engagé : [plan](design/P03-D-PLAN.md) et [D.1](design/P03-D1-FORMATS-EXERCICES.md), Q-D01 sur le répertoire des formats ; puis guidage, feedback, révisions, progression et consolidation. K3 à qualifier en P03-E/T04/T05/T06/T08/T09 sans modifier l'autonomie du pipeline ordinaire. P03-E/F non engagés. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
 
 ## Critères transversaux
 
