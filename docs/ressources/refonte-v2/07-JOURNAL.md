@@ -322,6 +322,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Instructions et référentiel de pilotage consultés, sections pertinentes pipeline, P03-A/B/C/D, P02-E et audits A-13/14/16/17/23 revues ; contrôles D016 maintenus. Aucun benchmark externe, test de connecteur ou accès privé. Réglages personnels non publiés.
 - AGENTS.md, README, vision, roadmap, décisions, journal, plans et D.6 actualisés. P03-D validé, E.1 en cours, E.2–E.6 à faire, F pré-cadré. Aucun code, appel Claude, dépense, migration ou déploiement.
 
+## 2026-12-12 — J-F03 : NT2 acté (Q-F02/D-F02) et engagement F.3
+
+- Choix explicite NT2 ; base initiale `af9f448f61f603d81854b1fe6a5c7cee0ced0ad8`, changement concurrent détecté avant écriture ; réconciliation sur `a9c491506322c28f6bd2898412b6d252b760f185` (D044 actée, E.1 en cours). D-F02 actée, NT1 conservée ; F.2 § 6 et FT-01–13, livré pour consolidation partielle.
+- [F.3](design/P03-F3-COUVERTURE-RECETTE.md) créé : neuf groupes RC de travail, matrices 37 besoins/24 scénarios, conditions de passage D016, réserves E et IM-01–12 ; Q-F03 ouverte (CR1/CR2, CR2 hypothèse recommandée). Sources A/B/C/D/F, E.1/plan E, clôture P01 et 04-DESIGN-UX consultées de manière ciblée ; aucun nouveau benchmark, test produit ni contrôle physique.
+- README, roadmap, registre, plan P03, plan F, F.1/F.2 et journal actualisés. Aucune clôture E/F, DA, choix technique, code, accès privé, dépense, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

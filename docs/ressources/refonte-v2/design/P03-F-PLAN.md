@@ -2,6 +2,8 @@
 
 12 décembre 2026. **Pré-cadrage engagé sur demande explicite du propriétaire**, en parallèle du traitement P03-E dans une autre discussion. Base vérifiée après réconciliation concurrente : `b3386ddd7a7111733f6e91c42100c0bdcb250395`. P03-A/B/C validés, D.1–D.5 actés (I2/D043), D.6 livrée pour validation (D044 proposée). P03-D et P03-E non validés à cette base. Ce travail parallèle ne vaut pas clôture ou validation de D/E, ni lancement de P04.
 
+État actualisé au 12 décembre : D044 actée, D validé ; E.1 engagé (Q-E01 ouverte), base réconciliée `a9c491506322c28f6bd2898412b6d252b760f185`.
+
 ## Finalité et dépendances
 
 Produire la référence fonctionnelle complète, traçable et testable de l'expérience V2, avant les directions artistiques. Ne pas rouvrir les choix M1-R, H2/S1/L1/A1, K2 + K3 facultatif, N3, O3/U3/E2 ou F2/G2/R3/P2/I2 sans contradiction ou demande explicite. D010/D016/D018/D019 maintenues. Les surfaces et états dépendant de D/E sont réservés et à compléter après leurs consolidations ; ne pas inventer les politiques de publication, notifications, permissions, arbitrages ou coûts en F.
@@ -13,8 +15,8 @@ Sources : [P03-A](P03-A-BESOINS-USAGES.md) (37 besoins et 24 scénarios), [M1-R]
 | Sous-lot | Livrable / critère de sortie | État |
 |---|---|---|
 | F.1 | [Inventaire fonctionnel](P03-F1-INVENTAIRE-ECRANS-ETATS.md) : granularité des surfaces, états et variantes, entrées/retours, réserve D/E ; arbitrage Q-F01 | Livré pour consolidation partielle : IF2/D-F01, SF-01–29, réserves D/E |
-| F.2 | [Parcours et interactions transversales](P03-F2-PARCOURS-INTERACTIONS.md) : navigation, contexte, retours, reprise, états croisés, 13 situations FT ; cohérence mobile/ordinateur | En cours : Q-F02 ouverte |
-| F.3 | Matrice des 37 besoins, 24 scénarios et cas C/D/E, compatibilité P01 et critères de recette par surface/parcours ; reports T01–T09 et phases ultérieures | À faire |
+| F.2 | [Parcours et interactions transversales](P03-F2-PARCOURS-INTERACTIONS.md) : navigation, contexte, retours, reprise, états croisés, 13 situations FT ; cohérence mobile/ordinateur | Livré pour consolidation partielle : NT2/D-F02, FT-01–13 |
+| F.3 | [Couverture et critères de recette](P03-F3-COUVERTURE-RECETTE.md) : matrices de travail 37 besoins/24 scénarios, neuf groupes RC, reports T01–T09, réserves E | En cours : Q-F03 ouverte |
 | F.4 | Référence consolidée A–E, arbitrages et preuves documentaires, inconnues et conditions de passage P04 ; validation explicite du propriétaire | À faire, dépend de D/E validés |
 
 ## Travail parallèle et contrôle de sortie

@@ -1,6 +1,6 @@
 # P03-F.2 — Parcours et interactions transversales
 
-12 décembre 2026. **En cours — Q-F02 ouverte.** IF2 retenu (D-F01). Pré-cadrage parallèle, références D/E à réconcilier avant clôture. Ce lot définit la continuité fonctionnelle, non une stack de navigation, une route, une animation, une persistance technique ou un rendu définitif.
+12 décembre 2026. **Livré pour consolidation partielle — NT2 acté (D-F02).** IF2 retenu (D-F01). Pré-cadrage parallèle, références D/E à réconcilier avant clôture. Ce lot définit la continuité fonctionnelle, non une stack de navigation, une route, une animation, une persistance technique ou un rendu définitif.
 
 ## 1. Objet et références
 
@@ -38,7 +38,7 @@ Exemple fictif : depuis Cours, lire une fiche au paragraphe 12 ; passer dans Voc
 |---|---|---|
 | FT-01 | Accueil → reprise → lecteur → Accueil | H2 disponible ; ancre/version conservées, aucune perte ni déplacement par nouveau résultat. PC-01/05. |
 | FT-02 | Cours filtrés → module → séance → support → retour | Même filtre, position et contexte ; distinguer sommaire de séance et sommaire du texte. PC-03/04/06. |
-| FT-03 | Cours/lecteur → autre destination → Cours | Appliquer NT1 ou NT2 après arbitrage ; reprendre sans perte ; accès explicite à l'entrée. PC-05/07, PD-07. |
+| FT-03 | Cours/lecteur → autre destination → Cours | Appliquer NT2 (D-F02) ; reprendre sans perte ; accès explicite à l'entrée. PC-05/07, PD-07. |
 | FT-04 | Lire → terme/source → approfondir → retour | Même passage/version et focus ; aucune confusion lexique/carnet ou statut de source. PC-09. |
 | FT-05 | Recherche indépendante → résultat → détail → retour | Requête/filtres/résultats retrouvables ; distinction recherche locale et globale. PC-08. |
 | FT-06 | Carnet/favori/annotation → origine → retour | Version exacte ou choix explicite si non disponible ; brouillon conservé, retrait non destructif. PC-10–12. |
@@ -55,3 +55,18 @@ Exemple fictif : depuis Cours, lire une fiche au paragraphe 12 ; passer dans Voc
 Décrire séparément le contexte d'espace (vue, filtre, position), le contexte de retour d'une exploration ponctuelle (origine, objet, version, focus), les données durables de l'étude (ancres, brouillons, tentatives) et l'état métier (publication, droits, synchro, etc.). Aucune structure de stockage, durée, pile ou synchronisation technique décidée. Ne pas conserver une vue privée devenue interdite. Un contenu actualisé ne justifie pas une redirection de l'utilisateur ; informer et laisser le choix si nécessaire. Pour NT2, vérifier accès au niveau d'entrée sans deviner un double tap, pas d'empilement infini de vues, libellé/repère clair, repli si cible absente et traitement des entrées directes. Pour NT1, vérifier reprise accessible et aucun détour imposé à chaque consultation contextuelle.
 
 Critères de sortie : arbitrage Q-F02, parcours FT reliés à PC/PD et états IF2 ; retours, reprise et erreurs explicites, compatibilité M1-R, réserves E identifiées, contrôle de couverture F.3 et recette future F.4/P08/P09/P12/T08. D/E à réconcilier avant référence finale. Aucun test produit, donnée de cours, code, appel Claude, accès privé, achat ou déploiement.
+
+## 6. Q-F02 actée — NT2 (D-F02, 12 décembre 2026)
+
+Le propriétaire retient NT2 — Continuité indépendante par espace. NT1 conservée comme alternative historique, non retenue comme règle générale. Dans une même session, lors d'un changement volontaire vers une destination déjà visitée, restaurer sa dernière vue significative valide et son contexte ; accès explicite à sa vue d'entrée. Accueil affiche toujours H2 ; recherche globale et accès directs suivent leur intention. Les panneaux et confirmations transitoires ne se rouvrent pas automatiquement ; préserver brouillons/tentatives/ancres selon leurs contrats, sans appel ni dépense implicite. D028–D044, D-F01, D018/D019 et retours A1 maintenus.
+
+| Contexte | Retour attendu |
+|---|---|
+| Cours | Module/séance/support, version/ancre et filtre/position précédents si valides. |
+| Révisions | Dernière vue significative (sélection, activité, progression), tentative et aide conservées selon contrats D. |
+| Carnet | Connaissances/Favoris, détail ou édition en cours ; brouillon conservé, même si outil transitoire fermé. |
+| Vocabulaire | Lexique/terme, recherche locale et position si valides. |
+| Accueil | Toujours vue H2, sans écraser d'autre espace. |
+| Recherche globale et lien direct | Objet ciblé, retour réel à la requête/aux filtres ou contexte d'origine ; aucune ancienne vue imposée. |
+
+FT-03 applique NT2 ; FT-01–13 maintenus. Si cible devenue indisponible ou interdite, expliquer et proposer un repli autorisé ; pas de restitution privée ni changement silencieux de version. Distinguer contexte de navigation, reprise durable d'étude et retour ponctuel. Aucun double tap, durée de conservation après fermeture, synchronisation des piles, architecture, DA ou geste final décidé. F.2 livré pour consolidation partielle ; D044 actée, E à consolider. Aucun test effectué.

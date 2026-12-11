@@ -93,3 +93,5 @@ Les IDs SF ci-dessous sont de nouveaux repères de conception, non des routes. I
 | SF-29 | Exceptions et interventions, secours manuel | PC-17/18 ; **réserve E** pour critères et parcours, D018/D019 |
 
 Ce catalogue de 29 repères est une base de travail, non un inventaire exhaustif définitif ; aucune surface de E inventée. Les états CP/SU/HC/GD/CF/RV/PR et les variantes FR/AR, mobile/ordinateur, accessibilité et interruptions s'appliquent aux surfaces pertinentes, même lorsque celles-ci partagent un composant. F.2 complète les retours ; F.3 relie besoins et cas de recette ; après E, compléter les réserves et vérifier l'exhaustivité avant F.4. IF2 acté, F.1 livré pour consolidation partielle ; catalogue final non validé.
+
+Actualisation 12 décembre 2026 : D044 actée, référence D.6 validée ; NT2/D-F02 actée, voir [F.2 § 6](P03-F2-PARCOURS-INTERACTIONS.md#6-q-f02-actée--nt2-d-f02-12-décembre-2026). E.1 engagé, Q-E01 ouverte, réserves E maintenues. Catalogue de travail non définitif.
