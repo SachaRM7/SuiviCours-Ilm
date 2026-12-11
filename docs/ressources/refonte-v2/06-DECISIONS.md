@@ -80,6 +80,8 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 ## Questions ouvertes
 
+- P03-F pré-cadré en parallèle sur demande du propriétaire (12 décembre 2026) ; [Q-F01 ouverte](design/P03-F1-INVENTAIRE-ECRANS-ETATS.md) : IF1 catalogue par écran/vue ou IF2 surfaces fonctionnelles avec états/variantes (hypothèse recommandée). Aucun choix acté ; clôture F/P03 après réconciliation D/E.
+
 - Identité visuelle, nom final, condition D023 maintenue si le périmètre du carnet change, libellés/présentation, adaptation ordinateur, emplacement du menu et détails des surfaces D024–D027 à concevoir en P03-C–F puis phases visuelles ; H2 retenu D029, règles détaillées de suggestion à instruire ; S1 retenu D030 pour la première ouverture volontaire ; L1 retenu D031 ; A1 retenu D032, K2 + K3 facultatif retenus D033 ; N3 retenu D034, contrats de K3 à qualifier et tester ; O3 retenu D035, U3 retenu D036, E2 retenu D037 ; P03-C validé D038, modalités de synchronisation et formats à qualifier.
 - P03-D livré pour validation : F2 retenu D039, G2 retenu D040, R3 retenu D041, P2 retenu D042, I2 retenu D043 ; D044 proposée (validation de P03-D et engagement de P03-E). Échelle d'auto-évaluation, contrats et fiabilité R3, modèle de planification, progression et éligibilité U3 à instruire. Aucun algorithme ou barème validé.
 - Quels supports visuels produire automatiquement et avec quels contrats ?

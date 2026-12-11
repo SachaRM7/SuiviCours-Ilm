@@ -1,0 +1,24 @@
+# P03-F — Plan de consolidation de l'architecture d'expérience
+
+12 décembre 2026. **Pré-cadrage engagé sur demande explicite du propriétaire**, en parallèle du traitement P03-E dans une autre discussion. Base vérifiée après réconciliation concurrente : `b3386ddd7a7111733f6e91c42100c0bdcb250395`. P03-A/B/C validés, D.1–D.5 actés (I2/D043), D.6 livrée pour validation (D044 proposée). P03-D et P03-E non validés à cette base. Ce travail parallèle ne vaut pas clôture ou validation de D/E, ni lancement de P04.
+
+## Finalité et dépendances
+
+Produire la référence fonctionnelle complète, traçable et testable de l'expérience V2, avant les directions artistiques. Ne pas rouvrir les choix M1-R, H2/S1/L1/A1, K2 + K3 facultatif, N3, O3/U3/E2 ou F2/G2/R3/P2/I2 sans contradiction ou demande explicite. D010/D016/D018/D019 maintenues. Les surfaces et états dépendant de D/E sont réservés et à compléter après leurs consolidations ; ne pas inventer les politiques de publication, notifications, permissions, arbitrages ou coûts en F.
+
+Sources : [P03-A](P03-A-BESOINS-USAGES.md) (37 besoins et 24 scénarios), [M1-R](P03-B-CONSOLIDATION.md) § 2/4/5/6, [P03-C](P03-C-CONSOLIDATION.md) § 2–6, [P03-D](P03-D-PLAN.md), [D.5](P03-D5-PROGRESSION-HISTORIQUE.md), [D.6 livrée pour validation](P03-D-CONSOLIDATION.md), [P02-E](P02-E-SYNTHESE.md) UX-01–10, [règles UI/UX](../04-DESIGN-UX.md), [pipeline](../03-PIPELINE.md), [roadmap](../05-ROADMAP.md). Consultation documentaire ciblée, aucun nouveau benchmark, prototype ni recette.
+
+## Sous-lots proposés
+
+| Sous-lot | Livrable / critère de sortie | État |
+|---|---|---|
+| F.1 | [Inventaire fonctionnel](P03-F1-INVENTAIRE-ECRANS-ETATS.md) : granularité des surfaces, états et variantes, entrées/retours, réserve D/E ; arbitrage Q-F01 | En cours, Q-F01 ouverte |
+| F.2 | Parcours et interactions transversales : navigation, contexte, retours, reprise, états croisés ; cohérence mobile/ordinateur | À faire |
+| F.3 | Matrice des 37 besoins, 24 scénarios et cas C/D/E, compatibilité P01 et critères de recette par surface/parcours ; reports T01–T09 et phases ultérieures | À faire |
+| F.4 | Référence consolidée A–E, arbitrages et preuves documentaires, inconnues et conditions de passage P04 ; validation explicite du propriétaire | À faire, dépend de D/E validés |
+
+## Travail parallèle et contrôle de sortie
+
+F.1–F.3 peuvent instruire les points indépendants de D/E ; marquer les dépendances ouvertes, relire les dernières décisions des lots D/E avant de figer le catalogue et les parcours. Préserver les IDs existants et utiliser des identifiants F propres aux nouvelles surfaces. Ne pas transformer une liste de surfaces en liste de routes, écrans finaux ou maquettes. Les cas secondaires, erreurs, états de coexistence et conditions d'accessibilité doivent rester traçables. Pas de nouvelle fonctionnalité majeure, choix de DA, schéma technique, permission, dépense ou mise en production.
+
+F.4 et le passage P04 ne peuvent être soumis à validation qu'après réconciliation de toutes les décisions D/E, contrôle documentaire de couverture (besoins, scénarios, états, patrimoine et reports) et revue explicite du propriétaire. La recette réelle et les contrôles D016 restent dus. Ne pas prétendre avoir testé l'application à partir d'une matrice. En cas de modifications simultanées du dépôt, partir du dernier commit vérifié et préserver les contributions des autres lots.

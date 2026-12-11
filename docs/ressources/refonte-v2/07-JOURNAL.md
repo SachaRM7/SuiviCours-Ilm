@@ -303,6 +303,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [D.6 consolidation](design/P03-D-CONSOLIDATION.md) créée : cinq décisions, huit familles FE, quinze parcours PD, conservation des quarante états GD/CF/RV/PR, traçabilité ciblée P03-A et références C/B/P02-E, garde-fous et reports explicites T07/T08/E. Consultation intégrale des instructions, du plan D et de D.5, extraits ciblés des autres documents de pilotage et D.1–D.4, P03-A/B/C et P02-E. Pas de nouvelle recherche externe ni recette. Base : `dd266c9a73ff22cdafad2b79d8f54af82f35f41b`.
 - Vision, README, plans, roadmap, registre, journal, D.5 et D.6 actualisés. D.1–D.5 livrés pour consolidation ; D.6 livrée pour validation (D044 proposée) ; P03-E/F non engagés. Aucune implémentation, donnée réelle, accès privé, appel Claude, dépense, migration ou déploiement.
 
+## 2026-12-12 — J-F01 : engagement parallèle de P03-F (pré-cadrage)
+
+- Demande explicite du propriétaire : passer à Q-F01 dans cette conversation pendant le traitement de E dans une autre. Reprise au commit `dd266c9a73ff22cdafad2b79d8f54af82f35f41b`. Mise à jour concurrente refusée, réconciliation sur `b3386ddd7a7111733f6e91c42100c0bdcb250395` (D043 I2 actée, D.6 livrée pour validation D044 proposée). D/E non validés. Le travail parallèle ne vaut pas leur clôture.
+- [Plan F.1–F.4](design/P03-F-PLAN.md) créé et [F.1](design/P03-F1-INVENTAIRE-ECRANS-ETATS.md) engagé : pré-inventaire, contrat de catalogue, Q-F01 ouverte (IF1/IF2, IF2 recommandation non actée). Préserver les états C/D et réserver les surfaces/politiques E ; F.4 et P04 bloqués jusqu'à réconciliation et validation D/E puis validation P03.
+- Consultation ciblée des documents de pilotage et P02-E/P03-A/B/C/D/pipeline ; aucun nouveau benchmark ni test produit. README, roadmap, registre (question ouverte seulement), plan P03 et journal actualisés. Aucune modification du code, accès privé, dépense, génération ou mise en production. Identifiant de journal propre à F pour éviter collision avec les lots parallèles.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
