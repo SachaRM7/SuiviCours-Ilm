@@ -132,6 +132,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A10 précisé, B-A32/33 ajoutés (favoris/carnet), B-A12 clarifié et EX-13 proposé. 33 entrées, provenance/version et accès à l'original maintenus (D010). Les outils non sélectionnés ne sont pas considérés comme refusés ; organisation du carnet à instruire en B/C.
 - Plan, roadmap et journal actualisés. P03-A en cours, Q-A05 prochaine qualification ; P03-B non engagé. Aucun choix technique, artistique ou pédagogique détaillé ni modification applicative, accès à un corpus privé ou déploiement.
 
+## 2026-12-11 — J0020 : révisions recommandées automatiquement (P03-A)
+
+- Q-A05 : recommandations automatiques selon les acquis et difficultés confirmées. Ni fréquence quotidienne, ni algorithme, ni format, score ou obligation de révision choisis. Liberté de consultation Q-A01 et accès existants maintenus.
+- [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A16 précisé, EX-14 proposé ; garde-fous sur les observations, la provenance, la version et la distinction activité/rappel/compréhension. Modalités à arbitrer en P03-D/T07 en s'appuyant sur P02-C.
+- Plan, roadmap et journal actualisés. P03-A en cours ; Q-A06 prochaine qualification. Aucun code, test pédagogique, technologie, accès aux données privées ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
