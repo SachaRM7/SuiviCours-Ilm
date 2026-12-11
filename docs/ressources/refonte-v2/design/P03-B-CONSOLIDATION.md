@@ -1,6 +1,6 @@
 # P03-B — Référence fonctionnelle consolidée M1-R
 
-11 décembre 2026. **À valider (D028 proposée)**. Cette synthèse reprend les arbitrages du propriétaire D022–D027 et la cartographie P03-A validée D020. Elle prévaut pour la lecture de l'organisation cible sur les propositions historiques de [P03-B](P03-B-ARCHITECTURE-NAVIGATION.md). La disposition fonctionnelle de base est actée ; le document complet attend validation. Aucune interface finale, route V2 technique, taxonomie doctrinale, politique de synchronisation, implémentation ou déploiement validé.
+11 décembre 2026. **Validé par le propriétaire (D028).** Cette synthèse reprend les arbitrages du propriétaire D022–D027 et la cartographie P03-A validée D020. Elle prévaut pour la lecture de l'organisation cible sur les propositions historiques de [P03-B](P03-B-ARCHITECTURE-NAVIGATION.md). La disposition fonctionnelle de base et le document consolidé sont validés, avec leurs limites et reports. Aucune interface finale, route V2 technique, taxonomie doctrinale, politique de synchronisation, implémentation ou déploiement validé.
 
 Sources : [P03-A](P03-A-BESOINS-USAGES.md) (37 entrées, 24 scénarios, § 11), [P03-B](P03-B-ARCHITECTURE-NAVIGATION.md) (§ 2, 4–7, 11–16), [plan P03](P03-PLAN.md), [registre](../06-DECISIONS.md), [vision](../01-VISION.md), [règles UI/UX](../04-DESIGN-UX.md), [P02-D](P02-D-MOTION-SUPERVISION.md) § 5, [audit des parcours P01](../audit/P01-A-PARCOURS-UX.md), [clôture P01](../audit/P01-BC-CLOTURE.md) et [pipeline](../03-PIPELINE.md) D018/D019. Les mécanismes de référence de P02-A/B et les vérifications documentaires du § 12 de P03-B sont conservés avec leurs limites. Aucun nouveau benchmark externe, test d'usage, mesure physique ou accès privé effectué dans cette consolidation.
 
@@ -154,3 +154,7 @@ Reports explicites :
 ## 7. Proposition de clôture
 
 D028 proposée : accepter P03-B et cette référence fonctionnelle M1-R avec les limites et reports ci-dessus, puis autoriser P03-C — Parcours d'étude, lecture, bibliothèque et approfondissement. Les décisions D022–D027 sont actées indépendamment de la validation de ce livrable. Jusqu'à accord explicite : **P03-B à valider ; P03-C à faire**. Aucun code, prototype exécuté, test sur corpus réel, contrôle de restauration, accès privé, achat ou déploiement.
+
+## 8. Validation actée
+
+11 décembre 2026 : le propriétaire valide explicitement P03-B et la référence fonctionnelle consolidée M1-R et demande d'engager P03-C. D028 est actée ; la proposition § 7 est conservée comme trace historique avant accord. Les contrôles et reports § 6 restent ouverts. Voir [plan P03-C](P03-C-PLAN.md) et [C.1](P03-C1-ACCUEIL-REPRISE.md). P03-C en cours ; P03-D à F non engagés. Aucune implémentation, DA, recette physique, sauvegarde effective, dépense ou autorisation de production déduite de cet accord.

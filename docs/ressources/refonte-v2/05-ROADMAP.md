@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A validé (D020), P03-B livré pour validation, M1-R consolidé (D022–D027), Q-B01/Q-B01bis/Q-B02–05 renseignées, D028 proposée ; D018/D019 maintenues. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A validé (D020), P03-B validé (D028), M1-R consolidé ; P03-C engagé, C.1 en cours (Q-C01 ouverte) ; D018/D019 maintenues. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -47,8 +47,8 @@ P01-A a livré l’inventaire et une recette avec authentification fictive en é
 | Sous-lot | Livrable | État |
 |---|---|---|
 | P03-A | [Besoins et usages](design/P03-A-BESOINS-USAGES.md) : cartographie de 37 entrées, Q-A01–07 qualifiées, 24 scénarios et synthèse de clôture | Validé |
-| P03-B | [Comparaison et historique](design/P03-B-ARCHITECTURE-NAVIGATION.md), [référence consolidée M1-R](design/P03-B-CONSOLIDATION.md) : D022–D027, 11 parcours révisés, couverture des 37 entrées/24 scénarios, compatibilité et contrôles | À valider |
-| P03-C | Parcours d'étude, lecture, bibliothèque et approfondissement | À faire |
+| P03-B | [Comparaison et historique](design/P03-B-ARCHITECTURE-NAVIGATION.md), [référence consolidée M1-R](design/P03-B-CONSOLIDATION.md) : D022–D027, 11 parcours révisés, couverture des 37 entrées/24 scénarios, compatibilité et contrôles | Validé |
+| P03-C | [Plan P03-C](design/P03-C-PLAN.md), [C.1 accueil/préparation/reprise](design/P03-C1-ACCUEIL-REPRISE.md) : comparaison H1/H2/H3, 12 situations, Q-C01 ouverte | En cours |
 | P03-D | Parcours pédagogiques, révisions et progression | À faire |
 | P03-E | Expérience d'automatisation et traitement des exceptions | À faire |
 | P03-F | Consolidation des écrans/états, parcours, décisions et validation | À faire |
@@ -71,7 +71,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P03-B : [référence fonctionnelle consolidée M1-R](design/P03-B-CONSOLIDATION.md) livrée pour validation. Q-B05 actée (D027 : accès contextuels et menu général) ; six qualifications renseignées D022–D027. Accord propriétaire attendu (D028) pour valider P03-B et engager P03-C. P03-C non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
+P03-B et [M1-R](design/P03-B-CONSOLIDATION.md) validés (D028). P03-C engagé : [plan](design/P03-C-PLAN.md) et [C.1](design/P03-C1-ACCUEIL-REPRISE.md), arbitrage Q-C01 sur la hiérarchie de l'accueil, puis règles de coexistence/reprise et C.2–C.6. P03-D non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
 
 ## Critères transversaux
 

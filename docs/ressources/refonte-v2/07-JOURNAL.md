@@ -205,6 +205,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-B](design/P03-B-ARCHITECTURE-NAVIGATION.md) § 16 et [référence fonctionnelle consolidée M1-R](design/P03-B-CONSOLIDATION.md) : six qualifications, carte fonctionnelle, 11 parcours théoriques révisés, compatibilité de l'ensemble des accès recensés P01, vérification de couverture des 37 IDs de besoins et 24 IDs de scénarios, contrôles et reports. Vocabulaire distinct du Carnet dans le périmètre actuel D023 ; placement du menu, ordre au sein des paires et adaptation ordinateur encore ouverts.
 - Plan, roadmap, registre, README, vision et journal actualisés. P03-B livré pour validation (D028 proposée) ; P03-C non engagé. Comparaisons sur papier, aucun nouveau benchmark, prototype exécuté, test utilisateur, contrôle de restauration, accès privé, code, achat ou déploiement. D016 maintenue.
 
+## 2026-12-11 — J0032 : validation P03-B et engagement P03-C
+
+- Accord explicite du propriétaire : validation P03-B et référence fonctionnelle consolidée M1-R, lancement P03-C. D028 actée ; D016/D018/D019/D020/D022–D027 maintenues. Reprise au commit `bae0f16d80b36545be8f8db375c70323b345dcc7`.
+- [Plan P03-C](design/P03-C-PLAN.md) : découpage de travail proposé C.1–C.6, périmètre, dépendances et critères de sortie ; [C.1](design/P03-C1-ACCUEIL-REPRISE.md) : trois hiérarchies H1 reprise dominante, H2 suggestion contextualisée et accès stables (hypothèse recommandée), H3 préparation temporelle dominante ; 12 situations, coexistence, parcours de reprise et contrôles. Q-C01 ouverte, aucun modèle adopté unilatéralement. Références P02-A/B/D/E et constats P01 relus ; aucun nouveau benchmark externe ou test d'usage.
+- AGENTS.md, README, vision, roadmap, registre, plan P03, journal et statut des documents B actualisés. P03-B validé, P03-C en cours, P03-D non engagé. Aucun choix de DA, schéma technique, seuil de recommandation, prototype exécuté, accès privé, code, achat ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

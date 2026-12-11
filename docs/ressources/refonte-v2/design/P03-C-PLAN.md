@@ -1,0 +1,33 @@
+# P03-C — Plan de conception de l'expérience d'étude
+
+11 décembre 2026. Engagé sur accord explicite du propriétaire (D028) après validation de P03-B et de la référence M1-R. Base : `bae0f16d80b36545be8f8db375c70323b345dcc7`. Périmètre : expérience d'étude, lecture, bibliothèque et approfondissement, non identité visuelle ni implémentation.
+
+## Objectif et dépendances
+
+Transformer les 37 entrées de besoin de P03-A et l'organisation M1-R en parcours détaillés : points d'entrée et de sortie, choix, continuité, états nominaux et secondaires, actions contextuelles et critères de recette. Ne pas rouvrir les arbitrages D022–D027 sauf demande du propriétaire. La préférence conditionnelle D023 est satisfaite dans le périmètre actuel : lexique global distinct du recueil personnel. Préserver D010, D016, D018, D019 et les dix principes UX-01–10. La référence M1-R ne prouve aucune capacité technique actuelle.
+
+Sources : [P03-A](P03-A-BESOINS-USAGES.md), [M1-R validé](P03-B-CONSOLIDATION.md), [P02-A](P02-A-ACCUEIL-IMMERSION.md), [P02-B](P02-B-LECTURE-BIBLIOTHEQUE.md), [P02-C](P02-C-APPRENTISSAGE-MEMORISATION.md), [P02-D](P02-D-MOTION-SUPERVISION.md), [P02-E](P02-E-SYNTHESE.md), [audit P01](../audit/P01-A-PARCOURS-UX.md), [pipeline](../03-PIPELINE.md), [méthode UI/UX](../04-DESIGN-UX.md). Sources P02-C et autres références thématiques à relire dans les sous-lots concernés, pas une nouvelle campagne de recherche.
+
+## Sous-lots
+
+| ID | Périmètre | Livrable / critère de sortie | État |
+|---|---|---|---|
+| P03-C.1 | Accueil, préparation, reprise | [Hiérarchie des activités et états](P03-C1-ACCUEIL-REPRISE.md), comparaison H1/H2/H3, arbitrage Q-C01, conditions de reprise et contrôles | En cours : propositions livrées, Q-C01 à qualifier |
+| P03-C.2 | Modules, séances, choix libre/guidage | Parcours Cours → module → séance → support, états actif/à venir/terminé, accès aux supports, préparation, filtres, choix libre/guidé et retour ; D024 | À faire |
+| P03-C.3 | Lecteur et supports visuels | Lecture FR/AR, sommaire, réglages, sélection, original/versions, tableaux et graphiques, outils contextuels, états et gestes ; ne pas choisir la DA ni le moteur T06 | À faire |
+| P03-C.4 | Approfondissement et capitalisation | Recherche par nature, résultats et retours, sources religieuses, vocabulaire, favoris/Connaissances, liens et provenance, distinction des contenus IA ; D019/D025/D026 | À faire |
+| P03-C.5 | Continuité et portabilité | Reprise sur deux appareils, consultation hors ligne, téléchargement et exports contextuels, échecs et limites ; garde-fous privés ; D027/Q-A07 | À faire |
+| P03-C.6 | Consolidation et contrôle | Parcours et états reliés aux besoins, critères et arbitrages, risques et reports, proposition de clôture avant P03-D | À faire |
+
+Le découpage est une organisation de travail proposée, à ajuster si une dépendance l'exige, sans élargir le périmètre fonctionnel. Pas de découpage arbitraire en écrans définitifs, ni obligation de valider chaque sous-lot séparément : recueillir les arbitrages majeurs et consolider à la fin de C.
+
+## Contrats de passage
+
+- P03-C décrit ce que l'étudiant voit et fait, le contexte conservé et les conséquences de l'action. P03-D/T07 définit les activités, le guidage pédagogique, les recommandations et les observations d'acquis ; C peut préparer les entrées/sorties sans imposer une séquence ni un algorithme.
+- P03-E/T02–T05/T09 définit l'autonomie, la publication, la supervision, les exceptions, notifications et permissions ; C ne promet aucune capture Granola, aucun suivi Dot ni disponibilité calculée. D018/D019 déjà actées s'appliquent.
+- T01/T03/T06/T08 instruisent restauration, confidentialité, contrats techniques, formats graphiques, cache, synchronisation et performances. D016 reste bloquante avant migration/écritures de masse.
+- P04–P09/P11/P12 définissent identité, rendu, motion, prototypes et recette sur iPhone et ordinateur. Les schémas de C ne sont ni maquettes haute fidélité ni tests exécutés.
+
+## Contrôle de sortie C
+
+Chaque besoin relevant de C doit être relié à un parcours, ses variantes, états vide/chargement/erreur/hors ligne et au contexte de retour. Vérifier la couverture des scénarios P03-A concernés (en particulier EX-01–04, EX-08–13, EX-18–23), la compatibilité des acquis P01, le passage aux lots D/E et les arbitrages ouverts. Relier les recommandations structurantes à des sources concrètes, alternatives et limites conformément à 04-DESIGN-UX ; distinguer documentation, captures, observation et tests. Ne pas annoncer de conformité, d'ergonomie mesurée ou de restauration effective sans preuve. P03-C reste en cours jusqu'à consolidation et validation explicite du propriétaire ; P03-D non engagé.
