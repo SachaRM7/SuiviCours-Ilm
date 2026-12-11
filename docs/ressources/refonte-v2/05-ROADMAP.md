@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A engagé et première cartographie documentée. Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A en cours, première préférence d'étude recueillie. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -46,7 +46,7 @@ P01-A a livré l’inventaire et une recette avec authentification fictive en é
 
 | Sous-lot | Livrable | État |
 |---|---|---|
-| P03-A | [Besoins et usages](design/P03-A-BESOINS-USAGES.md) : première cartographie de 30 besoins, contextes, priorités et inconnues à qualifier | En cours |
+| P03-A | [Besoins et usages](design/P03-A-BESOINS-USAGES.md) : cartographie de 31 besoins, Q-A01 qualifiée (liberté, visuels, guidage) ; contextes et priorités à qualifier | En cours |
 | P03-B | Architecture de l'information, comparaison de navigation et recherche | À faire |
 | P03-C | Parcours d'étude, lecture, bibliothèque et approfondissement | À faire |
 | P03-D | Parcours pédagogiques, révisions et progression | À faire |
@@ -71,7 +71,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P03-A : [première cartographie](design/P03-A-BESOINS-USAGES.md) disponible. Qualifier les usages concrets et hiérarchie avec le propriétaire ; P03-B non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
+P03-A : [cartographie enrichie](design/P03-A-BESOINS-USAGES.md) disponible. Q-A01 qualifiée ; préciser les occasions d'usage (Q-A02) et hiérarchie avec le propriétaire ; P03-B non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
 
 ## Critères transversaux
 

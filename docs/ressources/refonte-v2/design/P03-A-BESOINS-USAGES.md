@@ -1,6 +1,6 @@
 # P03-A — Besoins, intentions et usages
 
-Date : 11 décembre 2026. Base consultée : `a4387169a57b0027a40b5a6ea22676ef292a0879`. Statut : première cartographie documentée, P03-A en cours. Les dix principes UX-01…UX-10 ont été validés par le propriétaire (D017) ; aucun comportement précis, choix de navigation, règle pédagogique, politique de publication, DA ou technologie nouvelle n'en découle automatiquement.
+Date : 11 décembre 2026. Base consultée : `a4387169a57b0027a40b5a6ea22676ef292a0879`. Statut : cartographie enrichie par la première réponse d'usage confirmée, P03-A en cours. Les dix principes UX-01…UX-10 ont été validés par le propriétaire (D017) ; aucun comportement précis, choix de navigation, règle pédagogique, politique de publication, DA ou technologie nouvelle n'en découle automatiquement.
 
 ## 1. Objet et preuve
 
@@ -67,7 +67,7 @@ Chaque ID B-Axx est stable. Les critères décrivent le résultat attendu, pas l
 | B-A10 | Examiner une référence, citation, origine ou incertitude | Approfondissement/exception | C D010, E sources, P0 | Distinction de l'attribution du professeur et de la consultation documentaire ; accès à la preuve si disponible, absence signalée. C/E/T05 |
 | B-A11 | Retrouver sa place après interruption ou consultation contextuelle | Retour, changement d'écran ou appareil | C UX-08/10, H pour synchronisation détaillée, P0 | Position restaurée pour la version lue ou changement expliqué ; pas de saut silencieux. C/P09 |
 | B-A12 | Annoter, surligner et marquer une notion à revoir | Lecture active | E marques à revoir, H notes/surlignage, P1 | Annotation personnelle distincte, ancre et version, sauvegarde réelle, annulation et retour ; préserver marques existantes. C/D |
-| B-A13 | Choisir le support adapté à l'intention d'étude | Première lecture ou approfondissement | C vision/D009, E synthèse, fiche, image, transcription, P1 | Accès aux formats pertinents sans répéter la même information sous forme de liste technique ; formats exacts ouverts. C/D/T06 |
+| B-A13 | Choisir le support adapté à l'intention d'étude, notamment les fiches et schémas visuels | Première lecture ou approfondissement | C vision/D009 et Q-A01 ; E synthèse, fiche, image, transcription, P1 | Accès aux formats pertinents, supports visuels directement consultables sans parcours imposé ; formats exacts ouverts. B/C/D/T06 |
 | B-A14 | Réviser sans fabriquer soi-même les exercices | Occasion de révision | C vision/UX-05, E cartes/extraits, P0 | Choisir ou démarrer une activité avec contenu contrôlé et source liée, sans travail manuel de production. D/T07 |
 | B-A15 | Tester un rappel ou une compréhension et obtenir une correction utile | Tentative d'exercice | C UX-05, H format détaillé, P0 | Réponse non révélée avant effort quand pertinent, correction justifiée, indice et erreur distingués, retour au cours. D |
 | B-A16 | Réactiver les notions à consolider sans surcharge | Révisions espacées ou libres | C UX-05, H calendrier/algorithme, P1 | Recommandation interprétable, choix de différer ou cibler, file vide distincte d'une panne, reprise possible. D/T07 |
@@ -85,6 +85,7 @@ Chaque ID B-Axx est stable. Les critères décrivent le résultat attendu, pas l
 | B-A28 | Étudier dans les conditions d'accès réelles | Mobile, ordinateur, réseau variable, zoom/clavier | C UX-08/10, E PWA, H offline détaillé, P0 | Même intention réalisable, état vide/chargement/erreur/offline distinct, FR/AR correct, accès aux contenus privés selon politique, aucune page vide silencieuse. B–F/P09/P12 |
 | B-A29 | Garder un contrôle privé sur son corpus et les accès des agents | Paramètres, appareil partagé ou retrait d'accès | C D010/12, E Auth, P0 | Autorité claire, déconnexion/retrait d'accès, notifications/cache/exports et transmission maîtrisés ; ne pas présumer les droits des connecteurs. E/T03/T08 |
 | B-A30 | Retrouver une activité interrompue sans recommencer inutilement | Coupure, retour ultérieur, changement d'appareil | C UX-08/09, H détails, P0 | Lecture, révision, brouillon et traitement ont des états indépendants ; aucune perte silencieuse ni répétition coûteuse non décidée. C/D/E |
+| B-A31 | Suivre un parcours d'étude guidé lorsque souhaité, tout en conservant la liberté de consulter les supports | Découverte d'une séance ou étude volontairement structurée | C Q-A01 (intention confirmée), H déroulement précis, P0 proposé | Les deux modes d'accès sont possibles ; le guidage ne conditionne pas l'accès aux fiches, schémas, textes ou autres supports. Étudier l'interruption, la reprise et le passage d'un mode à l'autre sans perte de contexte. B/C/D |
 
 Les besoins P0 ne sont pas un périmètre de première version. B-A04/B-A12 (notes/surlignage), B-A16 (ordonnancement), B-A20 (visualisations interactives) et autres modalités H demandent confirmation ou essai. Les capacités existantes B-A21/26/27 restent à préserver même si rarement utilisées.
 
@@ -124,7 +125,7 @@ Les faits déjà actés ne seront pas redemandés. Les questions ci-dessous évi
 
 | ID | Inconnue réelle | Pourquoi elle compte | Moment |
 |---|---|---|---|
-| Q-A01 | Après un cours, quelles activités le propriétaire effectue ou souhaite en premier : lire en profondeur, relire une synthèse, travailler les fiches ou réviser activement ? Plusieurs réponses possibles, aucun ordre imposé à ce stade. | Détermine le point d'entrée de l'étude et la hiérarchie des accès | A/B/C |
+| Q-A01 | **Qualifiée le 11 décembre 2026** : choix libre selon le cours et le moment ; consultation des fiches et schémas visuels ; parcours d'étude guidé. Aucun ordre préférentiel ou mode par défaut précisé. | Concevoir la coexistence des accès libres et guidés ; rendre les supports visuels accessibles indépendamment. Voir § 8.1. | A : réponse recueillie ; B/C/D : conception |
 | Q-A02 | Quelles occasions d'usage sont les plus importantes : retrouver un terme ponctuellement, étudier longtemps, réviser un peu chaque jour, préparer la séance, autre ? Sur quels appareils pour quelles activités ? | Permet de comparer des architectures sans inventer des fréquences | A/B |
 | Q-A03 | Quel degré de préparation et de prise de notes pendant le cours est souhaité ? Le produit doit-il rester entièrement discret à cet instant ? | Évite d'imposer un second outil pendant l'écoute | A/C |
 | Q-A04 | Quel rôle des annotations, des passages sauvegardés et de la consultation du texte original ? | Établit l'importance des outils contextuels et du carnet | C |
@@ -134,6 +135,19 @@ Les faits déjà actés ne seront pas redemandés. Les questions ci-dessous évi
 
 Recommandation méthodologique : recueillir d'abord un exemple concret de séance et de révision, sans recopier de contenu ou d'horaire privé dans GitHub. Puis valider la hiérarchie des intentions ; ne pas faire remplir un questionnaire exhaustive de préférences d'interface. Les questions de solution B–E restent ouvertes jusqu'au lot pertinent.
 
+### 8.1. Préférence d'usage confirmée Q-A01
+
+Réponse du propriétaire recueillie le 11 décembre 2026 : il souhaite pouvoir choisir librement selon le cours et le moment, consulter les fiches et schémas visuels et suivre un parcours d'étude guidé. La réponse est une confirmation d'intentions d'usage, pas la validation d'un écran, d'un ordre d'étude ou d'une méthode pédagogique détaillée.
+
+Conséquences pour la conception (propositions à instruire) :
+- Deux voies complémentaires, étude libre et accompagnement guidé facultatif, dans la même expérience d'étude ; ne pas créer deux bibliothèques ni deux corpus de connaissances.
+- Les fiches et schémas doivent constituer des supports d'étude à part entière, accessibles directement et non de simples annexes décoratives.
+- Un parcours guidé pourrait associer découverte des notions, compréhension et rappel actif selon le contenu. Ses étapes, formats, longueur, règles de progression, personnalisation et éventuel choix par défaut restent à concevoir et valider en P03-C/D. Ne pas imposer de séquence ni assimiler fin de parcours à maîtrise.
+- Comparer en P03-B des organisations permettant le choix du mode et la continuité d'une activité déjà commencée. En C/D, vérifier l'accès indépendant à tous les supports, le retour au passage d'origine, la sortie du guidage et sa reprise.
+- Aucun classement des trois préférences n'a été exprimé. La synthèse, la transcription et les exercices restent disponibles ; l'absence de sélection explicite ne signifie pas un refus de ces formats.
+
+Q-A02 reste ouverte : occasions d'usage les plus importantes et contexte d'appareil. Les autres questions sont conservées pour les lots pertinents.
+
 ## 9. Scénarios de référence et couverture
 
 | EX de P02-E | Besoins associés |
@@ -142,15 +156,15 @@ Recommandation méthodologique : recueillir d'abord un exemple concret de séanc
 | EX-02 arrivée pendant lecture | B-A05–07, B-A11, B-A22/23/30 |
 | EX-03 lecture FR/AR et retour | B-A07–13, B-A28 |
 | EX-04 retrouver une notion | B-A09/10, B-A18–20 |
-| EX-05 révision, erreur et reprise | B-A14–17, B-A30 |
+| EX-05 révision, erreur et reprise | B-A14–17, B-A30/31 |
 | EX-06 référence obsolète | B-A08/10/12/21/24/27 |
 | EX-07 exception, accès ou budget | B-A05, B-A22–27, B-A29/30 |
 | EX-08 lenteur, vide, offline ou erreur | B-A06/11/23/28–30 |
 | EX-09 multiappareil, clavier, zoom | B-A07/11/12/14/19/28/30 |
 | EX-10 ancien cours et export | B-A08/18–21/26/27/29 |
 
-B-A04 (note facultative pendant le cours) complète les scénarios si confirmé. Ne pas demander une action de note ou de correction obligatoire. Les EX seront traités comme scénarios de conception en B–F puis recettés, non comme tests déjà exécutés.
+Cas complémentaire proposé EX-11 : choisir un support visuel, entrer dans un parcours guidé puis le quitter et le reprendre ; vérifier l'accès libre, la continuité et la provenance (B-A01/11/13/30/31). B-A04 (note facultative pendant le cours) complète les scénarios si confirmé. Ne pas demander une action de note ou de correction obligatoire. Les EX seront traités comme scénarios de conception en B–F puis recettés, non comme tests déjà exécutés.
 
 ## 10. État de livraison
 
-La première cartographie couvre intentions, moments, 30 besoins identifiés, contextes, contraintes, acquis, questions et scénarios. Le besoin central et les principes sont actés ; la priorité précise des activités, la fréquence et les habitudes ne sont pas observées. P03-A reste en cours jusqu'à qualification des usages avec le propriétaire. Aucun modèle de navigation, nombre d'onglets, écran, choix pédagogique détaillé, DA ou architecture arrêté. P03-B n'est pas engagé. Aucun accès aux données réelles, test de produit, modification applicative ni déploiement.
+La cartographie couvre intentions, moments, 31 besoins identifiés, contextes, contraintes, acquis, questions et scénarios. Le besoin central et les principes sont actés ; Q-A01 a confirmé l'intérêt du choix libre, des supports visuels et du guidage facultatif. La priorité précise des activités, les contextes d'usage, la fréquence et les habitudes ne sont pas observés. P03-A reste en cours jusqu'à qualification des usages avec le propriétaire. Aucun modèle de navigation, nombre d'onglets, écran, choix pédagogique détaillé, DA ou architecture arrêté. P03-B n'est pas engagé. Aucun accès aux données réelles, test de produit, modification applicative ni déploiement.

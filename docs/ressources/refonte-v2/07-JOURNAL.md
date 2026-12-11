@@ -108,6 +108,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Besoin central confirmé par cadrage ; usages concrets, fréquence, ordre des activités et préférences détaillées restent à qualifier. P03-A en cours ; P03-B à faire. Aucune hypothèse d'usage transformée en décision.
 - AGENTS.md, README, exigences design, plan P02, synthèse P02-E, roadmap, décisions et journal mis en cohérence. Aucune donnée personnelle de cours publiée, aucun test, changement applicatif, achat, choix de technologie ou déploiement.
 
+## 2026-12-11 — J0016 : première préférence d'étude confirmée (P03-A)
+
+- Q-A01 : le propriétaire souhaite choisir librement selon le cours et le moment, consulter les fiches et schémas visuels et disposer d'un parcours d'étude guidé. Aucun mode par défaut ni ordre préférentiel exprimé.
+- [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A13 précisé, B-A31 ajouté (guidage facultatif et coexistence avec consultation libre), EX-11 proposé. Les modalités de navigation, de guidage et de pédagogie restent à instruire en P03-B/C/D ; ne pas interpréter les autres options non sélectionnées comme des refus.
+- Plan P03, roadmap et journal actualisés. P03-A reste en cours ; Q-A02 (contextes d'usage) prochaine qualification. Aucun choix technique, artistique, écran ou parcours détaillé validé, aucun code ni déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
