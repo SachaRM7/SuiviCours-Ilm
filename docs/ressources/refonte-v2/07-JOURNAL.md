@@ -341,6 +341,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Contrôle documentaire des IDs : 37/37 besoins et 24/24 scénarios présents dans F.3, aucun ID manquant ; SF 29, FT 13, RC 9 ; P02-E § 6 mentionne les 35 constats A-01–35. Aucun test produit ni preuve de complétude sémantique. [F.4 préparation](design/P03-F4-PREPARATION-CONSOLIDATION.md) créée : socle A–F, onze groupes P01 reliés aux RC/jalons, liste de reprise après E.6 ; consolidation finale bloquée par E. Aucun nouveau Q-F04 inventé.
 - Documents de pilotage, F.1–F.3, E.1/E.2/plan E, D.6, P02-E, A, audit et clôture P01 consultés de manière ciblée ; README, roadmap, registre, plan P03, plan F, F.3 et journal actualisés. Aucune validation F/P03, DA, choix technique, code, accès privé, dépense, migration ou déploiement.
 
+## 2026-12-12 — J0050 : production proactive AU2 (Q-E02/D046) et engagement E.3
+
+- Le propriétaire retient AU2. D046 actée ; AU1 alternative historique. E.2 § 6 : socle fidèle et dérivés réellement utiles, compléments justifiés inclus, pas de quota ni redondance, limites autorisées et K3/R3 volontaires maintenues. GP-01–12 maintenus, sélection, coûts, preuves et reprise à qualifier.
+- [E.3](design/P03-E3-ADMISSIBILITE-PUBLICATION.md) : dimensions de provenance/fidélité/état documentaire/admissibilité/version, chaîne de contrôle, cas fictifs, douze états CPUB et comparaison PU1 publication par support entier / PU2 publication par partie cohérente contrôlée (recommandation non actée). Q-E03 ouverte, D018/D019 maintenues, aucune validation doctrinale ni vérification réelle présumée. Règle de séparabilité : ne jamais publier une règle amputée d'une condition ou exception essentielle.
+- Référentiel et instructions, sections pertinentes des documents de pilotage, du pipeline, P03-A/C/D, E.2, audit A-14/21/22/25 consultés ; D016 et CR2/D-F03 maintenus. Base `19e0f5ea75927c5ba2ea651a673a60520dd70752`, travaux F parallèles préservés. Aucun accès privé, nouvelle recherche externe, test, source religieuse consultée ni contenu réel.
+- README, vision, pipeline, roadmap, registre, journal, plans et E.2/E.3 actualisés. E.1/E.2 livrés pour consolidation ; E.3 en cours, E.4–E.6 à faire ; F pré-cadré. Aucun appel Claude, dépense, code, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

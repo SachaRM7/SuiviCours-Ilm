@@ -1,6 +1,6 @@
 # P03-E.2 — Production autonome des supports et dépendances
 
-12 décembre 2026. **En cours — Q-E02 ouverte.** D044 valide P03-D ; D045/IM2 actée pour E.1. [Plan E](P03-E-PLAN.md), [import et rattachement](P03-E1-IMPORT-RATTACHEMENT.md), [pipeline cible](../03-PIPELINE.md) étapes 4–9. Ce document décrit l'expérience cible et les frontières de traitement, pas une architecture, un prompt définitif, une quantité de supports, un coût ni une implémentation.
+12 décembre 2026. **Livré pour consolidation — Q-E02 actée (AU2/D046, 12 décembre 2026).** D044 valide P03-D ; D045/IM2 actée pour E.1. [Plan E](P03-E-PLAN.md), [import et rattachement](P03-E1-IMPORT-RATTACHEMENT.md), [pipeline cible](../03-PIPELINE.md) étapes 4–9. Ce document décrit l'expérience cible et les frontières de traitement, pas une architecture, un prompt définitif, une quantité de supports, un coût ni une implémentation.
 
 ## 1. Objectif et preuves documentaires
 
@@ -33,7 +33,7 @@ Ces familles ne sont pas un manifeste fixe de fichiers à générer par séance.
 - Le backend conserve l'état durable des jobs, les résultats validés, les coûts et les dépendances ; reprise indépendante du Dot, déduplication et contrôle des limites autorisées. Aucun appel effectivement autorisé par cette conception. T04/T09 doivent qualifier limite, timeout, résultat tardif, interruption, contrat fournisseur, ambiguïté de facturation et stratégie de reprise ; ne pas promettre exactement une facturation côté fournisseur si elle ne peut être démontrée.
 - K3 et R3 restent des demandes volontaires distinctes. K2, ouverture d'un support déjà produit, recherche locale, auto-évaluation et synchronisation ne déclenchent pas une génération payante implicite ; U3 seulement pour ressources et correction compatibles. P2 et I2 exploitent les observations pédagogiques, pas la simple quantité de supports.
 
-## 4. Q-E02 — Jusqu'où produire automatiquement les dérivés ?
+## 4. Q-E02 — Jusqu'où produire automatiquement les dérivés ? (comparaison historique ; AU2 retenu D046)
 
 Les deux options préparent automatiquement un socle réellement exploitable et les supports ordinaires d'étude/révision pertinents, sans étape manuelle routinière. Elles préservent les huit familles F2, les formats historiques, G2, le libre accès et D018/D019. L'arbitrage porte sur le déclenchement des variantes ou supports complémentaires justifiés, pas sur le nombre de formats disponibles ni sur le contrôle religieux.
 
@@ -48,7 +48,7 @@ Exemples fictifs :
 - Une recherche externe indisponible ne bloque pas la synthèse, le cours et les exercices fidèles indépendants ; le complément dépendant de la preuve est isolé dans les deux options. Un plafond atteint laisse une tâche explicitement différée et les supports admissibles accessibles ; ni dépassement implicite ni fausse absence pédagogique.
 - Une nouvelle demande K3 ou une correction R3 reste volontaire dans les deux options. Ne pas anticiper des fiches personnelles ou analyser les réponses de l'étudiant sans demande.
 
-AU2 est recommandée au regard de D005–D008, B-A13/14/16 et Q-A01 ; elle reste une hypothèse non actée. L'autonomie n'implique pas production exhaustive de chaque format, quantité minimale, génération sans contrôle ni budget illimité. Les règles de sélection et les limites seront qualifiées dans T04/T06/T07/T09 et E.5 ; aucune dépense autorisée par cet arbitrage. **Q-E02 : AU1 — Socle et supports prioritaires automatiques, compléments à la demande, ou AU2 — Production proactive contextualisée ?**
+AU2 est recommandée au regard de D005–D008, B-A13/14/16 et Q-A01 ; elle reste une hypothèse non actée. L'autonomie n'implique pas production exhaustive de chaque format, quantité minimale, génération sans contrôle ni budget illimité. Les règles de sélection et les limites seront qualifiées dans T04/T06/T07/T09 et E.5 ; aucune dépense autorisée par cet arbitrage. **Q-E02 (arbitrage historique, résolu par D046) : AU1 — Socle et supports prioritaires automatiques, compléments à la demande, ou AU2 — Production proactive contextualisée ?**
 
 ## 5. États et contrôles futurs
 
@@ -67,4 +67,12 @@ AU2 est recommandée au regard de D005–D008, B-A13/14/16 et Q-A01 ; elle reste
 | GP-11 | Entrée corrigée ou nouvelle version | Préserver ancien résultat et requalifier uniquement dérivés dépendants ; pas de relance massive implicite. |
 | GP-12 | Demande volontaire K3/R3 ou complément | Flux distinct avec périmètre, coûts/droits et conservation contrôlés, aucune exécution implicite hors ligne. |
 
-Contrôles à qualifier : couverture source/enseignement sans perte de nuances, cours long/pagination/troncature, sortie vide vs invalide A-21/A-22, pertinence et redondance, support FR/AR, preuve absente vs ajout non admissible, erreur d'un rendu, changement/restauration source A-25, reprise après interruption/double envoi A-23, budget et refus de droits, absence de génération à simple ouverture/reconnexion, maintien des versions et des acquis. EX-02/05/06/07/08/11/14/15/17–22, D016, T01/T04/T05/T06/T07/T08/T09, P09/P12. Aucun test exécuté, aucun modèle, quota, coût ou durée arrêtés. E.3–E.6 à faire. P03-F reste pré-cadré en parallèle, réconciliation obligatoire avant clôture.
+Contrôles à qualifier : couverture source/enseignement sans perte de nuances, cours long/pagination/troncature, sortie vide vs invalide A-21/A-22, pertinence et redondance, support FR/AR, preuve absente vs ajout non admissible, erreur d'un rendu, changement/restauration source A-25, reprise après interruption/double envoi A-23, budget et refus de droits, absence de génération à simple ouverture/reconnexion, maintien des versions et des acquis. EX-02/05/06/07/08/11/14/15/17–22, D016, T01/T04/T05/T06/T07/T08/T09, P09/P12. Aucun test exécuté, aucun modèle, quota, coût ou durée arrêtés. E.3 engagé ; voir § 6. E.4–E.6 à faire. P03-F reste pré-cadré en parallèle, réconciliation obligatoire avant clôture.
+
+## 6. Q-E02 actée — Production proactive contextualisée (D046, 12 décembre 2026)
+
+Le propriétaire retient AU2 ; AU1 reste alternative historique non retenue comme organisation générale. Produire automatiquement, après import/rattachement autorisés, le socle fidèle couvrant les enseignements intelligibles et les dérivés dont l'utilité pédagogique est réellement justifiée, y compris les compléments pertinents. Ne pas obliger l'étudiant à demander les formats utiles, mais ne pas fabriquer un format, une relation, une citation ou un nombre d'exercices pour remplir un quota. Distinguer couverture des connaissances et quantité de supports ; compléter sans perte de nuances, ni redondance sans bénéfice distinct. Les demandes spécifiques de complément et de reprise ciblée restent possibles. D033/K3 et D041/R3 sont volontaires et distinctes, aucun appel implicite à l'ouverture, l'auto-évaluation ou la reconnexion.
+
+AU2 ne constitue ni une autorisation de dépenses, ni un choix de modèle, d'architecture, de volume, de rendu, de quota ou de mécanisme de sélection. Les limites autorisées, état différé faute de ressources/droits, coûts et contrôles restent à qualifier E.4/E.5/T04/T05/T06/T07/T09. GP-01–12 maintenus, D016, D018/D019, IM2, F2, G2, P2, I2 et U3 maintenus ; aucune relance globale implicite ni fausse publication complète. La publication contrôlée demeure indépendante du déclenchement de production.
+
+E.2 livré pour consolidation E.6 ; [E.3 admissibilité et publication](P03-E3-ADMISSIBILITE-PUBLICATION.md) engagé, Q-E03 ouverte. Aucun code, test, accès privé, appel Claude, dépense ni déploiement.
