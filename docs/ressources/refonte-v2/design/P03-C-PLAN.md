@@ -16,8 +16,8 @@ Sources : [P03-A](P03-A-BESOINS-USAGES.md), [M1-R validé](P03-B-CONSOLIDATION.m
 | P03-C.2 | Modules, séances, choix libre/guidage | [Parcours et alternatives de première ouverture](P03-C2-MODULES-SEANCES.md), D024, choix libre/guidé, accès directs et états | Livré pour consolidation : S1 retenu (D030), accès directs et états précisés ; tests à effectuer |
 | P03-C.3 | Lecteur et supports visuels | [Contrats du lecteur, FR/AR, visuels et comparaison L1/L2](P03-C3-LECTEUR-SUPPORTS-VISUELS.md) ; ne pas choisir la DA ni le moteur T06 | Livré pour consolidation : L1 retenu (D031), contrat des outils et critères de lecture ; tests à effectuer |
 | P03-C.4 | Approfondissement et capitalisation | [Contrats de recherche, détails et carnet](P03-C4-APPROFONDISSEMENT-CARNET.md), D019/D025/D026, comparaison A1/A2 | Livré pour consolidation : A1 (D032), K2 + K3 facultatif (D033), N3 (D034) retenus ; contrats K3 à qualifier en E/T04–T09 |
-| P03-C.5 | Continuité et portabilité | [Contrats hors ligne, synchronisation et exports](P03-C5-CONTINUITE-PORTABILITE.md) ; comparaison O1/O2/O3, sauvegarde distincte et D016/Q-A07 | En cours : O3 (D035) et U3 (D036) retenus ; Q-C05ter périmètre des exports personnels ouverte |
-| P03-C.6 | Consolidation et contrôle | Parcours et états reliés aux besoins, critères et arbitrages, risques et reports, proposition de clôture avant P03-D | À faire |
+| P03-C.5 | Continuité et portabilité | [Contrats hors ligne, synchronisation et exports](P03-C5-CONTINUITE-PORTABILITE.md) ; comparaison O1/O2/O3, sauvegarde distincte et D016/Q-A07 | Livré pour consolidation : O3 (D035), U3 (D036), E2 (D037) retenus ; contrôles à effectuer |
+| P03-C.6 | Consolidation et contrôle | [Référence fonctionnelle consolidée](P03-C-CONSOLIDATION.md) : neuf arbitrages D029–D037, 18 parcours, 37 besoins/24 scénarios, états, risques et reports | Livré pour validation (D038 proposée) |
 
 Le découpage est une organisation de travail proposée, à ajuster si une dépendance l'exige, sans élargir le périmètre fonctionnel. Pas de découpage arbitraire en écrans définitifs, ni obligation de valider chaque sous-lot séparément : recueillir les arbitrages majeurs et consolider à la fin de C.
 
@@ -31,3 +31,7 @@ Le découpage est une organisation de travail proposée, à ajuster si une dépe
 ## Contrôle de sortie C
 
 Chaque besoin relevant de C doit être relié à un parcours, ses variantes, états vide/chargement/erreur/hors ligne et au contexte de retour. Vérifier la couverture des scénarios P03-A concernés (en particulier EX-01–04, EX-08–13, EX-18–23), la compatibilité des acquis P01, le passage aux lots D/E et les arbitrages ouverts. Relier les recommandations structurantes à des sources concrètes, alternatives et limites conformément à 04-DESIGN-UX ; distinguer documentation, captures, observation et tests. Ne pas annoncer de conformité, d'ergonomie mesurée ou de restauration effective sans preuve. P03-C reste en cours jusqu'à consolidation et validation explicite du propriétaire ; P03-D non engagé.
+
+## Statut de sortie
+
+C.1–C.5 livrés pour consolidation ; C.6 livré pour validation. La [référence fonctionnelle consolidée P03-C](P03-C-CONSOLIDATION.md) rassemble D029–D037, contrats proposés et critères de contrôle. D038 proposée ; accord explicite attendu avant P03-D. Aucun test ou implémentation validé.

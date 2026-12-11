@@ -317,3 +317,7 @@ Les intentions sont qualifiées, les besoins confirmés, acquis existants et hyp
 ## Précision ultérieure de B-A12 — D034
 
 11 décembre 2026 : Q-C04ter confirme N3, surlignage et annotations facultatifs lors de l'étude personnelle hors séance. La réponse initiale Q-A04 reste historique ; Q-A03 n'est pas modifiée. Voir [C.4 § 10](P03-C4-APPROFONDISSEMENT-CARNET.md#10-q-c04ter-actée--surlignage-et-annotations-facultatifs-d034-11-décembre-2026). Aucun nouvel ID, ordre de priorité ou choix technique ; la cartographie conserve ses 37 entrées et 24 scénarios.
+
+## Précisions ultérieures de Q-A07 — D035 à D037
+
+11 décembre 2026 : O3 (D035) précise la mise à disposition locale mixte ; U3 (D036) confirme les écritures personnelles et activités pédagogiques préparées compatibles hors ligne, sous réserve de droits, dépendances et persistance vérifiés ; E2 (D037) confirme PDF propre par défaut et personnalisable, export du carnet global ou ciblé à périmètre explicite. Voir [C.5 § 8–10](P03-C5-CONTINUITE-PORTABILITE.md) et [C.6](P03-C-CONSOLIDATION.md). Ces décisions précisent les besoins B-A11/12/21/28/30/32–37 et EX-21–24, sans changer les 37 entrées et 24 scénarios validés, ni supprimer les reports D016/T01. Les modalités encore ouvertes à l'époque de Q-A07 sont historiques pour ces choix ; contrats techniques, formats, accès et tests restent à qualifier. Aucune sauvegarde réelle, implémentation ou migration autorisée.

@@ -260,6 +260,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Q-C05ter préparée : E1 supports propres et export personnel séparé ; E2 export propre par défaut avec choix explicite des annotations et périmètre du carnet, recommandation non actée. Sauvegarde complète séparée et acquis historiques préservés ; aucune nouvelle politique de partage, format ou rendu arrêté. Références P02-B/C/D, P03-A/B et rapports P01/A1 relus ; aucun nouveau benchmark, essai ou vérification réelle. A-14/A-17/A-25/A-32 et D016/T01 restent ouverts.
 - C.5, vision, README, plans, roadmap, registre, journal actualisés. C.5 en cours ; C.6 et P03-D/E non engagés. Aucun code, téléchargement, export, restauration, accès privé, appel Claude, dépense ou déploiement.
 
+## 2026-12-11 — J0041 : exports personnalisables E2 et consolidation P03-C
+
+- Q-C05ter : le propriétaire retient E2. D037 actée ; PDF propre par défaut, inclusion volontaire des marques/annotations, carnet global/ciblé et périmètre explicite. C.5 § 10 et C.4 mis en cohérence ; sauvegarde restaurable distincte, provenance, version, confidentialité et acquis historiques préservés. Aucun format final ni export effectué.
+- [C.6 consolidation](design/P03-C-CONSOLIDATION.md) : neuf qualifications D029–D037, 18 parcours détaillés, surfaces et états HC/CP/SU, couverture documentaire vérifiée des 37 IDs de besoins et 24 IDs de scénarios, lien aux dix principes UX, compatibilité M1-R, risques, critères de sortie et reports. Les sources P03-A/B, C.1–C.5, P02-E, P01 et pipeline relues selon périmètre ; aucune nouvelle observation externe ni test utilisateur. P03-A précisé par trace ultérieure D035–D037 sans changer les IDs.
+- C.1–C.5 livrés ; C.6 livré pour validation (D038 proposée), P03-C à valider, P03-D/E non engagés. Vision, README, plans, roadmap, registre, journal actualisés. A-17/A-32 et autres défauts P01 restent ouverts ; D016/D018/D019 maintenues. Aucun code, génération, téléchargement, accès privé, sauvegarde réelle, achat ni déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
