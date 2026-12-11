@@ -315,6 +315,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [F.2](design/P03-F2-PARCOURS-INTERACTIONS.md) créé : contexte d'espace, retours contextuels et état durable séparés ; comparaison NT1/NT2 sur changement volontaire de destination, Q-F02 ouverte ; FT-01–13, contrats et contrôles futurs. Références M1-R, C.1/C.2/C.6, D.6 et P02-A/D/E relues de manière ciblée ; aucun nouveau benchmark ni test produit.
 - README, roadmap, registre, plan P03, plan F et journal actualisés. IDs D-Fxx/J-Fxx distincts pour éviter collisions avec lots D/E. D/E à réconcilier avant clôture F/P03 ; aucune nouvelle fonctionnalité majeure, DA, code, génération, dépense, accès privé, migration ou déploiement.
 
+## 2026-12-12 — J0048 : validation P03-D et engagement P03-E
+
+- Accord explicite du propriétaire : P03-D et référence consolidée validés, D044 actée, D039–D043 maintenues. Base initiale b3386ddd7a7111733f6e91c42100c0bdcb250395 ; deux mises à jour concurrentes F détectées avant écriture, réconciliation sur `af9f448f61f603d81854b1fe6a5c7cee0ced0ad8`. Pré-cadrage F et décisions F préservés.
+- [Plan E](design/P03-E-PLAN.md) : six sous-lots proposés et critères de sortie. [E.1](design/P03-E1-IMPORT-RATTACHEMENT.md) : surveillance privée, import intégral, identité/version, rattachement, secours, douze états IM, IM1/IM2 ; IM2 recommandée non actée, Q-E01 ouverte. Aucun élargissement de surveillance ou création de professeur/module présumés.
+- Instructions et référentiel de pilotage consultés, sections pertinentes pipeline, P03-A/B/C/D, P02-E et audits A-13/14/16/17/23 revues ; contrôles D016 maintenus. Aucun benchmark externe, test de connecteur ou accès privé. Réglages personnels non publiés.
+- AGENTS.md, README, vision, roadmap, décisions, journal, plans et D.6 actualisés. P03-D validé, E.1 en cours, E.2–E.6 à faire, F pré-cadré. Aucun code, appel Claude, dépense, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

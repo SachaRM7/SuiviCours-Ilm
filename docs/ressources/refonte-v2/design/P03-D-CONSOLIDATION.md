@@ -1,6 +1,6 @@
 # P03-D.6 — Référence pédagogique consolidée
 
-12 décembre 2026. **Livrée pour validation explicite du propriétaire (D044 proposée).** Base documentaire : `dd266c9a73ff22cdafad2b79d8f54af82f35f41b`. D039–D043 actées ; aucune implémentation, recette, formule de progression, algorithme d'espacement, DA ou dépense validée. P03-E/F non engagés.
+12 décembre 2026. **Validée explicitement par le propriétaire (D044, 12 décembre 2026).** Base documentaire : `dd266c9a73ff22cdafad2b79d8f54af82f35f41b`. D039–D043 actées ; aucune implémentation, recette, formule de progression, algorithme d'espacement, DA ou dépense validée. P03-E engagé ; P03-F pré-cadré en parallèle, clôture après E.
 
 ## 1. Périmètre et décisions
 
@@ -113,4 +113,4 @@ Contrôle documentaire : comparaison D.1–D.5, états FE/GD/CF/RV/PR et liens c
 
 Cas critiques à exécuter : réponse indépendante/aidée/révélée, reconnaissance vs rappel, variantes FR/AR, réponse partielle/abstention, ancien item non admissible, correction tardive et double envoi, corpus agrandi, historique hérité incomplet, vue locale partielle, reprise multiappareil, refus d'accès ou indisponibilité Claude, absence de candidats, retour libre à la source, écoute exclusive. Vérifier que toute recommandation est expliquée, tout indicateur interprétable, aucun score global ni verrou, aucun appel IA implicite et aucune perte d'historique. Aucun test applicatif exécuté ni efficacité démontrée.
 
-**État :** D.1–D.5 livrés pour consolidation ; D.6 livrée pour validation. D044 proposée : validation de la référence et de P03-D puis engagement explicite de P03-E. Les contrats détaillés ci-dessus restent des propositions de conception soumises aux qualifications listées ; ne pas les confondre avec des fonctionnalités réalisées. Aucun code, donnée réelle de cours, accès privé, achat, appel Claude, migration ou déploiement.
+**État :** D.1–D.5 consolidés ; D.6 et P03-D validés explicitement (D044). P03-E engagé selon son [plan](P03-E-PLAN.md). Les contrats détaillés ci-dessus restent des propositions de conception soumises aux qualifications listées ; ne pas les confondre avec des fonctionnalités réalisées. Aucun code, donnée réelle de cours, accès privé, achat, appel Claude, migration ou déploiement.
