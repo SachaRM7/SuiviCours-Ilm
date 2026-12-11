@@ -6,8 +6,8 @@ Engagé le 11 décembre 2026 après validation explicite de P02 et des principes
 
 | ID | Périmètre | Livrable / critère de sortie | État |
 |---|---|---|---|
-| P03-A | Besoins et usages | [Cartographie des besoins](P03-A-BESOINS-USAGES.md), contexte, intentions, priorités proposées, acquis et inconnues, scénarios, arbitrages | À valider : 37 entrées, Q-A01–07 qualifiées, synthèse et critères P03-B ; D018/D019 maintenues |
-| P03-B | Architecture et navigation | Taxonomie fonctionnelle, au moins deux modèles de navigation comparés sur tâches mobiles/desktop, organisation et recherche ; choix explicite avant consolidation | À faire |
+| P03-A | Besoins et usages | [Cartographie des besoins](P03-A-BESOINS-USAGES.md), contexte, intentions, priorités proposées, acquis et inconnues, scénarios, arbitrages | Validé (D020) : 37 entrées, Q-A01–07, 24 scénarios et critères P03-B ; D018/D019 maintenues |
+| P03-B | Architecture et navigation | [Trois architectures et comparaison](P03-B-ARCHITECTURE-NAVIGATION.md), taxonomie, recherche, compatibilité, 11 tâches et traçabilité | En cours : comparaison livrée, choix M1/M2/M3 et B02–B05 à arbitrer |
 | P03-C | Expérience d'étude | Parcours d'une séance, reprise, lecture FR/AR, contexte, bibliothèque/recherche, provenance et historique, états | À faire |
 | P03-D | Expérience pédagogique | Activités et formats sélectionnés, feedback, révisions et indicateurs, reprise, alternatives de planification et garde-fous T07 | À faire |
 | P03-E | Expérience d'automatisation | Import, publication, exceptions, contrôle et secours, visibilité, notifications et permissions ; politiques à arbitrer | À faire |
@@ -15,7 +15,7 @@ Engagé le 11 décembre 2026 après validation explicite de P02 et des principes
 
 ## Méthode et contrôles
 
-- Sources de vérité : [vision](../01-VISION.md), [audit](../02-AUDIT.md), [pipeline](../03-PIPELINE.md), [synthèse P02](P02-E-SYNTHESE.md), [décisions](../06-DECISIONS.md). D016 à D019 sont actées ; D020 propose la validation de P03-A et l'engagement de P03-B. Les exigences de confidentialité et représentation restent applicables.
+- Sources de vérité : [vision](../01-VISION.md), [audit](../02-AUDIT.md), [pipeline](../03-PIPELINE.md), [synthèse P02](P02-E-SYNTHESE.md), [décisions](../06-DECISIONS.md). D016 à D020 sont actées ; D021 propose un modèle de navigation, non validé. Les exigences de confidentialité et représentation restent applicables.
 - Pour chaque besoin : intention, contexte et déclencheur, importance, preuve de besoin, critères de réussite, échecs et alternatives. Ne pas assimiler une fonctionnalité existante à une préférence d'usage confirmée, ni une piste de P02 à une fonctionnalité validée.
 - Employer des wireframes basse fidélité et scénarios fictifs seulement lorsque le lot l'exige, sans choix artistique anticipé. Les dix scénarios EX-01…10 de P02-E restent la base, complétés par les cas de besoin du dossier A.
 - Organiser d'abord les activités d'étude et les objets de connaissance. Les noms d'onglets et règles détaillées se décident en B–E ; les algorithmes et contrats techniques restent instruits dans T01–T09. Pas de nouvelle fonctionnalité majeure décidée unilatéralement.

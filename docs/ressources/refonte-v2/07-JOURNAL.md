@@ -156,6 +156,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A11/21/28/30 précisés, B-A34–37 ajoutés ; 37 entrées, 24 scénarios, Q-A01–07 consolidées, critères P03-B et arbitrages reportés. EX-21–24 proposés, non testés. Vision alignée sur les usages confirmés.
 - P03-A livré pour validation ; proposition D020 de clôture et lancement P03-B, qui reste à faire. Plan, roadmap, registre, journal actualisés. D018/D019 préservées. Aucun code, donnée privée, test de restauration, accès de production ou déploiement.
 
+## 2026-12-11 — J0024 : validation P03-A et lancement P03-B
+
+- Accord explicite du propriétaire : validation P03-A et cartographie consolidée ; lancement P03-B. D020 actée ; D016/D018/D019 maintenues. Reprise au commit `9f79d4846531ae72f281721fb1ce186615af218b`.
+- [P03-B](design/P03-B-ARCHITECTURE-NAVIGATION.md) : architecture conceptuelle commune, 18 familles d'objets, trois modèles M1/M2/M3, 11 tâches sur papier et comparaison qualitative mobile/desktop, recherche, compatibilité des accès P01, couverture des 37 entrées et 24 scénarios. M1 recommandé en proposition D021, sans décision unilatérale ; M2 et M3 restent des alternatives.
+- AGENTS.md, README, plan, roadmap, décisions, journal et statut P03-A actualisés. P03-B en cours : choix de modèle puis arbitrages B02–B05 et consolidation. P03-C non engagé.
+- Aucun nouveau benchmark externe, test d'usage, prototype, écran final, choix technique, donnée privée, code, achat, accès ou déploiement. Longueurs de parcours proposées, non mesurées en situation réelle.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

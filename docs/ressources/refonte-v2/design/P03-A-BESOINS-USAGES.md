@@ -1,6 +1,6 @@
 # P03-A — Besoins, intentions et usages
 
-Date : 11 décembre 2026. Base consultée : `a4387169a57b0027a40b5a6ea22676ef292a0879`. Statut : Q-A01 à Q-A07 renseignées, cartographie et synthèse livrées pour validation de P03-A. D018 et D019 maintenues ; P03-B non engagé. Les dix principes UX-01…UX-10 ont été validés par le propriétaire (D017) ; aucun comportement précis, choix de navigation, règle pédagogique, politique de publication, DA ou technologie nouvelle n'en découle automatiquement.
+Date : 11 décembre 2026. Base consultée : `a4387169a57b0027a40b5a6ea22676ef292a0879`. Statut : P03-A validé le 11 décembre 2026 (D020), Q-A01 à Q-A07 renseignées, cartographie et synthèse acceptées. D018 et D019 maintenues ; P03-B engagé. Les dix principes UX-01…UX-10 ont été validés par le propriétaire (D017) ; aucun comportement précis, choix de navigation, règle pédagogique, politique de publication, DA ou technologie nouvelle n'en découle automatiquement.
 
 ## 1. Objet et preuve
 
@@ -309,3 +309,7 @@ Comparer au moins deux architectures sur les mêmes scénarios et les mêmes bes
 ### Contrôle de sortie du lot
 
 Les intentions sont qualifiées, les besoins confirmés, acquis existants et hypothèses distingués, les critères et scénarios sont documentés et les choix détaillés explicitement reportés. La validation demandée porte sur cette cartographie et ses limites, pas sur une architecture, un prototype, une implémentation ou une politique technique complète. Proposition D020 : accepter P03-A et autoriser P03-B, en conservant D016 à D019 et les contrôles correspondants. Jusqu'à accord explicite : **P03-A à valider**, **P03-B à faire**. Aucun accès de production, test physique, code ni déploiement.
+
+## 12. Validation actée
+
+11 décembre 2026 : le propriétaire valide explicitement P03-A et la cartographie consolidée et demande d'engager P03-B. D020 est actée. La proposition de clôture précédente reste la trace antérieure à cet accord. Les besoins et contraintes confirmés sont le socle de la [comparaison des architectures P03-B](P03-B-ARCHITECTURE-NAVIGATION.md). Les solutions détaillées, les tests et D016 restent ouverts ; P03-B en cours, P03-C à F non engagés. Aucun accès privé, test de produit, code ni déploiement.
