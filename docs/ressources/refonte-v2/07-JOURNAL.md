@@ -285,6 +285,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [D.3 correction/feedback](design/P03-D3-CORRECTION-FEEDBACK.md) créé : contrat commun, modes de correction candidats pour FE-01–08, R1 comparaison/auto-évaluation, R2 assistance systématique sur réponses ouvertes écrites, R3 hybride à la demande (hypothèse recommandée), dix cas CF, conditions U3, provenance et contrôles. Q-D03 ouverte. Aucune politique de correction, dépense ou appel IA validé. Références P02-C, P03-A/C, D.1, pipeline et audit P01 relues ; aucun nouveau benchmark, essai ou correction réelle.
 - Vision, README, plans, roadmap, registre, journal, D.2 et D.3 actualisés. D.1/D.2 livrés pour consolidation D.6 ; D.3 en cours ; D.4–D.6 et P03-E/F non engagés. Aucun accès privé, code, appel Claude, exercice réel, achat ou déploiement.
 
+## 2026-12-11 — J0045 : correction hybride R3 (Q-D03/D041) et engagement D.4
+
+- Le propriétaire retient R3. D041 actée : correction déterministe lorsque possible, comparaison/auto-évaluation volontaire, analyse Claude à la demande, abstention et provenance/version. D.3 § 8 : distinction des résultats et conditions/modes d'évaluation, garde-fous, reprise et conditions U3 ; R1 repli autonome, R2 non retenue comme règle générale. Aucun barème, appel IA, droit ni coût décidé. D018/D019/D036/D039/D040 maintenues.
+- [D.4 révisions](design/P03-D4-REVISIONS-RECOMMANDEES.md) créé : trois intentions (découverte, difficulté, consolidation), comparaison P1 recommandations séparées et P2 séance mixte contextuelle (hypothèse recommandée), dix cas RV, accès libre, observations et reports T07. Q-D04 ouverte ; Q-A05 déjà actée, aucun algorithme ou calendrier sélectionné. Sources P02-C, P03-A/C et règles/pipeline relues ; aucun nouveau benchmark, essai ou correction réelle.
+- Vision, pipeline, README, plans, roadmap, registre, journal, D.3/D.4 actualisés. D.1–D.3 livrés pour consolidation D.6, D.4 en cours, D.5/D.6 et P03-E/F non engagés. Aucun code, accès privé, appel Claude, exercice réel, achat, test ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

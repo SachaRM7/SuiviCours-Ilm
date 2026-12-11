@@ -14,8 +14,8 @@ Références : [P02-C, recherche pédagogique](P02-C-APPRENTISSAGE-MEMORISATION.
 |---|---|---|---|
 | P03-D.1 | Formats et nature des connaissances | [Répertoire et critères de sélection](P03-D1-FORMATS-EXERCICES.md), comparaison F1/F2, exemples fictifs, limites D019/U3 | Livré pour consolidation : F2 retenu (D039), huit familles et sélection contextualisée ; contrôles à effectuer |
 | P03-D.2 | Étude guidée facultative | [Parcours et granularité du guidage](P03-D2-ETUDE-GUIDEE.md) : comparaison G1/G2, états GD, accès libre et reprise | Livré pour consolidation : G2 retenu (D040), dix états GD et contrat proposé ; contrôles à effectuer |
-| P03-D.3 | Correction et feedback | [Contrat de correction et évaluation](P03-D3-CORRECTION-FEEDBACK.md), comparaison R1/R2/R3, huit familles, états CF et U3 | En cours : Q-D03 ouverte |
-| P03-D.4 | Révisions recommandées | Intentions de révision libre/adaptative, nouvelles notions, difficultés, espacement, charge, raison de recommandation et absence de cadence forcée ; comparaison de principes avant T07 | À faire |
+| P03-D.3 | Correction et feedback | [Contrat de correction et évaluation](P03-D3-CORRECTION-FEEDBACK.md), comparaison R1/R2/R3, huit familles, états CF et U3 | Livré pour consolidation : R3 retenu (D041), contrat de correction et assistance à la demande ; contrôles à effectuer |
+| P03-D.4 | Révisions recommandées | [Composition et intentions de révision](P03-D4-REVISIONS-RECOMMANDEES.md), comparaison P1/P2, dix situations RV, espacement et garde-fous T07 | En cours : Q-D04 ouverte |
 | P03-D.5 | Progression et historique | Distinction consultation/rappel/reconnaissance/compréhension évaluée, événements, reprise, annulation et requalification de version ; états locaux/synchronisés | À faire |
 | P03-D.6 | Consolidation et contrôle | Parcours et états, décisions, couverture des besoins et cas critiques, tests à réaliser et reports ; validation avant P03-E | À faire |
 
