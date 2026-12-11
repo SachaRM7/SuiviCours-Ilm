@@ -28,6 +28,8 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D019 | Actée (11 décembre 2026) | Précision de D010 et D018 à la demande du propriétaire : l'enseignement du professeur auquel il accorde sa confiance est la référence pédagogique du cours. Une parole clairement enseignée ne doit pas être classée incertaine, bloquée ni exclue des supports fidèles du seul fait d'une référence bibliographique absente ou non retrouvée. La vérification externe complète le cours ; elle ne doit pas être confondue avec la fidélité de la transcription ou l'autorité pédagogique. Séparer et contrôler les apports IA, conserver les attributions et les divergences, ne jamais inventer une référence ou une preuve. Isolement réservé aux incertitudes réelles et aux dérivés non admissibles, intervention seulement si nécessaire. D019 prévaut sur toute interprétation incompatible de D018 ; détails et tests à instruire en P03-E/T04/T05/T06/T07/T09. [Pipeline](03-PIPELINE.md). |
 
+| D020 | Proposition (11 décembre 2026) | Valider P03-A comme cartographie de référence des besoins et usages confirmés en Q-A01–07, avec synthèse et critères, et engager P03-B (comparaison d'au moins deux architectures de l'information et de navigation). Les besoins Q-A07 sont explicitement confirmés ; leur réalisation technique, les priorités de livraison et les choix détaillés restent ouverts. D016 à D019 maintenues. [Synthèse P03-A](design/P03-A-BESOINS-USAGES.md#11-consolidation-de-p03-a--proposition-de-clôture). Accord de clôture attendu. |
+
 ## Questions ouvertes
 
 - Identité visuelle, nom final et navigation.

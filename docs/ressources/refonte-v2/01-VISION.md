@@ -22,7 +22,10 @@ Ne pas prétendre que l'enregistrement démarre tout seul : les modalités exact
 - Accueil orienté apprentissage : reprise, prochaines séances, révisions et nouveautés pertinentes.
 - Parcours de cours et modules ; lecture agréable sur mobile et ordinateur ; accès au texte original et aux versions.
 - Bibliothèque et recherche transversale ; français, arabe et translittération.
-- Révisions actives : cartes, quiz, vocabulaire, suivi des acquis. Méthodes pédagogiques à concevoir et valider avant implémentation.
+- Révisions actives : cartes, quiz, vocabulaire, suivi des acquis et recommandations automatiques selon les acquis et difficultés. Méthodes pédagogiques à concevoir et valider avant implémentation.
+- Consultation libre des supports, notamment visuels, et parcours d'étude guidé facultatif ; préparation des séances et recherche ponctuelle ; aucune interaction ordinaire avec App Ilm pendant le cours.
+- Favoris de passages, carnet personnel de connaissances exportable et accès aux sources religieuses associées, avec provenance ; organisation à concevoir.
+- Consultation des cours hors ligne, continuité de progression entre iPhone et ordinateur, PDF des cours/fiches, téléchargement individuel des supports graphiques et sauvegarde complète restaurable distincte des exports de consultation. Besoins confirmés Q-A07 ; périmètres, formats et mécanismes techniques à valider et tester.
 - Centre de contrôle séparé : traitements, état des imports, exceptions, sources, coûts, modèles, historique, relances et paramétrage.
 - Intégration Granola, agent/Dot via MCP, automatisation Claude ; recherche religieuse via Kutub et Qaf si accès technique autorisé et vérifié.
 - Moteur graphique par code : fiches visuelles, tableaux, frises, cartes mentales et diagrammes selon pertinence ; conservation des contenus et exports existants.

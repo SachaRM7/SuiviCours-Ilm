@@ -150,6 +150,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - D018 maintenue avec cette précision. P03-A, besoins B-A06/10/14/23, Q-A06 et scénarios EX-15/18–20 mis en cohérence ; vision, pipeline, instructions agents et contrat de qualité pédagogique P02-C précisés. Les références non retrouvées ne bloquent pas les dérivés fidèles au cours ; les ambiguïtés réelles et ajouts IA insuffisamment étayés restent contrôlés.
 - Plan, roadmap, registre et journal actualisés. Q-A07 reste à instruire ; P03-A en cours. Aucun nom de professeur ni détail privé de cours ajouté au dépôt public. Aucun code, contrôle de source réel, test, accès privé ou déploiement.
 
+## 2026-12-11 — J0023 : Q-A07 et consolidation de P03-A
+
+- Q-A07 : six besoins explicitement confirmés (consultation hors ligne, progression iPhone/ordinateur, PDF des fiches et cours, sauvegarde complète restaurable, téléchargement individuel des supports graphiques, export du carnet). Aucun format additionnel, technologie de cache/synchronisation ou protocole de sauvegarde décidé ; D016/T01 avant migration maintenus.
+- [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A11/21/28/30 précisés, B-A34–37 ajoutés ; 37 entrées, 24 scénarios, Q-A01–07 consolidées, critères P03-B et arbitrages reportés. EX-21–24 proposés, non testés. Vision alignée sur les usages confirmés.
+- P03-A livré pour validation ; proposition D020 de clôture et lancement P03-B, qui reste à faire. Plan, roadmap, registre, journal actualisés. D018/D019 préservées. Aucun code, donnée privée, test de restauration, accès de production ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

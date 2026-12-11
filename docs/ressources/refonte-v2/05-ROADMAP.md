@@ -1,6 +1,6 @@
 # 05 — Feuille de route et avancement
 
-Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A en cours, Q-A01–06 qualifiées ; publication partielle contrôlée actée (D018), confiance pédagogique précisée (D019). Aucun pourcentage artificiel : seules les preuves déterminent les états.
+Dernière mise à jour : 11 décembre 2026 — P00/P01/P02 validés, P03-A livré pour validation, Q-A01–07 qualifiées ; D018/D019 maintenues. Aucun pourcentage artificiel : seules les preuves déterminent les états.
 
 États : **À faire**, **En cours**, **Bloqué**, **À valider**, **Validé**. « Validé » nécessite un livrable consultable et la preuve d'acceptation pertinente. Une tâche exécutée mais non vérifiée reste « À valider ».
 
@@ -46,7 +46,7 @@ P01-A a livré l’inventaire et une recette avec authentification fictive en é
 
 | Sous-lot | Livrable | État |
 |---|---|---|
-| P03-A | [Besoins et usages](design/P03-A-BESOINS-USAGES.md) : cartographie de 33 entrées ; Q-A01–06 qualifiées (liberté, visuels, guidage ; recherche, préparation, lecture ; écoute exclusive ; favoris, sources, carnet ; recommandations adaptatives ; publication contrôlée) | En cours |
+| P03-A | [Besoins et usages](design/P03-A-BESOINS-USAGES.md) : cartographie de 37 entrées, Q-A01–07 qualifiées, 24 scénarios et synthèse de clôture | À valider |
 | P03-B | Architecture de l'information, comparaison de navigation et recherche | À faire |
 | P03-C | Parcours d'étude, lecture, bibliothèque et approfondissement | À faire |
 | P03-D | Parcours pédagogiques, révisions et progression | À faire |
@@ -71,7 +71,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 ## Prochain lot
 
-P03-A : [cartographie enrichie](design/P03-A-BESOINS-USAGES.md) disponible. Q-A01–06 qualifiées ; préciser Q-A07 (hors ligne, reprise multiappareil et exports), puis consolider P03-A ; P03-B non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
+P03-A : [cartographie consolidée et proposition de clôture](design/P03-A-BESOINS-USAGES.md#11-consolidation-de-p03-a--proposition-de-clôture) livrées. Q-A01–07 qualifiées. Accord propriétaire attendu (D020) pour valider P03-A et engager P03-B ; P03-B non engagé. P02 validé selon D017 ; contrôles résiduels P01 maintenus aux jalons D016.
 
 ## Critères transversaux
 
