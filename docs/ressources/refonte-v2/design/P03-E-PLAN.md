@@ -13,8 +13,8 @@ Sources : [pipeline](../03-PIPELINE.md), [P03-A](P03-A-BESOINS-USAGES.md) B-A03/
 | E.1 | [Détection/import/rattachement](P03-E1-IMPORT-RATTACHEMENT.md), contrat de réception, association et secours, IM1/IM2 | Livré pour consolidation, IM2 retenu (D045) |
 | E.2 | [Production autonome des supports](P03-E2-PRODUCTION-SUPPORTS.md), dépendances, sélection contextualisée, AU1/AU2, rendu et indépendance K3/R3 | Livré pour consolidation, AU2 retenu (D046) |
 | E.3 | [Rigueur religieuse, admissibilité et publication](P03-E3-ADMISSIBILITE-PUBLICATION.md), provenance et preuve, contrôles, dépendances, PU1/PU2 et requalification | Livré pour consolidation, PU2 retenu (D047) |
-| E.4 | [Exceptions et reprises ciblées](P03-E4-EXCEPTIONS-REPRISES.md), trois conduites, critères d'escalade, action humaine, AR1/AR2, abstention et non-duplication | En cours, Q-E04 ouverte |
-| E.5 | Centre de contrôle, notifications, permissions, journal, coûts et limites | À faire |
+| E.4 | [Exceptions et reprises ciblées](P03-E4-EXCEPTIONS-REPRISES.md), trois conduites, critères d'escalade, action humaine, AR1/AR2, abstention et non-duplication | Livré pour consolidation, AR2 retenu (D048) |
+| E.5 | [Supervision, notifications et contrôle](P03-E5-SUPERVISION-CONTROLE.md), centre de contrôle, NO1/NO2, permissions, journal, coûts et limites | En cours, Q-E05 ouverte |
 | E.6 | Consolidation, parcours/états, besoins/scénarios, recette et reports ; validation explicite | À faire |
 
 Découpage proposé ajustable. Ne pas redemander les fournisseurs cibles, la publication partielle ni l'écoute exclusive.

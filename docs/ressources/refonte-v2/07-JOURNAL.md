@@ -355,6 +355,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Référentiel et instructions, sections pertinentes documents de pilotage, pipeline, E.3, P03-A/C et audit A-13/14/16/17/21–25 consultés ; D016 et CR2/D-F03 maintenus. Base `6b0ea555cb8536b548cc41785215d2f38983d362`, travaux F préservés. Aucun accès privé, nouveau benchmark, source religieuse consultée, test ou contenu réel.
 - README, vision, pipeline, roadmap, registre, journal, plans et E.3/E.4 actualisés. E.1–E.3 livrés pour consolidation ; E.4 en cours, E.5–E.6 à faire ; F pré-cadré. Aucun appel Claude, dépense, code, migration ou déploiement.
 
+## 2026-12-12 — J0052 : arbitrage assisté AR2 (Q-E04/D048) et engagement E.5
+
+- Le propriétaire retient AR2. D048 actée ; AR1 repli factuel. E.4 § 7 : proposition argumentée, preuve, limites et choix, confirmation explicite, abstention/report, revalidation et reprise ciblée, aucune décision doctrinale autonome. EXC-01–12 maintenus, conduites et seuils à qualifier.
+- [E.5](design/P03-E5-SUPERVISION-CONTROLE.md) : supervision par niveaux de lecture, état réel et fraîcheur, séparation information/sollicitation, NO1 disponibilité dans l'app / NO2 information proactive regroupée et alertes actionnables (recommandation non actée), Q-E05 ouverte. Matrice fonctionnelle des frontières de permissions et contrat proposé de limites/coûts, douze états CT, qualification T02/T03/T04/T08/T09 et P09/P12, aucun montant/droit/canal arrêté. SF-27–29 et CR2 à réconcilier avec F après E.
+- Référentiel et instructions, sections pertinentes des documents de pilotage, du pipeline, E.4, P03-A/B/C, pré-inventaire F et audit A-18/19 consultés ; D016 et D018/D019 maintenus. Base `0c6519e354dbb34ce40f102410bfc584c3ad990f`, travaux F préservés. Aucun accès privé, benchmark, test ou notification.
+- README, vision, pipeline, roadmap, registre, journal, plans et E.4/E.5 actualisés. E.1–E.4 livrés pour consolidation ; E.5 en cours, E.6 à faire ; F pré-cadré. Aucun appel Claude, dépense, code, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

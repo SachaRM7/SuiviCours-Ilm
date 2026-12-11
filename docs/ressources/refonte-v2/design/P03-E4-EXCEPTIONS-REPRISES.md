@@ -1,6 +1,6 @@
 # P03-E.4 — Exceptions, reprises et intervention humaine
 
-12 décembre 2026. **En cours — Q-E04 ouverte.** D018/D019, D044, D045/IM2, D046/AU2, D047/PU2 actées. [Plan E](P03-E-PLAN.md), [E.1](P03-E1-IMPORT-RATTACHEMENT.md), [E.2](P03-E2-PRODUCTION-SUPPORTS.md), [E.3](P03-E3-ADMISSIBILITE-PUBLICATION.md), [pipeline](../03-PIPELINE.md). Contrat fonctionnel proposé : aucun choix de seuil, nombre de retries, budget, canal de notification, technologie, droit ou implémentation.
+12 décembre 2026. **Livré pour consolidation — Q-E04 actée (AR2/D048, 12 décembre 2026).** D018/D019, D044, D045/IM2, D046/AU2, D047/PU2 actées. [Plan E](P03-E-PLAN.md), [E.1](P03-E1-IMPORT-RATTACHEMENT.md), [E.2](P03-E2-PRODUCTION-SUPPORTS.md), [E.3](P03-E3-ADMISSIBILITE-PUBLICATION.md), [pipeline](../03-PIPELINE.md). Contrat fonctionnel proposé : aucun choix de seuil, nombre de retries, budget, canal de notification, technologie, droit ou implémentation.
 
 ## 1. Objectif et dépendances
 
@@ -42,7 +42,7 @@ Le backend demeure responsable de l'état durable et des travaux en cours même 
 
 Une décision humaine est liée à une exception stable et à l'état/version effectivement présenté ; dédupliquer les sollicitations et actions, invalider une proposition obsolète, recontrôler le contexte après délai ou changement. Offrir report, abstention et voie de secours lorsque pertinentes. Fermer une alerte ne résout pas la cause et n'autorise aucune publication non admissible. Conserver historique, motif, preuves, décision, autorité, date, effets et résultat réel ; ne pas transformer une validation administrative en vérification religieuse. Une correction utilisateur ne remplace jamais l'original et une relance ne doit pas effacer l'historique ou les observations de révision. Si un conflit affecte une lecture/saisie en cours, ne pas la remplacer ; présenter les options et versions sans perte. Une annulation arrête les opérations encore annulables selon droits, sans prétendre annuler les effets déjà réalisés. Une action nécessitant permission ou budget nouveau reste explicitement autorisée et confirmée par le propriétaire ; aucune suppression, modification de politique ou mise en service implicite.
 
-## 5. Q-E04 — Assistance à l'arbitrage des véritables exceptions
+## 5. Q-E04 — Assistance à l'arbitrage des véritables exceptions (comparaison historique ; AR2 retenu D048)
 
 Les deux options préservent les trois conduites, reprise autonome sous limites, isolement PU2, sollicitation uniquement nécessaire, preuve, choix et abstention. L'arbitrage porte sur la présentation d'une proposition de résolution lorsqu'une décision humaine est réellement requise ; pas sur la délégation doctrinale, l'activation d'un budget ou le canal de notification.
 
@@ -53,7 +53,7 @@ Les deux options préservent les trois conduites, reprise autonome sous limites,
 
 Exemple fictif : deux séances candidates dans un module autorisé, l'une partage un intitulé et une date, l'autre reste possible en raison d'un report non confirmé. AR1 présente les deux ; AR2 peut proposer la première comme piste opérationnelle, avec motif et contradiction, si les éléments le justifient, et ne rattache rien avant choix. Si aucun indice ne distingue les deux, AR2 reste factuel. Autre exemple : deux restitutions possibles d'une condition religieuse mal captée ; ni AR1 ni AR2 ne tranche le fond. Le propriétaire peut apporter une information de capture réellement connue ou conserver l'isolement. Si l'accès est retiré, aucune option ne contourne le droit ; une proposition peut indiquer la démarche de réautorisation ou l'usage des autres supports, sans modifier la permission.
 
-AR2 recommandée au regard de D005–D007/D018, B-A22/24/25 et UX-09, non actée. L'aide du Dot à une décision opérationnelle n'est pas une nouvelle génération doctrinale ni un mandat général ; les générations du pipeline restent exclusivement Claude selon D008. Aucun bouton, disposition, seuil, nombre de relances, coût ou notification décidé. **Q-E04 : AR1 — Arbitrage factuel, ou AR2 — Arbitrage assisté avec proposition de résolution ?**
+AR2 recommandée au regard de D005–D007/D018, B-A22/24/25 et UX-09, non actée. L'aide du Dot à une décision opérationnelle n'est pas une nouvelle génération doctrinale ni un mandat général ; les générations du pipeline restent exclusivement Claude selon D008. Aucun bouton, disposition, seuil, nombre de relances, coût ou notification décidé. **Q-E04 (arbitrage historique, résolu par D048) : AR1 — Arbitrage factuel, ou AR2 — Arbitrage assisté avec proposition de résolution ?**
 
 ## 6. États et contrôles futurs
 
@@ -64,7 +64,7 @@ AR2 recommandée au regard de D005–D007/D018, B-A22/24/25 et UX-09, non actée
 | EXC-03 | Reprise interrompue, résultat ou facturation inconnus | Réconciliation, aucune répétition aveugle ; attente/isolement si nécessaire. |
 | EXC-04 | Partie isolable | PU2 contrôlée ; conserver la limite et les dépendants, autres supports accessibles. |
 | EXC-05 | Exception non actionnable | Isoler et journaliser ; aucun arbitrage artificiel ni fausse résolution. |
-| EXC-06 | Décision nécessaire | Dossier factuel avec preuves, choix et conséquences, AR1/AR2 ; pas de validation forcée. |
+| EXC-06 | Décision nécessaire | Dossier factuel avec preuves, choix et conséquences, AR2 si justifié, AR1 repli ; pas de validation forcée. |
 | EXC-07 | Report, abstention ou refus | Maintenir état et autres supports ; respecter choix, pas de relance insistante ni publication automatique. |
 | EXC-08 | Autorisation retirée, budget atteint ou intégrité menacée | Suspendre périmètre affecté, protéger données, intervention habilitée si utile. |
 | EXC-09 | Décision reçue / devenue obsolète | Revalider identité, version, droits et dépendances avant exécution ; pas de double effet. |
@@ -72,4 +72,12 @@ AR2 recommandée au regard de D005–D007/D018, B-A22/24/25 et UX-09, non actée
 | EXC-11 | Conflit, arrivée tardive ou correction | Versions et brouillons préservés, pas d'écrasement, intervention si irréductible. |
 | EXC-12 | Résolution confirmée / échec persistant / secours | État factuel, historique et disponibilité distincts, reprise manuelle autorisée sans doublon si besoin. |
 
-Contrôles à qualifier : pannes/droits/budget et résultat externe incertain, répétition et limite atteinte, échec après import, source absente ou non retrouvée, faux zéro/exact, correction de version, conflit et arrivée tardive, publication PU2 et condition indispensable, absence d'action utile, regroupement des sollicitations et idempotence des décisions, report/abstention, sécurité, retour au cours, secours hors ligne et retour à l'original. P01 A-13/14/16/17/21–25, D016, EX-01/05–08/12/15–22/24, T01–T09 selon périmètre, P09/P12 et CR2. Aucune recette réelle, aucun test exécuté. E.5 définira visibilité, centre de contrôle, notification, permissions et coûts ; E.6 consolidera E avant clôture F/P03. Aucun code, accès privé, appel Claude, dépense ou déploiement.
+Contrôles à qualifier : pannes/droits/budget et résultat externe incertain, répétition et limite atteinte, échec après import, source absente ou non retrouvée, faux zéro/exact, correction de version, conflit et arrivée tardive, publication PU2 et condition indispensable, absence d'action utile, regroupement des sollicitations et idempotence des décisions, report/abstention, sécurité, retour au cours, secours hors ligne et retour à l'original. P01 A-13/14/16/17/21–25, D016, EX-01/05–08/12/15–22/24, T01–T09 selon périmètre, P09/P12 et CR2. Aucune recette réelle, aucun test exécuté. E.5 engagé pour définir visibilité, centre de contrôle, notification, permissions et coûts ; E.6 consolidera E avant clôture F/P03. Aucun code, accès privé, appel Claude, dépense ou déploiement.
+
+## 7. Q-E04 actée — Arbitrage assisté avec proposition de résolution (D048, 12 décembre 2026)
+
+Le propriétaire retient AR2 ; AR1 reste le repli factuel lorsque les preuves sont insuffisantes ou qu'un choix religieux substantiel est en jeu. Pour une véritable intervention nécessaire E.4, présenter objet/version, motif, preuves disponibles et limites, alternatives et conséquences. Recommander une action opérationnelle uniquement si justifiable, sans présélection engageante, sans inventer de preuve ni choisir un avis religieux. L'étudiant conserve la décision finale, avec report, refus ou abstention. Aucun rattachement incertain, relance payante hors limites, changement de permission, suppression ni modification doctrinale exécutés par cette seule proposition.
+
+Après décision explicite, revalider état, version, droits, dépendances et limites ; si obsolète, requalifier au lieu d'exécuter. Préserver original, historique, brouillons et observations, éviter double effet et répétition aveugle ; contrôles E.3/PU2 avant publication. Aucune sollicitation de routine ni pour référence absente seule ; les conduites de résolution autonome, isolement et intervention restent à qualifier selon § 2–4 et EXC-01–12. Aucun choix de nombre de retries, délai, coût, notification, canal ou technologie.
+
+E.4 livré pour consolidation E.6 ; [E.5 supervision et contrôle](P03-E5-SUPERVISION-CONTROLE.md) engagé, Q-E05 ouverte. Aucun code, test, accès privé, appel Claude, dépense ni déploiement.
