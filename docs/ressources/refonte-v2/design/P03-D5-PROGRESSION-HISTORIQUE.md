@@ -1,6 +1,6 @@
 # P03-D.5 — Progression, observations et historique
 
-11 décembre 2026. **En cours — Q-D05 ouverte.** D038 valide P03-C ; D039/F2, D040/G2, D041/R3 et D042/P2 actées. [Plan pédagogique](P03-D-PLAN.md), [D.1](P03-D1-FORMATS-EXERCICES.md), [D.2](P03-D2-ETUDE-GUIDEE.md), [D.3](P03-D3-CORRECTION-FEEDBACK.md), [D.4](P03-D4-REVISIONS-RECOMMANDEES.md). Ce lot propose l'organisation des observations et leur restitution, pas un score global, une formule, une structure de stockage, un modèle d'espacement ou une interface définitive. Toutes les valeurs et situations d'exemple sont fictives.
+11 décembre 2026. **Livré pour consolidation — Q-D05 actée (I2/D043, 12 décembre 2026).** D038 valide P03-C ; D039/F2, D040/G2, D041/R3 et D042/P2 actées. [Plan pédagogique](P03-D-PLAN.md), [D.1](P03-D1-FORMATS-EXERCICES.md), [D.2](P03-D2-ETUDE-GUIDEE.md), [D.3](P03-D3-CORRECTION-FEEDBACK.md), [D.4](P03-D4-REVISIONS-RECOMMANDEES.md). Ce lot propose l'organisation des observations et leur restitution, pas un score global, une formule, une structure de stockage, un modèle d'espacement ou une interface définitive. Toutes les valeurs et situations d'exemple sont fictives.
 
 ## 1. Objectif et dépendances
 
@@ -33,7 +33,7 @@ P02-C § 6 distingue disponibilité, consultation, activité, rappel estimé, co
 
 L'unité d'observation proposée est une tentative/version liée à une connaissance et une intention ; les différentes formulations d'une même connaissance ne valent pas nécessairement observations équivalentes. Les relations entre notions doivent être établies ; aucune fusion automatique par similarité de termes. D.3 § 8.2 maintient exactitude, aide, méthode de correction et éventuel ressenti séparés. Les catégories conceptuelles « jamais évalué », « travaillé », « à retravailler », « rappel récemment réussi » et « consolidation recommandée » sont des formulations de travail, non une échelle linéaire obligatoire. Elles peuvent coexister, notamment rappel réussi et consolidation utile ; un item non évaluable n'est pas forcément difficile. Aucun seuil de « maîtrise » ou délai de fraîcheur choisi.
 
-## 4. Q-D05 — Présentation de la progression
+## 4. Q-D05 — Présentation de la progression (comparaison historique ; I2 retenu D043)
 
 Deux modèles compatibles avec les mêmes observations, les mêmes recommandations P2 et les mêmes historiques. L'arbitrage concerne l'organisation principale de la progression, non les données collectées, leur durée de conservation, la formule T07, les couleurs ou les libellés définitifs.
 
@@ -46,7 +46,7 @@ Exemple fictif, même module : 20 connaissances admissibles identifiées dans la
 
 I2 proposée comme hypothèse : B-A17 demande une progression intelligible ; P2 doit rendre les raisons actionnables, mais il peut être utile de retrouver une évolution dans le temps. I1 est une alternative sérieuse si la priorité est une surface très épurée. Le mécanisme par connaissance s'inspire de C-R04, les observations de rappel de C-R01/R06 ; leur transfert ne valide pas un tableau de bord exact ni une métrique particulière. Pour I2, afficher les données de synthèse seulement si elles sont interprétables et utiles ; aucun pourcentage global « maîtrisé », ni score de spiritualité. Une proportion descriptive est possible seulement avec unité, périmètre, période et dénominateur explicites ; ne pas inventer de précision ou de seuil.
 
-**Q-D05 : I1 — Suivi qualitatif par connaissance, ou I2 — Suivi qualitatif avec indicateurs factuels ?** Les libellés, métriques retenues, échelles et effets sur la planification restent à qualifier dans la suite de D.5/T07. Ne pas redemander les recommandations adaptatives Q-A05 ou P2.
+**Q-D05 (arbitrage historique, résolu par D043) : I1 — Suivi qualitatif par connaissance, ou I2 — Suivi qualitatif avec indicateurs factuels ?** Les libellés, métriques retenues, échelles et effets sur la planification restent à qualifier dans la suite de D.5/T07. Ne pas redemander les recommandations adaptatives Q-A05 ou P2.
 
 ## 5. Contrats d'historique, correction et reprise proposés
 
@@ -71,4 +71,24 @@ U3 et SU : une tentative enregistrée localement peut être affichée comme loca
 | PR-09 | Vide, erreur, données partielles ou accès indisponible | Expliquer la limite réelle, préserver accès autorisés et repli ; pas de faux zéro. |
 | PR-10 | Bilan de séance et recommandation suivante | Activités réellement réalisées et observations justifiées, choix libre P2, aucune pénalité ou note de maîtrise globale. |
 
-Comparer I1/I2 sur les mêmes données fictives, dont EX-14 et les cas A-06 hérités, et vérifier la compréhension des unités, dénominateurs, dates, différences entre rappel/choix/reformulation, aide et non-évaluation. Tester changement de version, suppression/annulation autorisée d'une tentative, erreur de correction, double envoi, reprise locale/ordinateur, absence d'historique, filtre et retour à l'origine. Vérifier la lisibilité et l'action possible, la discrétion du bilan, l'accessibilité FR/AR, clavier/VoiceOver, zoom, largeur 390 CSS px et reflow 320 CSS px. EX-05/06/08/09/11/14/17–22, T07/T08/P09/P12 ; aucun test exécuté. Les échelles de ressenti et les conséquences de chaque observation doivent être traitées avant consolidation ou explicitement reportées avec leurs critères. D.5 en cours, Q-D05 ouverte ; D.6 et P03-E/F non engagés. Aucun accès privé, code, appel Claude, achat ou déploiement.
+Comparer I1/I2 sur les mêmes données fictives, dont EX-14 et les cas A-06 hérités, et vérifier la compréhension des unités, dénominateurs, dates, différences entre rappel/choix/reformulation, aide et non-évaluation. Tester changement de version, suppression/annulation autorisée d'une tentative, erreur de correction, double envoi, reprise locale/ordinateur, absence d'historique, filtre et retour à l'origine. Vérifier la lisibilité et l'action possible, la discrétion du bilan, l'accessibilité FR/AR, clavier/VoiceOver, zoom, largeur 390 CSS px et reflow 320 CSS px. EX-05/06/08/09/11/14/17–22, T07/T08/P09/P12 ; aucun test exécuté. Les échelles de ressenti et les conséquences de chaque observation doivent être traitées avant consolidation ou explicitement reportées avec leurs critères. D.5 livré pour consolidation, Q-D05 actée ; voir § 7 et D.6. P03-E/F non engagés. Aucun accès privé, code, appel Claude, achat ou déploiement.
+
+## 7. Q-D05 actée — Suivi qualitatif avec indicateurs factuels (D043, 12 décembre 2026)
+
+Le propriétaire retient I2. I1 reste l'alternative historique non retenue comme organisation principale ; sa sobriété est conservée. Le suivi privilégie les connaissances et leur contexte ; les indicateurs descriptifs ne se substituent ni aux observations ni aux recommandations. Dans Révisions, accès au détail des tentatives et historique daté ; dans Accueil, uniquement une synthèse utile et actionnable si pertinente, sans nouvel onglet. D027, H2, P2 et M1-R maintenus.
+
+### 7.1. Contrat de restitution proposé
+
+- Couverture : nombre de connaissances ayant une observation admissible dans un corpus/version et périmètre explicités ; jamais évalué et non évaluable distingués.
+- Activité : parcours ou exercices effectivement réalisés, sans assimilation à un acquis.
+- Résultat : observations par type, méthode de correction et conditions ; distinguer rappel indépendant, reconnaissance, aide, révélation, résultat partiel et déclaration. Ne pas compter deux fois une tentative réévaluée.
+- Restitution qualitative : donner la raison et la provenance des observations, autoriser le retour au cours, l'historique et la révision ciblée ; plusieurs observations peuvent coexister. Aucun statut linéaire de maîtrise imposé.
+- Indicateur présenté uniquement avec unité, périmètre, période et dénominateur interprétables ; expliciter les changements de corpus et la vue partielle hors connexion. Pas de score global de maîtrise religieuse, de classement ou série punitive.
+
+Les exemples § 4 restent fictifs ; aucun indicateur exact, seuil, durée de conservation, échelle, poids, formule de progression ou modèle d'espacement n'est validé. Le suivi qualitatif doit rester utile sans métrique disponible. Ne pas transformer une marque héritée en observation de rappel. D018/D019, U3/SU, R3, P2 et D016 maintenus.
+
+### 7.2. Qualification reportée
+
+T07 : comparer et qualifier les échelles facultatives d'auto-évaluation/ressenti ; définir les observations admissibles, dénominateurs, règles de calcul, fréquence/période, fraîcheur et effets distincts sur les recommandations ; contrôler les cas de réponse aidée, déclaration, non-évaluable, nouvelle version, correction tardive, corpus agrandi et absence d'historique. T08 : identité de tentative, déduplication, droits, conflits, restauration et synchronisation. P09/P12 : compréhension des indicateurs par l'étudiant, sobriété, lisibilité FR/AR et accessibilité ; aucun indicateur n'est accepté s'il induit une confusion avec la maîtrise. PR-01–10 et les contrôles § 6 sont maintenus, non exécutés. Aucun score, appel Claude ou dépense autorisé.
+
+D.5 livré pour consolidation D.6 ; [référence pédagogique consolidée](P03-D-CONSOLIDATION.md) livrée pour validation. P03-E/F non engagés.

@@ -297,6 +297,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [D.5 progression/historique](design/P03-D5-PROGRESSION-HISTORIQUE.md) créé : dimensions indépendantes de consultation, parcours, tentative, rappel/reconnaissance, compréhension et consolidation ; comparaison I1 qualitatif et I2 qualitatif + indicateurs factuels (hypothèse recommandée), distinction des unités/dénominateurs, dix situations PR, historique et reprise. Q-D05 ouverte ; aucune mesure de maîtrise religieuse ni échelle arrêtée. Références P02-C, P03-A/C, D.3/D.4, pipeline et audit P01 relues ; aucun nouveau benchmark ni test.
 - Vision, README, plans, roadmap, registre, journal, D.4/D.5 actualisés. D.1–D.4 livrés pour consolidation D.6, D.5 en cours ; D.6 et P03-E/F non engagés. Aucun code, accès privé, appel Claude, donnée réelle, achat, test ou déploiement.
 
+## 2026-12-12 — J0047 : progression I2 (Q-D05/D043) et consolidation P03-D
+
+- Le propriétaire retient I2. D043 actée ; I1 alternative historique, suivi qualitatif contextualisé et indicateurs factuels interprétables. D.5 § 7 : unités, périmètres, périodes et dénominateurs, observations et modes d'évaluation distincts, historique/version et U3. Aucun score global, seuil, métrique définitive, échelle ou algorithme choisi.
+- [D.6 consolidation](design/P03-D-CONSOLIDATION.md) créée : cinq décisions, huit familles FE, quinze parcours PD, conservation des quarante états GD/CF/RV/PR, traçabilité ciblée P03-A et références C/B/P02-E, garde-fous et reports explicites T07/T08/E. Consultation intégrale des instructions, du plan D et de D.5, extraits ciblés des autres documents de pilotage et D.1–D.4, P03-A/B/C et P02-E. Pas de nouvelle recherche externe ni recette. Base : `dd266c9a73ff22cdafad2b79d8f54af82f35f41b`.
+- Vision, README, plans, roadmap, registre, journal, D.5 et D.6 actualisés. D.1–D.5 livrés pour consolidation ; D.6 livrée pour validation (D044 proposée) ; P03-E/F non engagés. Aucune implémentation, donnée réelle, accès privé, appel Claude, dépense, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
