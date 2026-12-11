@@ -12,8 +12,8 @@ Références : [P02-C, recherche pédagogique](P02-C-APPRENTISSAGE-MEMORISATION.
 
 | Sous-lot | Périmètre | Livrable / critère de sortie | État |
 |---|---|---|---|
-| P03-D.1 | Formats et nature des connaissances | [Répertoire et critères de sélection](P03-D1-FORMATS-EXERCICES.md), comparaison F1/F2, exemples fictifs, limites D019/U3 | En cours : Q-D01 ouverte |
-| P03-D.2 | Étude guidée facultative | Parcours découverte/compréhension/rappel/consolidation, variantes par séance, accès libres, interruption et reprise | À faire |
+| P03-D.1 | Formats et nature des connaissances | [Répertoire et critères de sélection](P03-D1-FORMATS-EXERCICES.md), comparaison F1/F2, exemples fictifs, limites D019/U3 | Livré pour consolidation : F2 retenu (D039), huit familles et sélection contextualisée ; contrôles à effectuer |
+| P03-D.2 | Étude guidée facultative | [Parcours et granularité du guidage](P03-D2-ETUDE-GUIDEE.md) : comparaison G1/G2, états GD, accès libre et reprise | En cours : Q-D02 ouverte |
 | P03-D.3 | Correction et feedback | Réponse, révélation, auto-évaluation, indices, erreurs, variantes, cas non évaluables, justification et retour au cours ; éligibilité hors ligne | À faire |
 | P03-D.4 | Révisions recommandées | Intentions de révision libre/adaptative, nouvelles notions, difficultés, espacement, charge, raison de recommandation et absence de cadence forcée ; comparaison de principes avant T07 | À faire |
 | P03-D.5 | Progression et historique | Distinction consultation/rappel/recognition/compréhension évaluée, événements, reprise, annulation et requalification de version ; états locaux/synchronisés | À faire |

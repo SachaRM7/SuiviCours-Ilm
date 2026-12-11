@@ -273,6 +273,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Références P02-C (cinq publications, mécanismes produits), P03-A/B/C, P01, pipeline et règles UI/UX relues ; pas de nouvelle consultation externe ni essai d'efficacité. Exemples fictifs, aucun cours réel. D.1 en cours, D.2–D.6 et P03-E/F non engagés.
 - AGENTS.md, README, vision, roadmap, registre, journal, plans et statut de consolidation C actualisés. P03-C validé, P03-D en cours. Aucun accès privé, code, test, appel Claude, dépense ou déploiement.
 
+## 2026-12-11 — J0043 : répertoire pédagogique F2 (Q-D01/D039) et engagement D.2
+
+- Le propriétaire retient F2. D039 actée : huit familles FE-01–08 comme capacités cibles, sélection contextualisée et admissibilité, aucun quota ni génération systématique ; F1 conservé comme alternative historique, qualification progressive possible. D.1 § 7 précise les garde-fous, la provenance, U3 et les contrôles par famille, sans mécanisme de correction ou ordre technique arrêté.
+- [D.2 étude guidée](design/P03-D2-ETUDE-GUIDEE.md) créé : contrat commun, G1 grandes étapes et G2 blocs cohérents de connaissances (hypothèse recommandée), dix situations GD, maintien de la lecture libre, retour et reprise, contrôles et limites. Q-D02 ouverte. Références documentaires P02-C, P03-A/C et pipeline relues ; aucun nouveau benchmark, test ou essai d'efficacité. D018/D019/D036/D038 maintenues.
+- Vision, pipeline, README, plans, roadmap, registre, journal et D.1 actualisés ; D.1 livré pour consolidation D.6, D.2 en cours, D.3–D.6 et P03-E/F non engagés. Aucun accès privé, code, appel Claude, exercice réel, achat ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

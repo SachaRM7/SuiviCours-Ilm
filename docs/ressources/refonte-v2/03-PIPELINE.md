@@ -58,6 +58,10 @@ Distinguer au minimum trois dimensions conceptuelles (sans imposer un schéma te
 
 Pour les exercices, le passage du cours est une source de provenance recevable pour une question portant sur ce que le professeur enseigne. Une question exigeant une attribution externe exacte, un texte verbatim extérieur ou une qualification d'authenticité doit disposer des preuves correspondantes. Une absence de citation externe n'empêche ni fiche ni révision fidèle. Les règles détaillées, les tests de fidélité et les catégories d'état seront instruits en P03-E/T04/T05/T06/T07/T09 ; aucun accès, modèle, seuil, mécanisme d'alerte ou contrôle automatisé n'est validé techniquement par D019.
 
+## Répertoire pédagogique contextualisé (D039 — cible à qualifier)
+
+Q-D01 : F2 retenu, huit familles FE-01–08 décrites dans [D.1 § 7](design/P03-D1-FORMATS-EXERCICES.md#7-q-d01-actée--répertoire-complet-et-contextualisé-d039-11-décembre-2026). Les formats sont sélectionnés selon l'intention et la nature des connaissances admissibles, sans quota ni production systématique de toutes les familles. Préserver énoncé, réponse/critères, variantes, explication, contexte, provenance et version ; D018/D019 s'appliquent aux items et dérivés concernés. Ne pas inventer d'avis, de citation ou d'application religieuse non établie. D036 : correction et ressources locales qualifiées pour les activités hors ligne, aucune IA distante simulée. Contrats, contrôles, coûts et qualification indépendante des familles à instruire en P03-D/E/T04/T05/T06/T07/T08/T09 ; aucun modèle, appel, budget ni ordre de livraison technique décidé.
+
 ## Assistance à la création de fiches personnelles (D033 — cible à qualifier)
 
 Q-C04bis : K2 (recueil flexible) avec K3 facultatif, retenus le 11 décembre 2026. Voir [C.4 § 9](design/P03-C4-APPROFONDISSEMENT-CARNET.md#9-q-c04bis-actée--k2-avec-k3-facultatif-d033-11-décembre-2026).
