@@ -1,0 +1,34 @@
+# 06 — Registre des décisions
+
+Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues du cadrage avec le propriétaire. Les propositions et inconnues ne doivent pas être présentées comme des choix définitifs.
+
+| ID | Statut | Décision |
+|---|---|---|
+| D001 | Actée | Refonte V2 complète de SuiviCours-Ilm, UI/UX et expérience d'apprentissage, au-delà d'une retouche graphique. |
+| D002 | Actée | L'excellence UI/UX et l'automatisation sont deux piliers du même niveau de priorité. |
+| D003 | Actée | Flo sert de référence de niveau de finition et d'immersion, pas de copie esthétique. |
+| D004 | Actée | Conception avant développement : recherche, directions artistiques, maquettes, assets, design system, motion, prototype et recette visuelle. |
+| D005 | Actée | Étude en premier plan ; production technique en arrière-plan, accessible en centre de contrôle. |
+| D006 | Actée | Granola comme source principale des transcriptions ; traitement des nouvelles séances autant que possible sans intervention ordinaire. |
+| D007 | Actée | Intégration d'un agent personnel/Dot au moyen d'un MCP métier ; orchestration et supervision. |
+| D008 | Actée | Remplacer le système multi-fournisseurs du pipeline de génération par Claude API. |
+| D009 | Actée (orientation) | Privilégier les supports visuels générés par code avec Claude plutôt que des images génératives contenant du texte. Le renderer exact doit être validé. |
+| D010 | Actée | Préserver le patrimoine de cours et sa traçabilité ; ne pas sacrifier la rigueur des références religieuses à l'autonomie. |
+| D011 | Actée | Mettre en place une documentation Markdown évolutive dans le repo pour assurer le suivi entre sessions et agents. |
+| D012 | Choix de mise en œuvre | Isoler le chantier sur `refonte/v2` ; ne pas déployer ; utiliser `docs/ressources/refonte-v2/` comme dossier de pilotage. |
+| D013 | Proposition | Conserver Firebase au départ, avec tâches durables et moteur graphique contrôlé. Toute migration nécessite décision et plan. |
+| D014 | Proposition | Intégrer Kutub et Qaf pour la recherche de sources sous réserve d'accès et de droits réels. |
+| D015 | Proposition | Utiliser un projet ChatGPT « App Ilm » pour le pilotage, et GitHub comme source de vérité. |
+
+## Questions ouvertes
+
+- Identité visuelle, nom final et navigation.
+- Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
+- Quels supports visuels produire automatiquement et avec quels contrats ?
+- Quels modèles Claude, quotas, budgets et paramètres de contrôle ?
+- Modalités effectives d'accès et de surveillance Granola par le Dot ; fallback backend.
+- Autorisations MCP, accès Kutub/Qaf, mécanisme de preuve des sources.
+- Règles d'arbitrage des sources et traitement des résultats partiels.
+- Stratégie de test, environnement de recette, migration et mise en service.
+
+Pour une nouvelle décision : créer un ID stable, date, statut, contexte, alternatives, choix et conséquences. En cas de changement, marquer l'ancienne décision remplacée et relier la nouvelle. Ne pas supprimer l'historique.

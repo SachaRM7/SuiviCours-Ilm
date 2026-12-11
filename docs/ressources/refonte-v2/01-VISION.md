@@ -1,0 +1,40 @@
+# 01 — Vision produit et périmètre
+
+## Ambition actée
+
+Faire de SuiviCours-Ilm un compagnon d'apprentissage des sciences religieuses, et un produit de référence en matière de conception UI/UX. Le produit doit donner envie d'étudier, pas simplement permettre de gérer des documents.
+
+La spécification historique définissait une bibliothèque d'abord, un outil de production ensuite. La V2 recentre le produit sur l'apprentissage : étudier, comprendre, mémoriser, retrouver. La bibliothèque et la production restent indispensables mais servent cette finalité.
+
+## Deux piliers indissociables
+
+1. Autonomie documentaire : passer d'un traitement manuel à un pipeline orchestré, avec Claude API comme fournisseur unique de génération, Granola comme source de transcription, et un agent personnel (Dot) connecté via MCP.
+2. Excellence UI/UX : atteindre un niveau de finition comparable aux applications commerciales les plus soignées. Flo est une référence de finition, d'immersion et d'identité, non un modèle esthétique à copier.
+
+## Expérience cible
+
+L'étudiant assiste au cours. Après l'enregistrement, une transcription disponible est détectée, associée à sa séance et traitée automatiquement. L'étudiant retrouve une séance prête à étudier, ses documents, ses références, ses supports de révision et son vocabulaire. Il est informé des résultats et n'intervient que pour les arbitrages indispensables.
+
+Ne pas prétendre que l'enregistrement démarre tout seul : les modalités exactes de capture et d'accès Granola sont à vérifier.
+
+## Périmètre fonctionnel
+
+- Accueil orienté apprentissage : reprise, prochaines séances, révisions et nouveautés pertinentes.
+- Parcours de cours et modules ; lecture agréable sur mobile et ordinateur ; accès au texte original et aux versions.
+- Bibliothèque et recherche transversale ; français, arabe et translittération.
+- Révisions actives : cartes, quiz, vocabulaire, suivi des acquis. Méthodes pédagogiques à concevoir et valider avant implémentation.
+- Centre de contrôle séparé : traitements, état des imports, exceptions, sources, coûts, modèles, historique, relances et paramétrage.
+- Intégration Granola, agent/Dot via MCP, automatisation Claude ; recherche religieuse via Kutub et Qaf si accès technique autorisé et vérifié.
+- Moteur graphique par code : fiches visuelles, tableaux, frises, cartes mentales et diagrammes selon pertinence ; conservation des contenus et exports existants.
+
+## Contraintes
+
+Préserver les cours, artefacts, références, images, vocabulaire, marques de révision et historiques existants. Éviter les migrations destructives. Maintenir une PWA mobile-first et une expérience ordinateur cohérente. Toute refonte d'architecture ou migration d'infrastructure doit être justifiée et validée ; Firebase est conservé comme hypothèse de départ.
+
+Respecter les exigences de rigueur religieuse : séparer les paroles du professeur et les enrichissements, signaler les incertitudes, citer uniquement des références réellement vérifiées, ne pas inventer de citations. L'automatisation ne doit pas transformer un résultat IA en autorité religieuse.
+
+## Non-objectifs au démarrage
+
+Pas de refonte précipitée du code, pas de copie visuelle de Flo, pas de choix arbitraire de palette ou de mascotte, pas de migration de données ou de déploiement sans validation. Pas d'ajout de fonctionnalités purement décoratives au détriment de l'étude.
+
+Le nom commercial définitif, la direction artistique, le système de navigation, les types exacts d'exercices et la politique d'arbitrage restent à définir.

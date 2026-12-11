@@ -1,0 +1,32 @@
+# App Ilm — dossier de pilotage V2
+
+Initialisé le 11 décembre 2026. Référentiel du chantier de refonte de SuiviCours-Ilm.
+Branche de travail : `refonte/v2`. Socle de référence : `a49c6f8e3608e96b96354a42aa917b8013dc2b98`.
+
+## Lire avant toute intervention
+
+1. [Vision et périmètre](01-VISION.md)
+2. [Audit de l'existant](02-AUDIT.md)
+3. [Automatisation et architecture cible](03-PIPELINE.md)
+4. [Conception UI/UX et qualité](04-DESIGN-UX.md)
+5. [Feuille de route et avancement](05-ROADMAP.md)
+6. [Registre des décisions](06-DECISIONS.md)
+7. [Journal du chantier](07-JOURNAL.md)
+8. [Instructions pour ChatGPT et Codex](08-INSTRUCTIONS-AGENTS.md)
+
+## Fonctionnement
+
+Ce dossier est la source de vérité versionnée pour la refonte. Les conversations et propositions ne valent pas validation. Les décisions actées, les questions ouvertes, les preuves et les états de réalisation doivent rester distincts.
+
+- Lire les documents pertinents et la branche actuelle avant d'agir.
+- Pour chaque lot, définir le périmètre, les livrables et les critères de réussite.
+- Après chaque intervention significative, mettre à jour la roadmap et le journal ; si une décision change, mettre à jour le registre et les spécifications concernées dans le même lot.
+- Ne pas déclarer une fonctionnalité livrée ou validée sans preuve. Documenter les tests non effectués, les blocages, la branche et les références aux commits.
+- Les décisions anciennes restent traçables ; ne pas effacer l'historique pour masquer un changement.
+- Ne pas modifier le produit ni déployer en production au stade du cadrage. Le workflow peut déployer automatiquement depuis main ou manuellement depuis une autre branche : aucun déclenchement sans autorisation explicite.
+- Dépôt public : ne jamais commiter de transcription privée, notes de cours, données personnelles, horaires individuels, identifiants, secrets ou captures contenant des informations personnelles. Les données de validation sensibles restent dans un environnement privé.
+- Les documents historiques du projet demeurent intacts ; leurs contradictions avec le code doivent être relevées, pas corrigées silencieusement.
+
+## État de reprise
+
+Cadrage initial documenté ; audit statique partiel réalisé. Aucun écran V2, connecteur MCP, pipeline Claude exclusif, migration de données ou déploiement V2 n'est livré. La prochaine étape est l'audit approfondi du produit authentifié et de ses parcours, puis la recherche de références.
