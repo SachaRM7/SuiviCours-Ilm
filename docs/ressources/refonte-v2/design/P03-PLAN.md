@@ -6,7 +6,7 @@ Engagé le 11 décembre 2026 après validation explicite de P02 et des principes
 
 | ID | Périmètre | Livrable / critère de sortie | État |
 |---|---|---|---|
-| P03-A | Besoins et usages | [Cartographie des besoins](P03-A-BESOINS-USAGES.md), contexte, intentions, priorités proposées, acquis et inconnues, scénarios, arbitrages | En cours : 31 entrées (dont B-A04 écartée pendant les séances), Q-A01–03 qualifiées ; Q-A04–07 à instruire |
+| P03-A | Besoins et usages | [Cartographie des besoins](P03-A-BESOINS-USAGES.md), contexte, intentions, priorités proposées, acquis et inconnues, scénarios, arbitrages | En cours : 33 entrées, Q-A01–04 qualifiées ; carnet/favoris à concevoir, Q-A05–07 à instruire |
 | P03-B | Architecture et navigation | Taxonomie fonctionnelle, au moins deux modèles de navigation comparés sur tâches mobiles/desktop, organisation et recherche ; choix explicite avant consolidation | À faire |
 | P03-C | Expérience d'étude | Parcours d'une séance, reprise, lecture FR/AR, contexte, bibliothèque/recherche, provenance et historique, états | À faire |
 | P03-D | Expérience pédagogique | Activités et formats sélectionnés, feedback, révisions et indicateurs, reprise, alternatives de planification et garde-fous T07 | À faire |

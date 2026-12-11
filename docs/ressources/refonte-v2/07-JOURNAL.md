@@ -126,6 +126,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A03 précisé, hypothèse B-A04 écartée en séance et conservée comme question éventuelle après le cours, EX-12 proposé. La possibilité de différer les notifications ordinaires reste à instruire en P03-E, exceptions en Q-A06 ; capture Granola et accès Dot non présumés opérationnels.
 - Plan, roadmap et journal actualisés. P03-A en cours ; Q-A04 prochaine qualification. Aucun choix de navigation, de DA, d'intégration ou de politique de notification arrêté ; aucun code ni déploiement.
 
+## 2026-12-11 — J0019 : capitalisation personnelle et sources (P03-A)
+
+- Q-A04 : favoris de passages, consultation des sources religieuses associées et carnet personnel de connaissances confirmés comme besoins. Aucun classement, écran, alimentation automatique du carnet ni suppression d'outils existants approuvés.
+- [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A10 précisé, B-A32/33 ajoutés (favoris/carnet), B-A12 clarifié et EX-13 proposé. 33 entrées, provenance/version et accès à l'original maintenus (D010). Les outils non sélectionnés ne sont pas considérés comme refusés ; organisation du carnet à instruire en B/C.
+- Plan, roadmap et journal actualisés. P03-A en cours, Q-A05 prochaine qualification ; P03-B non engagé. Aucun choix technique, artistique ou pédagogique détaillé ni modification applicative, accès à un corpus privé ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
