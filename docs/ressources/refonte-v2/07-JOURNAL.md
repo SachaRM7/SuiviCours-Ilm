@@ -279,6 +279,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [D.2 étude guidée](design/P03-D2-ETUDE-GUIDEE.md) créé : contrat commun, G1 grandes étapes et G2 blocs cohérents de connaissances (hypothèse recommandée), dix situations GD, maintien de la lecture libre, retour et reprise, contrôles et limites. Q-D02 ouverte. Références documentaires P02-C, P03-A/C et pipeline relues ; aucun nouveau benchmark, test ou essai d'efficacité. D018/D019/D036/D038 maintenues.
 - Vision, pipeline, README, plans, roadmap, registre, journal et D.1 actualisés ; D.1 livré pour consolidation D.6, D.2 en cours, D.3–D.6 et P03-E/F non engagés. Aucun accès privé, code, appel Claude, exercice réel, achat ou déploiement.
 
+## 2026-12-11 — J0044 : guidage par blocs G2 (Q-D02/D040) et engagement D.3
+
+- Le propriétaire retient G2. D040 actée ; G1 conservé comme alternative historique. D.2 § 7 : blocs cohérents avec compréhension, rappel et retour, vue d'ensemble, accès libre, reprise, contexte/version, consolidation si pertinente et contrôles GD-01–10. Aucun découpage fixe, quota, ordre technique ou test bloquant ; D018/D019/D036/D039 maintenus.
+- [D.3 correction/feedback](design/P03-D3-CORRECTION-FEEDBACK.md) créé : contrat commun, modes de correction candidats pour FE-01–08, R1 comparaison/auto-évaluation, R2 assistance systématique sur réponses ouvertes écrites, R3 hybride à la demande (hypothèse recommandée), dix cas CF, conditions U3, provenance et contrôles. Q-D03 ouverte. Aucune politique de correction, dépense ou appel IA validé. Références P02-C, P03-A/C, D.1, pipeline et audit P01 relues ; aucun nouveau benchmark, essai ou correction réelle.
+- Vision, README, plans, roadmap, registre, journal, D.2 et D.3 actualisés. D.1/D.2 livrés pour consolidation D.6 ; D.3 en cours ; D.4–D.6 et P03-E/F non engagés. Aucun accès privé, code, appel Claude, exercice réel, achat ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

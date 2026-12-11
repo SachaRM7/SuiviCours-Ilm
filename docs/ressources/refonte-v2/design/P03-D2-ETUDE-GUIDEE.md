@@ -1,6 +1,6 @@
 # P03-D.2 — Parcours d'étude guidé facultatif
 
-11 décembre 2026. **En cours — Q-D02 ouverte.** D038 valide P03-C ; D039 retient F2 (huit familles d'exercices contextualisées). [Plan P03-D](P03-D-PLAN.md) et [D.1](P03-D1-FORMATS-EXERCICES.md). Ce lot définit la structure pédagogique et la continuité d'un parcours volontaire, non une DA, une séquence rigide, une politique d'évaluation, un algorithme adaptatif ou une implémentation. Exemples fictifs.
+11 décembre 2026. **Livré pour consolidation P03-D — G2 retenu (D040, Q-D02).** D038 valide P03-C ; D039 retient F2 (huit familles d'exercices contextualisées). [Plan P03-D](P03-D-PLAN.md) et [D.1](P03-D1-FORMATS-EXERCICES.md). Ce lot définit la structure pédagogique et la continuité d'un parcours volontaire, non une DA, une séquence rigide, une politique d'évaluation, un algorithme adaptatif ou une implémentation. Exemples fictifs.
 
 ## 1. Objectif et dépendances
 
@@ -37,7 +37,7 @@ Un parcours s'appuie sur la même séance, les mêmes supports et exercices F2 a
 
 Une étape consultée, passée, différée, indisponible ou tentée n'est pas une preuve de réussite. La fin d'un parcours signifie uniquement qu'un parcours a été parcouru selon des conditions à préciser ; elle ne certifie pas la compréhension ni la maîtrise religieuse. Préserver la distinction lecture/activité/rappel/compréhension. Prévoir une vue des parties à étudier, sans décider de son composant ou d'un score. L'étudiant peut quitter le guidage, consulter une fiche ou une source, choisir un autre support et reprendre son état d'origine ; aucun verrou sur le corpus.
 
-## 4. Q-D02 — Granularité du déroulement guidé
+## 4. Q-D02 — Granularité du déroulement guidé (comparaison historique ; G2 retenu D040)
 
 Comparer deux organisations des mêmes intentions. Aucune des deux ne rend le guidage obligatoire et les deux conservent les retours aux supports, la possibilité de différer ou passer une activité et la reprise.
 
@@ -63,7 +63,7 @@ Schéma de fonctionnement, pas de maquette. Les blocs ne correspondent pas autom
 
 G2 est proposée en raison de la préférence de lecture en mobilité et de la diversité F2, et de la boucle P02-C § 4 / mécanismes conceptuels de Brilliant. G1 est une alternative crédible, notamment si une vue d'ensemble continue est préférée ; aucune publication de P02 ne prouve que le découpage G2 est optimal. Vérifier sur les mêmes fixtures un enseignement bref, un cours argumentatif long, des notions dépendantes et une séance partiellement disponible. Comparer compréhension du chemin, retour au contexte, effort de rappel, interruption/reprise et risque de perte de sens, non le seul nombre théorique d'actions.
 
-**Q-D02 : G1 — Parcours par grandes étapes, ou G2 — Parcours par blocs de connaissances ?** Après choix, préciser le contrat de déroulement et engager D.3.
+**Q-D02 : G2 — Parcours par blocs de connaissances, retenu explicitement par le propriétaire (D040, 11 décembre 2026).** Voir § 7 ; D.3 engagé.
 
 ## 5. États et continuité (propositions communes)
 
@@ -84,4 +84,29 @@ Les états GD sont des situations de conception, pas une machine à états, un n
 
 ## 6. Contrôles de qualification et reports
 
-Vérifier sur les mêmes contenus fictifs : ouverture S1 et reprise H2 directe ; disponibilité de toutes les voies libres ; retour d'une source A1 sans perdre l'état du guidage ; arrêt après compréhension ou pendant un exercice ; activité passée non comptée comme réussie ; choix d'un schéma et alternative textuelle ; cours partiellement publié ; version corrigée ; reprise U3 et synchronisation sans doublon ; distinction entre échec, absence de résultat et activité non évaluée. Contrôler FR/AR, contexte, clavier/VoiceOver, zoom, largeur 390 CSS px et reflow 320 CSS px, temps de réponse et fluidité seulement lors d'une future recette exécutée. EX-05/06/08/09/11/14/17–22 et D016 maintenus. D.3 instruira correction et feedback, D.4 la consolidation et l'espacement, D.5 la progression ; T07/T08 qualifient les contrats et la faisabilité. Aucun résultat de test, appel IA, donnée privée, code, achat ou déploiement. D.2 en cours, Q-D02 ouverte.
+Vérifier sur les mêmes contenus fictifs : ouverture S1 et reprise H2 directe ; disponibilité de toutes les voies libres ; retour d'une source A1 sans perdre l'état du guidage ; arrêt après compréhension ou pendant un exercice ; activité passée non comptée comme réussie ; choix d'un schéma et alternative textuelle ; cours partiellement publié ; version corrigée ; reprise U3 et synchronisation sans doublon ; distinction entre échec, absence de résultat et activité non évaluée. Contrôler FR/AR, contexte, clavier/VoiceOver, zoom, largeur 390 CSS px et reflow 320 CSS px, temps de réponse et fluidité seulement lors d'une future recette exécutée. EX-05/06/08/09/11/14/17–22 et D016 maintenus. D.3 instruira correction et feedback, D.4 la consolidation et l'espacement, D.5 la progression ; T07/T08 qualifient les contrats et la faisabilité. Aucun résultat de test, appel IA, donnée privée, code, achat ou déploiement. D.2 livré pour consolidation D.6, Q-D02 qualifiée par D040 ; voir § 7. D.3 engagé, Q-D03 ouverte.
+
+## 7. Q-D02 actée — Parcours par blocs de connaissances (D040, 11 décembre 2026)
+
+Le propriétaire retient explicitement G2. G1 est conservée comme alternative historique, non retenue comme organisation générale. Le guidage facultatif articule un aperçu global de l'enseignement, des blocs cohérents de connaissances avec compréhension, rappel/discrimination et retour pédagogique, puis consolidation transversale lorsque pertinente. Il ne rend obligatoire ni la réalisation de chaque activité, ni l'achèvement du parcours pour lire un cours. Les blocs et leurs transitions restent des objets de conception, pas une nouvelle structure de données validée. F2/D039, H2/S1/L1/A1, U3/D036, Q-A01/Q-A03/Q-A05, D010/D016/D018/D019 maintenus.
+
+### 7.1. Contrat de découpage et de déroulement proposé
+
+| Moment | Règle de conception | Limite |
+|---|---|---|
+| Aperçu de séance | Présenter les ensembles cohérents et le fil de l'enseignement, avec accès au cours complet et aux supports. | Pas de longue introduction, de durée fixe, ni de duplication des sources. |
+| Constitution d'un bloc | Réunir les connaissances qui partagent une intention, un raisonnement ou des dépendances réelles. Préserver conditions, exceptions, contexte, attribution et ordre logique du cours. | Ne pas découper automatiquement selon temps audio, paragraphes, nombre de mots ou nombre d'exercices ; un seul bloc long peut être pertinent. |
+| Compréhension | Choisir le texte, la fiche, le tableau, le schéma ou l'exemple effectivement disponible et admissible. Permettre l'accès au passage complet. | Ne pas simplifier jusqu'à déformer l'enseignement ni inventer de relation pour remplir un bloc. |
+| Mobilisation | Proposer les exercices F2 utiles à cette connaissance, éventuellement plusieurs intentions distinctes ; effort de rappel avant révélation lorsque pertinent. | Aucune obligation d'exercice dans chaque bloc, aucun quota et aucun test de passage bloquant ; différer ou consulter librement reste possible. |
+| Retour | Correction/explication fidèle, lien au passage/version et possibilité de revoir une notion. | D.3 précisera méthode, indices et cas non évaluables. L'ouverture de la réponse n'est pas une réussite. |
+| Transition / consolidation | Permettre de poursuivre, reprendre un bloc, consulter un autre support ou retravailler une difficulté ; synthèse et rappel inter-blocs si liens établis. | Ne pas déclarer une connaissance acquise à partir de la seule progression dans le parcours ; aucune cadence de révision ni score décidés. |
+
+L'étudiant n'a pas à fabriquer le découpage ou ses exercices. Les règles de préparation automatique, validation et requalification du parcours restent à qualifier en E/T04/T07/T09. Pour une séance argumentative continue, garder le raisonnement complet et proposer une activité à un endroit pédagogiquement pertinent ; ne pas fragmenter une exception ou une condition de la proposition qu'elle qualifie. Le plan du parcours reste consultable, avec retours possibles vers les blocs et accès libres aux sources. La longueur, le nombre, le titre des blocs et leurs liens ne sont pas fixés. Une partie reportée ou non évaluée reste distincte d'une partie réussie ; modalités exactes de fin et d'indicateurs en D.5.
+
+### 7.2. Continuité et cas secondaires
+
+Reprise au bloc et à l'activité réellement interrompue, distincte de l'ancre de lecture libre ; préserver les réponses et le résultat réellement établi. Un passage libre vers le cours, le vocabulaire, une source A1 ou le carnet n'écrase pas la reprise guidée. En cas de disponibilité partielle, présenter les parties admissibles sans cacher le contexte indispensable ; ne pas proposer une partie dont une dépendance nécessaire manque. D019 : ne pas traiter l'absence de référence bibliographique comme une incertitude sur une parole claire. Lors d'une correction de version, garder l'historique du parcours et requalifier uniquement les blocs/items substantiellement affectés ; une nouvelle publication ne remplace pas l'activité sous le doigt. U3 : utiliser les blocs préparés compatibles, distinguer étapes locales et dépendantes du réseau, conserver les tentatives et états SU, aucune évaluation IA distante simulée ni dépense implicite à la reconnexion.
+
+Les dix situations GD-01–10 sont maintenues. Contrôles EX-03/05/06/08/09/11/14/17–22 : cours bref/long, argumentation indivisible, dépendances entre notions, accès libre et retour A1, bloc passé sans résultat, interruption au milieu d'un exercice, version corrigée, publication partielle, reprise offline et synchronisation sans doublon. Les références P02-C et la comparaison § 2/4 justifient l'exploration, pas une supériorité testée de G2. Aucun test ni découpage de cours réel effectué.
+
+D.2 livré pour consolidation D.6 ; G2 acté, contrats détaillés proposés. [D.3 correction et feedback](P03-D3-CORRECTION-FEEDBACK.md) engagé ; Q-D03 ouverte. D.4–D.6 et P03-E/F non engagés. Aucun code, accès privé, appel Claude ou déploiement.
