@@ -86,3 +86,7 @@ Les comptages POSIX par `wc -l` donnent **5 102** lignes CSS et **1 399** lignes
 ### Vérifications ouvertes avant validation
 
 Revue indépendante des preuves et des gravités. Recette des courses concurrentes, sauvegarde/restauration complète, usage physique iPhone/Safari/PWA, accessibilité manuelle et comportement sur gros corpus. Vérifier ensuite, sous accès et protocole autorisés, règles/IAM réellement appliqués et services ou contrats externes. Le code, les règles, les dépendances et la configuration applicative restent ceux de la révision auditée. **P01-A à valider ; P01 en cours.**
+
+## Revue indépendante intermédiaire
+
+[Rapport de revue ChatGPT](audit/P01-REVUE-INDEPENDANTE.md) : livraison vérifiée, six cas exécutés sur le parseur exact, lecture ciblée des risques critiques et inspection des deux captures. Les rapports Codex sont recevables mais la couverture reste à compléter. [Complément P01-A.1 proposé](missions/P01-A1-COMPLEMENT-CODEX.md), sans correction applicative. P01-A à valider ; P01-B en cours ; P01-C à faire.

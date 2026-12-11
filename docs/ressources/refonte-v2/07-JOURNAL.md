@@ -42,6 +42,14 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Aucun test de production, aucun déploiement, aucune génération IA. Restent notamment concurrence, audit iPhone/Safari, restauration complète, IAM et contrats externes. Le registre des décisions reste applicable sans nouvel arbitrage.
 - P01-A passe de **À faire** à **À valider** ; P01 reste **En cours**, P02 **À faire**. Prochaine action : revue indépendante de ChatGPT et validation finale par le propriétaire.
 
+## 2026-12-11 — J0006 : revue indépendante intermédiaire
+
+- Livraison `2cea88aea05e46cd6340a4d5b0f0ff1e180707c0` vérifiée sur GitHub : 11 fichiers documentaires, 0 workflow associé, main inchangée. Référentiel et cinq rapports lus ; deux captures effectivement inspectées.
+- Six cas du parseur exécutés indépendamment avec Node 22.16.0, blob exact vérifié ; risques critiques confirmés statiquement pour le reste, sans prétendre avoir rejoué la recette navigateur/émulateurs.
+- [Revue](audit/P01-REVUE-INDEPENDANTE.md) : compléments R-01 à R-04, distinction export/sauvegarde, hiérarchie de lecture mobile, limites de couverture. Archive externe non accessible dans cette session.
+- [Mission complémentaire P01-A.1 proposée](missions/P01-A1-COMPLEMENT-CODEX.md). P01-A reste à valider ; P01-B passe en cours ; P01-C et P02 restent à faire.
+- Aucun changement applicatif, génération payante, accès aux données réelles ou déploiement ; aucune décision d'architecture ou DA actée. Prochaine action : preuves ciblées puis revue de clôture.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

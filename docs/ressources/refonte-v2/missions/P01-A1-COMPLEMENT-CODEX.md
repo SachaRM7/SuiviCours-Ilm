@@ -1,0 +1,19 @@
+# P01-A.1 — Complément ciblé de l'audit (proposition)
+
+Suite de P01-A, livraison 2cea88a. Ne pas recommencer l'audit général. Reprendre le harnais isolé et les rapports existants ; consulter le dernier commit et AGENTS.md, les documents de pilotage et audit/P01-REVUE-INDEPENDANTE.md. L'objectif est de réduire les incertitudes critiques et compléter les preuves UX avant P01-C.
+
+## Vérifications demandées
+
+1. Sources A-15/A-21/A-22/A-25 et R-01 : rejouer résultats plus courts, zéro explicite vs sortie malformée, statut vide/inconnu/négatif, pipe échappé, ligne hors tableau ; changement d'un choix de source après publication d'une fiche ; relance puis édition/restauration amont, anciens lots et résultat tardif. Montrer données et état avant/après, sans contenu réel. Ajouter tests de deux onglets et de validation partielle si réalisables.
+2. Patrimoine A-13/A-14/A-16 : émulateurs jetables, créations concurrentes, deux sauvegardes d'un même artefact, abandon/recréation puis restauration d'une ancienne version, interruptions intermédiaires ; inventaire avant/après des versions et des fichiers. Démontrer les pertes ou limites, sans corriger le code. Évaluer séparation export de lecture/sauvegarde, tester sur fixtures ce qui peut être restauré et ce qui est manquant, proposer protocole de sauvegarde intégrale et exercice privé ultérieur. Ne pas inventer un import existant ni construire la V2.
+3. Jobs A-18/A-23/A-24/A-26/A-27 et R-02 : avec stubs locaux seulement, étudier refus d'identité/config vide, doubles demandes, résultat tardif, écrasement de brouillon, interruption/transcription partie N ; clarifier la contradiction audio. Si worker émulé indisponible, distinguer code, simulation et test réel ; aucun appel fournisseur ni Cloud Tasks de production. Qualifier les avis critiques de dépendances sur les chemins concernés, sans mettre à jour les paquets.
+4. Recette UX élargie : captures fictives comparables mobile 390×844 et desktop 1440×900 pour accueil, modules/cours, lecture longue FR/AR, révision, recherche, création/traitement, validation sources, visionneuse et gestion des prompts ; si possible variantes chargement/vide/erreur et états longs. Polices et environnement explicités, navigation/retour, zoom, focus, gestes, accessibilité et tableaux. Utiliser WebKit local si disponible ; distinguer émulation et Safari/iPhone physique. Pas de nouvelle DA, pas de faux résultats.
+5. Preuves reproductibles : rejouer les cas prioritaires en Node 22 si disponible ; produire commandes exactes, assertions, logs synthétiques, versions de l'environnement. Fournir l'archive de recette dans un lien réellement accessible au propriétaire et son SHA-256 ; proposer un harnais durable, intégration de tests dans le produit soumise à accord séparé. À défaut, documenter comment reproduire les tests et joindre les scripts de recette comme texte documentaire non sensible. Aucun secret ni donnée privée.
+
+## Restrictions
+
+Branche refonte/v2, travail local isolé, données fictives uniquement. Ne pas corriger le code, modifier les dépendances, engager P02, toucher à la production, lancer un workflow, engager une dépense ni effectuer des tests contre un service réel. Avant toute exécution contrôler les cibles et isoler le réseau. Les tests de production, sauvegarde réelle, IAM, intégrations externes et iPhone physique non disponibles restent clairement à arbitrer. Ne pas prétendre avoir testé ce qui ne l'a pas été.
+
+## Livraison
+
+Créer audit/P01-A1-COMPLEMENT.md, relier les preuves à A-01…A-35 et R-01…R-04 ; actualiser les rapports concernés sans effacer l'historique, 02-AUDIT.md, 05-ROADMAP.md et 07-JOURNAL.md. Déposer uniquement documents et captures fictives autorisées, vérifier diff et commit distant, pas de force push. Rapporter tests réussis, échecs, hypothèses, limites, scénarios à compléter et commit. P01 reste en cours ; ChatGPT et le propriétaire arbitreront la clôture.
