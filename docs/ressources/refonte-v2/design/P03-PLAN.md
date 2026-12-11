@@ -7,7 +7,7 @@ Engagé le 11 décembre 2026 après validation explicite de P02 et des principes
 | ID | Périmètre | Livrable / critère de sortie | État |
 |---|---|---|---|
 | P03-A | Besoins et usages | [Cartographie des besoins](P03-A-BESOINS-USAGES.md), contexte, intentions, priorités proposées, acquis et inconnues, scénarios, arbitrages | Validé (D020) : 37 entrées, Q-A01–07, 24 scénarios et critères P03-B ; D018/D019 maintenues |
-| P03-B | Architecture et navigation | [Trois architectures et comparaison](P03-B-ARCHITECTURE-NAVIGATION.md), taxonomie, recherche, compatibilité, 11 tâches et traçabilité | En cours : M1-R (D022), Q-B01bis conditionnelle (D023 : Vocabulaire distinct du carnet, sinon Connaissances) ; Q-B02 actée (D024 : modules et filtres), Q-B03 actée (D025 : Connaissances et Favoris dans Carnet), Q-B04 actée (D026 : recherche par nature de contenu), Q-B05 à arbitrer |
+| P03-B | Architecture et navigation | [Trois architectures et comparaison](P03-B-ARCHITECTURE-NAVIGATION.md), taxonomie, recherche, compatibilité, 11 tâches et traçabilité | À valider : [consolidation M1-R](P03-B-CONSOLIDATION.md), Q-B01/Q-B01bis/Q-B02–05 renseignées (D022–D027), 11 parcours révisés, compatibilité et traçabilité ; D028 proposée |
 | P03-C | Expérience d'étude | Parcours d'une séance, reprise, lecture FR/AR, contexte, bibliothèque/recherche, provenance et historique, états | À faire |
 | P03-D | Expérience pédagogique | Activités et formats sélectionnés, feedback, révisions et indicateurs, reprise, alternatives de planification et garde-fous T07 | À faire |
 | P03-E | Expérience d'automatisation | Import, publication, exceptions, contrôle et secours, visibilité, notifications et permissions ; politiques à arbitrer | À faire |

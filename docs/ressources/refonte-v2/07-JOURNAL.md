@@ -199,6 +199,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - P03-B § 15 : règles de contexte, FR/AR, admissibilité D018/D019 et contrôles futurs ; préparation de Q-B05 (accès secondaires contextuels et point stable de gestion, ou gestion principalement centralisée), référence aux sources déjà documentées P02-A/B/D. Aucun nouveau benchmark ni test réel.
 - Vision, README, plan, roadmap, registre, journal actualisés. P03-B en cours ; Q-B05 dernière qualification avant consolidation. P03-C non engagé. Aucun code, accès privé, achat ou déploiement.
 
+## 2026-12-11 — J0031 : Q-B05 et consolidation de P03-B
+
+- Q-B05 : le propriétaire retient B05-A, accès contextuels et menu général pour la gestion transversale. D027 actée ; accès d'étude et opérations rares séparés ; D018/D019, D022–D026 maintenues. B05-B conservée comme alternative historique.
+- [P03-B](design/P03-B-ARCHITECTURE-NAVIGATION.md) § 16 et [référence fonctionnelle consolidée M1-R](design/P03-B-CONSOLIDATION.md) : six qualifications, carte fonctionnelle, 11 parcours théoriques révisés, compatibilité de l'ensemble des accès recensés P01, vérification de couverture des 37 IDs de besoins et 24 IDs de scénarios, contrôles et reports. Vocabulaire distinct du Carnet dans le périmètre actuel D023 ; placement du menu, ordre au sein des paires et adaptation ordinateur encore ouverts.
+- Plan, roadmap, registre, README, vision et journal actualisés. P03-B livré pour validation (D028 proposée) ; P03-C non engagé. Comparaisons sur papier, aucun nouveau benchmark, prototype exécuté, test utilisateur, contrôle de restauration, accès privé, code, achat ou déploiement. D016 maintenue.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

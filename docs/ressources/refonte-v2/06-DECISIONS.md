@@ -42,9 +42,13 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D026 | Actée (11 décembre 2026) | Q-B04 : recherche globale avec résultats regroupés par nature de contenu (B04-A). Regroupement principalement par module/séance B04-B non retenu ; conserver contexte, provenance, accès direct au cours/passage/version, et recherche FR/AR/translittération. D022/D023/D025 maintenues ; catégories précises, ordre, filtres, déduplication, indexation et comportement hors ligne à concevoir et tester. D018/D019 applicables ; aucune recherche extérieure en temps réel, technologie ou implémentation validée. [P03-B § 15](design/P03-B-ARCHITECTURE-NAVIGATION.md#15-q-b04--recherche-globale-par-nature-de-contenu-d026-11-décembre-2026). |
 
+| D027 | Actée (11 décembre 2026) | Q-B05 : le propriétaire retient B05-A, accès contextuels et menu général pour la gestion transversale. Téléchargements dans Cours, PDF/graphiques auprès du support, progression dans Révisions, export dans Carnet ; menu général pour paramètres, sauvegarde/restauration et centre de contrôle, gestion globale des téléchargements ; accès contextuel aux exceptions réellement actionnables. B05-B non retenue comme organisation principale. D018/D019/D022–D026 maintenues ; placement précis du menu, politiques, technique et tests restent ouverts. [P03-B § 16](design/P03-B-ARCHITECTURE-NAVIGATION.md#16-q-b05--accès-contextuels-et-gestion-transversale-d027-11-décembre-2026). |
+
+| D028 | Proposition (11 décembre 2026) | Valider P03-B et la [référence fonctionnelle consolidée M1-R](design/P03-B-CONSOLIDATION.md), puis engager P03-C (parcours d'étude, lecture, bibliothèque et approfondissement). Six qualifications D022–D027 actées ; Vocabulaire est la cinquième destination dans le périmètre actuel D023/D025. Comparaisons historiques, 11 tâches révisées, compatibilité et couverture documentaire des 37 entrées et 24 scénarios ; détails, tests et choix techniques reportés. Aucun écran final, implémentation, accès privé, dépense ou déploiement validé. D016–D020 maintenues. Accord propriétaire attendu. |
+
 ## Questions ouvertes
 
-- Identité visuelle, nom final, frontière Carnet/Vocabulaire et condition D023, libellés/présentation, adaptation ordinateur et organisation interne (Q-B05 ; présentation détaillée de Cours, Carnet et Recherche à concevoir selon D024–D026).
+- Identité visuelle, nom final, condition D023 maintenue si le périmètre du carnet change, libellés/présentation, adaptation ordinateur, emplacement du menu et détails des surfaces D024–D027 à concevoir ; validation P03-B (D028) attendue.
 - Méthodes pédagogiques, types de quiz/flashcards, métriques des acquis.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?
