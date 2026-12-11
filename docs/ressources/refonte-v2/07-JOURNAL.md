@@ -309,6 +309,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [Plan F.1–F.4](design/P03-F-PLAN.md) créé et [F.1](design/P03-F1-INVENTAIRE-ECRANS-ETATS.md) engagé : pré-inventaire, contrat de catalogue, Q-F01 ouverte (IF1/IF2, IF2 recommandation non actée). Préserver les états C/D et réserver les surfaces/politiques E ; F.4 et P04 bloqués jusqu'à réconciliation et validation D/E puis validation P03.
 - Consultation ciblée des documents de pilotage et P02-E/P03-A/B/C/D/pipeline ; aucun nouveau benchmark ni test produit. README, roadmap, registre (question ouverte seulement), plan P03 et journal actualisés. Aucune modification du code, accès privé, dépense, génération ou mise en production. Identifiant de journal propre à F pour éviter collision avec les lots parallèles.
 
+## 2026-12-12 — J-F02 : IF2 acté (Q-F01/D-F01) et engagement F.2
+
+- Choix explicite du propriétaire : IF2. Reprise au commit `eb8aef80a04ed1819eb09ac0c926b22a04cf920f`. D-F01 actée, IF1 conservée comme alternative historique. Catalogue de travail SF-01–29 dans F.1 § 5, états/variantes et références PC/PD, réserves E ; F.1 livré pour consolidation partielle, pas de catalogue final validé.
+- [F.2](design/P03-F2-PARCOURS-INTERACTIONS.md) créé : contexte d'espace, retours contextuels et état durable séparés ; comparaison NT1/NT2 sur changement volontaire de destination, Q-F02 ouverte ; FT-01–13, contrats et contrôles futurs. Références M1-R, C.1/C.2/C.6, D.6 et P02-A/D/E relues de manière ciblée ; aucun nouveau benchmark ni test produit.
+- README, roadmap, registre, plan P03, plan F et journal actualisés. IDs D-Fxx/J-Fxx distincts pour éviter collisions avec lots D/E. D/E à réconcilier avant clôture F/P03 ; aucune nouvelle fonctionnalité majeure, DA, code, génération, dépense, accès privé, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

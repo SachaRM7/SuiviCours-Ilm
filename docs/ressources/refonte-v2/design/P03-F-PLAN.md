@@ -12,8 +12,8 @@ Sources : [P03-A](P03-A-BESOINS-USAGES.md) (37 besoins et 24 scénarios), [M1-R]
 
 | Sous-lot | Livrable / critère de sortie | État |
 |---|---|---|
-| F.1 | [Inventaire fonctionnel](P03-F1-INVENTAIRE-ECRANS-ETATS.md) : granularité des surfaces, états et variantes, entrées/retours, réserve D/E ; arbitrage Q-F01 | En cours, Q-F01 ouverte |
-| F.2 | Parcours et interactions transversales : navigation, contexte, retours, reprise, états croisés ; cohérence mobile/ordinateur | À faire |
+| F.1 | [Inventaire fonctionnel](P03-F1-INVENTAIRE-ECRANS-ETATS.md) : granularité des surfaces, états et variantes, entrées/retours, réserve D/E ; arbitrage Q-F01 | Livré pour consolidation partielle : IF2/D-F01, SF-01–29, réserves D/E |
+| F.2 | [Parcours et interactions transversales](P03-F2-PARCOURS-INTERACTIONS.md) : navigation, contexte, retours, reprise, états croisés, 13 situations FT ; cohérence mobile/ordinateur | En cours : Q-F02 ouverte |
 | F.3 | Matrice des 37 besoins, 24 scénarios et cas C/D/E, compatibilité P01 et critères de recette par surface/parcours ; reports T01–T09 et phases ultérieures | À faire |
 | F.4 | Référence consolidée A–E, arbitrages et preuves documentaires, inconnues et conditions de passage P04 ; validation explicite du propriétaire | À faire, dépend de D/E validés |
 

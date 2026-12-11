@@ -78,9 +78,17 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D044 | Proposée (12 décembre 2026) | Validation de P03-D et de sa [référence pédagogique consolidée](design/P03-D-CONSOLIDATION.md), puis autorisation d'engager P03-E. D039–D043 actées ; parcours, familles, états, garde-fous et reports documentés. En attente de validation explicite du propriétaire ; aucun choix technique, recette, dépense, accès, appel IA, migration ou déploiement validé. |
 
+## Décisions du lot F (identifiants réservés au travail parallèle)
+
+Les IDs D-Fxx restent stables et distincts de la série Dxxx pour éviter les collisions avec D/E ; aucun renumérotage des décisions antérieures.
+
+| ID | Statut | Décision |
+|---|---|---|
+| D-F01 | Actée (12 décembre 2026) | Q-F01 : le propriétaire retient IF2 — Catalogue par surface fonctionnelle, états et variantes. IF1 non retenue comme organisation principale, conservée dans l'historique. Identifier chaque surface, sous-vue, outil, état significatif, entrée/retour, variante mobile/ordinateur et critères de recette ; ne pas assimiler surface à route, composant ou nombre de maquettes. D028–D043 et D018/D019 maintenues. Catalogue SF-01–29 de travail à compléter après D/E ; aucune DA, interface finale, architecture technique ou implémentation validée. [F.1 § 5](design/P03-F1-INVENTAIRE-ECRANS-ETATS.md#5-q-f01-actée--if2-d-f01-12-décembre-2026). |
+
 ## Questions ouvertes
 
-- P03-F pré-cadré en parallèle sur demande du propriétaire (12 décembre 2026) ; [Q-F01 ouverte](design/P03-F1-INVENTAIRE-ECRANS-ETATS.md) : IF1 catalogue par écran/vue ou IF2 surfaces fonctionnelles avec états/variantes (hypothèse recommandée). Aucun choix acté ; clôture F/P03 après réconciliation D/E.
+- P03-F engagé en parallèle : IF2 retenu D-F01 ; [Q-F02 ouverte](design/P03-F2-PARCOURS-INTERACTIONS.md) (NT1 vue d'entrée, NT2 continuité indépendante par espace, recommandation non actée). F.1 catalogue de travail à compléter après D/E. Clôture F/P03 après réconciliation D/E.
 
 - Identité visuelle, nom final, condition D023 maintenue si le périmètre du carnet change, libellés/présentation, adaptation ordinateur, emplacement du menu et détails des surfaces D024–D027 à concevoir en P03-C–F puis phases visuelles ; H2 retenu D029, règles détaillées de suggestion à instruire ; S1 retenu D030 pour la première ouverture volontaire ; L1 retenu D031 ; A1 retenu D032, K2 + K3 facultatif retenus D033 ; N3 retenu D034, contrats de K3 à qualifier et tester ; O3 retenu D035, U3 retenu D036, E2 retenu D037 ; P03-C validé D038, modalités de synchronisation et formats à qualifier.
 - P03-D livré pour validation : F2 retenu D039, G2 retenu D040, R3 retenu D041, P2 retenu D042, I2 retenu D043 ; D044 proposée (validation de P03-D et engagement de P03-E). Échelle d'auto-évaluation, contrats et fiabilité R3, modèle de planification, progression et éligibilité U3 à instruire. Aucun algorithme ou barème validé.
