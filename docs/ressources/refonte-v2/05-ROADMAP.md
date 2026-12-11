@@ -21,6 +21,16 @@ Dernière mise à jour : 11 décembre 2026 — cadrage et audit statique initial
 | P12 | Recette finale | iPhone, ordinateur, PWA, données, performances, sources, E2E | À faire |
 | P13 | Mise en service | Sauvegarde, migration validée si nécessaire, rollback, accord explicite de déploiement | À faire |
 
+## Découpage proposé de P01
+
+| Sous-lot | Responsable | Livrable | État |
+|---|---|---|---|
+| P01-A | Codex | [Mission d'audit technique et fonctionnel](missions/P01-A-AUDIT-CODEX.md) : inventaire, preuves, tests isolés, rapports | À faire |
+| P01-B | ChatGPT, avec aide de Codex et du propriétaire si nécessaire | Analyse indépendante des parcours, de l'ergonomie et de l'expérience pédagogique ; contrôle des lacunes visuelles et des tests réels | À faire |
+| P01-C | ChatGPT + propriétaire | Revue croisée, arbitrages, validation des preuves et des limites résiduelles avant P02 | À faire |
+
+Ce découpage est une proposition opérationnelle ; aucune mission n'est réputée exécutée. L'audit physique et l'accès authentifié restent à vérifier. P01 n'est pas validé.
+
 ## Axe technique transversal
 
 Les études techniques peuvent se dérouler en parallèle de la conception ; aucun changement de production avant validation.

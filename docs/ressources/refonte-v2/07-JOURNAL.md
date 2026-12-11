@@ -26,6 +26,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Référentiel consulté sur `refonte/v2` au commit `31be0943fcc2a52b04323994cde87db39676232a` : AGENTS.md, README de pilotage, vision, roadmap, décisions, journal et instructions agents.
 - Le cadrage documentaire P00 reste distinct de la configuration de l'espace de travail ; l'audit P01 demeure en cours. Aucun code ni déploiement modifié.
 
+## 2026-12-11 — J0004 : préparation de la mission P01-A
+
+- Mission d'audit Codex préparée dans [missions/P01-A-AUDIT-CODEX.md](missions/P01-A-AUDIT-CODEX.md) : cartographie, données/sécurité, pipeline, parcours et UX, tests isolés, preuves, préservation des acquis et livrables.
+- Proposition de découpage P01-A (Codex), P01-B (revue produit/UX), P01-C (contrôle croisé et validation). Roadmap actualisée sans annoncer le début de l'exécution de P01-A.
+- Aucun test nouveau, aucun code modifié, aucun déploiement, aucune intervention sur les données. P01 demeure en cours ; P00 reste à valider.
+- Base consultée : `d4655f9f85a5e98382ff2e044157d9bc3d46a8d9`. Prochain geste : lancer la mission dans Codex puis examiner les preuves produites.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
