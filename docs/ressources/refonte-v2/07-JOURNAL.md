@@ -248,6 +248,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [C.5 continuité/portabilité](design/P03-C5-CONTINUITE-PORTABILITE.md) créé : trois options O1/O2/O3 (O3 recommandation de conception non actée), 8 états locaux, contrats proposés de reprise/synchronisation, exports distincts de sauvegarde et contrôles EX-21–24. Q-C05 ouverte ; périmètre des écritures hors ligne reste à arbitrer. Références P02-B/D, P03-A/B, rapports P01/A1 relus ; échec offline A-32 et limites ZIP A-17 non corrigés, D016/T01 maintenus. Aucun nouveau benchmark, test ou restauration réelle.
 - Vision, README, plans, roadmap, registre, journal, cartographie et dossiers C.3/C.4/C.5 actualisés. C.1–C.4 livrés pour consolidation, C.5 en cours, C.6 et D/E non engagés. Aucun accès privé, code, appel Claude, dépense ou déploiement.
 
+## 2026-12-11 — J0039 : préparation locale mixte et contextuelle (Q-C05/D035)
+
+- Le propriétaire retient O3. D035 actée ; distinction entre préparation automatique limitée autorisée et sélection manuelle, disponibilité/version réelles, limites réseau/stockage et retrait local. O1/O2 conservées comme alternatives historiques. Aucun quota, algorithme, collecte de localisation, accès privé ou téléchargement en arrière-plan validé. C.5 § 8.1, CP-01–08 maintenus.
+- Q-C05bis proposée : U1 lecture/reprise, U2 lecture active et carnet avec écritures locales, U3 ajoute les activités guidées/révisions préparées ne dépendant pas d'IA en ligne. U3 recommandée sous réserve de qualification ; aucune option actée. D033/D034, D018/D019, séparation des états, droits/conflits/reprise non destructifs et EX-21–23 maintenus. Références documentaires P02-B/C/D et constats P01/A1 relus ; aucun nouveau benchmark ni test. A-32/A-17 et D016/T01 restent ouverts.
+- Vision, README, plans, roadmap, registre, journal et C.5 actualisés. C.5 reste en cours, C.6 et P03-D/E non engagés. Aucun téléchargement, restauration, accès privé, code, appel Claude, dépense ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
