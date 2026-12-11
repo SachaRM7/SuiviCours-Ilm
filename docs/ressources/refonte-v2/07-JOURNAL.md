@@ -20,6 +20,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Aucun changement applicatif ni déploiement ; P00 reste à valider, P01 en cours. Aucun projet ChatGPT ni automatisation créé par cette intervention.
 - L'écriture groupée initiale a échoué sur l'arbre Git ; les fichiers ont été enregistrés par opérations individuelles. Consulter l'historique de la branche pour les preuves.
 
+## 2026-12-11 — J0003 : espace de pilotage configuré
+
+- Le propriétaire confirme avoir configuré le projet ChatGPT App Ilm et ses instructions. D015 passe de proposition à actée. La confirmation est déclarative ; aucun contrôle technique de la configuration du compte n'a été effectué.
+- Référentiel consulté sur `refonte/v2` au commit `31be0943fcc2a52b04323994cde87db39676232a` : AGENTS.md, README de pilotage, vision, roadmap, décisions, journal et instructions agents.
+- Le cadrage documentaire P00 reste distinct de la configuration de l'espace de travail ; l'audit P01 demeure en cours. Aucun code ni déploiement modifié.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

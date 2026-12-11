@@ -18,7 +18,7 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 | D012 | Choix de mise en œuvre | Isoler le chantier sur `refonte/v2` ; ne pas déployer ; utiliser `docs/ressources/refonte-v2/` comme dossier de pilotage. |
 | D013 | Proposition | Conserver Firebase au départ, avec tâches durables et moteur graphique contrôlé. Toute migration nécessite décision et plan. |
 | D014 | Proposition | Intégrer Kutub et Qaf pour la recherche de sources sous réserve d'accès et de droits réels. |
-| D015 | Proposition | Utiliser un projet ChatGPT « App Ilm » pour le pilotage, et GitHub comme source de vérité. |
+| D015 | Actée (11 décembre 2026) | Utiliser un projet ChatGPT « App Ilm » pour le pilotage, et GitHub comme source de vérité. Le propriétaire a confirmé la configuration du projet et de ses instructions. |
 
 ## Questions ouvertes
 
