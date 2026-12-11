@@ -114,6 +114,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A13 précisé, B-A31 ajouté (guidage facultatif et coexistence avec consultation libre), EX-11 proposé. Les modalités de navigation, de guidage et de pédagogie restent à instruire en P03-B/C/D ; ne pas interpréter les autres options non sélectionnées comme des refus.
 - Plan P03, roadmap et journal actualisés. P03-A reste en cours ; Q-A02 (contextes d'usage) prochaine qualification. Aucun choix technique, artistique, écran ou parcours détaillé validé, aucun code ni déploiement.
 
+## 2026-12-11 — J0017 : contextes d'usage prioritaires (P03-A)
+
+- Q-A02 : trois intentions principales déclarées, recherche ponctuelle d'une connaissance, préparation du prochain cours et lecture en mobilité/temps libres. Aucun ordre, fréquence, appareil préféré ou besoin offline précis déduit. Les usages de révision et d'étude approfondie restent dans le périmètre.
+- [P03-A](design/P03-A-BESOINS-USAGES.md) : conséquences proposées sur recherche contextuelle, accès aux séances précédentes, lecture et reprise ; critères associés aux besoins existants, sans création d'un écran ou choix de navigation. Q-A01 maintenue.
+- Plan, roadmap et journal actualisés. P03-A en cours, Q-A03 prochaine qualification ; P03-B non engagé. Aucun choix technique, artistique, pédagogique détaillé ni changement applicatif.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

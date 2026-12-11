@@ -1,6 +1,6 @@
 # P03-A — Besoins, intentions et usages
 
-Date : 11 décembre 2026. Base consultée : `a4387169a57b0027a40b5a6ea22676ef292a0879`. Statut : cartographie enrichie par la première réponse d'usage confirmée, P03-A en cours. Les dix principes UX-01…UX-10 ont été validés par le propriétaire (D017) ; aucun comportement précis, choix de navigation, règle pédagogique, politique de publication, DA ou technologie nouvelle n'en découle automatiquement.
+Date : 11 décembre 2026. Base consultée : `a4387169a57b0027a40b5a6ea22676ef292a0879`. Statut : cartographie enrichie par Q-A01 et les trois contextes d'usage prioritaires exprimés en Q-A02, P03-A en cours. Les dix principes UX-01…UX-10 ont été validés par le propriétaire (D017) ; aucun comportement précis, choix de navigation, règle pédagogique, politique de publication, DA ou technologie nouvelle n'en découle automatiquement.
 
 ## 1. Objet et preuve
 
@@ -91,7 +91,7 @@ Les besoins P0 ne sont pas un périmètre de première version. B-A04/B-A12 (not
 
 ## 5. Contextes et moments à comparer
 
-Les contextes suivants sont des scénarios fictifs utiles pour tester l'organisation future ; les durées sont des hypothèses de conception, pas un profil d'utilisation réel.
+Les contextes suivants sont des scénarios de conception ; les durées et fréquences restent des hypothèses, pas un profil d'utilisation observé. Les trois intentions prioritaires exprimées en Q-A02 sont précisées au § 8.2.
 
 | Contexte | Ce qu'il faut optimiser | Risque de conception | Besoins |
 |---|---|---|---|
@@ -126,7 +126,7 @@ Les faits déjà actés ne seront pas redemandés. Les questions ci-dessous évi
 | ID | Inconnue réelle | Pourquoi elle compte | Moment |
 |---|---|---|---|
 | Q-A01 | **Qualifiée le 11 décembre 2026** : choix libre selon le cours et le moment ; consultation des fiches et schémas visuels ; parcours d'étude guidé. Aucun ordre préférentiel ou mode par défaut précisé. | Concevoir la coexistence des accès libres et guidés ; rendre les supports visuels accessibles indépendamment. Voir § 8.1. | A : réponse recueillie ; B/C/D : conception |
-| Q-A02 | Quelles occasions d'usage sont les plus importantes : retrouver un terme ponctuellement, étudier longtemps, réviser un peu chaque jour, préparer la séance, autre ? Sur quels appareils pour quelles activités ? | Permet de comparer des architectures sans inventer des fréquences | A/B |
+| Q-A02 | **Contextes qualifiés le 11 décembre 2026** : recherche ponctuelle d'une connaissance, préparation du prochain cours et lecture en mobilité ou pendant les temps libres. Aucun classement entre ces usages ni répartition par appareil précisés. | Comparer les architectures sur ces trois intentions prioritaires ; voir § 8.2. | A : contextes recueillis ; B/C : conception ; appareils et offline à préciser selon Q-A07 |
 | Q-A03 | Quel degré de préparation et de prise de notes pendant le cours est souhaité ? Le produit doit-il rester entièrement discret à cet instant ? | Évite d'imposer un second outil pendant l'écoute | A/C |
 | Q-A04 | Quel rôle des annotations, des passages sauvegardés et de la consultation du texte original ? | Établit l'importance des outils contextuels et du carnet | C |
 | Q-A05 | Révision libre, recommandations espacées ou combinaison ; quels types de connaissances et quels modes de réponse conviennent réellement ? | Priorisation des activités, feedback et charge | D/T07 |
@@ -146,7 +146,19 @@ Conséquences pour la conception (propositions à instruire) :
 - Comparer en P03-B des organisations permettant le choix du mode et la continuité d'une activité déjà commencée. En C/D, vérifier l'accès indépendant à tous les supports, le retour au passage d'origine, la sortie du guidage et sa reprise.
 - Aucun classement des trois préférences n'a été exprimé. La synthèse, la transcription et les exercices restent disponibles ; l'absence de sélection explicite ne signifie pas un refus de ces formats.
 
-Q-A02 reste ouverte : occasions d'usage les plus importantes et contexte d'appareil. Les autres questions sont conservées pour les lots pertinents.
+### 8.2. Contextes d'usage prioritaires confirmés Q-A02
+
+Trois intentions d'usage ont été retenues pour les activités en dehors des séances : recherche ponctuelle d'une connaissance, préparation du prochain cours, lecture en mobilité ou durant les temps libres. Ce sont des besoins fonctionnels déclarés, sans mesure de fréquence, sans ordre de priorité entre les trois et sans préférence d'appareil établie. Les révisions quotidiennes et les séances longues n'ont pas été sélectionnées comme contextes principaux ; cela ne signifie pas qu'elles sont exclues du périmètre ni que l'étude guidée est abandonnée.
+
+| Intention prioritaire | Conséquence de conception proposée | Besoins et contrôle futur |
+|---|---|---|
+| Retrouver ponctuellement une connaissance | Recherche aisément accessible, sans connaître le cours ou le type d'artefact ; résultats regroupés et contextualisés, accès au passage, terme ou référence et retour stable. | B-A09/10/18/19/20 ; EX-04. Comparer les modèles P03-B sur le nombre d'actions, la pertinence des résultats et l'accès à la provenance ; français, arabe et translittération. |
+| Préparer le prochain cours | Retrouver la prochaine séance, le module et les enseignements précédents ; proposer, si pertinent, une synthèse ou des fiches déjà disponibles et un accès libre ou guidé. | B-A01/02/13/16/18/31 ; EX-01. Vérifier dates, séance déplacée/passée, module sans historique et accès aux supports sans génération manuelle ; aucun agenda général imposé. |
+| Lire en mobilité et pendant les temps libres | Privilégier la lecture confortable et immédiatement accessible, les reprises au passage, les supports visuels lisibles sur petits écrans et les interruptions sans perte de contexte. | B-A07/11/13/28/30 ; EX-03/08/09. Comparer lecture à une main, navigation et reprise, réseau variable ; lecture hors ligne à instruire et valider avec Q-A07/T08, jamais présumée opérationnelle. |
+
+Implication transversale pour P03-B : une architecture centrée uniquement sur la révision programmée ou uniquement sur la dernière séance serait insuffisante. Comparer les modèles sur recherche, préparation, reprise et choix libre/guidé (Q-A01). Les positions de navigation, les libellés, les suggestions, les formats de préparation et les modes de lecture restent des propositions. Ne pas introduire d'obligation de révision quotidienne ni déduire qu'une activité non sélectionnée est indésirable.
+
+Questions restantes : Q-A03 (place de l'application pendant le cours), puis Q-A04–07 selon les lots concernés. Répartition mobile/ordinateur, fréquence réelle et besoins hors ligne non établis. Aucun horaire, lieu de déplacement ou détail personnel n'est enregistré.
 
 ## 9. Scénarios de référence et couverture
 
@@ -167,4 +179,4 @@ Cas complémentaire proposé EX-11 : choisir un support visuel, entrer dans un p
 
 ## 10. État de livraison
 
-La cartographie couvre intentions, moments, 31 besoins identifiés, contextes, contraintes, acquis, questions et scénarios. Le besoin central et les principes sont actés ; Q-A01 a confirmé l'intérêt du choix libre, des supports visuels et du guidage facultatif. La priorité précise des activités, les contextes d'usage, la fréquence et les habitudes ne sont pas observés. P03-A reste en cours jusqu'à qualification des usages avec le propriétaire. Aucun modèle de navigation, nombre d'onglets, écran, choix pédagogique détaillé, DA ou architecture arrêté. P03-B n'est pas engagé. Aucun accès aux données réelles, test de produit, modification applicative ni déploiement.
+La cartographie couvre intentions, moments, 31 besoins identifiés, contextes, contraintes, acquis, questions et scénarios. Le besoin central et les principes sont actés ; Q-A01 a confirmé l'intérêt du choix libre, des supports visuels et du guidage facultatif. Q-A02 qualifie trois contextes principaux déclarés : recherche ponctuelle, préparation et lecture en mobilité/temps libres. La priorité relative, la répartition des appareils, la fréquence et les habitudes réelles restent non mesurées. P03-A reste en cours jusqu'à qualification des usages avec le propriétaire. Aucun modèle de navigation, nombre d'onglets, écran, choix pédagogique détaillé, DA ou architecture arrêté. P03-B n'est pas engagé. Aucun accès aux données réelles, test de produit, modification applicative ni déploiement.
