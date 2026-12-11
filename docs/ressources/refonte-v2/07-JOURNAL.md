@@ -12,6 +12,14 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Aucun changement applicatif, aucun déploiement, aucun traitement de cours exécuté.
 - Prochaine action : P01, audit approfondi et inventaire des parcours ; préparer une recette isolée et des données fictives.
 
+## 2026-12-11 — J0002 : proposition d'instructions permanentes
+
+- Un modèle d'instructions d'un autre projet a été transmis comme référence, sans demande de transposition intégrale.
+- Instructions App Ilm adaptées : consultation obligatoire du dépôt, actualisation proactive, posture critique, rigueur religieuse, exigences UI/UX et limites d'autonomie. Proposition à relire et à coller dans le projet ChatGPT.
+- Point d'entrée AGENTS.md ajouté pour Codex ; README mis en cohérence.
+- Aucun changement applicatif ni déploiement ; P00 reste à valider, P01 en cours. Aucun projet ChatGPT ni automatisation créé par cette intervention.
+- L'écriture groupée initiale a échoué sur l'arbre Git ; les fichiers ont été enregistrés par opérations individuelles. Consulter l'historique de la branche pour les preuves.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
