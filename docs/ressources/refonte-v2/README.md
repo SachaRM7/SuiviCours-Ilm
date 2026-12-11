@@ -5,6 +5,8 @@ Branche de travail : `refonte/v2`. Socle de référence : `a49c6f8e3608e96b96354
 
 ## Lire avant toute intervention
 
+Le fichier [AGENTS.md](../../../AGENTS.md) à la racine oriente Codex vers ce référentiel. Au début d'une nouvelle discussion de travail, vérifier le dernier commit et consulter ce README, la vision, la roadmap, le registre des décisions, le journal et les instructions agents, puis les documents pertinents.
+
 1. [Vision et périmètre](01-VISION.md)
 2. [Audit de l'existant](02-AUDIT.md)
 3. [Automatisation et architecture cible](03-PIPELINE.md)
@@ -20,7 +22,7 @@ Ce dossier est la source de vérité versionnée pour la refonte. Les conversati
 
 - Lire les documents pertinents et la branche actuelle avant d'agir.
 - Pour chaque lot, définir le périmètre, les livrables et les critères de réussite.
-- Après chaque intervention significative, mettre à jour la roadmap et le journal ; si une décision change, mettre à jour le registre et les spécifications concernées dans le même lot.
+- Au fil des échanges, consigner les informations durables sans demande documentaire séparée. Après chaque intervention significative, mettre à jour la roadmap et le journal ; si une décision change, mettre à jour le registre et les spécifications concernées dans le même lot.
 - Ne pas déclarer une fonctionnalité livrée ou validée sans preuve. Documenter les tests non effectués, les blocages, la branche et les références aux commits.
 - Les décisions anciennes restent traçables ; ne pas effacer l'historique pour masquer un changement.
 - Ne pas modifier le produit ni déployer en production au stade du cadrage. Le workflow peut déployer automatiquement depuis main ou manuellement depuis une autre branche : aucun déclenchement sans autorisation explicite.
