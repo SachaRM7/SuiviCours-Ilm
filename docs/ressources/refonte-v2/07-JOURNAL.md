@@ -138,6 +138,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A16 précisé, EX-14 proposé ; garde-fous sur les observations, la provenance, la version et la distinction activité/rappel/compréhension. Modalités à arbitrer en P03-D/T07 en s'appuyant sur P02-C.
 - Plan, roadmap et journal actualisés. P03-A en cours ; Q-A06 prochaine qualification. Aucun code, test pédagogique, technologie, accès aux données privées ou déploiement.
 
+## 2026-12-11 — J0021 : publication partielle contrôlée (P03-A)
+
+- Q-A06 : accord explicite du propriétaire sur la publication des supports admissibles, l'isolement des éléments incertains et l'avertissement uniquement si son intervention est nécessaire. Principe acté D018 ; blocage global systématique et alerte pour chaque incertitude non retenus par défaut.
+- [P03-A](design/P03-A-BESOINS-USAGES.md) : besoins B-A06/22/23/24 précisés, EX-15 à EX-17 proposés. Préservation de l'original, provenance, dépendances, requalification et absence de propagation trompeuse ; aucun critère technique définitif ni mécanisme de notification validé. Pipeline cible mis en cohérence avec D018.
+- Plan, roadmap, décisions et journal actualisés. P03-A reste en cours ; Q-A07 dernière qualification prévue. P03-B non engagé. Aucun accès privé, test d'intégration, traitement de cours, code, achat ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

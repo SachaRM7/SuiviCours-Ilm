@@ -24,6 +24,8 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D017 | Actée (11 décembre 2026) | Le propriétaire valide P02 comme recherche documentaire de référence et les dix principes UX-01 à UX-10 comme cadre de conception ; il autorise explicitement le lancement P03-A. Le [découpage proposé de P03](design/P03-PLAN.md) structure la conception ; les solutions et lots suivants restent à instruire. Aucune validation implicite de DA, navigation, pédagogie détaillée, technologie, politique de publication, dépenses ou déploiement. D016 reste applicable. |
 
+| D018 | Actée (11 décembre 2026) | Q-A06 : publication partielle contrôlée des seuls supports admissibles, isolement des éléments incertains, avertissement du propriétaire uniquement si son intervention est nécessaire. Alternatives de blocage systématique de toute la séance et d'alerte à chaque incertitude non retenues par défaut. D010 et D016 maintenues ; critères d'admissibilité, dépendances, modalités de reprise/alerte et droits à préciser en P03-E/T04/T05/T06/T07/T09. Aucun déploiement, accès ni relance payante autorisés. [Détail](design/P03-A-BESOINS-USAGES.md#86-publication-partielle-contrôlée-et-intervention-exceptionnelle--q-a06-confirmée). |
+
 ## Questions ouvertes
 
 - Identité visuelle, nom final et navigation.
@@ -32,7 +34,7 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?
 - Modalités effectives d'accès et de surveillance Granola par le Dot ; fallback backend.
 - Autorisations MCP, accès Kutub/Qaf, mécanisme de preuve des sources.
-- Règles d'arbitrage des sources et traitement des résultats partiels.
+- Critères détaillés d'admissibilité, dépendances, arbitrage des sources, requalification et déclenchement des sollicitations humaines dans le cadre D018.
 - Stratégie de test, environnement de recette, migration et mise en service.
 
 Pour une nouvelle décision : créer un ID stable, date, statut, contexte, alternatives, choix et conséquences. En cas de changement, marquer l'ancienne décision remplacée et relier la nouvelle. Ne pas supprimer l'historique.

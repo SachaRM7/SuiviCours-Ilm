@@ -27,8 +27,8 @@ L'orchestrateur ne doit pas être indispensable à chaque opération déjà déc
 6. Recherche documentaire via outils autorisés ; traçabilité des passages, citations, statut de vérification et choix de présentation. Distinguer texte exact, paraphrase, allusion et référence introuvable.
 7. Génération des fiches, exercices, cartes et vocabulaire ; ne pas propager de référence incertaine comme vérifiée. Les dépendances et états d'obsolescence actuels sont à préserver ou migrer explicitement.
 8. Claude conçoit les supports visuels selon des contrats structurés ; rendu serveur/client contrôlé via le design system.
-9. Contrôle qualité (schémas, intégrité des sources, couverture, absence de troncature, rendu FR/AR) et publication des artefacts utilisables.
-10. Notification récapitulative ; seules les exceptions nécessitant réellement une intervention humaine remontent à l'étudiant.
+9. Contrôle qualité (schémas, intégrité des sources, couverture, absence de troncature, rendu FR/AR) et publication partielle contrôlée des seuls supports admissibles (D018) ; isoler les éléments incertains et les dérivés non admissibles sans altérer l'original.
+10. Disponibilité visible et journal consultable ; solliciter l'étudiant uniquement pour les exceptions nécessitant réellement une intervention humaine (D018). Les modalités des éventuelles notifications de disponibilité restent à définir.
 
 ## Architecture technique proposée
 
@@ -36,7 +36,7 @@ Préserver Firebase au départ. Remplacer progressivement les fournisseurs de g�
 
 Conserver l'original et les versions ; lier chaque artefact à sa séance, à ses entrées, à la version des prompts et aux sources. Une régénération ne doit pas écraser les résultats encore lisibles. Invalider les dérivés obsolètes et proposer leur recalcul contrôlé. Prévoir une migration non destructive et des tests de compatibilité des données historiques.
 
-Modéliser les transitions : détecté → importé → en file → en traitement → contrôle → prêt, ou exception/reprise. Les libellés, niveaux de publication partielle et règles exactes restent à valider. Limiter les relances, gérer les quotas, timeouts, erreurs réseau et reprise après interruption ; empêcher la double facturation ou duplication lors d'un retry via identifiants de job et verrous adaptés. Définir des plafonds de dépenses et un suivi des coûts.
+Modéliser les transitions : détecté → importé → en file → en traitement → contrôle → prêt, ou exception/reprise. Le principe de publication partielle contrôlée est acté (D018) : supports admissibles publiés, incertitudes isolées, avertissement uniquement si intervention nécessaire. Les libellés, granularité, critères d'admissibilité et règles exactes de dépendance, d'isolement, de requalification et d'alerte restent à définir et vérifier en P03-E/T04/T05/T06/T07/T09. Une dépendance non qualifiée ne permet pas de publier un dérivé comme fiable ; conserver l'original et les traces. Si aucun support n'est admissible, la publication reste suspendue. Voir [Q-A06 et scénarios](design/P03-A-BESOINS-USAGES.md#86-publication-partielle-contrôlée-et-intervention-exceptionnelle--q-a06-confirmée). Limiter les relances, gérer les quotas, timeouts, erreurs réseau et reprise après interruption ; empêcher la double facturation ou duplication lors d'un retry via identifiants de job et verrous adaptés. Définir des plafonds de dépenses et un suivi des coûts.
 
 ## MCP cible (contrats à concevoir)
 
