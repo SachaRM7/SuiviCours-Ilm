@@ -120,6 +120,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P03-A](design/P03-A-BESOINS-USAGES.md) : conséquences proposées sur recherche contextuelle, accès aux séances précédentes, lecture et reprise ; critères associés aux besoins existants, sans création d'un écran ou choix de navigation. Q-A01 maintenue.
 - Plan, roadmap et journal actualisés. P03-A en cours, Q-A03 prochaine qualification ; P03-B non engagé. Aucun choix technique, artistique, pédagogique détaillé ni changement applicatif.
 
+## 2026-12-11 — J0018 : écoute exclusive pendant la séance (P03-A)
+
+- Q-A03 : le propriétaire souhaite uniquement écouter, sans utiliser App Ilm pendant le cours. Préparation et étude hors séance maintenues ; aucun écran ou geste de suivi en direct retenu dans le parcours nominal.
+- [P03-A](design/P03-A-BESOINS-USAGES.md) : B-A03 précisé, hypothèse B-A04 écartée en séance et conservée comme question éventuelle après le cours, EX-12 proposé. La possibilité de différer les notifications ordinaires reste à instruire en P03-E, exceptions en Q-A06 ; capture Granola et accès Dot non présumés opérationnels.
+- Plan, roadmap et journal actualisés. P03-A en cours ; Q-A04 prochaine qualification. Aucun choix de navigation, de DA, d'intégration ou de politique de notification arrêté ; aucun code ni déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
