@@ -1,0 +1,377 @@
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 4px 16px;
+}
+.choices h2,
+.choices p {
+  grid-column: 1/-1;
+}
+.choices a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration-line: none;
+  border-bottom: 1px solid var(--line);
+}
+.choices a:hover,
+.choices [aria-current] {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.choices a:focus-visible {
+  outline: 3px solid var(--focus);
+}
+input[type="search"] {
+  width: 100%;
+  min-height: 44px;
+}
+main.sf8:not(.split) {
+  overflow-x: clip;
+}
+.print {
+  object-fit: cover;
+}
+.brand svg {
+  aspect-ratio: 1;
+  mask: url(./atlas/signe.svg) center/contain no-repeat;
+  background: currentColor;
+}
+dialog .heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+}
+/* The responsive optical adjustment only applies before an explicit choice. */
+article[data-sized] .prose p {
+  font-size: var(--size);
+}
+.receipt {
+  position: fixed;
+  inset: auto 5% calc(94px + env(safe-area-inset-bottom));
+  z-index: 20;
+  margin: auto;
+  width: fit-content;
+  max-width: 90%;
+  padding: 14px 20px;
+  background: var(--ink);
+  color: var(--sheet);
+  border-radius: 16px;
+  pointer-events: none;
+}
+.leaf,
+details {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.leaf blockquote,
+.origin {
+  margin: 18px 0;
+}
+.leaf .remark,
+.proof p,
+.origin p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.leaf .actions,
+.sf22 .actions,
+.sf23 .actions,
+.sf14 .actions,
+.sf11 .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.tick,
+summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+}
+summary {
+  display: block;
+  color: var(--sea);
+  font-weight: 700;
+  line-height: 1.55;
+}
+summary:before {
+  content: "＋";
+  margin-right: 8px;
+}
+details[open] summary:before {
+  content: "−";
+}
+summary small {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  margin-left: 24px;
+}
+.tick input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--sea);
+  flex-shrink: 0;
+}
+textarea {
+  min-height: 145px;
+  resize: vertical;
+}
+.map {
+  background: var(--pale);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 32px 18px;
+  border-radius: 20px;
+  margin: 24px 0;
+}
+.map [lang="ar"] {
+  font-size: 44px;
+  color: var(--sea);
+}
+.map strong,
+.map p {
+  font: 500 22px/1.45 var(--serif);
+  max-width: 34ch;
+  margin: 0;
+}
+.map span {
+  color: var(--rust);
+  font-size: 26px;
+}
+.map img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+}
+mark {
+  background: var(--selection);
+  color: inherit;
+}
+.sf24 .proof,
+.sf25 .proof {
+  padding: 5%;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+}
+.proof p {
+  font: 20px/1.8 var(--serif);
+}
+.proof [dir="auto"]:dir(rtl),
+.origin [dir="auto"]:dir(rtl) {
+  font: 26px/2 var(--arab);
+}
+@media (max-width: 359px) {
+  .switch {
+    gap: 8px;
+  }
+  .switch .link {
+    font-size: 14px;
+  }
+  .switch .icon {
+    display: none;
+  }
+}
+@media print {
+  header,
+  dialog,
+  .no-print,
+  .receipt,
+  button {
+    display: none !important;
+  }
+  main,
+  body,
+  article,
+  .sf24 .proof,
+  .sf25 .proof {
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: white !important;
+    border: 0 !important;
+  }
+  h1,
+  h2 {
+    break-after: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}
+
+.lab-actions {
+  display: grid;
+  justify-items: start;
+}
+.lab-actions button {
+  width: 100%;
+  justify-content: start;
+  border-bottom: 1px solid var(--line);
+}
+.sf6 .origin p {
+  margin-block: 0 1em;
+}
+.proof section,
+.proof figure {
+  break-inside: avoid;
+}
+.proof .meta {
+  font: 14px/1.5 var(--sans);
+}
+.sf12 .actions,
+.sf13 .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+@page {
+  size: A4;
+  margin: 16mm 17mm;
+}
+.workshop {
+  max-width: 860px;
+  margin-inline: auto;
+}
+.sf4 .workshop,
+.sf15 .workshop {
+  max-width: 1080px;
+}
+.workshop .actions,
+.lens,
+.waypoints {
+  display: flex;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.workshop .opening {
+  margin-bottom: 26px;
+}
+.workshop [role="status"]:not(:empty) {
+  margin-bottom: 20px;
+  border-left: 3px solid var(--sea);
+  padding: 10px 16px;
+  background: var(--pale);
+}
+.workshop .answer {
+  margin-top: 24px;
+}
+.workshop p,
+.workshop blockquote {
+  overflow-wrap: anywhere;
+}
+.workshop .answer .lead,
+.steps.visual-text p {
+  font: 500 21px/1.6 var(--serif);
+}
+.workshop input,
+.workshop textarea {
+  font-size: 18px;
+}
+.workshop input:dir(rtl),
+.workshop textarea:dir(rtl) {
+  font: 26px/1.8 var(--arab);
+}
+.workshop .link[aria-pressed="true"],
+.lens .link[aria-pressed="true"] {
+  color: var(--sea);
+  border-bottom: 3px solid currentColor;
+  border-radius: 0;
+}
+.workshop .answers .row {
+  padding-inline: 14px;
+}
+.workshop .answers [aria-pressed="true"] {
+  background: var(--pale);
+  border-left: 4px solid var(--sea);
+}
+.workshop .chain {
+  font: 22px/1.7 var(--serif);
+  margin-block: 16px;
+}
+.workshop .chain input {
+  max-width: 13ch;
+  display: inline;
+}
+.lens {
+  justify-content: space-between;
+  border-block: 1px solid var(--line);
+  margin-block: 22px 10px;
+}
+.drawing {
+  width: 100%;
+  min-width: 0;
+}
+.drawing svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.drawing.masked {
+  position: relative;
+  visibility: hidden;
+  max-height: 0;
+  overflow: hidden;
+  left: 0;
+  pointer-events: none;
+}
+.waypoints {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  background: var(--bg, #f7f6ef);
+  z-index: 2;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+@media screen and (max-width: 355px) {
+  .sf7 .drawing {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+  }
+}
+.waypoints button {
+  flex: 1;
+  justify-content: center;
+  white-space: nowrap;
+}
+.steps.visual-text {
+  display: block;
+  padding-left: 22px;
+}
+.steps.visual-text li {
+  border-bottom: 1px solid var(--line);
+  padding-block: 20px;
+}
+.steps.visual-text p {
+  margin-block: 6px;
+}
+.steps.visual-text [lang="ar"] {
+  display: block;
+  text-align: right;
+  font-size: 26px;
+}
+@media print {
+  .drawing svg {
+    max-height: 190mm;
+  }
+  .steps.visual-text li {
+    break-inside: avoid;
+  }
+  .steps {
+    break-before: page;
+  }
+}

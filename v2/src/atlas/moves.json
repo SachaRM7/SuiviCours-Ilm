@@ -1,0 +1,62 @@
+{
+  "M01": {
+    "ms": 245,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "x"
+  },
+  "M02": {
+    "ms": 265,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "y"
+  },
+  "M03": {
+    "ms": 190,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "back"
+  },
+  "M04": {
+    "ms": 305,
+    "curve": "cubic-bezier(.18,.84,.24,1.04)",
+    "trajectory": "detail"
+  },
+  "M05": {
+    "ms": 200,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "tool"
+  },
+  "M07": {
+    "ms": 225,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "tool"
+  },
+  "M08": {
+    "ms": 175,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "tool"
+  },
+  "M09": {
+    "ms": 240,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "y"
+  },
+  "M10": {
+    "ms": 270,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "rise"
+  },
+  "M11": {
+    "ms": 235,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "settle"
+  },
+  "M19": {
+    "ms": 225,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "tool"
+  },
+  "M20": {
+    "ms": 165,
+    "curve": "cubic-bezier(.2,.72,.24,1)",
+    "trajectory": "settle"
+  }
+}
