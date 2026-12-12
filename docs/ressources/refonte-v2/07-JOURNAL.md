@@ -395,6 +395,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [Rapport et preuves T01-A](https://github.com/SachaRM7/SuiviCours-Ilm/blob/e3f1bb7/docs/ressources/refonte-v2/missions/t01-a/README.md) consultés : inventaire fermé de 17 collections/sous-collections, 30 documents, 4 objets ; sortie avec empreintes avant/après identiques, refus de dump incomplet, 11 anomalies détectées. Deux exécutions complètes et build réussis rapportés par Codex ; extraits publiés, pas de réexécution indépendante lors de cette revue. A-13/14/16/17 reproduits, non corrigés ; A-23/24/25 contrats synchrones en mémoire, non intégrés. Couverture des données réelles, types natifs et cohérence interservices non démontrées.
 - Recommandation de ChatGPT, non actée : valider T01-A au seul niveau expérimental, conserver sa branche et ses preuves ; préparer T01-B (sauvegarde privée autorisée et restauration distincte) et proposer T02/T03 sur interfaces factices en parallèle de P04, sans connecter les services réels. D013 reste une hypothèse ; D016, T01 et T08 restent ouverts. Pas de décision d'architecture, accès privé, dépense, fusion, migration ou déploiement. README, roadmap et fiche de mission actualisés uniquement pour la réception et l'état de validation.
 
+## 2026-12-12 — J0058 : P04-A recherche artistique complémentaire
+
+- Référentiel repris sur `7ee9111aafe49ed60ad2dbf78a0c00aac96b1f89` ; D051 et T01-A livré pour validation maintenus. Recherche publique complémentaire : [dossier P04-A](design/P04-A-RECHERCHE-ARTISTIQUE.md), douze repères en édition/typographie bilingue, architecture, géométrie et visualisation des connaissances, distinction D/V, sources, dates, limites et droits. Aucun asset tiers copié ni licence présumée.
+- Trois axes de travail ENCRE, LUMIÈRE, ATLAS : compositions, couleurs candidates, typographie, matières, motion, application aux surfaces et risques ; aucun choix artistique acté. Comparaison arithmétique limitée de trois paires texte/fond, sans revendication d'accessibilité. Brief fictif commun pour H2, S1, L1/A1, F2/R3, contrôle et desktop ; P04-A livré, P04-B engagé au cadrage, planches à produire. P04-C et sélection explicite à faire.
+- README, roadmap, plan P04, journal actualisés. Aucune maquette générée, aucun prototype, test applicatif, source religieuse réelle consultée, accès privé, dépense, modification applicative ni déploiement. Aucun changement de statut T01-A ou d'autorisation technique.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
