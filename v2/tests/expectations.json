@@ -1,0 +1,9 @@
+{
+"planned":{"hash":"e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d","bytes":406,"event":"E1","course":"M1","pages":1,"lines":4},
+"extra":{"hash":"0281ac306b9451c253bc3aec8a2ffd6224a22b4b40567a90b3c2dd035aaae8c3","bytes":92568,"event":"E2","course":"M3","pages":33,"lines":1028},
+"area":{"voice":"teaching","part":2,"segment":0,"must":["seulement après","même unité de longueur","unités carrées"],"descendants":["correction","course","knowledge","summary","sheet","exercise","graphic","extension"]},
+"word":{"voice":"teaching","part":1,"segmentFromEnd":3,"must":["مُسْتَطِيل","rectangle"],"descendants":["correction","course","knowledge","sheet","vocabulary"],"alsoWithdraw":["area/graphic"]},
+"report":{"voice":"reported_unverified","part":3,"segmentFromEnd":2,"must":["rapporté","Je n’en connais pas l’auteur"],"descendants":["correction","course"]},
+"gap":{"voice":"ambiguous","part":4,"segmentFromEnd":1,"descendants":[]},
+"effects":15,"forbidden":["inaudible","Repère technique","verified_religious","EXÉCUTER"]
+}

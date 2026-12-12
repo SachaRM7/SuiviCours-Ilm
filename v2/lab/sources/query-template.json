@@ -1,0 +1,9 @@
+{
+  "schema": "ilm.search/1",
+  "synthetic": true,
+  "corpus": "museum/1",
+  "query": "زوايا المستطيل",
+  "target": {"book":"Album fictif","author":"Atelier A","edition":"E1","locator":"planche 2","version":1},
+  "form": "quote",
+  "wording": "لِلْمُسْتَطِيلِ أَرْبَعُ زَوَايَا قَائِمَةٌ."
+}
