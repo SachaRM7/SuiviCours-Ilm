@@ -1,0 +1,40 @@
+[
+  {
+    "schema":"ilm.graphic/1", "id":"notions", "version":1, "kind":"carte",
+    "title":"Le rectangle", "rows":[
+      {"fr":"Rectangle","ar":"مُسْتَطِيل","from":0,"link":""},
+      {"fr":"Quatre angles droits","ar":"أَرْبَعُ زَوَايَا قَائِمَةٍ","from":1,"link":"Propriété"},
+      {"fr":"Longueur × largeur, si les longueurs sont dans la même unité.","ar":"الطُّولُ × الْعَرْضُ إِذَا كَانَا بِوَحْدَةِ الْقِيَاسِ نَفْسِهَا","from":1,"link":"Aire"}
+    ]
+  },
+  {
+    "schema":"ilm.graphic/1", "id":"lexique", "version":1, "kind":"tableau",
+    "title":"Mots & mesures", "rows":[
+      {"fr":"Rectangle","ar":"مُسْتَطِيل","from":0,"link":""},
+      {"fr":"Longueur","ar":"طُول","from":0,"link":""},
+      {"fr":"Largeur","ar":"عَرْض","from":0,"link":""}
+    ]
+  },
+  {
+    "schema":"ilm.graphic/1", "id":"calcul", "version":1, "kind":"diagramme",
+    "title":"Calculer l’aire du rectangle sans perdre la condition sur les unités", "rows":[
+      {"fr":"Longueur et largeur du rectangle","ar":"طُولُ الْمُسْتَطِيلِ وَعَرْضُهُ","from":0,"link":""},
+      {"fr":"Les deux longueurs sont exprimées dans la même unité de mesure.","ar":"الطُّولُ وَالْعَرْضُ بِوَحْدَةِ الْقِيَاسِ نَفْسِهَا","from":1,"link":"Condition indispensable"},
+      {"fr":"Aire du rectangle (مُسْتَطِيل) = longueur × largeur","ar":"مِسَاحَةُ الْمُسْتَطِيلِ = الطُّولُ × الْعَرْضُ","from":2,"link":"Sous cette condition"}
+    ]
+  },
+  {
+    "schema":"ilm.graphic/1", "id":"ordre", "version":1, "kind":"chronologie",
+    "title":"Ordre du cours fictif", "rows":[
+      {"fr":"Les quatre angles droits du rectangle","ar":"الزَّوَايَا الْقَائِمَةُ الْأَرْبَعُ لِلْمُسْتَطِيلِ","from":0,"link":""},
+      {"fr":"Aire du rectangle par produit des longueurs exprimées dans une même unité","ar":"مِسَاحَةُ الْمُسْتَطِيلِ بِضَرْبِ الطُّولِ فِي الْعَرْضِ بِوَحْدَةٍ وَاحِدَةٍ","from":1,"link":"Puis"}
+    ]
+  },
+  {
+    "schema":"ilm.graphic/1", "id":"angles", "version":1, "kind":"relation",
+    "title":"Les angles", "rows":[
+      {"fr":"Le rectangle","ar":"الْمُسْتَطِيلُ","from":0,"link":""},
+      {"fr":"Quatre angles droits","ar":"أَرْبَعَ زَوَايَا قَائِمَةً","from":1,"link":"Possède"}
+    ]
+  }
+]
