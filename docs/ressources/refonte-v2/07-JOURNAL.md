@@ -530,6 +530,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Trois mandats et coordination préparés ; flux indépendants proposés, E.0 priorité de convergence, transport désactivé et préconditions sans accès. P-F mis en attente, aucun P-L. Préparation de preview mobile fictive proposée uniquement à arbitrer, pas d'hébergement ni ouverture.
 - Aucun test réexécuté, accès privé, appel, dépense, changement de code, fusion, migration ou déploiement. Réserves J0077 conservées.
 
+## 2026-12-12 — D060 · préconditions B0, Granola et MCP
+
+- [Feuille de décision](missions/PRECONDITIONS-B0-GRANOLA-MCP.md) sur `codex/preconditions-b0-granola-mcp`, base `c58e7d0a77a845183167d1713c736f8bd331bf35`. Dossiers D058/D059 réutilisés. Coordination sur mandat E.0.4, cible et droits effectifs inconnus.
+- Vérification reproductible sur le [jeu public B](https://github.com/SachaRM7/SuiviCours-Ilm/tree/715932469d3ac69b17fc0da39b0a97f777b52eca/experiments/chain/fixtures) au commit indiqué dans le lien. Dans ce répertoire, `sha256sum planned.txt extra.txt` puis comparaison au manifest.json, champ hash. SHA-256 de chaque ligne UTF-8 séparée par LF, séparateur exclu, comparé dans l’ordre à segments. Résultat conforme pour 406 et 92 568 octets, 4 et 1 028 lignes. La fidélité après passage par Granola reste inconnue.
+- Documentation publique seulement. Aucun essai connecté, accès privé, droit, coût ou service ouvert. Revue attendue, aucune autorisation B1–B4, G0/G1, M0–M2 ou Dot réel.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

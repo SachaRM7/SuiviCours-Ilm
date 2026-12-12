@@ -112,3 +112,5 @@ Livraisons D059 reçues : P10-D/T08 `cebdc43`, contrat Claude sur doubles `aaca2
 ## État actif — D060
 
 D060 (12 décembre 2026) : P10-D/T08 validés localement avec réserves (cebdc43), contrat Claude sur doubles validé (aaca282), résultats fictifs P-F validés (30da320), pilote mis en attente et P-L interdit. P10-E.0 architecture de convergence et préparation locale des adaptateurs autorisés sans connexion réelle ni stack finale ; transport Claude dédié préparé sur doubles uniquement, sans API ni dépense ; établissement des préconditions B0/Granola/MCP autorisé sans accès privé ni ouverture de service. [Coordination et mandats D060](missions/D060-COORDINATION-CODEX.md). D016 et réserves précédentes maintenues, T08 global ouvert. B1–B4, services réels, P10-E connecté/F, P11–P13, T09 connecté, choix majeurs, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+
+[Préconditions B0, Granola et MCP](missions/PRECONDITIONS-B0-GRANOLA-MCP.md) préparées sous D060 pour revue. Paramètres privés et cible commune E.0.4 à confirmer. Aucune porte réelle ouverte.
