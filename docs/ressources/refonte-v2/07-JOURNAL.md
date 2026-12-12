@@ -458,6 +458,15 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [Référence validée](design/P05-REFERENCE-VALIDEE.md) créée, réserves et jalons P06–P09/P12/D016 tracés ; [mandat de continuation](missions/P06-P09-ATLAS-CONTINUATION-CODEX.md) prêt à transmettre à Codex, sans remplacement de D053. P06 autorisé, exécution non encore constatée ; P07–P09 selon dépendances et validations. Pas de troisième édition générale P05 ni nouvelle recherche P04. Choix locaux réversibles en autonomie, décisions majeures au propriétaire.
 - AGENTS.md, README, vision, roadmap, registre, journal, plan P05 et revue ED2 actualisés. Aucune nouvelle inspection de rendu, réexécution de test ou réalisation P06–P09 dans ce lot documentaire ; aucune fusion, modification des branches de mission, code applicatif, accès privé, achat, migration ou déploiement. D-T-PAUSE maintenue ; P10–P13 non autorisés. Le rapport historique P01-A.1 transmis juste avant cet accord ne rouvre pas P01 : D016 reste actée et contrôles résiduels ouverts.
 
+## 2026-12-12 — J0067 · ATLAS, proposition P06 à P09
+
+- Reprise directe de 330d9de sur codex/atlas-p06-p09. D054 réconciliée depuis e7a9bda par 5e5a4ad, sans fusion. Archives P05 préservées.
+- Objectif de conception, passer des compositions ED2 à un patrimoine réutilisable, un système en contexte, des gestes et une recette interactive. [Dossier, commandes et réserves](design/atlas/README.md).
+- P06 db53a4b, 66 SVG. P07 de35898, 37 exemples vivants. P08 7139683, 20 interactions et [film](design/atlas/ATLAS.mp4). P09 [3c9f171](https://github.com/SachaRM7/SuiviCours-Ilm/tree/3c9f171611b21706e54353bd81cdbc0fbe2d22f6/atlas-lab), quinze trajets, [PDF](design/atlas/Atlas-revue.pdf) et [matrice](design/atlas/tests/RECETTE.md).
+- Chromium et WebKit, 734 et 618 configurations, 36 séquences, 41 contrôles ED2, 66 parcours ciblés et 31 contrôles complémentaires par moteur. Couverture des 24 EX explicitement partielle. Recontrôles après corrections du contraste nocturne, de la galerie WebKit, du repli après recherche et de la portée de suspension.
+- État des quatre lots, autorisés puis livrés pour validation. Revues indépendantes et validations réservées. Tests physiques, VoiceOver, performance sur appareil et preuves produit non exécutés. D016 reste ouvert. Aucune nouvelle décision, aucune modification du produit. D-T-PAUSE maintenue.
+- Suite, revue indépendante puis arbitrage du propriétaire sur P06 à P09. Aucun P10.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

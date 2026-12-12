@@ -45,3 +45,7 @@ Continue selon Phase → Objectif → Lot → Actions → Livrables → Contrôl
 D-T-PAUSE maintient les lots techniques en pause : ne relance pas Granola/Dot/MCP/Claude/Kutub/Qaf, aucune recette connectée, aucune donnée réelle, aucun secret, aucune dépense, modification d'infrastructure, migration ou suppression. Dépôt public : fixtures et preuves expurgées seulement. D016 reste intégralement applicable. Aucun P10, changement de stack de production, fusion ou mise en service sans nouvelle autorisation. Laisse les autres branches intactes.
 
 **Commence maintenant P06, produis des assets réellement visualisables, et poursuis les travaux autorisés P07–P09 conformément aux jalons.** Ne réponds pas seulement par un plan. Préserve la qualité déjà obtenue, améliore-la par des preuves et des corrections, puis soumets les livraisons significatives et la recette de conception. ChatGPT assure la revue indépendante ; le propriétaire conserve les décisions et validations majeures.
+
+## Suivi J0067 · branche de conception
+
+Les indications de lancement ci-dessus décrivent l’état au mandat. [Livraison P06 à P09, démonstrations et recette](../design/atlas/README.md) soumise au propriétaire après reprise de 330d9de. La référence ED2 reste validée. Les propositions ultérieures attendent leur revue. Aucun passage à P10.

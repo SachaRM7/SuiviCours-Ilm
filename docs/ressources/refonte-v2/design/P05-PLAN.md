@@ -40,3 +40,7 @@ Pour chaque maquette : identifiant SF/état/PC/PD/PE/FT/RC applicable, intention
 ## Validation P05 et transmission P06–P09
 
 12 décembre 2026 : le propriétaire valide explicitement P05 sur la base de la deuxième édition ATLAS (D054). [Référence validée et reports](P05-REFERENCE-VALIDEE.md), [mandat de continuation](../missions/P06-P09-ATLAS-CONTINUATION-CODEX.md). Les états précédents du plan documentent la progression historique. P06 est autorisé ; P07–P09 suivent les dépendances et validations du mandat D053. Pas de nouvelle édition générale P05 ; approfondissements ciblés, index de référence active et preuves aux jalons appropriés. Aucune réalisation P06–P09 constatée ici ; aucun P10, accès réel ou reprise technique autorisé.
+
+## Suivi J0067 · branche de conception
+
+Les indications de lancement ci-dessus décrivent l’état au mandat. [Livraison P06 à P09, démonstrations et recette](atlas/README.md) soumise au propriétaire après reprise de 330d9de. La référence ED2 reste validée. Les propositions ultérieures attendent leur revue. Aucun passage à P10.
