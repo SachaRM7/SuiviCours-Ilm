@@ -4,7 +4,12 @@ const { webkit } = require("playwright"),
   { createHash } = require("node:crypto"),
   fs = require("node:fs");
 (async () => {
-  const { html, headers } = JSON.parse(fs.readFileSync(0, "utf8"));
+  const {
+    html,
+    headers,
+    cases = [],
+    origin = "https://owner.invalid",
+  } = JSON.parse(fs.readFileSync(0, "utf8"));
   const browser = await webkit.launch({ headless: true });
   try {
     const context = await browser.newContext({
@@ -23,23 +28,27 @@ const { webkit } = require("playwright"),
           headers,
           body: html,
         });
-      if (u.origin === "https://owner.invalid") {
+      if (u.origin === origin) {
         requests.push(route.request());
         return route.fulfill({ contentType: "text/html", body: "ok" });
       }
       return route.abort();
     });
-    for (const [path, key] of [
+    for (const [path, key, digest] of [
       ["/", ""],
       ["/cours/x/fiche", "/cours/x/fiche"],
       ["/images/a/b", "/images/a/b"],
       ["/modules/u/fiche", "/modules/u"],
       ["/revision", "/revision"],
       ["/vocabulaire", "/vocabulaire"],
+      ...cases.map(([path, digest]) => [path, path, digest]),
     ]) {
       const expected =
-        "https://owner.invalid/" +
-        (key ? "r/" + createHash("sha256").update(key).digest("hex") : "");
+        origin +
+        "/" +
+        (key
+          ? "r/" + (digest || createHash("sha256").update(key).digest("hex"))
+          : "");
       await page.goto(
         "https://old.invalid" + path + "?token=forbidden#private",
         { waitUntil: "commit" },
@@ -48,14 +57,15 @@ const { webkit } = require("playwright"),
       assert.equal(requests.at(-1).url(), expected);
       assert(!requests.at(-1).headers().referer);
     }
-    assert.equal(requests.length, 6);
+    assert.equal(requests.length, 6 + cases.length);
     console.log(
-      "WebKit mobile, 6 navigations, no referrer, parameter or fragment",
+      "WebKit mobile, navigations without referrer, parameter or fragment",
+      requests.length,
     );
   } finally {
     await browser.close();
   }
 })().catch((err) => {
-  console.error(err.name, err.message.slice(0, 320));
+  console.error(err.name, "navigation interrupted");
   process.exitCode = 1;
 });

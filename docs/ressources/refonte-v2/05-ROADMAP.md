@@ -142,3 +142,7 @@ D061 (12 décembre 2026) — Premier cours réel : accord explicite du propriét
 ## D064 — continuité d’étude et entrée historique
 
 La V2 privée reçoit les liens de compatibilité et le journal d’étude des anciens supports. Le changement de l’adresse Firebase est autorisé sous condition de rapprochement final et de retour arrière vérifié. Au point J0100, la connexion temporaire précédente est fermée et Firebase sert encore la V1. Garder la V2 privée et D063 inchangée pendant le contrôle.
+
+## D064 — bascule réversible réalisée
+
+J0101 remplace le statut d’attente de J0100. L’entrée historique ouvre désormais la V2 privée. La version V1 reste disponible pour un retour arrière contrôlé. Pas de nouvelle autorité d’écriture dans V1. La recette D063 reste indépendante et programmée sur sa cible initiale.
