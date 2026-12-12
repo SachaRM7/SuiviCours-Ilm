@@ -1,3 +1,4 @@
+import { heritage } from "./heritage.mjs";
 import { mcp } from "./intake.mjs";
 // Only the Sites dispatch identity is trusted. No client-supplied account or cookie.
 import shell from "./shell.mjs";
@@ -18,7 +19,12 @@ function b64(arr) {
     s += String.fromCharCode(...arr.subarray(i, i + 4096));
   return btoa(s);
 }
-const raw = (s) => Uint8Array.from(atob(s), (x) => x.charCodeAt(0));
+const raw = (s) => {
+  const a = atob(s),
+    b = new Uint8Array(a.length);
+  for (let i = 0; i < a.length; i++) b[i] = a.charCodeAt(i);
+  return b;
+};
 async function seal(key, scope, data) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const buf = await crypto.subtle.encrypt(
@@ -49,7 +55,7 @@ const headers = {
   "X-Robots-Tag": "noindex, nofollow, noarchive",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
   "Content-Security-Policy":
-    "default-src 'none'; frame-ancestors 'none'; connect-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'",
+    "default-src 'none'; frame-ancestors 'none'; connect-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src blob:; form-action 'none'; base-uri 'none'",
 };
 function reply(obj = {}, status = 200) {
   return Response.json(obj, { status, headers });
@@ -191,6 +197,8 @@ async function route(req, env) {
     return new Response(null, { status: 204, headers });
   }
   const id = owner(h, env);
+  if (path === "/api/heritage")
+    return heritage(req, env, id, { deny, reply, seal, open, key, raw, sha });
   if (path === "/mcp" || path === "/task")
     return mcp(req, env, id, {
       reply,

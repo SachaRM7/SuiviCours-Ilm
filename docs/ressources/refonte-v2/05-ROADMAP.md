@@ -25,9 +25,9 @@ Dernière mise à jour : 12 décembre 2026 — P00/P01/P02 validés, P03-A valid
 
 [Mandat borné au cours D061](missions/D062-V2-PRIVEE-CODEX.md). Instance privée séparée en ligne. Contrôles et limites dans [J0089](07-JOURNAL.md). Accès sur iPhone confirmé, sans validation générale de la persistance. Aucune extension à la production générale ou aux imports récurrents.
 
-### D064 — reprise du patrimoine · En cours
+### D064 — reprise privée effectuée · Bascule en attente
 
-[Mandat](missions/D064-REPRISE-PATRIMOINE-CODEX.md) autorisé directement pour la reprise privée. Sauvegarde logique indépendante V2 éprouvée avec les limites de J0095. Accès Firebase V1 à établir avant inventaire, restauration et copie. Bascule séparée et soumise à validation.
+[Mandat](missions/D064-REPRISE-PATRIMOINE-CODEX.md) et [procédure](../../../v2/heritage/README.md). Inventaire, restauration indépendante, copie additive et contrôle de lecture effectués. Limites et réserves dans J0098. Validation du propriétaire attendue avant toute modification de V1 ou de son adresse.
 
 ### D063 — prochaine séance · Activation effectuée, résultat à vérifier
 

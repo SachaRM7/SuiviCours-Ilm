@@ -192,3 +192,7 @@ Le propriétaire autorise la sauvegarde et la mise à jour privée avec MCP, la 
 ## D064 — accord direct du propriétaire sur la reprise privée
 
 Après la proposition du référentiel 85369e9, le propriétaire autorise l’inventaire et la sauvegarde en lecture seule de son patrimoine V1, la vérification isolée de la restauration et la copie additive vers la V2 privée. Préserver les données existantes ainsi que la configuration, la cible et la programmation de D063. Aucune régénération, dépense supplémentaire, suppression, modification de V1 ou bascule de l’adresse. Attendre la validation explicite du bilan avant toute bascule.
+
+### D064 — mesure des quotas
+
+Le propriétaire a donné un accord distinct plafonné à 0,01 € TTC pour la vérification des quotas uniquement. Aucune extension du budget de transfert, des autorisations D063 ou de la production V1. La bascule reste à valider séparément.

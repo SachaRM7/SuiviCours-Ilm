@@ -1,3 +1,4 @@
+import { Heritage } from "./Heritage";
 import { Line } from "./Line";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
@@ -98,6 +99,22 @@ export function App({
   session: Session;
   opened: boolean;
 }) {
+  const [route, move] = useState(location.hash);
+  useEffect(() => {
+    function sync() {
+      move(location.hash);
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const archived = route.startsWith("#v1/");
+  const leave = () => {
+    if (archived) {
+      window.history.replaceState(null, "", location.pathname);
+      move("");
+    }
+  };
   const number =
     1 + session.catalog.findIndex((x) => x.version === session.version);
   const automatic = number > 1;
@@ -666,6 +683,7 @@ export function App({
               {stats}
             </div>
             {sessions}
+            <Heritage />
           </>
         );
       case 2:
@@ -676,6 +694,7 @@ export function App({
             {sessions ?? (
               <ModuleList matches={catalog.modules} open={openSession} />
             )}
+            <Heritage />
           </>
         );
       case 4:
@@ -832,14 +851,22 @@ export function App({
       <header>
         <div className="top">
           <div>
-            <button className="brand" id="brand" onClick={() => n.tab(1, true)}>
+            <button
+              className="brand"
+              id="brand"
+              onClick={() => {
+                leave();
+                n.tab(1, true);
+              }}
+            >
               <svg width="40" viewBox="0 0 48 48" aria-hidden="true" />
               Ilm
             </button>
           </div>
           <Spaces
-            space={n.space}
+            space={archived ? 2 : n.space}
             tab={(s) => {
+              leave();
               search("");
               n.tab(s, true);
             }}
@@ -850,6 +877,7 @@ export function App({
               label="Recherche globale"
               icon="find"
               run={() => {
+                leave();
                 search("");
                 n.go({ sf: 9 });
               }}
@@ -875,7 +903,11 @@ export function App({
             <button onClick={() => location.reload()}>Recharger</button>
           </Notice>
         )}
-        {page()}
+        {archived ? (
+          <Heritage route={route} leave={leave} exit={() => n.tab(2, true)} />
+        ) : (
+          page()
+        )}
         <div role="status" className="saved">
           {busy
             ? "Enregistrement…"

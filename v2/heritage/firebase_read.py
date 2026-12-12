@@ -256,7 +256,7 @@ class Source:
 
         generation = item["generation"]
         size = int(item["size"])
-        check(item["storageClass"] == "STANDARD" and size >= 0)
+        check(item["storageClass"] in ("STANDARD", "REGIONAL") and size >= 0)
         self.charge("get")
         self.charge("bytes", size)
         endpoint = GCS + q(self.bucket) + "/o/" + q(item["name"])
@@ -279,6 +279,7 @@ class Source:
                 else "identity"
             },
         ) as res:
+            res.raise_for_status()
             check(
                 res.status_code == 200
                 and res.headers.get("x-goog-generation") == generation
@@ -300,15 +301,55 @@ class Source:
         )
 
     def capture(self, *, documents_only=False):
+        # A separate attachment pass never re-reads Firestore.
+        objects_only = not documents_only and self.left["reads"] == 0
         try:
             if not documents_only:
-                check(not self.bucket_access())
+                missing = self.bucket_access()
+                check("storage.objects.list" not in missing)
             objects = {} if documents_only else self.objects()
+            if not documents_only:
+                # Old Regional is equivalent to Standard in a single region.
+                # Compare the first inventory before resuming the interrupted file pass.
+                for path in BASE.glob("v1-*/manifest"):
+                    prior = restore(path.parent)
+                    if prior.execute(
+                        "SELECT 1 FROM restored WHERE path='inventory'"
+                    ).fetchone():
+                        check(
+                            json.loads(get(prior, "inventory"))
+                            == list(objects.values())
+                        )
+                    prior.close()
+                inventory = Vault("v1")
+                inventory.save("inventory", raw(list(objects.values())))
+                inventory.save("as_of", raw(self.stamp))
+                observed = restore(inventory.finish())
+                check(json.loads(get(observed, "inventory")) == list(objects.values()))
+                observed.close()
+                print(
+                    json.dumps(
+                        {
+                            "generations": len(objects),
+                            "bytes": sum(int(i["size"]) for i in objects.values()),
+                            "standard": sum(
+                                i["storageClass"] == "STANDARD"
+                                for i in objects.values()
+                            ),
+                        }
+                    ),
+                    flush=True,
+                )
             check(
                 len(objects) <= self.left["get"]
                 and sum(int(o["size"]) for o in objects.values()) <= self.left["bytes"]
             )
-            check(all(o["storageClass"] == "STANDARD" for o in objects.values()))
+            check(
+                all(
+                    o["storageClass"] in ("STANDARD", "REGIONAL")
+                    for o in objects.values()
+                )
+            )
             # Encrypted files on disk and the isolated in-memory restoration
             # must both fit. Leave room for Firestore, metadata and the live app.
             reserve = sum(int(o["size"]) for o in objects.values()) * 2
@@ -322,7 +363,8 @@ class Source:
                         < int(capacity) - int((cgroup / "memory.current").read_text())
                     )
             self.v = Vault("v1")
-            self.walk()
+            if not objects_only:
+                self.walk()
             for item in objects.values():
                 self.download(item)
             if not documents_only:
@@ -337,6 +379,7 @@ class Source:
                         "bucket": self.bucket,
                         "versions": not documents_only,
                         "storage_checked": not documents_only,
+                        "documents_checked": not objects_only,
                     }
                 ),
             )
@@ -357,7 +400,11 @@ class Source:
             check(
                 n == int(data["metadata"]["size"]) and digest.hexdigest() == data["sha"]
             )
-        counts = inspect_archive(db)
+        counts = (
+            {"attachments_verified": len(objects)}
+            if objects_only
+            else inspect_archive(db)
+        )
         counts["budget_used"] = {k: self.limits[k] - v for k, v in self.left.items()}
         return counts
 

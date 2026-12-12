@@ -1,0 +1,44 @@
+.heritage {
+  overflow-wrap: anywhere;
+}
+.heritage details {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.heritage summary {
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1.55;
+  padding-block: 6px;
+}
+.heritage img,
+.heritage audio {
+  display: block;
+  width: 100%;
+  margin: 1rem 0;
+}
+.heritage [lang="ar"] {
+  font-size: 1.4em;
+  line-height: 2;
+}
+.heritage .prose {
+  font-size: var(--size);
+  line-height: 1.75;
+}
+.heritage :is(pre, table) {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+}
+.heritage :is(th, td) {
+  border: 1px solid var(--line);
+  padding: 0.5rem;
+}
+.heritage details a {
+  display: block;
+  padding-block: 10px;
+  color: var(--sea);
+}
+.heritage .mine {
+  white-space: pre-wrap;
+}
