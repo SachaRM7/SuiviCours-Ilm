@@ -32,3 +32,7 @@ Les reçus contiennent 734/618 configurations de rendu Chromium/WebKit, 36 séqu
 - Suite recommandée : si le propriétaire valide P06–P09, enregistrer la référence de conception convergée et les reports ; préparer ensuite un plan de passage P10 et de reprise technique avec dépendances, jalons, autorisations distinctes, stratégie de données et de recette. Ne pas copier le laboratoire dans le produit comme s'il s'agissait du code de production. Aucune architecture de production, accès réel, budget, migration, fusion ou mise en service autorisés par cette revue.
 
 **Statut actuel : P06, P07, P08 et P09 livrés pour validation ; avis indépendant favorable limité au périmètre de conception. P10 non autorisé.**
+
+## Validation ultérieure
+
+12 décembre 2026 : le propriétaire valide les quatre phases avec les réserves documentées (D055). [Référence convergée](ATLAS-REFERENCE-VALIDEE.md) adoptée comme conception et prototype simulé ; aucun nouveau test effectué ni réserve effacée. [Plan proposé de passage P10/reprise](../P10-PLAN-INTEGRATION-REPRISE.md), exécution non autorisée. D-T-PAUSE et D016 maintenues.

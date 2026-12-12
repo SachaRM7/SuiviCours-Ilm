@@ -30,3 +30,7 @@ Les 731/615 configurations, 36 séquences et 41 vérifications supplémentaires 
 ## Livraison ultérieure P06–P09
 
 12 décembre 2026 : [Livraison P06–P09](https://github.com/SachaRM7/SuiviCours-Ilm/blob/cd8ac75be99cca3931570536e42e66e904ad286e/docs/ressources/refonte-v2/design/atlas/README.md) reçue (`cd8ac75`, `codex/atlas-p06-p09`, laboratoire `3c9f171`) ; [revue indépendante](design/P06-P09-REVUE-INDEPENDANTE-ATLAS.md) favorable à la validation groupée de conception et du prototype simulé, accord propriétaire attendu ; réserves P09/P12 et techniques maintenues. D054 reste actée ; aucune substitution à la référence validée avant décision du propriétaire. Les comparatifs ED2 et l'index actif sont disponibles sur la branche de mission. Contrôles et reports du présent document maintenus.
+
+## D055 — référence convergée de transmission
+
+P06–P09 validés le 12 décembre 2026 avec réserves ; [ATLAS convergé](ATLAS-REFERENCE-VALIDEE.md) devient la référence principale pour P10/P11, ED2 et ED1 demeurent références historiques et comparatifs. Aucun contrôle résiduel supprimé.

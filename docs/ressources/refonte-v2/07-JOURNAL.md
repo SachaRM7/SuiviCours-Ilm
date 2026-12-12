@@ -465,6 +465,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Avis favorable à la validation groupée limitée à la conception et au prototype simulé, propriétaire seul décide. Pas de nouvelle refonte générale recommandée ; limites, seuils et protocole physique, recettes P11/P12 et contrôles D016 maintenus. P10 et reprise technique soumis à autorisations distinctes. D054 demeure la dernière décision actée ; D-T-PAUSE conservée.
 - README, roadmap, suivi décisions, journal, référence P05, mandat de continuation et revue actualisés. Aucune modification du produit ou des branches de mission, aucune fusion, dépense, migration, accès privé ou mise en service.
 
+## 2026-12-12 — J0068 : validation ATLAS D055 et préparation du passage P10
+
+- Accord explicite du propriétaire : validation P06–P09 sur livraison `cd8ac75be99cca3931570536e42e66e904ad286e`, laboratoire `3c9f171611b21706e54353bd81cdbc0fbe2d22f6`, avec réserves documentées. D055 actée ; [référence convergée](design/ATLAS-REFERENCE-VALIDEE.md) créée, D051–D054 et toutes limites conservées. Aucun test matériel, service, conformité ni intégration V2 déclaré validé.
+- Base `5ac036169506dab3fb7668e955e10bd8c4838c6e`, têtes de branches ATLAS, T01-A et chaîne B contrôlées ; documents de pilotage, revue ATLAS, clôture D016, pipeline, rapports T01-A/T02-T03/T04-A/B, protocole privé B0–B4, recettes Dot et Claude, package.json, functions/package.json, routes/shell/Firebase et workflow consultés. React/TypeScript/Vite/Firebase existants ; prototypes Python/SQLite distincts, D013 hypothèse. Aucun nouveau choix de stack.
+- [Plan de passage P10 et reprise](P10-PLAN-INTEGRATION-REPRISE.md) proposé : P10-A–F, intégration/ intégrité/automatisation parallèles, première autorisation locale P10-A/T08 et revue B, protection T01-B par portes, qualification externe séparée, P11/P12/P13. [Mission P10-A](missions/P10-A-SOCLE-INTEGRATION-CODEX.md) prête, non lancée. D-T-PAUSE maintenue ; B non validé, aucune ouverture de service, permission, dépense ou architecture approuvée par D055.
+- AGENTS.md, README, vision, roadmap, registre, journal, référence P05, revue et continuation design actualisés. Aucune modification du produit ou des branches de mission, aucune nouvelle exécution de tests, fusion, accès privé, appel réel, migration ni déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

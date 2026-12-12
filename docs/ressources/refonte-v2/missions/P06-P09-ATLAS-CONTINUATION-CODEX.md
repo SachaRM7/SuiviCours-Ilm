@@ -49,3 +49,7 @@ D-T-PAUSE maintient les lots techniques en pause : ne relance pas Granola/Dot/MC
 ## Point de reprise après livraison
 
 12 décembre 2026 : [Livraison P06–P09](https://github.com/SachaRM7/SuiviCours-Ilm/blob/cd8ac75be99cca3931570536e42e66e904ad286e/docs/ressources/refonte-v2/design/atlas/README.md) reçue (`cd8ac75`, `codex/atlas-p06-p09`, laboratoire `3c9f171`) ; [revue indépendante](design/P06-P09-REVUE-INDEPENDANTE-ATLAS.md) favorable à la validation groupée de conception et du prototype simulé, accord propriétaire attendu ; réserves P09/P12 et techniques maintenues. Attendre l'accord explicite du propriétaire ; ne pas rouvrir P05 ni lancer P10, aucune reprise D-T-PAUSE. Les preuves et limites restent celles du dossier de livraison et de la revue indépendante.
+
+## Clôture de conception D055
+
+12 décembre 2026 : validation P06–P09 donnée par le propriétaire dans le périmètre de conception avec réserves. [Référence active](../design/ATLAS-REFERENCE-VALIDEE.md) ; [plan P10/reprise](../P10-PLAN-INTEGRATION-REPRISE.md) proposé, aucune autorisation d'exécution ni de reprise technique par cette demande. Ne pas rouvrir P05–P09 hors correction ciblée nécessaire.
