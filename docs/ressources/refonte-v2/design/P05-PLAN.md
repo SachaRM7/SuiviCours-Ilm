@@ -1,0 +1,26 @@
+# P05 — Maquettes haute fidélité ATLAS
+
+12 décembre 2026. **P05-A engagé au cadrage, maquettes à produire.** D052 choisit ATLAS ; [P04-C référence de travail](P04-C-ATLAS.md), [P03-F.4 validé](P03-F4-CONSOLIDATION.md), [catalogue IF2](P03-F4-CATALOGUE-IF2.md), [états](P03-F4-ETATS-RECETTE.md), [matrice CR2](P03-F4-MATRICE-RECETTE.md), [méthode](../04-DESIGN-UX.md). Ce plan ne choisit pas les layouts finaux et n'autorise aucun code applicatif, achat, accès privé ou déploiement. Palette et échelle v0.1 candidates à éprouver, P07 après maquettes.
+
+## Organisation proposée des lots (sans multiplier les validations théoriques)
+
+| Lot | Périmètre primaire | Livrable attendu |
+|---|---|---|
+| P05-A | SF-01/04/05/08/16–18/28–29 : accueil, sommaire S1, lecteur FR/AR L1/A1, exercice/feedback R3, contrôle et arbitrage, iPhone + ordinateur | Première série haute fidélité Atlas et déclinaisons, avec comparaison aux intentions et anomalies ; choix de composition, intensité de motif et contraste à éprouver. |
+| P05-B | SF-02–03/06–07/09–10 : bibliothèque, module, original/versions, visuels, recherche et lexique | Maquettes des surfaces et détails, états, variantes et retour NT2. |
+| P05-C | SF-11–15/19–21 : Carnet, favoris, K3, N3, guidage, bilan, progression/historique ; compléments FE-01–08 et P2/R3 | Tous formats utiles et cas positifs/négatifs, pas de faux acquis ni aide involontaire. |
+| P05-D | SF-22–27 : téléchargements, continuité, exports, sauvegarde, menu/compte/accès ; compléments contrôle SF-28–29 | États local/partiel/ancien/échec/conflit/droits, confirmations sensibles et retour ; pas d'activation réelle. |
+| P05-E | Revue transversale et consolidation IF2/CR2 sur SF-01–29 | Matrice surface × états/variantes/appareils, cohérence, écarts, corrections et validation du propriétaire avant P06/P07 selon roadmap. |
+
+Chaque surface reste couverte même si plusieurs états partagent un composant. 126 états numérotés et autres états qualitatifs : relier aux maquettes ou non-applicabilité justifiée, sans déduire le nombre de maquettes des 29 surfaces. Les lots sont une organisation de production réversible, pas une nouvelle priorisation de livraison ni une restriction du périmètre.
+
+## Premier jeu P05-A
+
+Même données fictives P04-A, contexte « Méthodologie d'étude », « Définir et distinguer les notions ». Aucune citation religieuse, identité ou preuve fictivement vérifiée. Largeurs de référence : 390 CSS px mobile, reflow 320 ; ordinateur 1440 CSS px comme candidat de comparaison, adaptation aux autres dimensions. Ne pas confondre dimension de planche et viewport. Contrats et critères :
+
+- SF-01 H2 : reprise visible, autre intention stable, nouveauté admissible et coexistence avec exception, corpus vide/offline ; cinq destinations M1-R, recherche distincte. SF-04 : libre consultation, guidage volontaire, original/version et complément différé PU2 ; états futurs/partiels.
+- SF-05/08 : texte prioritaire FR/AR long, outils fermés/ouverts, détail A1 et retour exact, source non précisée/non retrouvée vs ambiguïté réelle, ancien/version et absence ; ordinateur colonne lisible et détail à la demande, pas de panneau obligatoire.
+- SF-16–18 : recommandation P2 explicable, rappel indépendant sans indice avant demande, aide/révélation, feedback déterministe/auto-évaluation/assistance volontaire, réponse partielle/non évaluable, erreur/hors ligne et reprise, alternatives FR/AR. Tester les variantes des huit FE en P05-C.
+- SF-28/29 : contrôle depuis menu, état réel, complément différé sans action, exception AR2 distincte, dossier/preuve/choix/revalidation, report, retour ; coût estimé/réel/inconnu, permission et pause/reprise à la demande. Aucune action effective.
+
+Pour chaque maquette : identifiant SF/état/PC/PD/PE/FT/RC applicable, intention, dimensions, données fictives, variante, entrée/retour, limite, preuve visuelle et corrections. Comparer style Atlas aux références P04-C et alternatives de composition lorsqu'un choix structurel subsiste. Contrôler FR/AR/bidi, textes longs, contraste et états focus, lecture zoom, gestes non exclusifs et reduced-motion. Les tests de prototype et mesures physiques restent P09/P12, pas revendiqués sur une image statique. Aucune palette, police, logo, nombre final de maquettes, technologie ou motion finale décidés à ce stade. Ne pas engager P10. P05-A cadré, rendu haute fidélité à produire et à revoir.

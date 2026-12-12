@@ -1,6 +1,6 @@
 # P04 — Recherche et exploration des directions artistiques
 
-12 décembre 2026. **En cours (D051 actée).** P03-F.4 et ses trois annexes sont validés. Base de conception : `8bb02744088cb652aa42425bb22c89bdb0f384c3`. Ce lot explore l'identité visuelle ; il ne valide ni une DA, ni des maquettes exhaustives, ni du code applicatif. P05–P09 gardent leurs critères et dépendances ; ne pas multiplier les validations intermédiaires sans décision réelle.
+12 décembre 2026. **Choix artistique validé (D052), formalisation de travail livrée.** D051 actée. P03-F.4 et ses trois annexes sont validés. Base de conception : `8bb02744088cb652aa42425bb22c89bdb0f384c3`. Ce lot explore l'identité visuelle ; il ne valide ni une DA, ni des maquettes exhaustives, ni du code applicatif. P05–P09 gardent leurs critères et dépendances ; ne pas multiplier les validations intermédiaires sans décision réelle.
 
 ## Brief et périmètre
 
@@ -11,10 +11,10 @@ App Ilm est un compagnon personnel d'apprentissage des sciences religieuses, PWA
 | Lot | Travail et livrable | État |
 |---|---|---|
 | P04-A | Exploiter P02 validé ; recherche artistique ciblée complémentaire (édition, typographie bilingue, architecture, matérialité, géométrie, interfaces de lecture et apprentissage), références sourcées avec captures/licences lorsque autorisées ; définir axes réellement distincts. | Livré pour exploration : [corpus complémentaire DA-R01–12 et axes](P04-A-RECHERCHE-ARTISTIQUE.md) |
-| P04-B | Explorer 3–5 DA sur un même jeu fictif : accueil H2, sommaire de séance S1, lecteur FR/AR L1/A1 et révision F2/R3/P2 ; vérifier en plus un état secondaire et la transposition desktop/contrôle. Palettes, typographie, hiérarchie, matériaux/illustrations non figuratives, iconographie, potentiel de motion et limites. | En cours : brief commun P04-A § 4, trois axes ENCRE/LUMIÈRE/ATLAS non sélectionnés ; planches à produire |
-| P04-C | Comparatif sur les mêmes contenus et intentions, risques, lisibilité, cohérence, accessibilité, potentiel de déclinaison aux 29 SF ; sélection explicite du propriétaire, puis formalisation de la DA retenue et transmission P05. | À faire |
+| P04-B | Explorer 3–5 DA sur un même jeu fictif : accueil H2, sommaire de séance S1, lecteur FR/AR L1/A1 et révision F2/R3/P2 ; vérifier en plus un état secondaire et la transposition desktop/contrôle. Palettes, typographie, hiérarchie, matériaux/illustrations non figuratives, iconographie, potentiel de motion et limites. | Livré : trois planches exploratoires récupérées, [source HTML originale](p04-b/P04-B-planches.html) archivée ; aucune maquette finale |
+| P04-C | Comparatif et sélection explicite, formalisation et transmission P05 | ATLAS retenue (D052) ; [référence de travail](P04-C-ATLAS.md) livrée, [P05-A cadrage engagé](P05-PLAN.md) |
 
-Les sous-lots sont des étapes de production, pas trois séries d'arbitrages imposées. Une sélection majeure de DA reste indispensable. Ne pas arrêter un style sur un accueil isolé ni confondre images exploratoires et maquettes finales. Aucune palette, police, logo, motif, renderer ou stack n'est choisi. Pas de nouveau benchmark revendiqué à l'ouverture.
+Les sous-lots sont des étapes de production, pas trois séries d'arbitrages imposées. Une sélection majeure de DA reste indispensable. Ne pas arrêter un style sur un accueil isolé ni confondre images exploratoires et maquettes finales. Les paramètres précis de palette, polices, logo, motifs, renderer ou stack ne sont pas verrouillés. Pas de nouveau benchmark revendiqué à l'ouverture.
 
 ## Corpus de départ (réutilisation, pas nouvelle consultation externe)
 
@@ -29,3 +29,7 @@ Critères de sortie P04 : 3–5 univers distincts illustrés sur des surfaces co
 ## Actualisation P04-A
 
 [Recherche complémentaire P04-A](P04-A-RECHERCHE-ARTISTIQUE.md) livrée : douze repères sourcés, observations visuelles lorsque disponibles, limites et trois axes avec palettes exploratoires. Les planches comparables P04-B restent à réaliser ; aucune DA sélectionnée. T01-A livré pour validation selon roadmap et J0057, aucun nouveau mandat technique.
+
+## Clôture de la sélection artistique
+
+D052 actée : ATLAS retenue explicitement ; Encre et Lumière historiques. Les statuts d'ouverture ci-dessus décrivent l'historique des recherches. Source originale récupérée et archivée, formalisation P04-C livrée comme référence de travail, P05-A cadré ; maquettes, licences, tokens détaillés et preuve de fonctionnement restent à produire. Les états des chantiers techniques restent ceux de la roadmap et du registre actualisés, sans nouvelle autorisation.

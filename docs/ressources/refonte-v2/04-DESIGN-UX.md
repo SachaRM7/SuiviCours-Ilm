@@ -1,6 +1,6 @@
 # 04 — Méthode de conception et exigences UI/UX
 
-Statut : méthode actée, identité visuelle non choisie.
+Statut : méthode actée ; ATLAS retenue par D052. [Référence artistique de travail](design/P04-C-ATLAS.md), paramètres précis candidats à éprouver en P05/P07.
 
 ## Référence de niveau
 

@@ -50,3 +50,7 @@ Utiliser un jeu fictif identique sur toutes les directions, non religieux et san
 | SF-28/29 | Contrôle secondaire, état partiel et arbitrage AR2, détail des preuves/actions, pas d'onglet technique permanent ; vérification desktop. |
 
 Les planches exploratoires doivent inclure le nominal et au moins un état secondaire, un rendu iPhone et un traitement ordinateur (lecture et contrôle), contrôle de textes et gestes, contraste, focus, alternatives et motion décrit. À ce stade les palettes sont des hypothèses et non des maquettes, les images de recherche ne sont pas les assets. Les fichiers visuels finaux, licences, design system, comportements précis et tests relèvent des phases suivantes. Pas de prototype ou rendu d'interface produit dans P04-A. P04-B engagé par ce brief, comparaison concrète et validation du propriétaire à venir. P04-C ne pourra proposer une sélection qu'après les planches. Aucun test applicatif, accès privé, appel Claude ou déploiement.
+
+## Suite historique — sélection D052
+
+ATLAS (DA-03) choisie explicitement le 12 décembre 2026 après présentation des trois planches. Les axes et palettes ci-dessus restent les hypothèses initiales. [Source comparative exacte](p04-b/P04-B-planches.html), [formalisation ATLAS](P04-C-ATLAS.md) et [plan P05](P05-PLAN.md) constituent la suite ; aucun paramètre fin ou écran final validé par le seul choix de DA.
