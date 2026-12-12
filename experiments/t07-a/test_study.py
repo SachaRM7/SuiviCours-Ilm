@@ -8,11 +8,15 @@ import sys
 import tempfile
 import unittest
 
-from fixtures import CATALOG, REVISED, token
+from fixtures import CATALOG, PARENTS, REVISED, token
 from study import Lab, parse
 
 D = date(2026, 12, 12)
 POLICY = dict(gap=3, capacity=8)
+
+
+def open_local(path):
+    return Lab(path, current_parents=PARENTS, current_items=CATALOG)
 
 
 def command(n, action, step, value=None, attempt="a", lane="guide"):
@@ -236,7 +240,7 @@ class Study(unittest.TestCase):
         lab.db.execute("PRAGMA query_only=OFF")
         with tempfile.TemporaryDirectory() as folder:
             filename = str(Path(folder) / "writers.db")
-            first, second = Lab(filename), Lab(filename)
+            first, second = open_local(filename), open_local(filename)
             try:
                 first.execute(command(2, "start", 0))
                 second.execute(command(2, "submit", 1, "مستطيل"))
@@ -272,13 +276,45 @@ class Study(unittest.TestCase):
         self.assertEqual(picks[0]["reason"], "interval_self_report")
         self.assertEqual(lab.indicators(D, D)["evaluatedKnowledge"], 0)
 
+    def test_restart_requires_current_authority(self):
+        with tempfile.TemporaryDirectory() as folder:
+            filename = str(Path(folder) / "revoked.db")
+            before = open_local(filename)
+            answer(before, 3, "cm²")
+            answer(before, 2, "مستطيل", "word")
+            answer(before, 4, "B", "choice")
+            snapshot = before.plan(**POLICY)
+            before.freeze("review", token(snapshot), **POLICY)
+            before.parents["rectangle"].update(status="withdrawn", epoch=2)
+            before.publish([x for x in CATALOG if x["family"] != "FE-02"] + [REVISED])
+            current = deepcopy(before.parents)
+            before.db.close()
+            for settings in ({}, dict(current_parents=current), dict(current_items=CATALOG)):
+                with self.assertRaisesRegex(ValueError, "current authority"):
+                    Lab(filename, **settings)
+            current_items = [x for x in CATALOG if x["family"] != "FE-02"] + [REVISED]
+            for status in ("withdrawn", "available"):
+                current["rectangle"]["status"] = status  # époque 2 même après réouverture
+                after = Lab(filename, current_parents=current, current_items=current_items)
+                try:
+                    self.assertEqual(after.history()["a"], {"state": "suspended"})
+                    self.assertEqual(after.history()["word"], {"state": "suspended"})
+                    self.assertNotIn("aire", after.overview()["blocks"])
+                    self.assertEqual(after.indicators(D, D)["evaluatedKnowledge"], 1)
+                    self.assertTrue(after.continue_plan("review")["partial"])
+                    self.assertEqual(after.plan(**POLICY, target="mot")["picks"][0]
+                                     ["intention"], "discovery")
+                    self.assertEqual(after._events()[1]["value"], "cm²")
+                finally:
+                    after.db.close()
+
     def test_crash_and_retry(self):
         with tempfile.TemporaryDirectory() as folder:
             filename = str(Path(folder) / "local.db")
             code = """
 import os, sys
 from test_study import *
-lab = Lab(sys.argv[1])
+lab = open_local(sys.argv[1])
 play(lab, 3, ['start', ('submit', 'cm²')])
 lab.db.execute('BEGIN IMMEDIATE')
 lab.db.execute("INSERT INTO receipts VALUES('a-0')")
@@ -286,7 +322,7 @@ os._exit(17)
 """
             run = subprocess.run([sys.executable, "-c", code, filename])
             self.assertEqual(run.returncode, 17)
-            lab = Lab(filename)
+            lab = open_local(filename)
             try:
                 self.assertEqual(lab.resume("guide")[0]["state"], "submit")
                 self.assertEqual(lab.execute(command(3, "submit", 1, "cm²")), "duplicate")

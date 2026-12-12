@@ -91,12 +91,19 @@ def transition(events, cmd, item):
 class Lab:
     """L'autorité fixe l'identité, les droits, le jour UTC fictif et les versions actives."""
 
-    def __init__(self, path=":memory:", account="demo", rights=("read", "write")):
+    def __init__(self, path=":memory:", account="demo", rights=("read", "write"),
+                 *, current_parents=None, current_items=None):
         self.account, self.rights = account, rights
         self.today = date(2026, 12, 12)
-        self.parents = deepcopy(PARENTS)
-        self.parents["rectangle"] = parse((BASE / "pu2.json").read_text())
-        self.publish(parse((BASE / "items.json").read_text()))
+        # Toute ouverture durable exige une projection fraîche de l'autorité
+        # simulée. La base ne peut jamais rétablir les droits ou le catalogue.
+        if path == ":memory:" and current_parents is None and current_items is None:
+            current_parents = dict(PARENTS, rectangle=parse((BASE / "pu2.json").read_text()))
+            current_items = parse((BASE / "items.json").read_text())
+        require(type(current_parents) is dict and type(current_items) is list,
+                "current authority required")
+        self.parents = deepcopy(current_parents)
+        self.publish(current_items)
         self.db = sqlite3.connect(path)
         self.db.executescript("""
             CREATE TABLE IF NOT EXISTS events(
