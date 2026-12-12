@@ -1,0 +1,19 @@
+[
+  ["original", {}, true],
+  ["compte", {"account":"ailleurs"}, false],
+  ["professeur", {"professor":"homonyme"}, false],
+  ["module", {"module":"autre"}, false],
+  ["cours", {"course":"autre"}, false],
+  ["source", {"source":"copie"}, false],
+  ["révision", {"revision":2}, false],
+  ["unité", {"unit":"autre"}, false],
+  ["version", {"version":2}, false],
+  ["retrait", {"status":"withdrawn","epoch":2}, false],
+  ["réouverture", {"epoch":3}, false],
+  ["attribution", {"voice":"ai"}, false],
+  ["fausse preuve", {"reference":"verified"}, false],
+  ["type", {"revision":true}, false],
+  ["contrat", {"schema":"ilm.pu2/2"}, false],
+  ["champ inconnu", {"permission":true}, false],
+  ["sortie du fictif", {"synthetic":false}, false]
+]
