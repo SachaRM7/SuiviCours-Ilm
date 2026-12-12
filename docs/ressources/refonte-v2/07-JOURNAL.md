@@ -478,6 +478,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Référentiel relu sur `19c5e73d6ee820ad7c8846b95f88bddec7363327`, branches ATLAS `cd8ac75` (laboratoire `3c9f171`) et chaîne B `7159324` (code `26da3eb`) vérifiées, documents de pilotage, plan, mission, référence ATLAS et D016 consultés. [Plan validé](P10-PLAN-INTEGRATION-REPRISE.md) et [mission autorisée](missions/P10-A-SOCLE-INTEGRATION-CODEX.md) actualisés : tranche React/TypeScript/Vite isolée sur fixtures, T08 local, réexamen/rejeu B, cadrage B0 documentaire et note d'architecture. Arrêt avant intégration engageante suivante ; validation propriétaire distincte.
 - AGENTS.md, README, vision, roadmap, décisions, journal, plan, mission et référence ATLAS actualisés. Aucune exécution Codex constatée, aucun code modifié, test rejoué, accès privé, dépense, fusion, migration ou déploiement. D016 et réserves P09/P12 maintenues.
 
+## 2026-12-12 — J0071 : réception et revue indépendante P10-A/T08/B
+
+- Base `f6c64a5eed01613fa9378f866cc7cc4872dcc7fa`, livraison `1718983c5974a70f07432b93b655e912544346dd` sur codex/p10-a-local, code 94a5f6a ; chaîne B 7159324 préservée. Diff intégral : 73 chemins, uniquement v2/ et documentation, aucun changement V1/règles/workflow.
+- [Revue](missions/P10-A-REVUE-INDEPENDANTE.md) : documents de pilotage, rapports, reçus, code ciblé et six captures examinés. Décomptes des relevés confirmés : 11 tests, 82 vues par moteur, 35/34 parcours, 4 contrats T01-A et 19 tests B ; aucune erreur/requête externe listée dans les contextes testés. 70 paires consignées, 16 planches annoncées. Aucun rejeu indépendant, manipulation du produit, recalcul des empreintes, lecture exhaustive PDF ou test physique. A-13/14/16 reproduits, essai conditionnel distinct sous administrateur émulateur ; D016 ouvert.
+- Avis favorable limité à P10-A/T08 local et B expérimentale. Recommandations non actées : V1/V2 séparées temporairement, projections filtrées et commandes sous autorité serveur, aucun choix de stack final ; P10-B/T08 et T05–T07 locaux à autoriser, B0 documentaire distinct, B1–B4 et services réels hors périmètre. Aucun nouveau défaut de V1 déclaré corrigé ni recette complète validée.
+- AGENTS.md, README, roadmap, suivi décisions, journal, plan, mandat et revue actualisés. Aucune modification du produit/branche de mission, fusion, accès privé, dépense, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

@@ -25,3 +25,7 @@ Soumettre P10-A et la décision d'architecture/validation B avant intégration e
 ## Point de lancement
 
 D056 est l'autorisation explicite du propriétaire. Commencer immédiatement le travail local décrit, sans demander un nouvel accord sur le plan ni reprendre P04/P05. D-T-PAUSE est levée seulement pour cette mission. Les contrôles et la validation de B demeurent distincts : un rejeu réussi n'est pas une décision de validation. Ne pas aller au-delà de P10-A ; la préparation documentaire B0 n'autorise aucun accès ni inventaire privé. Livrer la première tranche exécutable et les preuves, pas seulement une note d'intention. Présenter en une revue cohérente la livraison P10-A, les résultats T08 locaux, la proposition de validation B et les arbitrages d'architecture nécessaires aux lots suivants.
+
+## Livraison et revue
+
+[P10-A livrée](https://github.com/SachaRM7/SuiviCours-Ilm/blob/1718983c5974a70f07432b93b655e912544346dd/docs/ressources/refonte-v2/missions/p10-a/README.md) (`1718983`, code `94a5f6a`, branche `codex/p10-a-local`) ; [revue indépendante](missions/P10-A-REVUE-INDEPENDANTE.md) favorable à la validation locale P10-A/T08 et B, deux orientations d'architecture proposées, accord du propriétaire attendu. Arrêt à la porte P10-A. Aucune validation ni lancement de la suite avant accord explicite ; préserver les branches et preuves.
