@@ -169,7 +169,7 @@ mark {
 .origin [dir="auto"]:dir(rtl) {
   font: 26px/2 var(--arab);
 }
-@media (max-width: 390px) {
+@media (max-width: 359px) {
   .switch {
     gap: 8px;
   }

@@ -35,7 +35,7 @@ for (const f of ["style", "edition", "finition"]) {
       (s) =>
         // Excluding an out-of-scope screen inside :not() still constrains the others.
         s.startsWith("main:not(") ||
-        !/(?:\.(?:editorial|night|typography|plate|mapPlate|diagram|illustrated|paper|itinerary|facets|arrival|marked|sf(?:15|2[06789]))\b|#toast)/.test(
+        !/(?:\.(?:editorial|night|typography|mapPlate|diagram|paper|itinerary|facets|arrival|marked|sf(?:15|2[06789]))\b|#toast)/.test(
           s,
         ),
     );
@@ -59,6 +59,7 @@ for (const key of "book cards home note lang find menu tag cal page arr next tre
 save("glyphs.json", JSON.stringify(glyphs, null, 2) + "\n");
 for (const id of [
   "signe",
+  "paysage-2",
   ...Array.from({ length: 7 }, (_, i) => "module-" + i),
 ])
   save(id + ".svg", svg(id));

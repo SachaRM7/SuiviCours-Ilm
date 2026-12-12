@@ -19,7 +19,7 @@ v24.22.3
 
 vite v7.3.6 building client environment for production...
 transforming...
-✓ 55 modules transformed.
+✓ 56 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                                 0.84 kB │ gzip:  0.48 kB
@@ -28,33 +28,33 @@ dist/assets/col-YY-iYA9X.svg                    4.75 kB │ gzip:  1.98 kB
 dist/assets/dm-sans-Xz1IZZA0.woff2             36.93 kB
 dist/assets/source-serif-4-DMe4EKeb.woff2      50.94 kB
 dist/assets/noto-naskh-arabic-DIN-4rtF.woff2   94.03 kB
-dist/assets/index-B5Ad6PZ2.css                 25.91 kB │ gzip:  7.24 kB
-dist/assets/index-BPZxEh_8.js                 276.48 kB │ gzip: 86.71 kB
-✓ built in 1.38s
+dist/assets/index-WyySDvtT.css                 26.28 kB │ gzip:  7.34 kB
+dist/assets/index-CmI_VstA.js                 281.48 kB │ gzip: 87.90 kB
+✓ built in 1.73s
 + npm --prefix v2 test
 
 > test
 > node --test tests/*.test.mjs
 
-✔ Décodage strict · champs, révisions et liens de parenté (15.252119ms)
-✔ PU2 · retrait transitif sans fuite lecture / recherche / lexique / carnet / cache / export / exercice (29.442633ms)
-✔ PU2 · aucune partie différée, y compris dans l’original partiel et les versions (7.941495ms)
-✔ O3 · fermeture exacte et distincte des dépendances sur l’exercice (4.160154ms)
-✔ Commandes · intercomptes, ancre, texte, statut, type et préconditions (42.821553ms)
-✔ Liens V1 · résultat explicite pour les 21 formes dans leur ordre historique (14.312599ms)
-✔ Liens · ancien, alias, compte, parent, ancre, référence retirée, ambiguïté et échappement (17.14002ms)
-✔ Réserves hors lot · interdiction de dériver une activité ou un rendu sur un lot incomplet (39.015723ms)
-✔ Identités composites sans collision de séparateurs, révision incluse (1.01974ms)
-✔ PU2 · passage autonome, fermeture des autres parties et absence totale (2.313655ms)
-✔ A-21/22 · refus par défaut et conservation de l’enseignement non référencé (1.372694ms)
-✔ Dépendances multiples · parent périmé, mauvais passage, voix, doublon et support différé (0.772897ms)
-✔ Tentative · répétition, retrait de droit, version et rattachement après révélation (2.200645ms)
-✔ Port · annulation avant et pendant attente et erreur indépendante du vide (5.497695ms)
-✔ A-27 · panne au segment 2, reprise des seuls manquants confirmés et refus d’un fragment substitué (6.06438ms)
-✔ V1 · table des 21 chemins, index, garde et repli (2.533377ms)
-✔ V1 · absence de changement de code, règles, livraison et dépendances (9.107587ms)
-✔ ATLAS · empreintes des sources, polices locales et gravures identiques (186.494428ms)
-✔ Isolation · entrée locale uniquement et CSP restrictive (0.492143ms)
+✔ Décodage strict · champs, révisions et liens de parenté (33.065769ms)
+✔ PU2 · retrait transitif sans fuite lecture / recherche / lexique / carnet / cache / export / exercice (30.058997ms)
+✔ PU2 · aucune partie différée, y compris dans l’original partiel et les versions (4.880052ms)
+✔ O3 · fermeture exacte et distincte des dépendances sur l’exercice (3.486867ms)
+✔ Commandes · intercomptes, ancre, texte, statut, type et préconditions (76.935408ms)
+✔ Liens V1 · résultat explicite pour les 21 formes dans leur ordre historique (30.714978ms)
+✔ Liens · ancien, alias, compte, parent, ancre, référence retirée, ambiguïté et échappement (13.822019ms)
+✔ Réserves hors lot · interdiction de dériver une activité ou un rendu sur un lot incomplet (51.901067ms)
+✔ Identités composites sans collision de séparateurs, révision incluse (1.921352ms)
+✔ PU2 · passage autonome, fermeture des autres parties et absence totale (3.717426ms)
+✔ A-21/22 · refus par défaut et conservation de l’enseignement non référencé (4.186234ms)
+✔ Dépendances multiples · parent périmé, mauvais passage, voix, doublon et support différé (1.170518ms)
+✔ Tentative · répétition, retrait de droit, version et rattachement après révélation (2.016065ms)
+✔ Port · annulation avant et pendant attente et erreur indépendante du vide (1.387256ms)
+✔ A-27 · panne au segment 2, reprise des seuls manquants confirmés et refus d’un fragment substitué (10.049932ms)
+✔ V1 · table des 21 chemins, index, garde et repli (2.42277ms)
+✔ V1 · absence de changement de code, règles, livraison et dépendances (7.866373ms)
+✔ ATLAS · empreintes des sources, polices locales et gravures identiques (217.490287ms)
+✔ Isolation · entrée locale uniquement et CSP restrictive (0.593857ms)
 ℹ tests 19
 ℹ suites 0
 ℹ pass 19
@@ -62,13 +62,13 @@ dist/assets/index-BPZxEh_8.js                 276.48 kB │ gzip: 86.71 kB
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 386.589724
-+ sha256sum v2/dist/index.html v2/dist/assets/col-YY-iYA9X.svg v2/dist/assets/dm-sans-Xz1IZZA0.woff2 v2/dist/assets/index-B5Ad6PZ2.css v2/dist/assets/index-BPZxEh_8.js v2/dist/assets/noto-naskh-arabic-DIN-4rtF.woff2 v2/dist/assets/signe-BImVMGZz.svg v2/dist/assets/source-serif-4-DMe4EKeb.woff2
-3a6451f68643b1ddc1f515e2116e61594b5c8e19b6761c369458d9a5c78c45cb  v2/dist/index.html
+ℹ duration_ms 501.5701
++ sha256sum v2/dist/index.html v2/dist/assets/col-YY-iYA9X.svg v2/dist/assets/dm-sans-Xz1IZZA0.woff2 v2/dist/assets/index-CmI_VstA.js v2/dist/assets/index-WyySDvtT.css v2/dist/assets/noto-naskh-arabic-DIN-4rtF.woff2 v2/dist/assets/signe-BImVMGZz.svg v2/dist/assets/source-serif-4-DMe4EKeb.woff2
+2f5c768a6241d44783404e40c7916f49e47f708d040bc5b4e5c04b0976ba247e  v2/dist/index.html
 fe4286d609f3e41cc1d27075e41c0983e0bc642cd2ca81761be29dd31262d076  v2/dist/assets/col-YY-iYA9X.svg
 9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543  v2/dist/assets/dm-sans-Xz1IZZA0.woff2
-a4b118f3eb70e54c3e5d3dd8bf945c3413a77c0d7ee39db437679a706df53e6f  v2/dist/assets/index-B5Ad6PZ2.css
-15b311160604fedab6fbd8e8a6100a1343731982a22e0a9b112152b51b0b96e7  v2/dist/assets/index-BPZxEh_8.js
+b88c9e6ecfc9c4da21d732706b5e0015e9e9c61e90d1307dd6397d52b1227b8d  v2/dist/assets/index-CmI_VstA.js
+3ff01611637785e4b103ceae411d709d9e644ce88ab13c23475d50851dfa85b2  v2/dist/assets/index-WyySDvtT.css
 2a10d33e1f7129ab2b6ec76666e82ac5b509fbcfa7b4a3a1289bff42d2d64cd7  v2/dist/assets/noto-naskh-arabic-DIN-4rtF.woff2
 01b5827dc5c703dc7b29b022bfcd9f07d20b7be7e841fef0d9762f8aed01167e  v2/dist/assets/signe-BImVMGZz.svg
 382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a  v2/dist/assets/source-serif-4-DMe4EKeb.woff2

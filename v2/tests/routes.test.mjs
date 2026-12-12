@@ -45,7 +45,7 @@ test("ATLAS · empreintes des sources, polices locales et gravures identiques", 
   for (const [path, sum] of Object.entries(manifest)) {
     const bytes = git("show", rev + ":atlas-lab/" + path);
     assert.equal(createHash("sha256").update(bytes).digest("hex"), sum, path);
-    if (/\.(woff2|txt)$|\/(module-\d|col|signe)\.svg$/.test(path))
+    if (/\.(woff2|txt)$|\/(module-\d|col|signe|paysage-2)\.svg$/.test(path))
       assert.deepEqual(
         bytes,
         readFileSync(new URL("v2/src/atlas/" + path.split("/").pop(), root)),

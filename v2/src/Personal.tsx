@@ -1,6 +1,7 @@
 import { Diagram } from "./Directory";
 import { useState } from "react";
-import { Back, Button, Cover, Group, Meta, Notice } from "./ui";
+import landscape from "./atlas/paysage-2.svg?url";
+import { Back, Button, Group, Meta, Notice } from "./ui";
 import {
   bookId,
   byAnchor,
@@ -142,8 +143,8 @@ export function Personal({ s }: { s: Study }) {
           Utilisez le signet du lecteur pour revenir à un passage.
         </Notice>
       ) : (
-        <div className="feature">
-          <Cover num={2} />
+        <div className="feature illustrated">
+          <img className="plate" alt="" src={landscape} />
           <div>
             <h2>Un recueil à composer</h2>
             <Meta>

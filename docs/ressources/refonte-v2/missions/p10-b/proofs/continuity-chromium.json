@@ -48,15 +48,15 @@
   "errors": [],
   "external": [],
   "requests": {
-    "/": 12,
-    "/assets/index-BPZxEh_8.js": 12,
-    "/assets/index-B5Ad6PZ2.css": 12,
+    "/": 11,
+    "/assets/index-CmI_VstA.js": 11,
+    "/assets/index-WyySDvtT.css": 11,
     "/offline.js": 1,
-    "/assets/col-YY-iYA9X.svg": 9,
     "/assets/dm-sans-Xz1IZZA0.woff2": 11,
-    "/assets/noto-naskh-arabic-DIN-4rtF.woff2": 7,
-    "/assets/signe-BImVMGZz.svg": 20,
     "/assets/source-serif-4-DMe4EKeb.woff2": 11,
+    "/assets/signe-BImVMGZz.svg": 20,
+    "/assets/col-YY-iYA9X.svg": 9,
+    "/assets/noto-naskh-arabic-DIN-4rtF.woff2": 7,
     "/local": 22
   }
 }

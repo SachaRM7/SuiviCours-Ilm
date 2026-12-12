@@ -309,6 +309,7 @@ export function Graphic({ s }: { s: Study }) {
               {label(s.data)} · Support dérivé v{r.revision}
             </div>
             <h1>{r.title}</h1>
+            <Meta>Relations du cours · Partie {r.part}</Meta>
           </div>
           <Diagram edition={s.book} r={r} zoom={zoom} />
           {s.book.number === 4 && (

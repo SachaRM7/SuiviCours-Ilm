@@ -1529,7 +1529,13 @@ header button:disabled {
   cursor: default;
 }
 
+.plate{display:block;width:100%;height:auto;max-width:420px;flex-shrink:0;margin:0 auto;border-radius:20px 20px 5px 5px}
+.blank .plate{margin:0 auto 30px}
+.illustrated .plate{width:44%}
 @media(max-width:600px){
+.feature.illustrated{display:block;padding:0 0 16px;overflow:hidden}
+.illustrated .plate{width:100%;max-width:none;margin-bottom:22px;border-radius:0}
+.illustrated>div{padding-inline:19px}
 .blank{padding-top:12px}
 }
 .entry span{display:none}
