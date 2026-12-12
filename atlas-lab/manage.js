@@ -63,7 +63,7 @@ function copies() {
   );
 }
 function syncView() {
-  let conflict = S.scene === "SU-06";
+  let conflict = ["SU-06","EXC-11"].includes(S.scene);
   return (
     back("Retour") +
     head(

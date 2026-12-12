@@ -480,7 +480,7 @@ const index={
       "Reprise ciblée après arbitrage"
     ],
     "EXC-11": [
-      28,
+      23,
       "Conflit, arrivée tardive ou correction"
     ],
     "EXC-12": [

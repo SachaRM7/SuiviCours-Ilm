@@ -121,7 +121,7 @@ EXC
 28|Limite atteinte|Les envois de la source 09 sont suspendus. Aucun dépassement autorisé.
 29|Décision devenue obsolète|Le planning a changé depuis votre choix. Aucun lien enregistré.
 29|Décision prise en compte|Identité, accès et version revus. Seul le traitement lié reste à contrôler.|28|Suivre
-28|Modification concurrente|Les deux brouillons sont conservés. Comparaison nécessaire.|23|Continuité
+23|Modification concurrente|Les deux brouillons sont conservés. Comparaison nécessaire.
 29|Reprise impossible|Le fichier attendu est toujours absent. Un dépôt autorisé reste possible.|rescue|Secours
 CT
 28
