@@ -161,7 +161,9 @@ def build_index(db):
                 errors.append(("unresolved_url", path))
             else:
                 refs.add(name)
-                if name not in current:
+                if not origin.get("storage_checked", True):
+                    errors.append(("unverified_object", path))
+                elif name not in current:
                     errors.append(("missing_object", path))
     for path, item in docs.items():
         href = item["fields"].get("href")
@@ -180,6 +182,10 @@ def build_index(db):
             "ambiguous_routes": sum(len(dest) > 1 for dest in routes.values()),
         }
     )
+    if not origin.get("storage_checked", True):
+        for label in ("objects", "object_generations", "unreferenced_objects"):
+            counts.pop(label, None)
+        counts["storage_unchecked"] = 1
     counts.update(kind for kind, _ in errors)
     return docs, routes, errors, counts
 

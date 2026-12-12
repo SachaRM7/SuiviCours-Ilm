@@ -611,6 +611,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - V1 identifiée par la configuration publique et les règles. Aucune session Google Cloud temporaire active. Lecteur et index hors ligne dans v2/heritage, arrêt contrôlé sans authentification. Volumes, droits effectifs, absence de surcoût, données, relations et liens privés V1 non vérifiés. Aucune copie vers V2, régénération, intervention sur V1 ou mise en ligne.
 - Après accord final uniquement, une [redirection temporaire Firebase](https://firebase.google.com/docs/hosting/full-config#redirects) permettrait de garder le point d’entrée historique. Safari afficherait l’adresse de destination. Prévoir une correspondance des anciens liens authentifiés sans transfert de jetons, vérifier la session, les caches et le retour arrière vers la version Hosting conservée. Avant bascule, arrêter les écritures V1 après accord, rapprocher le dernier delta et les nouvelles éditions V2, puis ouvrir une seule voie d’écriture. Conserver exactement l’origine affichée demanderait une autre intégration.
 
+## 2026-12-12 — J0096 · D064, séparer les accès aux documents et aux pièces
+
+- La connexion temporaire a fonctionné. Le contrôle des trois permissions Firestore au niveau projet a réussi. Le même contrôle ne confirme pas les droits Storage au niveau projet et ne tranche pas les droits du bucket. Le premier lanceur a clos la session à cette étape, avant tout parcours des données.
+- Contrôles dissociés. Vérification du filtre Firestore sur le résultat réel précédent, formatage et analyse statique réussis. Une archive de documents seuls indique explicitement que les pièces restent à vérifier. Le test IAM direct du bucket est une [opération de classe B](https://cloud.google.com/storage/pricing) réservée à une enveloppe gratuite vérifiée.
+- Restent à établir la nouvelle session temporaire, les quotas, les lectures et la restauration V1 avant copie privée. Aucun changement de V1, V2 ou D063.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

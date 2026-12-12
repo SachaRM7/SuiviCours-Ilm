@@ -82,9 +82,6 @@ def metadata():
             "datastore.databases.getMetadata",
             "datastore.entities.get",
             "datastore.entities.list",
-            "storage.buckets.get",
-            "storage.objects.list",
-            "storage.objects.get",
         ]
         url = (
             "https://cloudresourcemanager.googleapis.com/v1/projects/"
@@ -128,6 +125,20 @@ class Source:
         check(time.time() < min(self.start + 3000, self.limits["expires"]))
         check(self.left[kind] >= n)
         self.left[kind] -= n
+
+    def bucket_access(self):
+        # This is a Class B operation, only within a verified free allowance.
+        perms = ["storage.objects.list", "storage.objects.get"]
+        self.charge("get")
+        answer = (
+            self.client.get(
+                GCS + q(self.bucket) + "/iam/testPermissions",
+                params=[("permissions", value) for value in perms],
+            )
+            .raise_for_status()
+            .json()
+        )
+        return sorted(set(perms) - set(answer.get("permissions", [])))
 
     def walk(self, parent=()):
         check(len(parent) <= 200)
@@ -276,9 +287,11 @@ class Source:
             raw({"metadata": item, "sha": strong.hexdigest(), "chunks": chunks}),
         )
 
-    def capture(self):
+    def capture(self, *, documents_only=False):
         try:
-            objects = self.objects()
+            if not documents_only:
+                check(not self.bucket_access())
+            objects = {} if documents_only else self.objects()
             check(
                 len(objects) <= self.left["get"]
                 and sum(int(o["size"]) for o in objects.values()) <= self.left["bytes"]
@@ -299,7 +312,8 @@ class Source:
             self.walk()
             for item in objects.values():
                 self.download(item)
-            check(objects == self.objects())
+            if not documents_only:
+                check(objects == self.objects())
             self.v.save(
                 "source",
                 raw(
@@ -308,7 +322,8 @@ class Source:
                         "owner": OWNER[0],
                         "readTime": self.stamp,
                         "bucket": self.bucket,
-                        "versions": True,
+                        "versions": not documents_only,
+                        "storage_checked": not documents_only,
                     }
                 ),
             )
@@ -342,10 +357,38 @@ if __name__ == "__main__":
             print("Droits de projet non confirmés :", missing)
             sys.exit(2)
         if sys.argv[1] == "access":
-            print("Accès de lecture au projet confirmé. Aucun document parcouru.")
-        elif sys.argv[1] == "capture":
-            bounds = json.loads(private_bytes(BASE / "verified-free.json"))
-            print(json.dumps(Source(bucket, bounds).capture()))
+            print("Lecture Firestore confirmée au niveau projet. Storage non évalué.")
+        elif sys.argv[1] == "database":
+            # Admin metadata only, no documents or billable Storage operations.
+            with httpx.Client(timeout=20, follow_redirects=False) as c:
+                result = (
+                    c.get(FIRE, headers={"Authorization": "Bearer " + session()})
+                    .raise_for_status()
+                    .json()
+                )
+                check(result["name"] == DATABASE)
+                print(
+                    json.dumps(
+                        {
+                            k: result.get(k)
+                            for k in ("freeTier", "locationId", "databaseEdition")
+                        }
+                    )
+                )
+        elif sys.argv[1] in ("capture", "documents", "bucket"):
+            bounds = json.loads(
+                private_bytes(BASE / ("verified-free-" + sys.argv[1] + ".json"))
+            )
+            src = Source(bucket, bounds)
+            if sys.argv[1] == "bucket":
+                try:
+                    print(json.dumps({"missing": src.bucket_access()}))
+                finally:
+                    src.client.close()
+            else:
+                print(
+                    json.dumps(src.capture(documents_only=sys.argv[1] == "documents"))
+                )
         else:
             sys.exit(2)
     except httpx.HTTPStatusError as ex:
