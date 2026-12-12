@@ -530,6 +530,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Trois mandats et coordination préparés ; flux indépendants proposés, E.0 priorité de convergence, transport désactivé et préconditions sans accès. P-F mis en attente, aucun P-L. Préparation de preview mobile fictive proposée uniquement à arbitrer, pas d'hébergement ni ouverture.
 - Aucun test réexécuté, accès privé, appel, dépense, changement de code, fusion, migration ou déploiement. Réserves J0077 conservées.
 
+## 2026-12-12 — J0079 : réception des livraisons D060 et rapprochement des préconditions
+
+- Base c58e7d0a77a845183167d1713c736f8bd331bf35, têtes et arbres complets vérifiés ; 167/19/3 chemins v2/expérience/docs, P-F inchangé. Livraisons D060 reçues : E.0 `b66cdf0`, transport Claude `74bc6ef`, préconditions `9edc3a9`, arrêt P-F confirmé `30da320` inchangé. [Revue indépendante documentaire](missions/D060-REVUE-INDEPENDANTE.md) favorable aux validations limitées, accords propriétaire attendus. Orientation Firebase/React sous autorité serveur prioritaire proposée, pas stack finale ; transport et E.0 cohérents sur documentation, raccordement non éprouvé. Préconditions rapprochées, cinq questions propriétaire et cible encore ouvertes. Preview protégée et émetteur distinct préparatoires proposés, non autorisés. D016/T08 global ouverts ; aucune porte réelle autorisée.
+- Rapports/contrats/relevés/code ciblé : 35 Node, 159/158 contrôles, 259 vues, 4 reprises ; 48 mesures par mode de latence ; Claude deux traces 48/48, 0 syscalls réseau, 10 blobs historiques identiques ; feuille préconditions rapprochée de RECETTE E.0. Recommandations non actées.
+- Aucun rejeu indépendant, inspection ZIP/HTML/captures, recalcul SHA-256, audit exhaustif, vérification publique prix/contrats, accès privé, appel, dépense, changement de code, fusion, migration ou déploiement. D060 dernière décision.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

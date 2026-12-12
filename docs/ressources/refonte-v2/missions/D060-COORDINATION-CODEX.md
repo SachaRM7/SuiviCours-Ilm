@@ -16,3 +16,7 @@ P10-D accepté localement cebdc4389e845a2f64eea36c8d2f8b2a947a15cc ; contrat Cla
 
 ## Sortie
 Branches isolées, preuves reproductibles, matrice des décisions et dépendances, blocages, non-testés et recommandations. Aucune validation présumée, aucune nouvelle boucle générale de conception ou d'audit. Prioriser la fermeture des obstacles réels. Dès qu'une porte est prête, présenter son bulletin pour décision distincte ; ne pas l'exécuter. G0/G1, M0–M2, L/I/S, Claude A/B–F, Kutub/Qaf réels, B1–B4, P-L, P10-E connecté/F, T09 connecté, P11–P13 et tout déploiement restent non autorisés. Les noms de branches et répartition sont des choix d'organisation réversibles.
+
+## Réception D060 (aucune nouvelle décision)
+
+Livraisons D060 reçues : E.0 `b66cdf0`, transport Claude `74bc6ef`, préconditions `9edc3a9`, arrêt P-F confirmé `30da320` inchangé. [Revue indépendante documentaire](D060-REVUE-INDEPENDANTE.md) favorable aux validations limitées, accords propriétaire attendus. Orientation Firebase/React sous autorité serveur prioritaire proposée, pas stack finale ; transport et E.0 cohérents sur documentation, raccordement non éprouvé. Préconditions rapprochées, cinq questions propriétaire et cible encore ouvertes. Preview protégée et émetteur distinct préparatoires proposés, non autorisés. D016/T08 global ouverts ; aucune porte réelle autorisée.
