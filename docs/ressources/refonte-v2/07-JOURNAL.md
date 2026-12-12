@@ -369,6 +369,11 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Référentiel et instructions, sections pertinentes des documents de pilotage, du pipeline, E.1–E.5, P03-A/C et préparation F.3/F.4, clôture audit D016 consultés. Base `436e343492fa05282bf493e9cebfa85e6fc55ef3`. Aucune nouvelle observation externe ni test de connecteur, aucune donnée privée ou preuve religieuse consultée. Les réserves techniques restent ouvertes.
 - README, vision, pipeline, roadmap, registre, journal, plans et E.5/E.6 actualisés. E.1–E.5 livrés pour consolidation ; E.6 livrée pour validation. F.4 finale et P03 non clos, travaux F préservés ; attendre validation explicite E puis réconciliation. Aucun appel Claude, notification, dépense, code, migration ou déploiement.
 
+## 2026-12-12 — J0054 : validation P03-E et engagement F.4
+
+- Accord explicite du propriétaire : validation P03-E/E.6, autorisation F.4. D050 actée ; D045–D049 maintenues. Base `2abc0f1bdff90e0e6f32da3d1ecf8e80f7b392e5`. IF2/NT2/CR2 actées, réserves E à réconcilier. Aucun P04 autorisé.
+- AGENTS.md, README, vision, pipeline, roadmap, décisions, journal et plans actualisés ; P03-E validé, F.4 engagée. Contrôles documentaires de consolidation à mener ; aucun accès privé, test applicatif, appel Claude, dépense, code, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

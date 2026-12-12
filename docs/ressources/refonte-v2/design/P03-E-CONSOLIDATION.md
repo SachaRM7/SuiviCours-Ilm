@@ -1,6 +1,6 @@
 # P03-E.6 — Référence fonctionnelle consolidée de l'automatisation
 
-12 décembre 2026. **Livrée pour validation explicite du propriétaire (D050 proposée).** Base vérifiée : `436e343492fa05282bf493e9cebfa85e6fc55ef3`. D045–D049 actées ; P03-A/B/C/D validés ; P03-F.1–F.3 pré-cadrés avec IF2/NT2/CR2 actées, F.4 finale suspendue jusqu'à validation E et réconciliation. Aucun code, accès, surveillance, envoi, traitement, dépense, modèle, architecture détaillée ou recette réelle validé.
+12 décembre 2026. **Validée explicitement par le propriétaire (D050, 12 décembre 2026).** Base vérifiée : `436e343492fa05282bf493e9cebfa85e6fc55ef3`. D045–D049 actées ; P03-A/B/C/D validés ; P03-F.1–F.3 pré-cadrés avec IF2/NT2/CR2 actées, F.4 finale engagée après D050. Aucun code, accès, surveillance, envoi, traitement, dépense, modèle, architecture détaillée ou recette réelle validé.
 
 ## 1. Objet et décisions
 
@@ -130,4 +130,4 @@ UX-01/03/04 : étude prioritaire et accès contextuel ; UX-05/06 : pédagogie, r
 
 Cas critiques à exécuter : deux imports concurrents, source partielle et résumé, absence de capture vs non-exécution, version modifiée, rattachement ambigu et séance déplacée, changement de droit, double job, réponse tardive, faux zéro/exact, perte de nuance ou condition, référence absente vs preuve indispensable, sortie malformée et rendu FR/AR, PU2 séparabilité et non-propagation, anomalie sans intervention utile, AR2 abstention et décision obsolète, coût inconnu et appels concurrents, plafond, pause et reprise, notification groupée/partielle et silence, confidentialité, repli manuel, lecture et historique hors ligne. Contrôles P01 A-13/14/16–19/21–25 et D016 restent ouverts ; aucun défaut déclaré corrigé. Les tests de fidélité et d'autonomie doivent être exécutés sur cas positifs/négatifs fictifs puis données autorisées, sans exposer de cours réel dans le dépôt. Aucune source religieuse réelle consultée, aucun benchmark externe, test applicatif, appel Claude, notification, accès privé, achat, migration ou déploiement.
 
-**État :** D045–D049 actées ; E.1–E.5 livrés pour consolidation ; E.6 livrée pour validation (D050 proposée). P03-E n'est pas encore validé dans son ensemble. Les contrats fonctionnels détaillés et reports restent soumis à qualification ; aucun pouvoir ou budget nouveau activé. P03-F.4 finale et P03 restent bloqués jusqu'à validation E et réconciliation.
+**État :** D045–D049 actées ; E.1–E.5 consolidés ; E.6 et P03-E validés explicitement (D050). Les contrats fonctionnels détaillés et reports restent soumis à qualification ; aucun pouvoir ou budget nouveau activé. P03-F.4 finale engagée ; P03-F/P03 restent à valider après réconciliation.

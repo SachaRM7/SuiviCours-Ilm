@@ -2,7 +2,7 @@
 
 12 décembre 2026. **Pré-cadrage engagé sur demande explicite du propriétaire**, en parallèle du traitement P03-E dans une autre discussion. Base vérifiée après réconciliation concurrente : `b3386ddd7a7111733f6e91c42100c0bdcb250395`. P03-A/B/C validés, D.1–D.5 actés (I2/D043), D.6 livrée pour validation (D044 proposée). P03-D et P03-E non validés à cette base. Ce travail parallèle ne vaut pas clôture ou validation de D/E, ni lancement de P04.
 
-État actualisé au 12 décembre : D044 actée, D validé ; E.1 engagé (Q-E01 ouverte), base réconciliée `a9c491506322c28f6bd2898412b6d252b760f185`.
+État actualisé au 12 décembre : D044 et D050 actées, D/E validés. F.4 finale engagée, base `2abc0f1bdff90e0e6f32da3d1ecf8e80f7b392e5` ; P04 non engagé.
 
 ## Finalité et dépendances
 
@@ -17,9 +17,9 @@ Sources : [P03-A](P03-A-BESOINS-USAGES.md) (37 besoins et 24 scénarios), [M1-R]
 | F.1 | [Inventaire fonctionnel](P03-F1-INVENTAIRE-ECRANS-ETATS.md) : granularité des surfaces, états et variantes, entrées/retours, réserve D/E ; arbitrage Q-F01 | Livré pour consolidation partielle : IF2/D-F01, SF-01–29, réserves D/E |
 | F.2 | [Parcours et interactions transversales](P03-F2-PARCOURS-INTERACTIONS.md) : navigation, contexte, retours, reprise, états croisés, 13 situations FT ; cohérence mobile/ordinateur | Livré pour consolidation partielle : NT2/D-F02, FT-01–13 |
 | F.3 | [Couverture et critères de recette](P03-F3-COUVERTURE-RECETTE.md) : matrices de travail 37 besoins/24 scénarios, neuf groupes RC, reports T01–T09, réserves E | Livré pour consolidation partielle : CR2/D-F03, 37 besoins/24 scénarios, neuf RC |
-| F.4 | [Préparation et liste de reprise](P03-F4-PREPARATION-CONSOLIDATION.md) : référence finale A–E, arbitrages et preuves, inconnues, conditions de passage P04 ; validation explicite | Préparation livrée, consolidation finale bloquée par E |
+| F.4 | [Préparation et liste de reprise](P03-F4-PREPARATION-CONSOLIDATION.md) : référence finale A–E, arbitrages et preuves, inconnues, conditions de passage P04 ; validation explicite | Préparation livrée, consolidation finale engagée après D050 |
 
-État de reprise : IF2, NT2 et CR2 actées (D-F01–03). IM2/D045 actée, E.2 engagée à la base `d458b7ff9dff1d9bf6079236a3f0427b0f8095eb`. Travail indépendant F terminé ; compléter les réserves et soumettre la référence finale seulement après E.6 validé.
+État de reprise : IF2, NT2 et CR2 actées (D-F01–03). D050 actée, E.6 validée. Compléter les réserves dans F.4 et soumettre la référence finale ; P04 non engagé.
 
 ## Travail parallèle et contrôle de sortie
 
