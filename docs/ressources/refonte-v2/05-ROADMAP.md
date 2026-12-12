@@ -88,3 +88,7 @@ Préservation des données, traçabilité religieuse, autonomie observable, desi
 ## État actif et prochaine vague — D057
 
 D057 (12 décembre 2026) : P10-A et résultats T08 locaux validés avec réserves, chaîne B validée expérimentalement. Deux entrées V1/V2 temporaires (V1 seule production), projections de lecture et commandes distinctes sous autorité serveur ; aucun choix de stack final. P10-B/T08 local, T05-A/T06-A/T07-A documentaires ou fictifs et T01-B0 documentaire autorisés selon [coordination et cinq mandats D057](missions/D057-COORDINATION-CODEX.md). B1–B4, services réels, P10-C–F, P11–P13, fusion, migration, dépenses et déploiement non autorisés. D016 et réserves P09/P12 maintenues ; exécution des nouveaux lots non constatée.
+
+### T01-B0 · branche de mission D057
+
+[Dossier de décision B1](missions/t01-b0/README.md) préparé sur `codex/t01-b0-doc` pour revue ChatGPT puis décision propriétaire. B0 reste ouvert. Aucun accès privé, inventaire réel ou budget accordé. B1–B4 soumis à accords distincts, sans incidence sur P10-B fictif.

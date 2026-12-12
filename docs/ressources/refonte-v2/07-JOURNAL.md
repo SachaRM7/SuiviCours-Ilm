@@ -492,6 +492,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Mandats et prompts autonomes P10-B/T08, T05-A, T06-A, T07-A, T01-B0 préparés ; trois flux coordonnés, branches de mission disjointes, contrats versionnés et arrêt pour revue. Les noms de branches et l'organisation sont des recommandations opérationnelles.
 - Aucune réexécution des essais, nouveau test, accès privé, dépense, changement de code, fusion des branches de mission, migration ni déploiement. Réserves de la revue J0071 conservées ; les nouvelles missions restent à lancer dans Codex.
 
+## 2026-12-12 — T01-B0 documentaire · proposition sur branche isolée
+
+- Base D057 `f8da162c9aa2a2e771808b2dd761bc3dff40d98c`, branche `codex/t01-b0-doc`. [Dossier B1](missions/t01-b0/README.md) préparé à partir du protocole T01-B et des relevés fictifs T01-A. Checklist et demande privées vierges, coûts illustratifs, contrôles et modèles de preuves.
+- Liens locaux et calculs fictifs contrôlés, sortie `4 0.097527456`. Aucun rejeu T01-A, accès privé, inventaire, provisionnement, dépense ou sauvegarde. Aucun défaut clôturé. D016 maintenue.
+- Revue ChatGPT puis validation propriétaire attendues. B0 ouvert, aucun accord B1–B4 déduit.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
