@@ -60,3 +60,8 @@ Les mentions historiques D056–D058 demeurent traçables ; D059 prévaut pour l
 ## Réception D059 (aucune nouvelle décision)
 
 Livraisons D059 reçues : P10-D/T08 `cebdc43`, contrat Claude sur doubles `aaca282`, pilote P-F `30da320`. [Revue indépendante documentaire](missions/D059-REVUE-INDEPENDANTE.md) favorable aux validations locales/fictives avec réserves, accords propriétaire attendus. P-L non qualifié (Linux/Qt, entrée fermée A, poste et résidus hors preuve). P10-E.0 préparatoire et transport Claude dédié désactivé proposés, non autorisés. B1–B4, services réels, P10-E/F, P11–P13 et déploiement non autorisés ; D016/T08 global ouverts.
+
+## État actif — D060
+
+D060 (12 décembre 2026) : P10-D/T08 validés localement avec réserves (cebdc43), contrat Claude sur doubles validé (aaca282), résultats fictifs P-F validés (30da320), pilote mis en attente et P-L interdit. P10-E.0 architecture de convergence et préparation locale des adaptateurs autorisés sans connexion réelle ni stack finale ; transport Claude dédié préparé sur doubles uniquement, sans API ni dépense ; établissement des préconditions B0/Granola/MCP autorisé sans accès privé ni ouverture de service. [Coordination et mandats D060](missions/D060-COORDINATION-CODEX.md). D016 et réserves précédentes maintenues, T08 global ouvert. B1–B4, services réels, P10-E connecté/F, P11–P13, T09 connecté, choix majeurs, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+Les mentions historiques D056–D059 demeurent traçables ; D060 prévaut uniquement pour les périmètres validés ou autorisés.

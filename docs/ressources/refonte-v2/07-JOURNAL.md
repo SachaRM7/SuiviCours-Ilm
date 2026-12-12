@@ -523,6 +523,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Rapports/contrats/relevés et code ciblé consultés : 30 Node, 8 Python, 159/158 contrôles, 259 vues, 192 paires ; Claude deux traces 27/27 et 0 syscalls réseau ; P-F six parcours par mode, contrôle ciblé sur fichiers et traces. Aucun rejeu indépendant, inspection visuelle ou ZIP, audit exhaustif, vérification publique des tarifs/contrats ou recalcul d'empreintes.
 - Propositions non actées, D059 dernière décision ; aucun accès privé, appel, dépense, changement de code, fusion, migration ou déploiement.
 
+## 2026-12-12 — J0078 : validation des livraisons D059 et autorisation D060
+
+- Accord propriétaire explicite sur six décisions. Base 16747434c3317345fa9914364444ec91f64a3b65, têtes D cebdc43/Claude aaca282/P-F 30da320 vérifiées ; pilotage, plan, revue D059, D016, D.0/T08, décisions Claude, fiches Granola/MCP/B0 consultés.
+- D060 (12 décembre 2026) : P10-D/T08 validés localement avec réserves (cebdc43), contrat Claude sur doubles validé (aaca282), résultats fictifs P-F validés (30da320), pilote mis en attente et P-L interdit. P10-E.0 architecture de convergence et préparation locale des adaptateurs autorisés sans connexion réelle ni stack finale ; transport Claude dédié préparé sur doubles uniquement, sans API ni dépense ; établissement des préconditions B0/Granola/MCP autorisé sans accès privé ni ouverture de service. [Coordination et mandats D060](missions/D060-COORDINATION-CODEX.md). D016 et réserves précédentes maintenues, T08 global ouvert. B1–B4, services réels, P10-E connecté/F, P11–P13, T09 connecté, choix majeurs, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+- Trois mandats et coordination préparés ; flux indépendants proposés, E.0 priorité de convergence, transport désactivé et préconditions sans accès. P-F mis en attente, aucun P-L. Préparation de preview mobile fictive proposée uniquement à arbitrer, pas d'hébergement ni ouverture.
+- Aucun test réexécuté, accès privé, appel, dépense, changement de code, fusion, migration ou déploiement. Réserves J0077 conservées.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
