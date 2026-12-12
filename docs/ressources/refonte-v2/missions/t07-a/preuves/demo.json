@@ -1,0 +1,341 @@
+{
+  "synthetic": true,
+  "local": {
+    "first": "2026-12-12",
+    "last": "2026-12-15",
+    "scope": "demo/local",
+    "snapshot": "2026-12-15",
+    "partial": false,
+    "byKnowledge": {
+      "calcul": {
+        "byCondition": {},
+        "observations": [
+          {
+            "schema": "ilm.observation/1",
+            "attempt": "a",
+            "item": "911bf5b3822cb2df96ef36bf6944a23c4e682e96fa031fcfed3e34d23f121634",
+            "knowledge": "calcul",
+            "kind": "revealed",
+            "day": "2026-12-12",
+            "method": null,
+            "result": null,
+            "selfReport": "partial",
+            "aided": false,
+            "repeat": false,
+            "hard": false,
+            "local": true
+          },
+          {
+            "schema": "ilm.observation/1",
+            "attempt": "open",
+            "item": "6cb8f0629c210e1ae23c571fa6d5f7c46faf3a90a7f1286978c42bce78748d4e",
+            "knowledge": "calcul",
+            "kind": "open",
+            "day": "2026-12-12",
+            "method": "comparison",
+            "result": "not_evaluated",
+            "selfReport": null,
+            "aided": false,
+            "repeat": true,
+            "hard": false,
+            "local": true
+          }
+        ]
+      },
+      "unité": {
+        "byCondition": {
+          "recall_hint": {
+            "correct": 1,
+            "evaluated": 1
+          }
+        },
+        "observations": [
+          {
+            "schema": "ilm.observation/1",
+            "attempt": "surface",
+            "item": "efb2adcb765bb0b2acec15f98c2cbe4b7bc0d6e0a5d60648e27d385f7df4f0e5",
+            "knowledge": "unité",
+            "kind": "recall",
+            "day": "2026-12-12",
+            "method": "rule",
+            "result": "correct",
+            "selfReport": null,
+            "aided": true,
+            "repeat": false,
+            "hard": false,
+            "local": true
+          }
+        ]
+      },
+      "ordre": {
+        "byCondition": {},
+        "observations": []
+      },
+      "application": {
+        "byCondition": {
+          "application": {
+            "correct": 1,
+            "evaluated": 1
+          }
+        },
+        "observations": [
+          {
+            "schema": "ilm.observation/1",
+            "attempt": "case",
+            "item": "2d559b1c293971d6735fce0a04d56e65e429d918deb960fba752e86e6c6e9035",
+            "knowledge": "application",
+            "kind": "application",
+            "day": "2026-12-12",
+            "method": "rule",
+            "result": "correct",
+            "selfReport": null,
+            "aided": false,
+            "repeat": false,
+            "hard": false,
+            "local": true
+          }
+        ]
+      },
+      "mot": {
+        "byCondition": {
+          "recall": {
+            "correct": 1,
+            "evaluated": 1
+          }
+        },
+        "observations": [
+          {
+            "schema": "ilm.observation/1",
+            "attempt": "word",
+            "item": "a1558aa22a55505138fa5abc0f791e1ef37ee64535cb8ea4da6a58980ac1aab2",
+            "knowledge": "mot",
+            "kind": "recall",
+            "day": "2026-12-12",
+            "method": "rule",
+            "result": "correct",
+            "selfReport": null,
+            "aided": false,
+            "repeat": false,
+            "hard": false,
+            "local": true
+          }
+        ]
+      },
+      "triangle": {
+        "byCondition": {
+          "recognition": {
+            "correct": 0,
+            "evaluated": 1
+          }
+        },
+        "observations": [
+          {
+            "schema": "ilm.observation/1",
+            "attempt": "choice",
+            "item": "3fb167b4b6328f46546addf2c5f5f4124a7e486d4a21c13c8e6aa51bb003c7e7",
+            "knowledge": "triangle",
+            "kind": "recognition",
+            "day": "2026-12-12",
+            "method": "rule",
+            "result": "incorrect",
+            "selfReport": null,
+            "aided": false,
+            "repeat": false,
+            "hard": false,
+            "local": true
+          }
+        ]
+      },
+      "branche": {
+        "byCondition": {},
+        "observations": []
+      }
+    },
+    "availableKnowledge": 7,
+    "evaluatedKnowledge": 4
+  },
+  "before": {
+    "schema": "ilm.plan/1",
+    "day": "2026-12-15",
+    "status": "ready",
+    "capacity": 8,
+    "scope": "local",
+    "partial": false,
+    "gap": 3,
+    "target": null,
+    "picks": [
+      {
+        "item": "911bf5b3822cb2df96ef36bf6944a23c4e682e96fa031fcfed3e34d23f121634",
+        "knowledge": "calcul",
+        "intention": "reinforce",
+        "reason": "reported_gap",
+        "basis": "a"
+      },
+      {
+        "item": "efb2adcb765bb0b2acec15f98c2cbe4b7bc0d6e0a5d60648e27d385f7df4f0e5",
+        "knowledge": "unité",
+        "intention": "reinforce",
+        "reason": "assisted_or_repeated",
+        "basis": "surface"
+      },
+      {
+        "item": "3fb167b4b6328f46546addf2c5f5f4124a7e486d4a21c13c8e6aa51bb003c7e7",
+        "knowledge": "triangle",
+        "intention": "reinforce",
+        "reason": "incorrect_recognition",
+        "basis": "choice"
+      },
+      {
+        "item": "a1558aa22a55505138fa5abc0f791e1ef37ee64535cb8ea4da6a58980ac1aab2",
+        "knowledge": "mot",
+        "intention": "consolidate",
+        "reason": "interval_recall",
+        "basis": "word"
+      },
+      {
+        "item": "2d559b1c293971d6735fce0a04d56e65e429d918deb960fba752e86e6c6e9035",
+        "knowledge": "application",
+        "intention": "consolidate",
+        "reason": "interval_application",
+        "basis": "case"
+      },
+      {
+        "item": "a9cf3286d31286fb6649c30bf3d7c533fb19b6eaea7c634631daf0bfd87125cc",
+        "knowledge": "ordre",
+        "intention": "discovery",
+        "reason": "no_qualified_evaluation",
+        "basis": null
+      },
+      {
+        "item": "45da032bcbfafdc46b5d767b7d2fa8760abc0e323a5f20193fb2748d2f8610a4",
+        "knowledge": "branche",
+        "intention": "discovery",
+        "reason": "no_qualified_evaluation",
+        "basis": null
+      }
+    ]
+  },
+  "after": {
+    "capacity": 8,
+    "day": "2026-12-15",
+    "gap": 3,
+    "partial": true,
+    "picks": [
+      {
+        "state": "suspended"
+      },
+      {
+        "state": "suspended"
+      },
+      {
+        "basis": "choice",
+        "intention": "reinforce",
+        "item": "3fb167b4b6328f46546addf2c5f5f4124a7e486d4a21c13c8e6aa51bb003c7e7",
+        "knowledge": "triangle",
+        "reason": "incorrect_recognition"
+      },
+      {
+        "basis": "word",
+        "intention": "consolidate",
+        "item": "a1558aa22a55505138fa5abc0f791e1ef37ee64535cb8ea4da6a58980ac1aab2",
+        "knowledge": "mot",
+        "reason": "interval_recall"
+      },
+      {
+        "state": "suspended"
+      },
+      {
+        "state": "suspended"
+      },
+      {
+        "basis": null,
+        "intention": "discovery",
+        "item": "45da032bcbfafdc46b5d767b7d2fa8760abc0e323a5f20193fb2748d2f8610a4",
+        "knowledge": "branche",
+        "reason": "no_qualified_evaluation"
+      }
+    ],
+    "schema": "ilm.plan/1",
+    "scope": "local",
+    "status": "snapshot",
+    "target": null
+  },
+  "reconciliation": [
+    [
+      "start",
+      "held"
+    ],
+    [
+      "reveal",
+      "held"
+    ],
+    [
+      "self",
+      "held"
+    ],
+    [
+      "start",
+      "accepted"
+    ],
+    [
+      "submit",
+      "accepted"
+    ],
+    [
+      "correct",
+      "accepted"
+    ],
+    [
+      "start",
+      "held"
+    ],
+    [
+      "hint",
+      "held"
+    ],
+    [
+      "submit",
+      "held"
+    ],
+    [
+      "correct",
+      "held"
+    ],
+    [
+      "start",
+      "accepted"
+    ],
+    [
+      "submit",
+      "accepted"
+    ],
+    [
+      "correct",
+      "accepted"
+    ],
+    [
+      "start",
+      "held"
+    ],
+    [
+      "submit",
+      "held"
+    ],
+    [
+      "correct",
+      "held"
+    ],
+    [
+      "start",
+      "held"
+    ],
+    [
+      "submit",
+      "held"
+    ],
+    [
+      "correct",
+      "held"
+    ]
+  ]
+}
