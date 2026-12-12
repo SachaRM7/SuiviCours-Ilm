@@ -1,0 +1,16 @@
+{
+  "schema": "ilm.pu2/1",
+  "synthetic": true,
+  "account": "demo",
+  "professor": "prof",
+  "module": "formes",
+  "course": "atelier",
+  "source": "fixture",
+  "revision": 1,
+  "unit": "rectangle",
+  "version": 1,
+  "voice": "teacher",
+  "reference": "unspecified",
+  "status": "available",
+  "epoch": 1
+}

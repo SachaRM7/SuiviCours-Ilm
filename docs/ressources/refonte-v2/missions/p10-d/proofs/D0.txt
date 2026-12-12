@@ -1,0 +1,18 @@
+planned 406 octets M1 B → C read/2 → T06 + T07 → journal → I2/P2 OK · mutations refusées
+extra 92568 octets M3 B → C read/2 → T06 + T07 → journal → I2/P2 OK · mutations refusées
+T05 aller-retour et réouverture sous nouvelle époque {
+  reasons: [ 'not_found', 'timeout', 'no_page', 'text_only' ],
+  opinion: 'differs',
+  religiousVerification: false,
+  admission: 'teacher_only'
+}
+Pont Python T07 ms [ 31, 33, 33, 38, 53, 32 ] · exécutable absent refusé, zéro écriture
+OK · ports fermés, 17 vecteurs, deux comptes, 4 unités, cours v3, source et dérivés indépendants
+Concurrence HTTP · deux demandes avec transaction et pont bloquant 42 ms [ 'confirmed', 'conflict' ]
+OK · condition indivisible, injection, concurrence, SIGKILL, reprise, rejeu, correction T07
+OK · retrait original → cours → aire → dérivés et historique filtrés, réouverture sans ancien droit, nouvelle version FE-02
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.131s
+
+OK

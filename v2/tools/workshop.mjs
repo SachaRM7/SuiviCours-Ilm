@@ -1,3 +1,5 @@
+import { application } from "../src/delivered.ts";
+import { byAnchor } from "../src/corpus.ts";
 import { grade } from "../src/pedagogy.ts";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -161,6 +163,19 @@ export function accept(s, c, a) {
   const b = bind(a, c),
     q = b.cmd;
   const w = projection(s, c);
+  const hit = byAnchor(c, q.item);
+  const app = hit && application(hit.e, c);
+  if (app) {
+    check(
+      !s.entries.some(
+        (x) =>
+          x.value.kind === "practice" &&
+          practice(x).cmd.item === q.item &&
+          practice(x).cmd.action === "dispute",
+      ),
+    );
+    w.items[q.item] = app;
+  }
   check(
     b.epoch === c.epoch &&
       w.items[q.item] &&
@@ -177,7 +192,11 @@ export function accept(s, c, a) {
     !prior.length ||
       (prior.at(-1).day <= b.day && prior.at(-1).order < b.order),
   );
-  const outcome = oracle({ prior: prior.map((x) => x.cmd), cmd: q });
+  const outcome = oracle({
+    prior: prior.map((x) => x.cmd),
+    cmd: q,
+    application: app,
+  });
   if (q.action === "correct")
     check(
       same(

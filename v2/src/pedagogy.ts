@@ -6,7 +6,7 @@ import {
   type Workshop,
 } from "./learning.ts";
 import { check, type Entry } from "./corpus.ts";
-export function grade(i: Exercise, value: string) {
+export function grade(i: Exercise<string>, value: string) {
   const v = value.normalize("NFC").trim();
   if (i.mode === "open") return ["comparison", "not_evaluated"];
   if (i.variants.includes(v)) return ["rule", "correct"];

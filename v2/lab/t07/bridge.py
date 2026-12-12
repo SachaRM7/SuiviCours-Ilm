@@ -12,6 +12,11 @@ if __name__ == "__main__":
         body = parse(sys.stdin.read())
         prior = body["prior"]
         cmd = body["cmd"]
+        if "application" in body:
+            item = body["application"]
+            require(item["mode"]=="application" and item["family"]=="FE-08" and
+                    item["origin"]=="ai_application" and item["dependencies"][0]["unit"]=="area", "binding")
+            APPROVED[cmd["item"]] = item
         decode(cmd)
         require(len(prior) == cmd["expected"], "conflict")
         require(all(e["lane"] == cmd["lane"] and e["attempt"] == cmd["attempt"]

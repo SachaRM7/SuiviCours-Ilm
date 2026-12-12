@@ -165,7 +165,14 @@ try {
     request("b", "submit", 1, "cm²", "a"),
     request("c", "submit", 1, "cm", "a"),
   ];
+  const begin = performance.now();
   const results = await Promise.all(race.map((a) => status(a)));
+  console.log(
+    "Concurrence HTTP · deux demandes avec transaction et pont bloquant",
+    Math.round(performance.now() - begin),
+    "ms",
+    results,
+  );
   assert.deepEqual([...results].sort(), ["confirmed", "conflict"]);
   const win = race[results.indexOf("confirmed")];
   await stop();

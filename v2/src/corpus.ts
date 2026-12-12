@@ -104,6 +104,11 @@ export const get = (e: Edition, k: Family, p = 2) =>
   e.items.find((r) => r.kind === k && r.part === p);
 export function required(e: Edition, k: Family, p: number) {
   const course = ref(e, "course", p);
+  if (e.id.professor === "T" && e.id.module === "M") {
+    if (k === "term") return [ref(e, "course", 1)];
+    if (k === "image") return [course, ref(e, "term")];
+    if (k === "sheet" || k === "recall") return [course];
+  }
   switch (k) {
     case "original":
       return [];
@@ -276,7 +281,12 @@ export function validChange(x: unknown, c: Projection): Change {
       text(m.quote) &&
       hit.r.body.some((b) => b.includes(m.quote)),
   );
-  check((hit.r.kind === "recall") === (m.kind === "attempt"));
+  if (hit.e.id.professor === "T")
+    check(
+      (hit.r.kind === "recall") === (m.kind === "practice") &&
+        m.kind !== "attempt",
+    );
+  else check((hit.r.kind === "recall") === (m.kind === "attempt"));
   if (m.kind === "practice") {
     bind(a, c);
     return a;

@@ -2,6 +2,7 @@ import {
   check,
   exact,
   get,
+  byAnchor,
   ref,
   type Edition,
   type Projection,
@@ -31,7 +32,7 @@ export type Parent = {
   course: string;
   source: string;
   revision: number;
-  unit: Unit;
+  unit: Unit | "area";
   version: number;
   voice: string;
   reference: string;
@@ -47,7 +48,7 @@ export type Graphic = {
   parent: Parent;
   rows: { fr: string; ar: string; from: number; link: string }[];
 };
-export type Exercise = {
+export type Exercise<B extends string = Unit> = {
   schema: string;
   family: string;
   version: number;
@@ -55,7 +56,7 @@ export type Exercise = {
   mode: string;
   knowledge: string;
   origin: string;
-  block: Unit;
+  block: B;
   prompt: string;
   hint: string;
   criteria: string[];
@@ -123,7 +124,7 @@ export function compatible(c: Projection, w: Workshop) {
     ...w,
     items: Object.fromEntries(
       Object.entries(w.items).filter(([, i]) =>
-        i.dependencies.every((p) => ready(e, p.unit)),
+        i.dependencies.every((p) => p.unit !== "area" && ready(e, p.unit)),
       ),
     ),
     graphics: ready(e, "rectangle") ? w.graphics : [],
@@ -193,6 +194,8 @@ export function bind(a: Change, c: Projection) {
   const b = JSON.parse(a.value.text) as Bound;
   exact(b, "cmd previous day epoch order");
   const q = b.cmd;
+  const hit = byAnchor(c, a.value.anchor);
+  const made = hit?.e.id.professor === "T" && hit.r.kind === "recall";
   exact(q, "schema operation attempt item expected lane action value");
   check(
     q.schema === "ilm.practice/1" &&
@@ -201,7 +204,7 @@ export function bind(a: Change, c: Projection) {
       !a.remove &&
       a.base === 0 &&
       a.parent === null &&
-      pins.items.includes(q.item) &&
+      (made ? q.item === a.value.anchor : pins.items.includes(q.item)) &&
       [q.operation, q.attempt].every(
         (x) => typeof x === "string" && /^[a-z0-9-]{1,48}$/.test(x),
       ) &&
@@ -245,6 +248,10 @@ export function bind(a: Change, c: Projection) {
           ["matched", "partial", "different", "uncertain"].includes(t ?? "")) ||
         (q.action === "difficulty" && t === "hard")),
   );
+  if (made) {
+    check(a.value.quote === hit.r.body[0]);
+    return b;
+  }
   const e = geometry(c);
   const u = pins.blocks[q.item as keyof typeof pins.blocks] as Unit;
   check(
