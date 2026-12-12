@@ -1,0 +1,404 @@
+[
+  {
+    "schema": "ilm.exercise/1",
+    "synthetic": true,
+    "family": "FE-01",
+    "version": 1,
+    "dependencies": [
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "rectangle",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      },
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "aire",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    ],
+    "origin": "derived_from_teaching",
+    "context": "Géométrie · atelier fictif",
+    "block": "aire",
+    "knowledge": "calcul",
+    "mode": "mental",
+    "prompt": "Rappelez mentalement la règle de calcul de l’aire du rectangle.",
+    "hint": "Vérifiez les unités.",
+    "criteria": [
+      "conversion préalable",
+      "produit",
+      "unité carrée"
+    ],
+    "variants": [
+      "Pour un rectangle, convertir les longueurs dans la même unité avant de multiplier longueur et largeur. Le résultat est en unités carrées."
+    ],
+    "explanation": "Sans harmonisation, le produit ne suffit pas.",
+    "prepared": true
+  },
+  {
+    "schema": "ilm.exercise/1",
+    "synthetic": true,
+    "family": "FE-02",
+    "version": 1,
+    "dependencies": [
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "lexique",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    ],
+    "origin": "derived_from_teaching",
+    "context": "Géométrie · atelier fictif",
+    "block": "lexique",
+    "knowledge": "mot",
+    "mode": "recall",
+    "prompt": "FR → AR. Dans l’atelier de géométrie, comment dit-on rectangle ?",
+    "hint": "Le mot commence par م.",
+    "criteria": [
+      "terme arabe ou translittération préparée"
+    ],
+    "variants": [
+      "مُسْتَطِيل",
+      "مستطيل",
+      "mustaṭīl"
+    ],
+    "explanation": "Le terme désigne ici la figure plane.",
+    "prepared": true
+  },
+  {
+    "schema": "ilm.exercise/1",
+    "synthetic": true,
+    "family": "FE-03",
+    "version": 1,
+    "dependencies": [
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "rectangle",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      },
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "aire",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    ],
+    "origin": "derived_from_teaching",
+    "context": "Géométrie · atelier fictif",
+    "block": "aire",
+    "knowledge": "unité",
+    "mode": "recall",
+    "prompt": "Complétez la reformulation. Après conversion en cm des deux longueurs, le produit donnant l’aire du rectangle s’exprime en …",
+    "hint": "Unité de surface.",
+    "criteria": [
+      "unité complète"
+    ],
+    "variants": [
+      "cm²",
+      "centimètres carrés"
+    ],
+    "explanation": "Chaque facteur est en cm, le produit en cm².",
+    "prepared": true
+  },
+  {
+    "schema": "ilm.exercise/1",
+    "synthetic": true,
+    "family": "FE-04",
+    "version": 1,
+    "dependencies": [
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "arbre",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    ],
+    "origin": "derived_from_teaching",
+    "context": "Géométrie · atelier fictif",
+    "block": "arbre",
+    "knowledge": "triangle",
+    "mode": "recognition",
+    "prompt": "Où classer le triangle dans notre arbre ? A. Disques ou B. Polygones.",
+    "hint": "Ses côtés sont des segments.",
+    "criteria": [
+      "une lettre parmi A, B"
+    ],
+    "variants": [
+      "B"
+    ],
+    "explanation": "B. Le triangle est un polygone. A désigne la branche des disques.",
+    "prepared": true
+  },
+  {
+    "schema": "ilm.exercise/1",
+    "synthetic": true,
+    "family": "FE-05",
+    "version": 1,
+    "dependencies": [
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "rectangle",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      },
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "aire",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    ],
+    "origin": "derived_from_teaching",
+    "context": "Géométrie · atelier fictif",
+    "block": "aire",
+    "knowledge": "ordre",
+    "mode": "ordering",
+    "prompt": "Avant le calcul de l’aire du rectangle en cm², ordonnez ces actions par lettres. X convertir la longueur en cm, Y convertir la largeur en cm, P multiplier.",
+    "hint": "Le produit exige les deux conversions.",
+    "criteria": [
+      "une fois chaque lettre"
+    ],
+    "variants": [
+      "XYP",
+      "YXP"
+    ],
+    "explanation": "Les conversions sont indépendantes et précèdent le produit.",
+    "prepared": true
+  },
+  {
+    "schema": "ilm.exercise/1",
+    "synthetic": true,
+    "family": "FE-06",
+    "version": 1,
+    "dependencies": [
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "arbre",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    ],
+    "origin": "derived_from_teaching",
+    "context": "Géométrie · atelier fictif",
+    "block": "arbre",
+    "knowledge": "branche",
+    "mode": "relation",
+    "prompt": "Reconstruisez le lien manquant en texte. Formes → Disques et Formes → […] → Triangles. Écrivez le nom de la branche.",
+    "hint": "Cette branche regroupe des figures à côtés droits.",
+    "criteria": [
+      "branche parente"
+    ],
+    "variants": [
+      "Polygones",
+      "polygones"
+    ],
+    "explanation": "Les triangles appartiennent aux Polygones.",
+    "prepared": true
+  },
+  {
+    "schema": "ilm.exercise/1",
+    "synthetic": true,
+    "family": "FE-07",
+    "version": 1,
+    "dependencies": [
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "rectangle",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      },
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "aire",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    ],
+    "origin": "derived_from_teaching",
+    "context": "Géométrie · atelier fictif",
+    "block": "aire",
+    "knowledge": "calcul",
+    "mode": "open",
+    "prompt": "Expliquez avec vos mots les étapes du calcul de l’aire du rectangle.",
+    "hint": "Pensez aux unités.",
+    "criteria": [
+      "même unité avant calcul",
+      "produit",
+      "unité carrée"
+    ],
+    "variants": [
+      "Pour un rectangle, convertir les longueurs dans la même unité avant de multiplier longueur et largeur. Le résultat est en unités carrées."
+    ],
+    "explanation": "Comparez aussi la condition préalable avec votre réponse.",
+    "prepared": true
+  },
+  {
+    "schema": "ilm.exercise/1",
+    "synthetic": true,
+    "family": "FE-08",
+    "version": 1,
+    "dependencies": [
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "rectangle",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      },
+      {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "aire",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    ],
+    "origin": "ai_application",
+    "context": "Géométrie · atelier fictif",
+    "block": "aire",
+    "knowledge": "application",
+    "mode": "application",
+    "prompt": "Exemple d’application fictif. Rectangle de 3 cm sur 2 cm. Écrivez le calcul et son résultat en cm² sous la forme a×b=c cm².",
+    "hint": "Les deux longueurs sont déjà en cm.",
+    "criteria": [
+      "produit et résultat avec unité"
+    ],
+    "variants": [
+      "3×2=6 cm²",
+      "2×3=6 cm²"
+    ],
+    "explanation": "Les unités coïncident, 3 × 2 donne 6 cm².",
+    "prepared": true
+  }
+]
