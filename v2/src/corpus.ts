@@ -1,3 +1,4 @@
+import { bind } from "./learning.ts";
 import { key } from "./domain.ts";
 import type { Identity, Catalog, Module, DocumentKind } from "./domain.ts";
 export const kinds = [
@@ -47,7 +48,14 @@ export type Projection = {
   books: Edition[];
 };
 export type Mark = {
-  kind: "knowledge" | "favorite" | "note" | "highlight" | "flag" | "attempt";
+  kind:
+    | "knowledge"
+    | "favorite"
+    | "note"
+    | "highlight"
+    | "flag"
+    | "attempt"
+    | "practice";
   anchor: string;
   quote: string;
   text: string;
@@ -261,13 +269,19 @@ export function validChange(x: unknown, c: Projection): Change {
         "highlight",
         "flag",
         "attempt",
+        "practice",
       ].includes(m.kind) &&
       typeof m.text === "string" &&
-      m.text.length <= 3000 &&
+      m.text.length <= (m.kind === "practice" ? 8192 : 3000) &&
       text(m.quote) &&
       hit.r.body.some((b) => b.includes(m.quote)),
   );
   check((hit.r.kind === "recall") === (m.kind === "attempt"));
+  if (m.kind === "practice") {
+    bind(a, c);
+    return a;
+  }
+  check(!a.id.startsWith("pc-"));
   if (m.kind !== "attempt")
     check(["course", "term", "summary", "sheet"].includes(hit.r.kind));
   if (["flag", "highlight", "favorite"].includes(m.kind)) check(m.text === "");

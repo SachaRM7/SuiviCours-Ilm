@@ -10,6 +10,7 @@ import {
   check,
   byAnchor,
   type Change,
+  type Projection,
   type Edition,
   type Family,
   type Entry,
@@ -301,15 +302,24 @@ export function snapshot(state: State, scenario: Scenario) {
     entries: state.entries.filter((x) => byAnchor(data, x.value.anchor)),
   };
 }
-export function execute(state: State, scenario: Scenario, input: unknown) {
+export function execute(
+  state: State,
+  scenario: Scenario,
+  input: unknown,
+  extended?: Projection,
+  accept?: (s: State, c: Projection, a: Change) => boolean,
+) {
   try {
-    const c = publish(state, scenario);
+    const c = extended ?? publish(state, scenario);
     const a = validChange(input, c);
+    if (a.value.kind === "practice") check(accept);
     const seen = state.receipts.find((x) => x.op === a.op);
     if (seen) {
       check(JSON.stringify(seen.command) === JSON.stringify(a));
       return { status: "replayed", rev: seen.rev };
     }
+    if (a.value.kind === "practice" && !accept!(state, c, a))
+      return { status: "conflict" };
     const prev = state.entries.find((x) => x.id === a.id);
     if (a.base !== (prev?.rev ?? 0) || a.parent !== (prev?.op ?? null))
       return { status: "conflict" };

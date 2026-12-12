@@ -1,3 +1,10 @@
+import {
+  ports,
+  compatible,
+  verify,
+  practice,
+  type Workshop,
+} from "./learning.ts";
 import { scenarios } from "./scenarios";
 import {
   byAnchor,
@@ -15,6 +22,7 @@ import {
 } from "./corpus.ts";
 export type Model = {
   data: Projection;
+  lab: Workshop;
   entries: Entry[];
   revoked: boolean;
   offline: boolean;
@@ -50,7 +58,7 @@ export async function call(type: string, body: unknown = null) {
   const r = await fetch("/local", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ type, body, scenario }),
+    body: JSON.stringify({ type, body, scenario, ports }),
     redirect: "error",
     cache: "no-store",
   });
@@ -58,7 +66,7 @@ export async function call(type: string, body: unknown = null) {
   return r.json();
 }
 export function unpack(raw: unknown, offlineMode = false): Model {
-  exact(raw, "data entries revoked");
+  exact(raw, "data entries revoked lab");
   const m = raw as Model;
   const data = decode(m.data, m.data.account);
   check(
@@ -99,13 +107,18 @@ export function pin(m: Model, pins: string[], auto = false) {
       for (const r of e.items)
         if (r.kind === "recall") chosen.push(ref(e, r.kind));
   const data = subset(c, chosen);
-  const entries = m.entries.filter((e) => byAnchor(data, e.value.anchor));
+  const lab = compatible(data, m.lab);
+  const entries = m.entries.filter(
+    (e) =>
+      byAnchor(data, e.value.anchor) &&
+      (e.value.kind !== "practice" || lab.items[practice(e).cmd.item]),
+  );
   write(name, {
     pins: [...new Set(pins.filter((id) => byAnchor(c, id)))],
     auto,
     account: c.account,
     epoch: c.epoch,
-    cache: { data, entries, revoked: m.revoked },
+    cache: { data, lab, entries, revoked: m.revoked },
   });
 }
 export function cache() {
@@ -116,8 +129,13 @@ export function cache() {
   return m;
 }
 export async function load(type = "read", body: unknown = null) {
-  if (offline()) return cache();
+  if (offline()) {
+    const m = cache();
+    await verify(m.data, m.lab);
+    return m;
+  }
   const m = unpack(await call(type, body));
+  await verify(m.data, m.lab);
   const d = disk();
   const same = m.data.account === d?.account;
   if (same) check(m.data.epoch >= d.epoch);
@@ -170,6 +188,7 @@ export function enqueue(
   entry?: Entry,
   remove = false,
   id = crypto.randomUUID() as string,
+  op = crypto.randomUUID() as string,
 ) {
   const c = m.data,
     d = disk();
@@ -179,7 +198,7 @@ export function enqueue(
   const a = validChange(
     {
       schema: "ilm.command/1",
-      op: crypto.randomUUID(),
+      op,
       id: entry?.id ?? id,
       base: entry?.rev ?? 0,
       parent: entry?.op ?? null,
@@ -193,11 +212,14 @@ export function enqueue(
   write(queueKey(a), { status: "pending", a });
   return a;
 }
+function order(a: Change) {
+  return a.value.kind === "practice" ? JSON.parse(a.value.text).order : 0;
+}
 export async function sync(m: Model) {
   const batch = queue(m.data)
     .filter((p) => p.a && p.status === "pending")
     .map((p) => p.a!)
-    .sort((a, b) => a.base - b.base);
+    .sort((a, b) => a.base - b.base || order(a) - order(b));
   const done: Change[] = [];
   for (const a of batch) {
     const r = await call("command", a);
@@ -219,7 +241,7 @@ export async function sync(m: Model) {
   return next;
 }
 export function keepBoth(m: Model, a: Change) {
-  check(a.value.kind !== "attempt" && !a.remove);
+  check(!["attempt", "practice"].includes(a.value.kind) && !a.remove);
   enqueue(m, a.value, undefined, false, "copy-" + a.op);
   localStorage.removeItem(queueKey(a));
 }

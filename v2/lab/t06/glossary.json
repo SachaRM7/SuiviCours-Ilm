@@ -1,0 +1,66 @@
+{
+  "ref": {
+    "schema": "ilm.glossary/1",
+    "id": "atelier-ar",
+    "account": "demo",
+    "voice": "lab",
+    "version": 1,
+    "epoch": 1,
+    "status": "available",
+    "synthetic": true
+  },
+  "pairs": [
+    {
+      "fr": "Rectangle",
+      "ar": "مُسْتَطِيل"
+    },
+    {
+      "fr": "Quatre angles droits",
+      "ar": "أَرْبَعُ زَوَايَا قَائِمَةٍ"
+    },
+    {
+      "fr": "Longueur × largeur, si les longueurs sont dans la même unité.",
+      "ar": "الطُّولُ × الْعَرْضُ إِذَا كَانَا بِوَحْدَةِ الْقِيَاسِ نَفْسِهَا"
+    },
+    {
+      "fr": "Rectangle",
+      "ar": "مُسْتَطِيل"
+    },
+    {
+      "fr": "Longueur",
+      "ar": "طُول"
+    },
+    {
+      "fr": "Largeur",
+      "ar": "عَرْض"
+    },
+    {
+      "fr": "Longueur et largeur du rectangle",
+      "ar": "طُولُ الْمُسْتَطِيلِ وَعَرْضُهُ"
+    },
+    {
+      "fr": "Les deux longueurs sont exprimées dans la même unité de mesure.",
+      "ar": "الطُّولُ وَالْعَرْضُ بِوَحْدَةِ الْقِيَاسِ نَفْسِهَا"
+    },
+    {
+      "fr": "Aire du rectangle (مُسْتَطِيل) = longueur × largeur",
+      "ar": "مِسَاحَةُ الْمُسْتَطِيلِ = الطُّولُ × الْعَرْضُ"
+    },
+    {
+      "fr": "Les quatre angles droits du rectangle",
+      "ar": "الزَّوَايَا الْقَائِمَةُ الْأَرْبَعُ لِلْمُسْتَطِيلِ"
+    },
+    {
+      "fr": "Aire du rectangle par produit des longueurs exprimées dans une même unité",
+      "ar": "مِسَاحَةُ الْمُسْتَطِيلِ بِضَرْبِ الطُّولِ فِي الْعَرْضِ بِوَحْدَةٍ وَاحِدَةٍ"
+    },
+    {
+      "fr": "Le rectangle",
+      "ar": "الْمُسْتَطِيلُ"
+    },
+    {
+      "fr": "Quatre angles droits",
+      "ar": "أَرْبَعَ زَوَايَا قَائِمَةً"
+    }
+  ]
+}

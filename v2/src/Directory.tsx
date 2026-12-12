@@ -45,7 +45,7 @@ export function Directory({ s }: { s: Study }) {
   );
   const personal = s.entries.filter(
     (x) =>
-      x.value.kind !== "attempt" &&
+      !["attempt", "practice"].includes(x.value.kind) &&
       normalize(x.value.quote + " " + x.value.text).includes(normalize(q)),
   );
   return (

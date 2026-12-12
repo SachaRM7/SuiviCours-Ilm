@@ -1,0 +1,3 @@
+OK · ports fermés, 17 vecteurs, deux comptes, 4 unités, cours v3, source et dérivés indépendants
+OK · condition indivisible, injection, concurrence, SIGKILL, reprise, rejeu, correction T07
+OK · retrait original → cours → aire → dérivés et historique filtrés, réouverture sans ancien droit, nouvelle version FE-02

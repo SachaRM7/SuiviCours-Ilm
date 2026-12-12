@@ -31,6 +31,7 @@ const caption = {
   note: "Annotation",
   flag: "À revoir",
   attempt: "Tentative",
+  practice: "Étude",
 };
 function source(s: Study, id: string) {
   const hit = byAnchor(s.model.data, id);
@@ -492,22 +493,27 @@ export function Continuity({ s }: { s: Study }) {
           </Meta>
           {p.status === "conflict" && p.a && (
             <>
-              <p>{p.a.value.text}</p>
+              <p>
+                {p.a.value.kind === "practice"
+                  ? "Tentative locale conservée, rattachement interrompu."
+                  : p.a.value.text}
+              </p>
               <Meta>
                 Version confirmée ·{" "}
                 {m.entries.find((x) => x.id === p.a!.id)?.value.text}
               </Meta>
-              {!p.a.remove && p.a.value.kind !== "attempt" && (
-                <Button
-                  id={"both" + i}
-                  run={() => {
-                    keepBoth(m, p.a!);
-                    s.refresh();
-                  }}
-                >
-                  Conserver aussi une copie
-                </Button>
-              )}
+              {!p.a.remove &&
+                !["attempt", "practice"].includes(p.a.value.kind) && (
+                  <Button
+                    id={"both" + i}
+                    run={() => {
+                      keepBoth(m, p.a!);
+                      s.refresh();
+                    }}
+                  >
+                    Conserver aussi une copie
+                  </Button>
+                )}
             </>
           )}
         </section>
@@ -596,7 +602,15 @@ export function PrintView({ s }: { s: Study }) {
               Périmètre
               <select value={target} onChange={(e) => choose(e.target.value)}>
                 <option value="">Carnet entier</option>
-                {[...new Set(s.entries.map((x) => x.value.anchor))].map((a) => {
+                {[
+                  ...new Set(
+                    s.entries
+                      .filter(
+                        (x) => !["practice", "attempt"].includes(x.value.kind),
+                      )
+                      .map((x) => x.value.anchor),
+                  ),
+                ].map((a) => {
                   const h = byAnchor(data, a)!;
                   return (
                     <option key={a} value={a}>

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ilm.graphic/1",
+  "description": "Structure de transport. Les limites binaires, les liens, l'admission et les libellés sont contrôlés de nouveau dans contract.cjs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema","id","version","title","kind","rows","parent","translation"],
+  "properties": {
+    "schema": {"const":"ilm.graphic/1"},
+    "id": {"type":"string","pattern":"^[a-z]{1,24}$"},
+    "version": {"type":"integer","minimum":1,"maximum":9007199254740991},
+    "title": {"type":"string","minLength":1,"maxLength":100},
+    "kind": {"enum":["diagramme","relation","carte","chronologie","tableau"]},
+    "rows": {
+      "type":"array","minItems":2,"maxItems":12,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["fr","ar","from","link"],
+        "properties":{
+          "fr":{"type":"string","minLength":1,"maxLength":180},
+          "ar":{"type":"string","minLength":1,"maxLength":180},
+          "from":{"type":"integer","minimum":0,"maximum":11},
+          "link":{"type":"string","maxLength":40}
+        }
+      }
+    },
+    "parent":{"const":{
+      "schema":"ilm.pu2/1","synthetic":true,"account":"demo","professor":"prof",
+      "module":"formes","course":"atelier","source":"fixture","revision":1,
+      "unit":"rectangle","version":1,"voice":"teacher","reference":"unspecified",
+      "status":"available","epoch":1
+    }},
+    "translation":{"const":{
+      "schema":"ilm.glossary/1","id":"atelier-ar","account":"demo","voice":"lab",
+      "version":1,"epoch":1,"status":"available","synthetic":true
+    }}
+  }
+}

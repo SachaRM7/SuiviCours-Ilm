@@ -1,4 +1,6 @@
 // One loopback process for the compiled app and the fictional authority. Node 24.
+import { present, enable, accept, authorize } from "./workshop.mjs";
+import { ports } from "../src/learning.ts";
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -76,7 +78,9 @@ createServer(async (req, res) => {
       check(raw.length < 64000);
     }
     const msg = JSON.parse(raw);
-    exact(msg, "type scenario body");
+    const joined = Object.hasOwn(msg, "ports");
+    exact(msg, joined ? "type scenario body ports" : "type scenario body");
+    if (joined) check(JSON.stringify(msg.ports) === JSON.stringify(ports));
     check(Object.hasOwn(scenarios, msg.scenario));
     const { type, scenario, body } = msg;
     let sid = req.headers.cookie?.match(
@@ -100,11 +104,36 @@ createServer(async (req, res) => {
       const row = read.get(scope);
       const state = row ? JSON.parse(row.payload) : fresh(randomUUID());
       if (type === "read") check(body === null);
-      else if (type === "command") result = execute(state, scenario, body);
-      else if (type === "withdraw") {
+      else if (type === "command")
+        result = joined
+          ? execute(
+              state,
+              scenario,
+              body,
+              enable(state, snapshot(state, scenario)),
+              accept,
+            )
+          : execute(state, scenario, body);
+      else if (joined && type === "qualify") {
+        exact(body, "account epoch edition kind id");
+        result = authorize(
+          state,
+          enable(state, snapshot(state, scenario)),
+          body,
+        );
+      } else if (joined && type === "revise") {
+        check(!state.revoked && body === null && !state.revised);
+        state.revised = true;
+        state.epoch++;
+      } else if (type === "withdraw") {
         check(
           typeof body === "string" &&
-            byAnchor(snapshot(state, scenario).data, body),
+            byAnchor(
+              joined
+                ? enable(state, snapshot(state, scenario))
+                : snapshot(state, scenario).data,
+              body,
+            ),
         );
         state.blocked.push(body);
         state.epoch++;
@@ -121,7 +150,9 @@ createServer(async (req, res) => {
       save.run(scope, JSON.stringify(state));
       if (!result)
         result = {
-          ...snapshot(state, scenario),
+          ...(joined
+            ? present(state, snapshot(state, scenario))
+            : snapshot(state, scenario)),
           revoked: state.revoked || scenario === "denied",
         };
       db.exec("COMMIT");
