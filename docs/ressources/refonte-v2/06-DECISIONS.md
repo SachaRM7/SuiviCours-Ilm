@@ -184,3 +184,7 @@ D061 (12 décembre 2026) — Premier cours réel : accord explicite du propriét
 ## D063 — continuation technique uniquement
 
 Le propriétaire confirme l’accès D062 sur iPhone et reporte les retouches visuelles. [Mandat D063](missions/D063-IMPORT-AUTOMATIQUE-PROCHAIN-COURS-CODEX.md) appliqué au code isolé. La mise à jour privée, la lecture et la transmission du seul prochain cours, la tâche temporaire et le plafond proposé de 1,20 € TTC ne sont pas encore autorisés. Aucune autorisation récurrente.
+
+## D063 — accord explicite d’activation après réception
+
+Le propriétaire autorise la sauvegarde et la mise à jour privée avec MCP, la surveillance temporaire ciblée et le traitement du seul prochain cours par Claude à concurrence de 1,20 EUR TTC, sans abonnement ni recharge automatique. Arrêt dès publication ou exception bloquante, au plus tard 24 heures après le cours. Aucune récurrence ultérieure, ouverture publique ou modification V1. J0093 constate la mise en place, pas la réception future.
