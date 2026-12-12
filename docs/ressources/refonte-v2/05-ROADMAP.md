@@ -11,11 +11,11 @@ Dernière mise à jour : 12 décembre 2026 — P00/P01/P02 validés, P03-A valid
 | P02 | Recherche UI/UX | Références contextualisées, analyses et [synthèse](design/P02-E-SYNTHESE.md) | Validé |
 | P03 | Architecture d'expérience | [Plan P03](design/P03-PLAN.md), [référence finale F.4](design/P03-F4-CONSOLIDATION.md) et trois annexes, D051 actée | Validé |
 | P04 | Directions artistiques | [Plan P04](design/P04-PLAN.md), P04-A recherche, P04-B [planches comparatives](design/p04-b/P04-B-planches.html), [P04-C ATLAS retenue (D052)](design/P04-C-ATLAS.md), formalisation de travail | Choix artistique validé ; paramètres à éprouver P05/P07 |
-| P05 | Maquettes haute fidélité | [Plan P05](design/P05-PLAN.md), écrans mobiles/desktop et états validés | En cours (P05-A cadrage, rendus à produire) |
-| P06 | Assets | Illustrations, iconographie et éléments graphiques exclusifs | À faire |
-| P07 | Design system | Tokens, composants, variantes, règles responsive et accessibilité | À faire |
-| P08 | Motion design | Spécifications et démonstrations d'interactions et transitions | À faire |
-| P09 | Prototype interactif | Parcours représentatifs testables et recette de conception | À faire |
+| P05 | Maquettes haute fidélité | [Plan P05](design/P05-PLAN.md), écrans mobiles/desktop et états validés | Cadré ; réalisation confiée à Codex (D053), rendus à produire |
+| P06 | Assets | Illustrations, iconographie et éléments graphiques exclusifs | À faire — inclus au mandat Codex D053, dépendances/validations maintenues |
+| P07 | Design system | Tokens, composants, variantes, règles responsive et accessibilité | À faire — inclus au mandat Codex D053, dépendances/validations maintenues |
+| P08 | Motion design | Spécifications et démonstrations d'interactions et transitions | À faire — inclus au mandat Codex D053, dépendances/validations maintenues |
+| P09 | Prototype interactif | Parcours représentatifs testables et recette de conception | À faire — inclus au mandat Codex D053, dépendances/validations maintenues |
 | P10 | Intégration V2 | Lots de code isolés, tests, données compatibles, automatismes | À faire |
 | P11 | Fidélité visuelle | Comparatifs maquette/rendu, écarts corrigés et preuves | À faire |
 | P12 | Recette finale | iPhone, ordinateur, PWA, données, performances, sources, E2E | À faire |
@@ -76,3 +76,7 @@ P03-B et [M1-R](design/P03-B-CONSOLIDATION.md) validés (D028). P03-C engagé : 
 ## Critères transversaux
 
 Préservation des données, traçabilité religieuse, autonomie observable, design validé, accessibilité, robustesse et coût maîtrisé. Une phase ne peut être marquée validée sur une simple affirmation d'agent. Le journal doit renvoyer aux preuves et changements de statut.
+
+### Coordination du chantier design (D053)
+
+[Mandat maître Codex ATLAS P05–P09](missions/P05-P09-ATLAS-DESIGN-CODEX.md) autorisé par le propriétaire. Exécution non encore constatée ; P05-A cadré, maquettes à produire. ChatGPT pilote et révise les livraisons ; Codex exécute maquettes, assets, design system, motion et prototype/recette de conception isolés sur données fictives. Les portes de validation et jalons D016 restent dus, les missions techniques parallèles sont distinctes et préservées. P10–P13 ne sont pas autorisés par ce transfert.

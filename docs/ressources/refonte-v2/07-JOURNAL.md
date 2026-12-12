@@ -425,6 +425,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P05](design/P05-PLAN.md) : organisation proposée des 29 SF, P05-A cadré sur accueil/séance/lecteur/détail/révision/feedback/contrôle, mobile/desktop et états secondaires. Maquettes à produire, aucune P05 validée.
 - README, vision, roadmap, décisions, journal, méthode et plans actualisés. Aucune modification applicative, accès privé, test produit, dépense, appel Claude ou déploiement.
 
+## 2026-12-12 — J0062 : transfert de la réalisation design ATLAS à Codex (D053)
+
+- Demande explicite du propriétaire : confier désormais la réalisation du design à Codex avec un prompt complet. D053 actée. P03/D051 et ATLAS/D052 maintenues ; les premiers concepts ne valent pas maquettes finales. L'accueil P05-A n'a pas été produit avant ce changement de répartition.
+- [Mandat maître P05–P09](missions/P05-P09-ATLAS-DESIGN-CODEX.md) créé : lecture/concordance, autonomie sur choix réversibles, périmètre isolé, invariants fonctionnels, liberté artistique ATLAS, couverture IF2/CR2, maquettes, assets/licences, design system, motion, prototype et preuves, gates de validation et reprise documentaire. ChatGPT conserve pilotage et revue ; propriétaire valide les choix majeurs. P10 exclu, aucune mise en production autorisée.
+- Référentiel repris sur `7f3146d98c307b8bd62c651014528a7cda2e0066` ; AGENTS.md, instructions, sections pertinentes des documents de pilotage, formalisation ATLAS et plan P05 consultés. README, roadmap, décisions, journal, instructions, AGENTS.md et plan P05 actualisés. Travaux techniques parallèles préservés ; aucune exécution Codex constatée pour ce mandat, aucun nouveau code, maquette, test, accès privé, achat, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
