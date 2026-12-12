@@ -492,6 +492,14 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Mandats et prompts autonomes P10-B/T08, T05-A, T06-A, T07-A, T01-B0 préparés ; trois flux coordonnés, branches de mission disjointes, contrats versionnés et arrêt pour revue. Les noms de branches et l'organisation sont des recommandations opérationnelles.
 - Aucune réexécution des essais, nouveau test, accès privé, dépense, changement de code, fusion des branches de mission, migration ni déploiement. Réserves de la revue J0071 conservées ; les nouvelles missions restent à lancer dans Codex.
 
+## 2026-12-12 — J0073 • P10-B et T08 local livrés pour revue
+
+- D057, base documentaire `f8da162c9aa2a2e771808b2dd761bc3dff40d98c`, branche isolée `codex/p10-b-local`. Lecture et concordance AGENTS, pilotage, mandats, revue A, plan, D016, P03 et ATLAS. Reprise exacte de v2/ depuis 1718983 au commit 7c7c828. Référentiel actuel conservé.
+- [Application et parcours de revue](missions/p10-b/README.md) dans v2/, commit e81e0b7 puis finition et preuves `1cf8aee42ebd906189f13949014fd49ca85ae068`. Corpus, lecture et versions, recherche et lexique, K2/N3, O3/U3, exports de consultation, liens V1 et [contrats locaux](missions/p10-b/CONTRATS.md) sous autorité distincte. Choix de laboratoire réversibles.
+- [T08 local](missions/p10-b/T08.md) et [comparaisons](missions/p10-b/Comparaisons.pdf). Typage, lint et build réussis, 19 tests Node, 159 vues par moteur et 35/34 assertions, 38 contrôles de continuité supplémentaires par moteur. Conflit et rejeu, deux arrêts forcés du serveur, retrait et révocation, correction du retour réseau et de la gravure du Carnet. Quatre contrats T01-A, signatures historiques retrouvées, essais conditionnels administrateur distincts des autorisations.
+- [Matrice et limites](missions/p10-b/MATRICE.md). D016 et T08 global ouverts. Aucune preuve de sécurité de production, de PWA complète ou de Safari physique. V1, dépendances racine, règles et workflow inchangés. Aucun accès privé, raccordement chaîne B, dépense, migration, fusion ou déploiement.
+- Autorisé localement → réalisé sur branche de mission, soumis à revue indépendante et validation propriétaire. Aucune décision nouvelle. P10-C/D non engagés, aucun changement des chantiers parallèles.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

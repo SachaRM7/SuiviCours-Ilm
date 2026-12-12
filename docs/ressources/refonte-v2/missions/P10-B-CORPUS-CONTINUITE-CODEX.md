@@ -10,3 +10,7 @@ Autorisé D057. Lis et applique [la coordination commune](D057-COORDINATION-CODE
 5. T08 : reprendre les preuves A (11 tests, 82 vues/moteur, 35/34 assertions), harnais T01-A, défauts A-13/14/16/17/21–25/27 selon pertinence ; contrôles conditionnels admin émulateur ≠ autorisations. Cas négatifs intercomptes, parent/version invalides, retraits PU2, conflits, crash/reprise, doublons, persistance, absence de réseau réel. Build/typecheck/lint/tests ; Chromium/WebKit si disponibles ; comparer rendus à ATLAS mêmes données et 320/390/430, 1024/1280/1440 selon intention ; FR/AR, textes longs, zoom, focus, clavier, reflow, gestes et reduced-motion. Documenter écarts corrigés et restants. Ne pas promettre Safari physique, PWA complète ou conformité.
 ## Livrables et sortie
 Application locale exécutable, contrats versionnés et tests négatifs, rapport T08 distinct, matrice SF/états/parcours/risques et preuves comparatives, inventaire liens, documentation de reprise, limites et proposition de suite. Aucun changement V1/règles/workflow, aucun réseau réel ; vérifier diff. Arrêt après P10-B/T08 pour revue, pas P10-C/D, pas raccordement chaîne B.
+
+## Livraison soumise à revue
+
+[Application et reprise](p10-b/README.md) · [Contrats et compatibilité](p10-b/CONTRATS.md) · [Couverture et risques](p10-b/MATRICE.md) · [T08 local et reproduction](p10-b/T08.md) · [Comparaisons ATLAS](p10-b/Comparaisons.pdf). Validation indépendante et décision propriétaire attendues.

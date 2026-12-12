@@ -38,3 +38,5 @@ P03-F : [plan de consolidation](design/P03-F-PLAN.md) et [F.1 inventaire des éc
 ## Point de reprise actif — D057
 
 D057 (12 décembre 2026) : P10-A et résultats T08 locaux validés avec réserves, chaîne B validée expérimentalement. Deux entrées V1/V2 temporaires (V1 seule production), projections de lecture et commandes distinctes sous autorité serveur ; aucun choix de stack final. P10-B/T08 local, T05-A/T06-A/T07-A documentaires ou fictifs et T01-B0 documentaire autorisés selon [coordination et cinq mandats D057](missions/D057-COORDINATION-CODEX.md). B1–B4, services réels, P10-C–F, P11–P13, fusion, migration, dépenses et déploiement non autorisés. D016 et réserves P09/P12 maintenues ; exécution des nouveaux lots non constatée.
+
+**Suivi local de D057, branche codex/p10-b-local.** [P10-B livré pour revue](missions/p10-b/README.md), code et preuves à `1cf8aee` après reprise exacte de la tranche A. [T08 local exécuté](missions/p10-b/T08.md). Validation propriétaire en attente. Aucun changement de statut des autres missions, de D016 ou des autorisations.
