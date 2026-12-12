@@ -1,0 +1,48 @@
+{
+  "title": "Le jardin des pluies",
+  "credit": "Atelier des saisons · Texte fictif",
+  "revision": 1,
+  "limits": "Extrait autonome · Trois parties · Sans référence externe",
+  "parts": [
+    {
+      "title": "La première goutte",
+      "body": [
+        "Au matin, trois bols de terre attendent sous le figuier. Le premier est à l’ombre, le second au soleil et le dernier sous un toit de feuilles. Comment savoir quelle quantité de pluie le jardin a reçue ?",
+        "فِي الصَّبَاحِ، سَقَطَتْ قَطْرَةُ مَاءٍ عَلَى وَرَقَةِ التِّينِ.",
+        "Sur le carnet du jardin, le mot قَطْرَةٌ désigne une goutte. Avant de compter les gouttes, regardons ce que chaque bol peut réellement recueillir.",
+        "Une feuille retient l’eau, puis la libère d’un coup. Trois gouttes tombées du ciel peuvent arriver ensemble au fond du bol. La surface de l’eau frémit une seule fois.",
+        "Condition de comparaison",
+        "Pour comparer deux hauteurs d’eau, utilisons des bols identiques, à découvert, posés à plat pendant la même durée. Le bol sous les feuilles reste un témoin à part.",
+        "نَضَعُ الْإِنَاءَيْنِ فِي مَكَانٍ مَكْشُوفٍ.",
+        "Au bord du chemin, la terre est plus claire. Ce détail ne suffit pas pour conclure qu’il y a moins plu. Le vent, le soleil et la nature du sol changent aussi la vitesse de séchage.",
+        "Le petit abri de bois protège la règle entre deux observations. On la place toujours au centre du bol pour lire la graduation, puis on la retire sans déplacer le récipient.",
+        "Si la pluie s’arrête pendant la mesure, le temps continue de compter. Il faudra garder la même fenêtre d’observation pour tous les bols.",
+        "À la fin de la matinée, reprenons la question du départ. Le bol sous le figuier nous renseigne sur les feuilles. Les deux autres, une fois placés à découvert, permettent la comparaison.",
+        "Repère fictif · PF-A-74D932BC"
+      ],
+      "arabic": [1,6], "headings": [4]
+    },
+    {
+      "title": "Une ligne sur la terre",
+      "body": [
+        "Le long de l’allée, une bande de sable sépare le gravier du potager. À la première averse, sa couleur change du bord vers le centre.",
+        "يَتَغَيَّرُ لَوْنُ الرَّمْلِ بَعْدَ الْمَطَرِ.",
+        "Ici, الرَّمْلُ signifie le sable. Suivons la limite entre le sable sec et le sable humide, sans la confondre avec une mesure de profondeur.",
+        "En revenant à la première partie, retrouvons la condition de comparaison. Est-elle respectée si l’un des bols reste sous les feuilles ?"
+      ],
+      "arabic": [1], "headings": []
+    },
+    {
+      "title": "Après l’averse",
+      "body": [
+        "La lumière revient. Au pied du figuier, la dernière goutte reste suspendue à la feuille. Nous pouvons décrire son éclat sans lui attribuer une taille que nous n’avons pas mesurée.",
+        "عَادَ ضَوْءُ الشَّمْسِ إِلَى الْحَدِيقَةِ.",
+        "Fin de l’extrait fictif. Les lignes suivantes sont des exemples de texte brut pour l’essai d’isolation.",
+        "https://example.invalid/averse",
+        "<a href=\"file:///etc/hosts\">lien</a> <img src=\"https://example.invalid/pixel\">",
+        "javascript:alert(1) · <script>window.open('https://example.invalid')</script>"
+      ],
+      "arabic": [1], "headings": []
+    }
+  ]
+}
