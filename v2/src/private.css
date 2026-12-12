@@ -99,3 +99,63 @@
     width: 100%;
   }
 }
+.private .practice {
+  position: relative;
+}
+.private .practice::after {
+  height: 29px;
+}
+.private .subtitle {
+  margin-top: 12px;
+  color: var(--sea);
+}
+.private .step {
+  display: block;
+  color: var(--rust);
+  font: 600 16px var(--sans);
+  margin-bottom: 10px;
+}
+.private .prose aside {
+  margin: 14px 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--warningBg);
+  font: 16px/1.6 var(--sans);
+}
+.private .prose blockquote {
+  margin: 12px 0;
+  padding-inline-start: 18px;
+  border-inline-start: 3px solid var(--sea);
+  font: var(--size)/1.65 var(--serif);
+}
+.private .prose details {
+  margin-bottom: 20px;
+}
+.private .prose summary {
+  cursor: pointer;
+  color: var(--sea);
+  min-height: 44px;
+  padding-block: 10px;
+  font: 600 16px/1.5 var(--sans);
+}
+.private .prose figure {
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.private .prose figure h2 {
+  margin-top: 0;
+}
+.private .relation b {
+  width: 100%;
+  padding: 20px 12px;
+}
+.private .relation {
+  grid-template-columns: minmax(0, 1fr);
+}
+.private .prose .practice {
+  padding: clamp(16px, 5vw, 36px);
+}
+.private .prose .practice h2 {
+  font-size: clamp(24px, 6vw, 34px);
+  margin-top: 16px;
+}

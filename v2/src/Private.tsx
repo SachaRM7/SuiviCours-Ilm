@@ -45,6 +45,9 @@ type Edition = {
   blocks: Block[];
   result?: Products;
   model?: string;
+  title?: string;
+  subtitle?: string;
+  editorial?: boolean;
   release?: string;
 };
 export function Line({ text }: { text: string }) {
@@ -70,6 +73,9 @@ type View = "home" | "source" | "origin" | (typeof choices)[number][0];
 
 export function Reader({ data }: { data: Edition }) {
   const { blocks, result: r } = data;
+  const credit = data.editorial
+    ? "Édition IA · Codex, sans appel API"
+    : "Support préparé par Claude";
   const [view, setView] = useState<View>("home"),
     [query, search] = useState(""),
     [size, resize] = useState(21);
@@ -85,6 +91,7 @@ export function Reader({ data }: { data: Edition }) {
   const [closed, close] = useState(false);
   const title = choices.find((c) => c[0] === view)?.[1];
   const go = (to: View, n = 0) => {
+    if (to === "source") search("");
     prev.current.push({ view, y: window.scrollY });
     scroll.current = 0;
     pin(n);
@@ -113,9 +120,17 @@ export function Reader({ data }: { data: Edition }) {
   const proof = (x: Link) => (
     <details>
       <summary>Source · passage {x.source}</summary>
+      <Meta>Extrait original · sans correction</Meta>
       <blockquote>
         <Line text={x.proof} />
       </blockquote>
+      {r?.notes
+        .filter((n) => n.source === x.source && x.proof.includes(n.reading))
+        .map((n, i) => (
+          <aside key={i}>
+            <Line text={n.caution} />
+          </aside>
+        ))}
       {r?.passages[x.source - 1].constraints.map((z, i) => (
         <p key={i}>
           <Line text={z} />
@@ -178,7 +193,12 @@ export function Reader({ data }: { data: Edition }) {
             <div className="opening">
               <div>
                 <div className="cap">Bibliothèque privée</div>
-                <h1>{r?.chapters[0]?.title || "Introduction au module"}</h1>
+                <h1>
+                  {data.title ||
+                    r?.chapters[0]?.title ||
+                    "Introduction au module"}
+                </h1>
+                {data.subtitle && <p className="subtitle">{data.subtitle}</p>}
               </div>
               <Cover num={4} />
             </div>
@@ -187,7 +207,8 @@ export function Reader({ data }: { data: Edition }) {
                 <div className="cap">Séance 01 · Français et arabe</div>
                 <h2>{r ? "Étudier la séance" : "Lire la transcription"}</h2>
                 <Meta>
-                  {blocks.length} passages · Texte transmis directement
+                  {blocks.length} passages ·{" "}
+                  {r ? credit : "Texte transmis directement"}
                 </Meta>
                 <Button
                   id="read"
@@ -249,22 +270,21 @@ export function Reader({ data }: { data: Edition }) {
                 </div>
                 {r && (
                   <p>
-                    Version 1 · {data.model} · {data.release}
+                    Version 1 · {data.editorial ? credit : data.model} ·{" "}
+                    {data.release}
                   </p>
                 )}
                 <p>
                   Les passages sont des repères de lecture. Aucune source
-                  religieuse externe n’a été vérifiée.
+                  religieuse externe n’a été vérifiée. Aucun contrôle audio. Les
+                  fiches, schémas, explications et traductions sont des aides à
+                  l’étude. Les citations brutes peuvent contenir des erreurs.
                 </p>
               </>
             ) : (
               <>
                 <div className="privtools">
-                  <Meta>
-                    {view === "source"
-                      ? "Texte brut"
-                      : "Support préparé par Claude"}
-                  </Meta>
+                  <Meta>{view === "source" ? "Texte brut" : credit}</Meta>
                   <Button
                     id="smaller"
                     label="Réduire le texte"
@@ -321,6 +341,25 @@ export function Reader({ data }: { data: Edition }) {
                 )}
                 {r && (
                   <div className="prose">
+                    {view === "passages" && data.editorial && (
+                      <aside>
+                        Lecture corrigée du texte fourni. Ponctuation et
+                        graphies harmonisées, hésitations conservées. Les
+                        incertitudes sont annotées. Aucune écoute audio.
+                      </aside>
+                    )}
+                    {view === "words" && (
+                      <aside>
+                        Traductions et graphies pédagogiques. Ouvrez la source
+                        pour distinguer le terme capté de l’équivalent proposé.
+                      </aside>
+                    )}
+                    {view === "references" && (
+                      <aside>
+                        Extraits à contrôler avant de citer ou mémoriser. Aucune
+                        authentification.
+                      </aside>
+                    )}
                     {view === "passages" &&
                       r.passages.map((b, i) => (
                         <div className="leaf" key={i}>
@@ -357,6 +396,9 @@ export function Reader({ data }: { data: Edition }) {
                       r.chapters.map((x, i) => (
                         <Fragment key={i}>
                           <h2>
+                            <span className="step">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
                             <Line text={x.title} />
                           </h2>
                           <p>
@@ -365,6 +407,15 @@ export function Reader({ data }: { data: Edition }) {
                           {proof(x)}
                         </Fragment>
                       ))}
+                    {view === "chapters" && r.practice.length > 0 && (
+                      <Button
+                        id="train"
+                        cls="primary"
+                        run={() => go("practice")}
+                      >
+                        Passer au rappel actif
+                      </Button>
+                    )}
                     {view === "synthesis" &&
                       r.synthesis.map((x, i) => (
                         <div key={i}>
@@ -377,12 +428,18 @@ export function Reader({ data }: { data: Edition }) {
                     {view === "cards" &&
                       r.cards.map((x, i) => (
                         <div className="practice" key={i}>
+                          <Meta>
+                            Fiche {i + 1} / {r.cards.length}
+                          </Meta>
                           <h2>
                             <Line text={x.concept} />
                           </h2>
-                          <p>
-                            <Line text={x.explanation} />
-                          </p>
+                          <details>
+                            <summary>Retrouver l’idée</summary>
+                            <p>
+                              <Line text={x.explanation} />
+                            </p>
+                          </details>
                           {proof(x)}
                         </div>
                       ))}
@@ -412,6 +469,9 @@ export function Reader({ data }: { data: Edition }) {
                       r.graphics.map((x, i) => (
                         <figure key={i}>
                           <h2>
+                            <span className="step">
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
                             <Line text={x.title} />
                           </h2>
                           <div className="relation">
@@ -431,86 +491,132 @@ export function Reader({ data }: { data: Edition }) {
                           {proof(x)}
                         </figure>
                       ))}
-                    {view === "practice" && question && (
-                      <div className="practice">
-                        <Meta>
-                          Rappel {pos + 1} / {r.practice.length} ·
-                          Auto-évaluation
-                        </Meta>
-                        <p>
-                          <Line text={question.question} />
-                        </p>
-                        {!revealed ? (
-                          <>
-                            <textarea
-                              spellCheck={false}
-                              autoComplete="off"
-                              aria-label="Votre réponse"
-                              value={attempt}
-                              onChange={(e) => answer(e.target.value)}
-                            />
-                            <Button
-                              id="reveal"
-                              cls="primary"
-                              run={() => reveal(true)}
-                            >
-                              Comparer ma réponse
-                            </Button>
-                          </>
-                        ) : (
-                          <>
-                            <Meta>Votre réponse</Meta>
-                            <p>{attempt || "Sans réponse"}</p>
-                            <Meta>Réponse attendue</Meta>
-                            {[
-                              question.answer,
-                              question.criteria,
-                              question.explanation,
-                            ].map((v, i) => (
-                              <p key={i}>
-                                <Line text={v} />
-                              </p>
-                            ))}
-                            {proof(question)}
-                            <div className="actions">
-                              {["À revoir", "Retrouvé seul"].map((x, i) => (
-                                <Button
-                                  id={"mark-" + i}
-                                  key={x}
-                                  run={() => {
-                                    const ok = i === 1 && !!attempt.trim();
-                                    const pending = again.filter(
-                                      (j) => j !== pos,
-                                    );
-                                    const complete = done.filter(
-                                      (j) => j !== pos,
-                                    );
-                                    if (ok) complete.push(pos);
-                                    else pending.push(pos);
-                                    mark(pending);
-                                    remember(complete);
-                                    const unseen = r.practice.findIndex(
-                                      (_, j) =>
-                                        !pending.includes(j) &&
-                                        !complete.includes(j),
-                                    );
-                                    set(
-                                      unseen < 0 ? (pending[0] ?? 0) : unseen,
-                                    );
-                                  }}
-                                >
-                                  {x}
-                                </Button>
+                    {view === "practice" &&
+                      done.length === r.practice.length && (
+                        <div className="practice">
+                          <h2>Session terminée</h2>
+                          <p>
+                            {done.length} réponses retrouvées selon votre
+                            auto-évaluation. Refaites le parcours sans les notes
+                            lors d’une prochaine séance.
+                          </p>
+                          <Button
+                            id="restart"
+                            run={() => {
+                              remember([]);
+                              mark([]);
+                              set(0);
+                            }}
+                          >
+                            Recommencer
+                          </Button>
+                        </div>
+                      )}
+                    {view === "practice" &&
+                      question &&
+                      done.length !== r.practice.length && (
+                        <div className="practice">
+                          <Meta>
+                            Rappel {pos + 1} / {r.practice.length} ·
+                            Auto-évaluation
+                          </Meta>
+                          <p>
+                            <Line text={question.question} />
+                          </p>
+                          {!revealed ? (
+                            <>
+                              <textarea
+                                spellCheck={false}
+                                autoComplete="off"
+                                aria-label="Votre réponse"
+                                value={attempt}
+                                onChange={(e) => answer(e.target.value)}
+                              />
+                              <Button
+                                id="reveal"
+                                cls="primary"
+                                run={() => reveal(true)}
+                              >
+                                Comparer ma réponse
+                              </Button>
+                            </>
+                          ) : (
+                            <>
+                              <Meta>Votre réponse</Meta>
+                              <p>{attempt || "Sans réponse"}</p>
+
+                              {[
+                                question.answer,
+                                question.criteria,
+                                question.explanation,
+                              ].map((v, i) => (
+                                <Fragment key={i}>
+                                  <Meta>
+                                    {
+                                      [
+                                        "Réponse attendue",
+                                        "Pour vous évaluer",
+                                        "Explication",
+                                      ][i]
+                                    }
+                                  </Meta>
+                                  <p>
+                                    <Line text={v} />
+                                  </p>
+                                </Fragment>
                               ))}
-                            </div>
-                          </>
-                        )}
-                        <Meta>
-                          {done.length} rappel(s) déclaré(s) · {again.length} à
-                          revoir. Progression de cette session uniquement.
-                        </Meta>
-                      </div>
-                    )}
+                              {proof(question)}
+                              <div className="actions">
+                                {(attempt.trim()
+                                  ? ["À revoir", "Retrouvé seul"]
+                                  : ["À revoir"]
+                                ).map((x, i) => (
+                                  <Button
+                                    id={"mark-" + i}
+                                    key={x}
+                                    run={() => {
+                                      window.scrollTo(0, 0);
+                                      const ok = i === 1 && !!attempt.trim();
+                                      const pending = again.filter(
+                                        (j) => j !== pos,
+                                      );
+                                      const complete = done.filter(
+                                        (j) => j !== pos,
+                                      );
+                                      if (ok) complete.push(pos);
+                                      else pending.push(pos);
+                                      mark(pending);
+                                      remember(complete);
+                                      const unseen = r.practice.findIndex(
+                                        (_, j) =>
+                                          !pending.includes(j) &&
+                                          !complete.includes(j),
+                                      );
+                                      set(
+                                        unseen < 0 ? (pending[0] ?? 0) : unseen,
+                                      );
+                                    }}
+                                  >
+                                    {x}
+                                  </Button>
+                                ))}
+                              </div>
+                            </>
+                          )}
+                          {again.some((j) => j !== pos) && (
+                            <Button
+                              id="retry"
+                              run={() => set(again.find((j) => j !== pos)!)}
+                            >
+                              Revoir une question en attente
+                            </Button>
+                          )}
+                          <Meta>
+                            {done.length} rappel(s) déclaré(s) · {again.length}{" "}
+                            à revoir. Progression de cette session uniquement.
+                          </Meta>
+                        </div>
+                      )}
                   </div>
                 )}
               </>

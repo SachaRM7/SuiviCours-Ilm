@@ -556,6 +556,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 
 - Sur codex/premier-cours-reel, [contrôle de disponibilité](../../../v2/private/README.md) isolé du chargement du cours. Liaison HTTP gérée disponible, authentification refusée sur les métadonnées (HTTP 401). Client contrôlé sur ce chemin et lint Python réussi. Aucun texte envoyé au fournisseur, aucune réservation ou génération. D061 reste bloqué sur l’authentification.
 
+## 2026-12-12 — J0084 · D061, consultation hors ligne
+
+- Sur demande du propriétaire, poursuite sans génération API. Édition locale distincte attribuée à Codex, [lecteur, recette et export](../../../v2/private/README.md) sur codex/premier-cours-reel. Original et dérivés personnels conservés exclusivement hors dépôt. La vérification ultérieure des métadonnées confirme l’accès au modèle depuis le chat. Aucun texte envoyé au fournisseur, aucune dépense ni validation du parcours Claude.
+- Contrôles réussis sur la copie privée. Types et lint, construction, conformité des extraits et des voix, égalité des octets de l’original, lecture bilingue, liens, rappel, reprise et fin de session. WebKit en fichier local et Chromium en mémoire, sans requête externe du lecteur. Rendu de toutes les pages du PDF et vérification de chaque destination interne après export.
+- Aucune écoute audio ni authentification religieuse. Pas de test sur appareil physique ni de suivi intersessions. Aucun changement de V1, hébergement, fusion ou déploiement. La génération directe reste distincte et suspendue.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

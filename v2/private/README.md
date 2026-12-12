@@ -13,3 +13,21 @@ Avant tout effet, l’opérateur vérifie les droits de transmission, le compte,
 Après validation structurelle, relire en privé le candidat en regard de chaque passage, avec les conditions, les termes FR/AR, les voix, les incertitudes et les références. Ne libérer qu’après concordance. L’empreinte du candidat relu dans ILM_REVIEWED_SHA256 lie `python3 -B private/direct.py release` à cette version. Le fichier Etude.html reste privé. En cas d’écart, suspendre, conserver l’original et le reçu. Les schémas seuls ne prouvent pas le sens. La révision locale utilise l’auto-évaluation sur la session.
 
 Consultés le 12 décembre 2026, [modèles](https://platform.claude.com/docs/en/models/overview), [tarifs](https://platform.claude.com/docs/en/about-claude/pricing), [comptage](https://platform.claude.com/docs/en/build-with-claude/token-counting), [sortie structurée](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) et [rétention](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention). Ces indications publiques ne prouvent ni les droits ni le régime du compte concerné.
+
+## Édition locale indépendante du transport
+
+Le propriétaire a demandé de poursuivre sans connexion au fournisseur. La vérification ultérieure de l’accès au modèle n’a transmis aucun document. Le parcours ci-dessous consomme une édition de travail préparée dans le dialogue, attribuée à Codex, sans appeler de service. Il ne valide ni ne déclenche la génération Claude. Il n’écrit aucun reçu API.
+
+- Sur iPhone, télécharger le PDF personnel, le conserver dans Fichiers sur l’appareil et ouvrir le sommaire de la deuxième page. Les questions et les corrigés sont séparés et reliés. Les annotations dépendent du lecteur PDF.
+- Pour les interactions, télécharger le HTML autonome sur un ordinateur personnel, puis l’ouvrir dans un navigateur autorisant les fichiers locaux. Le lecteur garde les réponses en mémoire pour la session. Une nouvelle ouverture réinitialise la session. Le bouton Fermer masque la lecture, sans supprimer le fichier. Les copies sont en clair. Ne pas les mettre sur un hébergement ni dans le dépôt. La présence d’un fichier STOP suspend les nouveaux exports, sans effet rétroactif sur les exemplaires remis.
+- Reproduction locale depuis v2, avec les dépendances indiquées plus haut et Playwright pour les contrôles et l’impression. Conserver hors dépôt dans ~/.ilm-d061 la copie d’origine protégée et editorial.json, objet contenant title, subtitle, sha et result au format course.schema. Après examen du texte, des réserves et des liens, indiquer l’empreinte SHA-256 exacte du fichier éditorial relu dans ILM_EDITORIAL_REVIEW. Exécuter successivement les commandes ci-dessous. Le nom numéroté permet de conserver la livraison précédente. Aucun écrasement du PDF.
+
+```sh
+npm run check
+node private/build.mjs
+python3 -B private/editorial.py Etude-2.html
+node private/study.cjs Etude-2.html
+node private/print.cjs Etude-2.html
+```
+
+Le contrôle exige la correspondance des passages et des locuteurs, les extraits littéraux du texte brut et la conservation des séquences arabes en lecture corrigée. Le contrôle Playwright relit la copie et les supports, parcourt les exercices, le retour aux sources et les largeurs de 320 à 1024 px. WebKit ouvre le fichier local. Chromium utilise une réponse en mémoire sur un domaine réservé, sans serveur. Le contrôle ne prouve ni l’exactitude audio, ni la validité des références, ni la compatibilité avec un iPhone physique.
