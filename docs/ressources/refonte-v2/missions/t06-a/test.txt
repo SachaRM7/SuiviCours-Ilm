@@ -1,0 +1,47 @@
+ADMIS notions, lexique, calcul, ordre, angles référence non précisée
+REFUS schéma version
+REFUS type version
+REFUS extension champs
+REFUS champ imbriqué champs
+REFUS forme forme
+REFUS exécutable libellé
+REFUS url libellé
+REFUS fichier libellé
+REFUS contrôle bidi libellé
+REFUS trop long libellé
+REFUS charge taille
+REFUS profondeur JSON imbrication
+REFUS doublon JSON encodage
+REFUS cycle lien
+REFUS nœud sans parent lien
+REFUS trop de nœuds nœuds
+REFUS hiérarchie profondeur
+REFUS mauvais professeur dépendance
+REFUS mauvaise version dépendance
+REFUS état injecté dépendance
+REFUS ajout IA dépendance
+REFUS unité absente dépendance
+REFUS fausse vérification dépendance
+REFUS booléen pour entier dépendance
+REFUS compte droits
+REFUS glossaire absent champs
+REFUS fausse voix arabe traduction
+REFUS glossaire retiré glossaire
+REFUS traduction substituée non conforme
+REFUS lecture droits
+REFUS export droits
+REFUS retrait périmé
+REFUS réouverture périmé
+REFUS nouvelle version périmé
+REFUS changement unité périmé
+REFUS perte de condition non conforme
+REFUS support incomplet non conforme
+REFUS version dérivée non conforme
+REFUS droit périmé retiré
+REFUS retrait ciblé retiré
+ADMIS lexique autonome après retrait carte
+REFUS révocation pendant composition
+REFUS largeur 319
+REFUS largeur 1201
+REFUS largeur "390"
+44 refus attendus

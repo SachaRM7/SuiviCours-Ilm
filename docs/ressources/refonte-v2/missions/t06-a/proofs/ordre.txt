@@ -1,0 +1,14 @@
+Chronologie · Atelier fictif
+Ordre du cours fictif
+1
+Les quatre angles droits du rectangle
+الزَّوَايَا الْقَائِمَةُ الْأَرْبَعُ لِلْمُسْتَطِيلِ
+2
+1 → 2 · Puis
+Aire du rectangle par produit des longueurs exprimées dans une même unité
+مِسَاحَةُ الْمُسْتَطِيلِ بِضَرْبِ الطُّولِ فِي الْعَرْضِ بِوَحْدَةٍ وَاحِدَةٍ
+Dérivé fictif · ordre v1
+Arabe reformulé en laboratoire · atelier-ar v1
+Professeur fictif · référence non précisée
+prof · formes · atelier
+fixture r1 · rectangle v1

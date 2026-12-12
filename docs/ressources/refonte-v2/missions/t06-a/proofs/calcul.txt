@@ -1,0 +1,18 @@
+Méthode · Atelier fictif
+Calculer l’aire du rectangle sans perdre la condition sur les unités
+1
+Longueur et largeur du rectangle
+طُولُ الْمُسْتَطِيلِ وَعَرْضُهُ
+2
+1 → 2 · Condition indispensable
+Les deux longueurs sont exprimées dans la même unité de mesure.
+الطُّولُ وَالْعَرْضُ بِوَحْدَةِ الْقِيَاسِ نَفْسِهَا
+3
+2 → 3 · Sous cette condition
+Aire du rectangle (مُسْتَطِيل) = longueur × largeur
+مِسَاحَةُ الْمُسْتَطِيلِ = الطُّولُ × الْعَرْضُ
+Dérivé fictif · calcul v1
+Arabe reformulé en laboratoire · atelier-ar v1
+Professeur fictif · référence non précisée
+prof · formes · atelier
+fixture r1 · rectangle v1

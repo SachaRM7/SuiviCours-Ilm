@@ -1,0 +1,51 @@
+node v24.22.3 playwright 1.62.1 Chromium 156.0.8078.79 Linux x64 DPR 1
+contraste 203651 fffef9 12.18
+contraste 203651 f7f6ef 11.35
+contraste 52647a f7f6ef 5.60
+contraste 12616a f7f6ef 6.58
+contraste 12616a fffef9 7.06
+contraste 12616a e4ede7 5.97
+contraste 994a2c fffef9 6.17
+contraste 994a2c f7f6ef 5.75
+notions-320-1 fallback false {"height":869,"overflow":0,"outside":0,"overlap":0}
+73e69294e81ed700ec33a284801fbdff8a3e73d5cb800410f46142e8b13baf6e notions-320-1.svg
+7836043d174e79a0ce28967e7256615bd395e365d5622c428b22c73a0ca8762d notions-320-1.png
+lexique-320-1 fallback false {"height":648,"overflow":0,"outside":0,"overlap":0}
+calcul-320-1 fallback false {"height":1016,"overflow":0,"outside":0,"overlap":0}
+ordre-320-1 fallback false {"height":783,"overflow":0,"outside":0,"overlap":0}
+angles-320-1 fallback false {"height":558,"overflow":0,"outside":0,"overlap":0}
+notions-390-1.5 fallback true {"height":1257,"overflow":0,"outside":0,"overlap":0}
+lexique-390-1.5 fallback true {"height":893,"overflow":0,"outside":0,"overlap":0}
+calcul-390-1.5 fallback true {"height":1618,"overflow":0,"outside":0,"overlap":0}
+a906604baae6e991d2ab0949250eb683698973a66b9cd09b79062655e9c82b79 calcul-390-1.5.svg
+7f78dc311031a48ef5491db3736a1326feb23d15c2a4818ce66be5bc70856d4d calcul-390-1.5.png
+ordre-390-1.5 fallback true {"height":1223,"overflow":0,"outside":0,"overlap":0}
+angles-390-1.5 fallback true {"height":776,"overflow":0,"outside":0,"overlap":0}
+notions-320-2 fallback false {"height":2317,"overflow":0,"outside":0,"overlap":0}
+lexique-320-2 fallback false {"height":1458,"overflow":0,"outside":0,"overlap":0}
+calcul-320-2 fallback false {"height":3578,"overflow":0,"outside":0,"overlap":0}
+a9b0a182748651447ec0181bd4da81ccd25662f6b4518a3beb1c4030b8cfb04b calcul-320-2.svg
+c57358b96c7b636471dbe383ecb8d10ae999ec42d83f197aaa66ed369dc374e4 calcul-320-2.png
+ordre-320-2 fallback false {"height":2328,"overflow":0,"outside":0,"overlap":0}
+angles-320-2 fallback false {"height":1425,"overflow":0,"outside":0,"overlap":0}
+notions-1024-1 fallback false {"height":681,"overflow":0,"outside":0,"overlap":0}
+7475700320abed5ae96e8e995477a0e861971f6c2d61a644dc8057f92adc9d96 notions-1024-1.svg
+d22c9012c2d5aee4111d1caf03b3208ea3d12847778508acf8421dc269b7e13a notions-1024-1.png
+024cf104ce33fb4b2ffbbce896ef633cc64a75cf1e0a47935d2e241276f9db6a notions.txt
+lexique-1024-1 fallback false {"height":547,"overflow":0,"outside":0,"overlap":0}
+2a5e18d12a88a9e90dec21e8c6b36e32b2faebe9dd9bc74fa32f48b4fae97f5d lexique-1024-1.svg
+5fb42220baea7d783ca999013118e5d38a478641cb423c8ca2322bb52dc7d984 lexique-1024-1.png
+edc4ff62cfea1d7d99b99076bb51ca4af474f96b4ff30056790e39fa554ff91e lexique.txt
+calcul-1024-1 fallback false {"height":679,"overflow":0,"outside":0,"overlap":0}
+4ccc16e0062979c93a78e5b240c2ba6820d9e2a7551bd5bd9da49e869cbdbc98 calcul-1024-1.svg
+8af149f275fcf60292033102371eacb4bfe6c67256e63fdd3cab751c8f9a92b3 calcul-1024-1.png
+3b03198b059ae6349554ddac0104a2811fa10fd861798611e2116826805272c3 calcul.txt
+ordre-1024-1 fallback false {"height":537,"overflow":0,"outside":0,"overlap":0}
+7c55145ddd1d189d6abcf31438057c463847a902f0a0d508b00e880508b76c30 ordre-1024-1.svg
+9bc03f926a6bae103d34078c0ee13d4f13e7a8a0dcf9b8c027da330b91e20d2c ordre-1024-1.png
+9b76acd5258037aaad15d3d26d5c22f78ea23c5fd0a6e197a48eeeb2550c37ed ordre.txt
+angles-1024-1 fallback false {"height":490,"overflow":0,"outside":0,"overlap":0}
+f27c9261ea69ab5c7fcf4d9157a365e08cea8975b19ac9bcd26f0d8734642a94 angles-1024-1.svg
+5cdfc133c7c8af7c67dfd418335c5ace24bf56587dc111bc0eee737196d6b50b angles-1024-1.png
+1a80377de11439be292df1d8631c786efc831e22447f008ec8a94e99e114808e angles.txt
+20 compositions répétées à l’identique, aucune requête de page interceptée
