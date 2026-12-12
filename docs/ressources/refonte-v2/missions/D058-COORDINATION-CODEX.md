@@ -15,3 +15,7 @@ P10-B 640484c0bfccea1f960246575148ba78736d97cd ; T05-A 1eb3c5579a2f1f8732191f517
 
 ## Sortie
 Rapports par lot, résultats bruts expurgés, commandes reproductibles, matrice exigences/risques/preuves, écarts et non-testés. Aucun auto-accord. P10-C/T08 soumis à revue ChatGPT puis validation propriétaire ; dossier D et qualifications à arbitrer séparément. P10-D exécution, P10-E/F, P11–P13, B1–B4 et services réels non autorisés.
+
+## Réception D058 (aucune nouvelle décision)
+
+Livraisons D058 reçues : P10-C/T08 `d2062b0` et préparation documentaire P10-D/qualifications `da9335c`. [Revue indépendante documentaire](D058-REVUE-INDEPENDANTE.md) favorable à validations limitées, accords propriétaire attendus. Concordance C.0 éprouvée localement sur témoins fermés, chaîne B et T05 non raccordées ; D.0 à traiter. Pilote P-F et correction locale du contrat Claude proposés, non autorisés. P-L, B1–B4, exécution P10-D et services réels non autorisés ; D016/T08 global ouverts.

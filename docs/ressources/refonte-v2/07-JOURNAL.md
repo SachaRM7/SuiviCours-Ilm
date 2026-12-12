@@ -504,6 +504,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Mandat P10-C/T08 local C.0–C.5 et mandat documentaire P10-D/qualifications préparés. Organisation proposée : deux flux parallèles, priorité à un parcours local inspectable, aucune échéance ne dispense des portes ni ne vaut autorisation de données réelles. B0 reste ouvert pour paramètres privés.
 - Aucune réexécution des essais, aucun accès privé, coût, changement de code, fusion, migration ni déploiement ; missions à transmettre à Codex. Réserves J0073 conservées.
 
+## 2026-12-12 — J0075 : réception P10-C/T08 et préparation P10-D
+
+- Base aa60dbd7e32b72d85a0655d66fe8790604a0e26a, têtes C d2062b0 et D da9335c, arbres intégraux comparés : 134 et 13 chemins, v2/docs uniquement. Livraisons D058 reçues : P10-C/T08 `d2062b0` et préparation documentaire P10-D/qualifications `da9335c`. [Revue indépendante documentaire](missions/D058-REVUE-INDEPENDANTE.md) favorable à validations limitées, accords propriétaire attendus. Concordance C.0 éprouvée localement sur témoins fermés, chaîne B et T05 non raccordées ; D.0 à traiter. Pilote P-F et correction locale du contrat Claude proposés, non autorisés. P-L, B1–B4, exécution P10-D et services réels non autorisés ; D016/T08 global ouverts.
+- Documents et relevés ciblés consultés : 24 Node, 15 T07, 44 refus T06, 134/133 contrôles, 206 vues par moteur et 164 paires. C.0 sur témoins fermés, D.0 à réconcilier ; pas de qualification connectée. Recommandations non actées.
+- Aucun rejeu indépendant, manipulation, inspection captures/PDF, recalcul SHA-256, vérification externe tarifs/contrats, audit exhaustif, accès privé, dépense, modification applicative, fusion ou déploiement. D058 dernière décision.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
