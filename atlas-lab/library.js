@@ -181,8 +181,8 @@ function searchPage() {
         )) +
     (q === "sens"
       ? group(
-          "Autres sens",
-          row(
+          "Distinguer les sens",
+          row("meaningText","Sens · signification","Ce que le terme veut dire","lang")+row(
             "meaning",
             "Sens · direction",
             "Lecture de droite à gauche",

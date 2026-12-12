@@ -1,0 +1,70 @@
+PC
+1|summary|page===5&&S.kind==="Synthèse"|Choix libre depuis les intentions de H2
+1|3 summary|page===5&&S.kind==="Synthèse"|Prochaine date et synthèse antérieure sur données fixes
+2|filters @prof=Groupe_B @discipline=Langue filterGo module3 leaf3|page===4&&S.folio.id===3&&S.profFilter==="Groupe B"|Deux critères puis séance du bon module
+4|7 alt|lab.open&&page===7|Alternative du schéma
+1|resume part3 tab1 resume|page===5&&S.part===3&&S.version===2|Ancre de partie et version
+5|toc part2 type size24 local @local=notion lookup match0|page===5&&S.size===24&&document.activeElement.matches(".prose p")|Sommaire, taille et recherche dans la partie
+4|15 block1 resume back|page===15&&S.block===1|Sortie libre et bloc retrouvé
+9|@query=التَّعْرِيفُ search term1 back|page===9&&S.query.endsWith("فُ")|Graphie vocalisée
+5|8 readLeaf3 back back|page===5&&document.activeElement.dataset.act==="8"|Origine secondaire et retour
+5|write @draft=Ma_note mark saveNote|page===5&&S.comment==="Ma note"&&S.mark|Marquage du passage proposé
+2|module3 leaf3 openLeaf collectLeaf memo3 @folderName=Langue recordMemo category1 memo3 readLeaf3|page===5&&S.folio.id===3&&S.shelf[0].cat===1|Collection et origine distincte
+8|13 propose request decline|page===13&&!S.proposal&&!S.saved|Renoncement sans ajout • T04 assistance
+22|copy copyOk inspectLocal|page===5&&S.localSession&&S.copied|Ouverture locale simulée • T08 stockage et expiration
+22|copy copyOk inspectLocal write @draft=Locale saveNote reconnect sync|page===23&&S.comment==="Locale"&&S.sync|Note puis accusé • T08 second appareil et persistance
+5|24 @include=Avec_mes_annotations show mockExport dismiss back|page===5|Aperçu annoté et retour • P12 fichier
+collection|25 @include=Avec_favoris_et_notes show mockExport|page===25&&lab.open&&S.preview|Choix global • P12 fichier et sélection fine
+1|27 26 missing|page===26&&lab.open|Inventaire incomplet • T01 sauvegarde privée
+mixed|summary back 29 defer|S.resolution&&page===28|Disponibilité et report distincts • T03 signaux
+PD
+4|15 block2|page===15&&S.block===2|Accès direct au deuxième bloc
+15|block1 resume back nextBlock|S.block===2&&page===15|Retour et progression
+16|fe2 direction reveal some|S.reverse&&S.logged|Rappel arabe inversé
+16|fe6 linear @relationA=illustre @relationB=définit reveal|S.linear&&page===18|Relations en lecture linéaire
+16|fe8 pick1 @reason=Un_cas checkCase right|page===19&&S.reason==="Un cas"|Choix contrôlé et justification libre
+16|fe4 pick0 challenge|S.outcome.includes("Contesté")|Contestation conservée • T07 suivi
+15|block1 deferBlock block1|page===15&&S.block===1&&!S.logged|Report sans note
+15|block1 fe1 reveal some nextBlock|page===15&&S.block===2&&S.log.length===1|Bilan puis bloc suivant
+1|fe1 help reveal pass|S.logged&&S.help&&S.outcome.includes("Non évalué")|Indice et absence de note
+16|fe5 @match0=Préciser_le_sens @match1=Illustrer_un_cas reveal right|S.logged&&page===19|Appariement libre
+16|fe1 reveal miss 20|page===20&&S.outcome.includes("revoir")|Bilan qualitatif
+20|21 old|page===5&&S.version===1|Observation et contexte historique
+21|6 compare old|page===5&&S.version===1|Version ancienne volontaire
+SU-06|compareNotes @combined=Copie_distincte separate|S.third==="Copie distincte"&&page===23|Deux contributions et brouillon • T08 synchro
+CP-05|denyLocal 27|S.offlineRevoked&&!app.querySelector(".prose")|Session réduite • T08 révocation
+PE
+IM-01|checkpoint 27 rights|page===27&&lab.open|Inspection avant le cours • T02/T03 écoute externe non applicable dans Ilm
+IM-04|checkpoint 2 module0|page===3|Repli après fenêtre close • T02 collecte
+IM-05|completeSource askFull|S.waiting&&!app.querySelector("[data-act=completeSource]")|Résumé insuffisant • T02 récupération
+IM-07|checkpoint events|lab.open&&page===28|IM2 univoque, lecture du journal • T02 file et création
+29|choiceA dismiss abstain|S.resolution==="Sans décision"&&!S.choice|Abstention après examen • T03 reprise réelle
+IM-11|checkpoint retryOne|S.reviewed&&!app.querySelector("[data-act=checkpoint]")|Rapprochement sans second import • T02 idempotence
+28|rescue mockFile|lab.open&&page===28|Aucun fichier transmis • T02 rejet et intégrité
+GP-05|checkpoint 4 sheet|page===5&&S.kind==="Fiche"|Frise non pertinente, fiche conservée • T04 génération
+CPUB-03|resume back|page===8&&app.innerText.includes("pas abouti")|Référence non retrouvée • T04 preuve externe
+CPUB-10|6 compare|page===6&&lab.open|Source consultable malgré dérivés suspendus • T04 dépendances
+GP-07|checkpoint retryOne|S.reviewed&&app.innerText.includes("encore isolé")|Reprise limitée au schéma • T04/T06 rendu
+CPUB-09|resume toc|S.partial&&lab.open&&!lab.querySelector("[data-act=part3]")|Sommaire autonome • T04 publication
+drift|simulateArrival|page===5&&S.version===1&&S.late|Pas de bascule • T03 NO2 et groupement système
+29|choiceA obsoleteChoice reload choiceB confirm|S.updated&&S.resolution.includes("B")|Choix v1 écarté et nouvel accord • T03 vérification serveur
+CT-10|jobs 4|page===4&&S.limit|Autre séance consultable • T04 rapprochement réel
+GP-08|events 4 6 restore copyOld|S.editBase===1&&lab.open|Résultat tardif et brouillon • T04/T08 concurrence
+13|propose request keepAI card|S.saved&&S.ai&&lab.open|Accord et conservation séparés • T04 appel
+28|budget dismiss events dismiss pause togglePause|S.paused|Inspection puis pause • T03 contrôle
+27|alerts toggleAlerts rights revoke|S.revoked&&S.paused&&S.alerts|Retrait ciblé et préférences distinctes • T03 droits réels
+CPUB-09|resume 24 show|S.preview&&!app.querySelector(".paper").innerText.includes("Partie 3")|Extrait exportable seul • T08 disponibilité hors ligne
+FT
+1|resume tab1|page===1&&space===1&&S.reading|Espace initial
+2|filters @prof=Groupe_A @discipline=Méthode filterGo module0 4 summary back back back|page===2&&S.filtered===1&&S.profFilter==="Groupe A"|Filtres conservés
+2|module0 4 resume tab11 tab2|page===5&&space===2|Pile propre à chaque onglet
+5|8 7 back back|page===5&&document.activeElement.dataset.act==="8"|Deux niveaux de détail
+9|@query=sens search meaning readLeaf6 back meaningText readLeaf3 back|page===9&&S.query==="sens"|Deux significations et deux sources
+5|fav tab11 12 favorite back|page===12&&S.fav|Retour au favori
+16|trip reveal some nextRound direction reveal some nextRound @attempt=Mon_texte tab11 tab16|page===17&&S.exercise.round===2&&S.attempt==="Mon texte"|Trois séances, interruption de saisie
+20|21 back fe1 back|page===20|Historique puis rappel ciblé
+obsolete|6 compare old|page===5&&S.version===1|Ancre introuvable et ancien texte volontaire • P12 lien système
+CP-05|updateCopy copyNew denyLocal|S.updatedCopy&&S.offlineRevoked|Copie actualisée puis isolée • T08 droits
+5|24 show back|page===5&&!lab.open|Aperçu puis annulation
+5|27 28 29 back back back|page===5|Contrôle sans décision
+5|8 back type dismiss|page===5&&document.activeElement.dataset.act==="type"|Focus et retour, voir aussi motion.cjs • P09/P12 VoiceOver

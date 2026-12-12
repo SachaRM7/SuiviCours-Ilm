@@ -1,0 +1,667 @@
+{
+  "name": "webkit",
+  "results": [
+    {
+      "id": "PC-01",
+      "scene": "1",
+      "steps": "summary",
+      "check": "page===5&&S.kind===\"Synthèse\"",
+      "scope": "Choix libre depuis les intentions de H2",
+      "start": 1,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-02",
+      "scene": "1",
+      "steps": "3 summary",
+      "check": "page===5&&S.kind===\"Synthèse\"",
+      "scope": "Prochaine date et synthèse antérieure sur données fixes",
+      "start": 1,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-03",
+      "scene": "2",
+      "steps": "filters @prof=Groupe_B @discipline=Langue filterGo module3 leaf3",
+      "check": "page===4&&S.folio.id===3&&S.profFilter===\"Groupe B\"",
+      "scope": "Deux critères puis séance du bon module",
+      "start": 2,
+      "end": 4,
+      "ok": true
+    },
+    {
+      "id": "PC-04",
+      "scene": "4",
+      "steps": "7 alt",
+      "check": "lab.open&&page===7",
+      "scope": "Alternative du schéma",
+      "start": 4,
+      "end": 7,
+      "ok": true
+    },
+    {
+      "id": "PC-05",
+      "scene": "1",
+      "steps": "resume part3 tab1 resume",
+      "check": "page===5&&S.part===3&&S.version===2",
+      "scope": "Ancre de partie et version",
+      "start": 1,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-06",
+      "scene": "5",
+      "steps": "toc part2 type size24 local @local=notion lookup match0",
+      "check": "page===5&&S.size===24&&document.activeElement.matches(\".prose p\")",
+      "scope": "Sommaire, taille et recherche dans la partie",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-07",
+      "scene": "4",
+      "steps": "15 block1 resume back",
+      "check": "page===15&&S.block===1",
+      "scope": "Sortie libre et bloc retrouvé",
+      "start": 4,
+      "end": 15,
+      "ok": true
+    },
+    {
+      "id": "PC-08",
+      "scene": "9",
+      "steps": "@query=التَّعْرِيفُ search term1 back",
+      "check": "page===9&&S.query.endsWith(\"فُ\")",
+      "scope": "Graphie vocalisée",
+      "start": 9,
+      "end": 9,
+      "ok": true
+    },
+    {
+      "id": "PC-09",
+      "scene": "5",
+      "steps": "8 readLeaf3 back back",
+      "check": "page===5&&document.activeElement.dataset.act===\"8\"",
+      "scope": "Origine secondaire et retour",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-10",
+      "scene": "5",
+      "steps": "write @draft=Ma_note mark saveNote",
+      "check": "page===5&&S.comment===\"Ma note\"&&S.mark",
+      "scope": "Marquage du passage proposé",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-11",
+      "scene": "2",
+      "steps": "module3 leaf3 openLeaf collectLeaf memo3 @folderName=Langue recordMemo category1 memo3 readLeaf3",
+      "check": "page===5&&S.folio.id===3&&S.shelf[0].cat===1",
+      "scope": "Collection et origine distincte",
+      "start": 2,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-12",
+      "scene": "8",
+      "steps": "13 propose request decline",
+      "check": "page===13&&!S.proposal&&!S.saved",
+      "scope": "Renoncement sans ajout • T04 assistance",
+      "start": 8,
+      "end": 13,
+      "ok": true
+    },
+    {
+      "id": "PC-13",
+      "scene": "22",
+      "steps": "copy copyOk inspectLocal",
+      "check": "page===5&&S.localSession&&S.copied",
+      "scope": "Ouverture locale simulée • T08 stockage et expiration",
+      "start": 22,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-14",
+      "scene": "22",
+      "steps": "copy copyOk inspectLocal write @draft=Locale saveNote reconnect sync",
+      "check": "page===23&&S.comment===\"Locale\"&&S.sync",
+      "scope": "Note puis accusé • T08 second appareil et persistance",
+      "start": 22,
+      "end": 23,
+      "ok": true
+    },
+    {
+      "id": "PC-15",
+      "scene": "5",
+      "steps": "24 @include=Avec_mes_annotations show mockExport dismiss back",
+      "check": "page===5",
+      "scope": "Aperçu annoté et retour • P12 fichier",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PC-16",
+      "scene": "collection",
+      "steps": "25 @include=Avec_favoris_et_notes show mockExport",
+      "check": "page===25&&lab.open&&S.preview",
+      "scope": "Choix global • P12 fichier et sélection fine",
+      "start": 11,
+      "end": 25,
+      "ok": true
+    },
+    {
+      "id": "PC-17",
+      "scene": "1",
+      "steps": "27 26 missing",
+      "check": "page===26&&lab.open",
+      "scope": "Inventaire incomplet • T01 sauvegarde privée",
+      "start": 1,
+      "end": 26,
+      "ok": true
+    },
+    {
+      "id": "PC-18",
+      "scene": "mixed",
+      "steps": "summary back 29 defer",
+      "check": "S.resolution&&page===28",
+      "scope": "Disponibilité et report distincts • T03 signaux",
+      "start": 1,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PD-01",
+      "scene": "4",
+      "steps": "15 block2",
+      "check": "page===15&&S.block===2",
+      "scope": "Accès direct au deuxième bloc",
+      "start": 4,
+      "end": 15,
+      "ok": true
+    },
+    {
+      "id": "PD-02",
+      "scene": "15",
+      "steps": "block1 resume back nextBlock",
+      "check": "S.block===2&&page===15",
+      "scope": "Retour et progression",
+      "start": 15,
+      "end": 15,
+      "ok": true
+    },
+    {
+      "id": "PD-03",
+      "scene": "16",
+      "steps": "fe2 direction reveal some",
+      "check": "S.reverse&&S.logged",
+      "scope": "Rappel arabe inversé",
+      "start": 16,
+      "end": 19,
+      "ok": true
+    },
+    {
+      "id": "PD-04",
+      "scene": "16",
+      "steps": "fe6 linear @relationA=illustre @relationB=définit reveal",
+      "check": "S.linear&&page===18",
+      "scope": "Relations en lecture linéaire",
+      "start": 16,
+      "end": 18,
+      "ok": true
+    },
+    {
+      "id": "PD-05",
+      "scene": "16",
+      "steps": "fe8 pick1 @reason=Un_cas checkCase right",
+      "check": "page===19&&S.reason===\"Un cas\"",
+      "scope": "Choix contrôlé et justification libre",
+      "start": 16,
+      "end": 19,
+      "ok": true
+    },
+    {
+      "id": "PD-06",
+      "scene": "16",
+      "steps": "fe4 pick0 challenge",
+      "check": "S.outcome.includes(\"Contesté\")",
+      "scope": "Contestation conservée • T07 suivi",
+      "start": 16,
+      "end": 19,
+      "ok": true
+    },
+    {
+      "id": "PD-07",
+      "scene": "15",
+      "steps": "block1 deferBlock block1",
+      "check": "page===15&&S.block===1&&!S.logged",
+      "scope": "Report sans note",
+      "start": 15,
+      "end": 15,
+      "ok": true
+    },
+    {
+      "id": "PD-08",
+      "scene": "15",
+      "steps": "block1 fe1 reveal some nextBlock",
+      "check": "page===15&&S.block===2&&S.log.length===1",
+      "scope": "Bilan puis bloc suivant",
+      "start": 15,
+      "end": 15,
+      "ok": true
+    },
+    {
+      "id": "PD-09",
+      "scene": "1",
+      "steps": "fe1 help reveal pass",
+      "check": "S.logged&&S.help&&S.outcome.includes(\"Non évalué\")",
+      "scope": "Indice et absence de note",
+      "start": 1,
+      "end": 19,
+      "ok": true
+    },
+    {
+      "id": "PD-10",
+      "scene": "16",
+      "steps": "fe5 @match0=Préciser_le_sens @match1=Illustrer_un_cas reveal right",
+      "check": "S.logged&&page===19",
+      "scope": "Appariement libre",
+      "start": 16,
+      "end": 19,
+      "ok": true
+    },
+    {
+      "id": "PD-11",
+      "scene": "16",
+      "steps": "fe1 reveal miss 20",
+      "check": "page===20&&S.outcome.includes(\"revoir\")",
+      "scope": "Bilan qualitatif",
+      "start": 16,
+      "end": 20,
+      "ok": true
+    },
+    {
+      "id": "PD-12",
+      "scene": "20",
+      "steps": "21 old",
+      "check": "page===5&&S.version===1",
+      "scope": "Observation et contexte historique",
+      "start": 20,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PD-13",
+      "scene": "21",
+      "steps": "6 compare old",
+      "check": "page===5&&S.version===1",
+      "scope": "Version ancienne volontaire",
+      "start": 21,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PD-14",
+      "scene": "SU-06",
+      "steps": "compareNotes @combined=Copie_distincte separate",
+      "check": "S.third===\"Copie distincte\"&&page===23",
+      "scope": "Deux contributions et brouillon • T08 synchro",
+      "start": 23,
+      "end": 23,
+      "ok": true
+    },
+    {
+      "id": "PD-15",
+      "scene": "CP-05",
+      "steps": "denyLocal 27",
+      "check": "S.offlineRevoked&&!app.querySelector(\".prose\")",
+      "scope": "Session réduite • T08 révocation",
+      "start": 22,
+      "end": 27,
+      "ok": true
+    },
+    {
+      "id": "PE-01",
+      "scene": "IM-01",
+      "steps": "checkpoint 27 rights",
+      "check": "page===27&&lab.open",
+      "scope": "Inspection avant le cours • T02/T03 écoute externe non applicable dans Ilm",
+      "start": 28,
+      "end": 27,
+      "ok": true
+    },
+    {
+      "id": "PE-02",
+      "scene": "IM-04",
+      "steps": "checkpoint 2 module0",
+      "check": "page===3",
+      "scope": "Repli après fenêtre close • T02 collecte",
+      "start": 28,
+      "end": 3,
+      "ok": true
+    },
+    {
+      "id": "PE-03",
+      "scene": "IM-05",
+      "steps": "completeSource askFull",
+      "check": "S.waiting&&!app.querySelector(\"[data-act=completeSource]\")",
+      "scope": "Résumé insuffisant • T02 récupération",
+      "start": 28,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PE-04",
+      "scene": "IM-07",
+      "steps": "checkpoint events",
+      "check": "lab.open&&page===28",
+      "scope": "IM2 univoque, lecture du journal • T02 file et création",
+      "start": 28,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PE-05",
+      "scene": "29",
+      "steps": "choiceA dismiss abstain",
+      "check": "S.resolution===\"Sans décision\"&&!S.choice",
+      "scope": "Abstention après examen • T03 reprise réelle",
+      "start": 29,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PE-06",
+      "scene": "IM-11",
+      "steps": "checkpoint retryOne",
+      "check": "S.reviewed&&!app.querySelector(\"[data-act=checkpoint]\")",
+      "scope": "Rapprochement sans second import • T02 idempotence",
+      "start": 28,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PE-07",
+      "scene": "28",
+      "steps": "rescue mockFile",
+      "check": "lab.open&&page===28",
+      "scope": "Aucun fichier transmis • T02 rejet et intégrité",
+      "start": 28,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PE-08",
+      "scene": "GP-05",
+      "steps": "checkpoint 4 sheet",
+      "check": "page===5&&S.kind===\"Fiche\"",
+      "scope": "Frise non pertinente, fiche conservée • T04 génération",
+      "start": 28,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PE-09",
+      "scene": "CPUB-03",
+      "steps": "resume back",
+      "check": "page===8&&app.innerText.includes(\"pas abouti\")",
+      "scope": "Référence non retrouvée • T04 preuve externe",
+      "start": 8,
+      "end": 8,
+      "ok": true
+    },
+    {
+      "id": "PE-10",
+      "scene": "CPUB-10",
+      "steps": "6 compare",
+      "check": "page===6&&lab.open",
+      "scope": "Source consultable malgré dérivés suspendus • T04 dépendances",
+      "start": 4,
+      "end": 6,
+      "ok": true
+    },
+    {
+      "id": "PE-11",
+      "scene": "GP-07",
+      "steps": "checkpoint retryOne",
+      "check": "S.reviewed&&app.innerText.includes(\"encore isolé\")",
+      "scope": "Reprise limitée au schéma • T04/T06 rendu",
+      "start": 28,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PE-12",
+      "scene": "CPUB-09",
+      "steps": "resume toc",
+      "check": "S.partial&&lab.open&&!lab.querySelector(\"[data-act=part3]\")",
+      "scope": "Sommaire autonome • T04 publication",
+      "start": 4,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PE-13",
+      "scene": "drift",
+      "steps": "simulateArrival",
+      "check": "page===5&&S.version===1&&S.late",
+      "scope": "Pas de bascule • T03 NO2 et groupement système",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "PE-14",
+      "scene": "29",
+      "steps": "choiceA obsoleteChoice reload choiceB confirm",
+      "check": "S.updated&&S.resolution.includes(\"B\")",
+      "scope": "Choix v1 écarté et nouvel accord • T03 vérification serveur",
+      "start": 29,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PE-15",
+      "scene": "CT-10",
+      "steps": "jobs 4",
+      "check": "page===4&&S.limit",
+      "scope": "Autre séance consultable • T04 rapprochement réel",
+      "start": 28,
+      "end": 4,
+      "ok": true
+    },
+    {
+      "id": "PE-16",
+      "scene": "GP-08",
+      "steps": "events 4 6 restore copyOld",
+      "check": "S.editBase===1&&lab.open",
+      "scope": "Résultat tardif et brouillon • T04/T08 concurrence",
+      "start": 28,
+      "end": 6,
+      "ok": true
+    },
+    {
+      "id": "PE-17",
+      "scene": "13",
+      "steps": "propose request keepAI card",
+      "check": "S.saved&&S.ai&&lab.open",
+      "scope": "Accord et conservation séparés • T04 appel",
+      "start": 13,
+      "end": 11,
+      "ok": true
+    },
+    {
+      "id": "PE-18",
+      "scene": "28",
+      "steps": "budget dismiss events dismiss pause togglePause",
+      "check": "S.paused",
+      "scope": "Inspection puis pause • T03 contrôle",
+      "start": 28,
+      "end": 28,
+      "ok": true
+    },
+    {
+      "id": "PE-19",
+      "scene": "27",
+      "steps": "alerts toggleAlerts rights revoke",
+      "check": "S.revoked&&S.paused&&S.alerts",
+      "scope": "Retrait ciblé et préférences distinctes • T03 droits réels",
+      "start": 27,
+      "end": 27,
+      "ok": true
+    },
+    {
+      "id": "PE-20",
+      "scene": "CPUB-09",
+      "steps": "resume 24 show",
+      "check": "S.preview&&!app.querySelector(\".paper\").innerText.includes(\"Partie 3\")",
+      "scope": "Extrait exportable seul • T08 disponibilité hors ligne",
+      "start": 4,
+      "end": 24,
+      "ok": true
+    },
+    {
+      "id": "FT-01",
+      "scene": "1",
+      "steps": "resume tab1",
+      "check": "page===1&&space===1&&S.reading",
+      "scope": "Espace initial",
+      "start": 1,
+      "end": 1,
+      "ok": true
+    },
+    {
+      "id": "FT-02",
+      "scene": "2",
+      "steps": "filters @prof=Groupe_A @discipline=Méthode filterGo module0 4 summary back back back",
+      "check": "page===2&&S.filtered===1&&S.profFilter===\"Groupe A\"",
+      "scope": "Filtres conservés",
+      "start": 2,
+      "end": 2,
+      "ok": true
+    },
+    {
+      "id": "FT-03",
+      "scene": "2",
+      "steps": "module0 4 resume tab11 tab2",
+      "check": "page===5&&space===2",
+      "scope": "Pile propre à chaque onglet",
+      "start": 2,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "FT-04",
+      "scene": "5",
+      "steps": "8 7 back back",
+      "check": "page===5&&document.activeElement.dataset.act===\"8\"",
+      "scope": "Deux niveaux de détail",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "FT-05",
+      "scene": "9",
+      "steps": "@query=sens search meaning readLeaf6 back meaningText readLeaf3 back",
+      "check": "page===9&&S.query===\"sens\"",
+      "scope": "Deux significations et deux sources",
+      "start": 9,
+      "end": 9,
+      "ok": true
+    },
+    {
+      "id": "FT-06",
+      "scene": "5",
+      "steps": "fav tab11 12 favorite back",
+      "check": "page===12&&S.fav",
+      "scope": "Retour au favori",
+      "start": 5,
+      "end": 12,
+      "ok": true
+    },
+    {
+      "id": "FT-07",
+      "scene": "16",
+      "steps": "trip reveal some nextRound direction reveal some nextRound @attempt=Mon_texte tab11 tab16",
+      "check": "page===17&&S.exercise.round===2&&S.attempt===\"Mon texte\"",
+      "scope": "Trois séances, interruption de saisie",
+      "start": 16,
+      "end": 17,
+      "ok": true
+    },
+    {
+      "id": "FT-08",
+      "scene": "20",
+      "steps": "21 back fe1 back",
+      "check": "page===20",
+      "scope": "Historique puis rappel ciblé",
+      "start": 20,
+      "end": 20,
+      "ok": true
+    },
+    {
+      "id": "FT-09",
+      "scene": "obsolete",
+      "steps": "6 compare old",
+      "check": "page===5&&S.version===1",
+      "scope": "Ancre introuvable et ancien texte volontaire • P12 lien système",
+      "start": 12,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "FT-10",
+      "scene": "CP-05",
+      "steps": "updateCopy copyNew denyLocal",
+      "check": "S.updatedCopy&&S.offlineRevoked",
+      "scope": "Copie actualisée puis isolée • T08 droits",
+      "start": 22,
+      "end": 22,
+      "ok": true
+    },
+    {
+      "id": "FT-11",
+      "scene": "5",
+      "steps": "24 show back",
+      "check": "page===5&&!lab.open",
+      "scope": "Aperçu puis annulation",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "FT-12",
+      "scene": "5",
+      "steps": "27 28 29 back back back",
+      "check": "page===5",
+      "scope": "Contrôle sans décision",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    },
+    {
+      "id": "FT-13",
+      "scene": "5",
+      "steps": "8 back type dismiss",
+      "check": "page===5&&document.activeElement.dataset.act===\"type\"",
+      "scope": "Focus et retour, voir aussi motion.cjs • P09/P12 VoiceOver",
+      "start": 5,
+      "end": 5,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "engine": "27.2"
+}

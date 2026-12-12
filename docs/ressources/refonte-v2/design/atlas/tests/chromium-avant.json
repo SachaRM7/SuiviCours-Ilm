@@ -1,0 +1,24 @@
+{
+  "PE-02": {
+    "id": "PE-02",
+    "scene": "IM-04",
+    "steps": "checkpoint tab2 module0",
+    "check": "page===3",
+    "scope": "Repli après fenêtre close • T02 collecte",
+    "start": 28,
+    "ok": false
+  },
+  "errors": [
+    "PE-02 locator.click: Timeout 2200ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#app [data-act=\"module0\"]:visible').first()\u001b[22m\n"
+  ],
+  "negative": [
+    {
+      "what": "Archive suspendue sans diffusion",
+      "ok": false
+    },
+    {
+      "what": "Aucune proposition dépendante",
+      "ok": false
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+[
+  {
+    "id": "T01",
+    "sf": 1,
+    "label": "Étudier librement",
+    "use": "Depuis le panorama, choisir une intention, ouvrir le sommaire et un terme.",
+    "steps": "Revenir depuis le mot et retrouver le passage. Tester aussi le navigateur.",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T02",
+    "sf": 5,
+    "label": "Une version arrive",
+    "use": "Pendant la lecture v1, simuler la v2, ouvrir Versions puis revenir.",
+    "steps": "Le texte, la sélection et la position restent en v1.",
+    "variant": "drift",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T03",
+    "sf": 5,
+    "label": "Une ancre déplacée",
+    "use": "Annoter la v1, écrire un commentaire puis comparer avec la v2. Préparer une copie.",
+    "steps": "Revenir à la v1, examiner les deux entrées du carnet.",
+    "variant": "drift",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T04",
+    "sf": 2,
+    "label": "Deux filtres",
+    "use": "Combiner le groupe B et Langue. Ouvrir Les mots du cours puis Une définition en contexte.",
+    "steps": "Garder le passage, le classer et retrouver sa source.",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T05",
+    "sf": 9,
+    "label": "Les deux sens",
+    "use": "Chercher « sens » puis comparer signification et direction. Suivre leurs origines.",
+    "steps": "Revenir à la requête. Essayer aussi التَّعْرِيفُ et taʿrīf.",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T06",
+    "sf": 11,
+    "label": "Carnet bilingue",
+    "use": "Ouvrir un repère, modifier la note et déplacer sa collection.",
+    "steps": "Filtrer puis rejoindre le passage d’origine. Les textes sources restent intacts.",
+    "variant": "collection",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T07",
+    "sf": 16,
+    "label": "Trois séances",
+    "use": "Choisir Croiser trois séances. Comparer les réponses puis passer à la séance suivante.",
+    "steps": "Changer d’espace pendant la reformulation et revenir. Tester la réponse ambiguë.",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T08",
+    "sf": 15,
+    "label": "Lecture guidée",
+    "use": "Lire un bloc, différer le suivant, quitter le guidage puis le reprendre.",
+    "steps": "Le report seul ne doit produire aucune tentative.",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T09",
+    "sf": 4,
+    "label": "Portée de l’extrait",
+    "use": "Examiner les limites, le sommaire, la recherche et l’aperçu d’export.",
+    "steps": "Seule la partie autonome est réutilisable.",
+    "variant": "CPUB-09",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T10",
+    "sf": 29,
+    "label": "Un choix périmé",
+    "use": "Choisir la séance A, simuler une modification puis actualiser le dossier.",
+    "steps": "Aucun rattachement hérité. Une nouvelle décision est requise.",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T11",
+    "sf": 22,
+    "label": "Depuis une copie",
+    "use": "Préparer la copie et simuler une ouverture hors ligne. Annoter et rétablir le réseau.",
+    "steps": "L’accusé est une étape distincte. Aucune persistance réelle.",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T12",
+    "sf": 22,
+    "label": "Perte de droits",
+    "use": "Examiner la version locale puis simuler un retrait.",
+    "steps": "Le menu reste limité, le texte est inaccessible.",
+    "variant": "CP-05",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T13",
+    "sf": 23,
+    "label": "Deux contributions",
+    "use": "Comparer les textes, préparer une troisième copie puis examiner les sources.",
+    "steps": "Les contributions initiales restent séparées.",
+    "variant": "SU-06",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T14",
+    "sf": 18,
+    "label": "Un avis tardif",
+    "use": "Simuler l’arrivée puis consulter la tentative d’origine.",
+    "steps": "L’avis v1 ne modifie pas la v2.",
+    "variant": "CF-09",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  },
+  {
+    "id": "T15",
+    "sf": 28,
+    "label": "Reprise ciblée",
+    "use": "Examiner le schéma isolé et demander le réexamen du seul objet affecté.",
+    "steps": "Aucun renvoi ou succès de publication implicite.",
+    "variant": "GP-07",
+    "detail": "Scénario local · Revenir au départ efface les essais du cadre."
+  }
+]

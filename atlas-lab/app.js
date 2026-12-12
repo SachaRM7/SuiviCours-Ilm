@@ -126,6 +126,7 @@ function save() {
         "block",
         "selection",
         "noteKey",
+        "category",
         "picked",
       ].map((k) => [k, S[k]]),
     ),
@@ -340,6 +341,9 @@ function dispatch(a) {
       S.part || 2,
     ].join("|");
     S.notes[noteKey] ??= {};
+    S.selection = S.notes[noteKey].selection || S.selection;
+    S.notes[noteKey].selection = S.selection;
+    S.picked = "";
     return go(14, { noteKey });
   }
   return handle(a);

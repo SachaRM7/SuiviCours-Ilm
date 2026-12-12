@@ -1931,6 +1931,17 @@ dialog .heading{display:grid;grid-template-columns: minmax(0,1fr) 44px;align-ite
 @media (max-width:1023px){
 .detail .back::after{content:"";width:32px;height:4px;border-radius:4px;background:var(--line);margin-inline-start:10px}
 }
+
+.arrival,.facets,.itinerary{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.arrival{justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:20px;font-size:14px}
+.arrival button{width:152px}
+.itinerary{margin:18px 0 12px}
+.itinerary i{flex:1;background:var(--line);height:4px;border-radius:4px}
+.itinerary .past{background:var(--sea)}
+.itinerary .now{background:var(--rust)}
+.facets{margin-bottom:8px}
+.facets button{border:1px solid var(--line);padding:6px 12px;border-radius:22px;font-size:14px}
+.facets button[aria-pressed=true]{background:var(--sea);color:var(--sheet)}
 </style><body><div id="app"></div><dialog id="lab" aria-label="Galerie"></dialog><div role="status" id="toast"></div><script>const motionSpec={
   "version": "0.9",
   "reduced": "Aucun déplacement ni délai, même si la préférence change pendant la lecture.",
@@ -3248,8 +3259,8 @@ function searchPage() {
         )) +
     (q === "sens"
       ? group(
-          "Autres sens",
-          row(
+          "Distinguer les sens",
+          row("meaningText","Sens · signification","Ce que le terme veut dire","lang")+row(
             "meaning",
             "Sens · direction",
             "Lecture de droite à gauche",
@@ -3478,6 +3489,27 @@ const drills = [
 ];
 function testData() {
   let f = S.fe || 1;
+  if (S.exercise.round === 2)
+    return [
+      "Reformulation",
+      "Comment distinguer vos annotations des mots du cours ?",
+      leaves[0].text,
+      "Pensez à la source.",
+    ];
+  if (S.exercise.round === 1)
+    return S.reverse
+      ? [
+          "Vocabulaire",
+          "Quel sens a " + Ar("التَّعْرِيفُ") + " ici ?",
+          "La définition",
+          "Nom commun",
+        ]
+      : [
+          "Vocabulaire",
+          "Comment dire « la définition » en arabe ?",
+          Ar("التَّعْرِيفُ"),
+          "Relisez mentalement la phrase.",
+        ];
   if (f === 2 && S.reverse)
     return [
       "Vocabulaire",
@@ -3492,7 +3524,8 @@ function drill() {
   return (
     back("Quitter la question") +
     '<div class="practice">' +
-    cap(t + " · Séance 04", "cards") +
+    itinerary() +
+    cap(t + (S.exercise.round == null ? " · Séance 04" : ""), "cards") +
     "<h1>" +
     q +
     "</h1>" +
@@ -3547,7 +3580,10 @@ function drill() {
       S.fe === 2 ? btn("direction", "Inverser le sens", "lang") : "",
     ) +
     "</div>" +
-    note("Méthodologie d’étude · Activité issue du cours v2")
+    note(
+      rounds[S.exercise.round]?.source ||
+        "Méthodologie d’étude · Activité issue du cours v2",
+    )
   );
 }
 function feedback() {
@@ -3573,6 +3609,7 @@ function feedback() {
   let blocked = ["CF-06", "CF-09", "CF-10"].includes(S.scene);
   return (
     back("Retour") +
+    itinerary() +
     head(blocked ? "Évaluation suspendue" : verdict, "", t + " · " + help) +
     (S.scene === "CF-09" ? delayed() : "") +
     '<div class="answer">' +
@@ -3585,7 +3622,11 @@ function feedback() {
         ? definition + " Un exemple illustre un seul cas."
         : "Cherchez le sens et les distinctions, même si les mots diffèrent.",
     ) +
-    btn("resume", "Lire le passage", "book") +
+    btn(
+      rounds[S.exercise.round]?.origin || "resume",
+      "Lire le passage",
+      "book",
+    ) +
     "</div>" +
     (S.fe === 6 ? relationResults() : "") +
     (response ? box("Votre réponse", note(bilingual(response)), "pen") : "") +
@@ -3615,7 +3656,10 @@ function feedback() {
               btn("pass", "Sans avis"),
             ),
           )) +
-    (S.fe === 7 && !blocked && S.scene !== "CF-08"
+    (S.fe === 7 && !blocked
+      ? btn("unclear", "Réponse ambiguë · ne pas évaluer", "flag")
+      : "") +
+    (S.fe === 7 && S.exercise.round == null && !blocked && S.scene !== "CF-08"
       ? btn("assist", "Demander un avis Claude", "compass")
       : "")
   );
@@ -3640,6 +3684,7 @@ function review() {
         ) +
         primary("fe1", "Commencer") +
         "</div></div>") +
+    (!unavailable && !S.partial && S.profile !== "CPUB-10" ? crossing() : "") +
     group(
       "Choisir une activité",
       drills
@@ -3660,20 +3705,21 @@ function control() {
       "Espace personnel",
     ) +
     pair(
-      (S.profile === "IM-05"
-        ? group(
-            "Importation interrompue",
-            unavailable(
-              "Source 09 · Résumé seul",
-              S.waiting
-                ? "Demande simulée · en attente du texte intégral. Production bloquée."
-                : "Original incomplet · aucune génération.",
-            ) +
-              (S.waiting
-                ? ""
-                : btn("completeSource", "Examiner la source", "list")),
-          )
-        : "") +
+      controlEvidence() +
+        (S.profile === "IM-05"
+          ? group(
+              "Importation interrompue",
+              unavailable(
+                "Source 09 · Résumé seul",
+                S.waiting
+                  ? "Demande simulée · en attente du texte intégral. Production bloquée."
+                  : "Original incomplet · aucune génération.",
+              ) +
+                (S.waiting
+                  ? ""
+                  : btn("completeSource", "Examiner la source", "list")),
+            )
+          : "") +
         (S.limit
           ? group(
               "Production suspendue",
@@ -3874,6 +3920,9 @@ function reviewAction(a) {
     }
     S.logged = true;
     S.outcome =
+      (S.exercise.round != null
+        ? rounds[S.exercise.round].source + " · "
+        : "") +
       (testData()[4] || [5, 6].includes(S.fe)
         ? "Reconnaissance · "
         : "Auto-évaluation · ") +
@@ -4005,6 +4054,7 @@ function controlAction(a) {
 
 function notebook() {
   return (
+    (space!==11&&historyStack.length?back("Retour au contexte"):"")+
     head("Carnet", "", "Espace personnel") +
     '<div class="switch">' +
     btn(11, "Connaissances", "note") +
@@ -4028,7 +4078,17 @@ function notebook() {
         ) +
         btn(8, "Voir une notion", "compass") +
         "</div></div>") +
-    notebookShelf() +
+    (S.retained || [])
+      .map((card, i) =>
+        row(
+          "stored" + i,
+          esc(card.label) || terms[card.term][1],
+          card.ai ? "Proposition IA conservée · v2" : "Fiche personnelle · v2",
+          "note",
+        ),
+      )
+      .join("") +
+    personalGroups() +
     group("Annotations", allNotes()) +
     actions(btn(13, "Créer une fiche", "plus"), btn(25, "Exporter", "down"))
   );
@@ -4106,6 +4166,10 @@ function annotation() {
     esc(S.selection || definition) +
     "</blockquote>" +
     field("draft", "Ma note", S.draft ?? S.comment, true) +
+    (S.localSession ? note("Copie locale · aucune transmission.") : "") +
+    (S.version === 1 && (S.part || 2) === 2
+      ? btn("compareAnchor", "Comparer avec la v2", "compare")
+      : "") +
     actions(
       btn("mark", S.mark ? "Retirer la couleur" : "Surligner", "pen"),
       btn("flag", S.flag ? "Marque posée" : "À revoir", "flag"),
@@ -4170,17 +4234,26 @@ function guided() {
 function results() {
   return (
     back("Retour") +
-    head("Bilan", "", edition()) +
-    box(
-      testData()[0],
-      note(S.outcome || "Aucune réponse enregistrée pour cette activité."),
-      "cards",
-    ) +
+    head("Bilan", "", S.exercise.round == null ? edition() : "Révisions") +
+    itinerary() +
+    nextRound() +
+    (S.exercise.round === 2
+      ? ""
+      : box(
+          testData()[0],
+          note(
+            S.outcome?.replace(
+              (rounds[S.exercise.round]?.source || "") + " · ",
+              "",
+            ) || "Aucune réponse enregistrée pour cette activité.",
+          ),
+          "cards",
+        )) +
     group(
       "Pour poursuivre",
       row(
-        "resume",
-        "Relire la distinction",
+        rounds[S.exercise.round]?.origin || "resume",
+        S.exercise.round == null ? "Relire la distinction" : "Relire la source",
         "Revenir au cours sans changer la tentative",
         "book",
       ) +
@@ -4219,7 +4292,19 @@ function attempts() {
   return (
     back("Retour") +
     head("Historique", "Distinctions · Séance 04", "La définition") +
-    (S.log || []).map((t) => box(t, note("12 déc. · v2"), "cards")).join("") +
+    (S.log || [])
+      .map((t) =>
+        box(
+          t,
+          note(
+            t.includes(" · v1") || t.includes(" · v2")
+              ? "12 déc."
+              : "12 déc. · v2",
+          ),
+          "cards",
+        ),
+      )
+      .join("") +
     box(
       "5 décembre · 10 h 30",
       note(
@@ -4233,6 +4318,19 @@ function attempts() {
 }
 function personalAction(a) {
   if (["keep", "keepAI"].includes(a)) {
+    const term = page === 8 ? (S.term ?? 1) : 1,
+      ai = a === "keepAI";
+    if (S.saved && ((S.savedTerm ?? 1) !== term || !!S.ai !== ai)) {
+      (S.retained ??= []).unshift({
+        term: S.savedTerm ?? 1,
+        label: S.label,
+        ai: S.ai,
+      });
+      const found = S.retained.findIndex(
+        (c) => c.term === term && !!c.ai === ai,
+      );
+      S.label = found < 0 ? "" : S.retained.splice(found, 1)[0].label;
+    }
     S.saved = true;
     S.savedTerm = page === 8 ? (S.term ?? 1) : 1;
     S.ai = a === "keepAI";
@@ -4241,9 +4339,14 @@ function personalAction(a) {
     return true;
   }
   if (a === "card") {
+    S.editLabel = S.label;
     modal(
       "Fiche personnelle",
-      field("label", "Nom de la fiche", S.label || terms[S.savedTerm ?? 1][1]) +
+      field(
+        "editLabel",
+        "Nom de la fiche",
+        S.label || terms[S.savedTerm ?? 1][1],
+      ) +
         note(
           S.ai
             ? "La définition sert à distinguer une notion des notions voisines."
@@ -4258,6 +4361,7 @@ function personalAction(a) {
     return true;
   }
   if (a === "rename" || a === "drop") {
+    if (a === "rename") S.label = S.editLabel ?? S.label;
     if (a === "drop") {
       S.saved = false;
       S.label = "";
@@ -4365,6 +4469,9 @@ function copies() {
           "Téléchargement contextuel sur accord",
           "tuning",
         ) +
+        (S.copied
+          ? btn("inspectLocal", "Simuler l’ouverture hors ligne", "book")
+          : "") +
         (S.copied ? btn("remove", "Retirer la copie locale", "close") : "") +
         note(
           "Les droits locaux seront contrôlés à l’ouverture. Une révocation à distance ne peut pas être connue immédiatement sans réseau.",
@@ -4638,7 +4745,7 @@ function handle(a) {
 }
 
 const extra = {
-  panolong: [1],
+  drift:[5],panolong: [1],
   collection: [11],
   lock: [
     27,
@@ -4718,7 +4825,7 @@ const extra = {
 };
 const names = {
   collection: "Collection et notes",
-  panolong: "Panorama · titre long",
+  drift:"Arrivée pendant la lecture",panolong: "Panorama · titre long",
   long: "Titre long",
   compare: "Comparer les versions",
   proposal: "Proposition IA",
@@ -4999,7 +5106,7 @@ window.addEventListener("popstate", (e) => {
   historyStack = slot.trail.slice();
   tabs = { ...slot.tabs };
   restore(slot.at);
-  enterMotion('back');
+  enterMotion("back");
 });
 function entryButton() {
   if (page === space) return "";
@@ -5007,7 +5114,11 @@ function entryButton() {
   return (
     '<button class="entry" data-act="entry" aria-label="Index · Entrée de ' +
     label +
-    '" title="Entrée de '+label+'">Index<span> · '+label+'</span></button>'
+    '" title="Entrée de ' +
+    label +
+    '">Index<span> · ' +
+    label +
+    "</span></button>"
   );
 }
 function rememberReading() {
@@ -5055,13 +5166,14 @@ const localStates = new Set([
 function initEdition(id) {
   S.profile = id;
   if (id === "panolong") S.reading = { part: 3, version: 2, label: long };
+  if (id === "drift") S.version = 1;
   if (id === "collection") {
     S.saved = true;
     S.comment = "Vérifier la formulation du cours.";
     S.shelf = [
-      { id: 3, memo: "Revoir la graphie · التَّعْرِيفُ" },
+      { id: 3, cat: 1, memo: "Revoir la graphie · التَّعْرِيفُ" },
       { id: 6, memo: "Comparer les consignes." },
-      { id: 0, memo: "Classer par séance." },
+      { id: 0, cat: 2, memo: "Classer par séance." },
     ];
   }
   S.partial = ["CPUB-09", "CPUB-12"].includes(id);
@@ -5110,6 +5222,21 @@ function initEdition(id) {
   }
 }
 function readingInfo(v) {
+  if (S.localSession)
+    return box(
+      "Copie de démonstration",
+      note("Hors ligne · note locale jusqu’à l’accusé.") +
+        btn("reconnect", "Simuler le retour du réseau"),
+      "down",
+    );
+  if (S.profile === "drift" && v === 1)
+    return (
+      '<div class="arrival"><span role="status" data-arrival>' +
+      (S.late ? "v2 disponible" : "Lecture v1") +
+      "</span>" +
+      btn("simulateArrival", S.late ? "Versions" : "Simuler la v2", "time") +
+      "</div>"
+    );
   return (
     (v === 1
       ? '<div class="marginNote">' +
@@ -5128,6 +5255,34 @@ function restriction() {
   );
 }
 function contextualView(fn) {
+  if (
+    S.profile === "CPUB-10" &&
+    !S.folio &&
+    [1, 5, 8, 10, 13, 16, 22].includes(page)
+  ) {
+    if (page === 5)
+      return () =>
+        back("Retour aux versions") +
+        head(
+          "Archive de consultation",
+          "Contexte manquant · dérivés suspendus",
+          edition(S.version || 2),
+        ) +
+        note(S.version === 1 ? raw : definition) +
+        btn(6, "Original et versions", "time");
+    return () =>
+      head(
+        ref.sf[page - 1],
+        "Séance 04 · contexte indispensable manquant",
+        "Accès limité",
+      ) +
+      unavailable(
+        "Supports suspendus",
+        "L’original reste disponible pour examen.",
+      ) +
+      row(6, "Original et versions", "Lecture seule", "time") +
+      row(2, "Autres cours", "Consulter une séance indépendante", "book");
+  }
   if (!S.folio && page === 4 && S.profile === "CPUB-10")
     return () =>
       back("Retour") +
@@ -5186,6 +5341,24 @@ function editionAction(a) {
     notice("Dérivés suspendus · contexte manquant");
     return true;
   }
+  if (
+    S.profile === "CPUB-10" &&
+    [
+      "keep",
+      "propose",
+      "copy",
+      "write",
+      "fav",
+      "24",
+      "trip",
+      "start",
+      "edit",
+      "restore",
+    ].includes(a)
+  ) {
+    notice("Contexte insuffisant · action suspendue");
+    return true;
+  }
   if (S.partial) {
     if (a === "scopeInfo") {
       modal(
@@ -5222,7 +5395,9 @@ function editionAction(a) {
       return true;
     }
   }
-  return corpusAction(a) || domainAction(a) || learningAction(a);
+  return (
+    journeyAction(a) || corpusAction(a) || domainAction(a) || learningAction(a)
+  );
 }
 
 const shelves = [
@@ -5393,7 +5568,11 @@ function folioView() {
     Ar(f.arabic) +
     "</div></div>" +
     note("Enseignement du professeur · Extrait fictif") +
-    actions(btn("type", "Aa", ""), btn("leaf" + f.id, "La séance", "book")) +
+    actions(
+      btn("type", "Aa", ""),
+      btn("leaf" + f.id, "La séance", "book"),
+      btn("collectLeaf", "Garder dans le carnet", "tag"),
+    ) +
     "</article>"
   );
 }
@@ -5489,18 +5668,30 @@ function corpusAction(a) {
   if (a.startsWith("memo")) {
     S.memoId = +a.at(-1);
     const l = leaves[S.memoId];
-    S.memo = S.shelf.find((x) => x.id === l.id).memo;
+    const item = S.shelf.find((x) => x.id === l.id);
+    S.memo = item.memo;
+    S.folderName = ["", "Langue", "Méthode", "Sans collection"][item.cat || 3];
     modal(
       l.name,
       cap("Note personnelle") +
         field("memo", "Mon repère", S.memo, true) +
+        select("folderName", "Collection", [
+          "Langue",
+          "Méthode",
+          "Sans collection",
+        ]) +
         row("readLeaf" + l.id, "Origine", l.meta) +
         actions(primary("recordMemo", "Conserver"), btn("dismiss", "Annuler")),
     );
     return true;
   }
   if (a === "recordMemo") {
-    S.shelf.find((x) => x.id === S.memoId).memo = S.memo;
+    const item = S.shelf.find((x) => x.id === S.memoId);
+    item.memo = S.memo;
+    item.cat = ["", "Langue", "Méthode", "Sans collection"].indexOf(
+      S.folderName,
+    );
+    if (S.category) S.category = item.cat;
     draw(scrollY, "memo" + S.memoId);
     return true;
   }
@@ -5930,6 +6121,331 @@ function caseStudy(choices) {
   );
 }
 
+// Every change is confined to the open fictitious session.
+const rounds = [
+  { fe: 1, source: "Méthodologie · Séance 04 · v2", origin: "resume" },
+  { fe: 2, source: leaves[3].meta, origin: "readLeaf3" },
+  { fe: 7, source: leaves[0].meta, origin: "readLeaf0" },
+];
+function itinerary() {
+  const i = S.exercise.round;
+  if (i == null) return "";
+  return (
+    '<div class="itinerary">' +
+    rounds
+      .map(
+        (_, j) =>
+          '<i class="' + (j < i ? "past" : j === i ? "now" : "") + '"></i>',
+      )
+      .join("") +
+    "</div>" +
+    cap("Traversée · " + (i + 1) + " / 3") +
+    note(rounds[i].source)
+  );
+}
+function crossing() {
+  const i = S.trip?.index;
+  return row(
+    "trip",
+    i == null ? "Croiser trois séances" : "Reprendre la traversée",
+    i == null
+      ? "Rappel, vocabulaire et reformulation · À votre rythme"
+      : rounds[i].source,
+    "compass",
+  );
+}
+function nextRound() {
+  const i = S.exercise.round;
+  if (i == null) return "";
+  const live = S.trip?.exercises[i] === S.exercise;
+  if (!live) return note("Tentative conservée · cette traversée est terminée.");
+  if (i === 2)
+    return group(
+      "Les trois séances",
+      S.trip.exercises
+        .map((e, j) =>
+          row(
+            rounds[j].origin,
+            rounds[j].source,
+            e.outcome.replace(rounds[j].source + " · ", ""),
+            "book",
+          ),
+        )
+        .join("") + actions(primary("endTrip", "Terminer la traversée")),
+    );
+  return primary("nextRound", "Séance suivante");
+}
+function personalGroups() {
+  const items = S.shelf || [];
+  if (!items.length) return "";
+  const categories = ["Tout", "Langue", "Méthode", "Sans collection"];
+  const chosen = S.category || 0;
+  const rows = items.filter((item) => !chosen || (item.cat || 3) === chosen);
+  return group(
+    "Mes collections",
+    '<div class="facets">' +
+      categories
+        .map(
+          (s, i) =>
+            '<button data-act="category' +
+            i +
+            '" aria-pressed="' +
+            (i === chosen) +
+            '">' +
+            s +
+            "</button>",
+        )
+        .join("") +
+      "</div>" +
+      (rows
+        .map(({ id, memo, cat }) =>
+          row(
+            "memo" + id,
+            leaves[id].name,
+            bilingual(memo) + " · " + categories[cat || 3],
+            "note",
+          ),
+        )
+        .join("") || note("Aucun repère dans cette collection.")),
+  );
+}
+function anchorComparison() {
+  const old = S.notes[S.noteKey];
+  modal(
+    "Comparer les repères",
+    cap("Ancre conservée · v1") +
+      note(bilingual(old.selection || S.selection || raw)) +
+      cap("Proximité de texte · v2") +
+      note(definition) +
+      note(
+        "La ponctuation et la casse ont changé. Vérifiez le nouveau passage. Le commentaire v1 reste à sa place.",
+      ) +
+      actions(
+        S.notes["Cours complet|2|2"]?.draft ||
+          S.notes["Cours complet|2|2"]?.comment
+          ? btn("viewTarget", "Ouvrir la note v2 existante")
+          : primary("copyAnchor", "Préparer une copie en v2"),
+        btn("dismiss", "Retour"),
+      ),
+  );
+}
+const checkpoints = {
+  "IM-01": [
+    "Fenêtre du 15 décembre",
+    "18 h–20 h · Paris. Pendant le cours, aucune action dans Ilm. La recherche ne présume ni enregistrement ni présence.",
+    "Accès au seul dossier autorisé. Aucun appel de démonstration.",
+    "27",
+    "Examiner les droits",
+  ],
+  "IM-04": [
+    "Fenêtre close",
+    "Recherche terminée le 11 décembre à 20 h. Aucun texte reçu. La tenue de la séance reste inconnue.",
+    "Les cours antérieurs restent accessibles.",
+    "2",
+    "Autres modules",
+  ],
+  "IM-07": [
+    "Lien unique · source 09",
+    "Identifiant et horaire concordants. Module autorisé, aucune séance existante. Création contextuelle de la séance 06 simulée.",
+    "Le texte intégral v1 rejoint une seule file. Aucun support disponible à ce stade.",
+    "events",
+    "Voir le journal",
+  ],
+  "IM-09": [
+    "Même source, même version",
+    "Deux réceptions · une seule empreinte. Conserver le lien à la séance 04 et le traitement déjà enregistré.",
+    "Aucune seconde génération.",
+    "imports",
+    "Examiner le lien",
+  ],
+  "IM-11": [
+    "File interrompue",
+    "Original 09 · v1 déjà conservé. Pas de second import.",
+    "Rétablir seulement le lien vers la file après contrôle.",
+    "retryOne",
+    "Simuler le rapprochement",
+  ],
+  "GP-05": [
+    "Choix des supports",
+    "Correction et plan disponibles. La distinction se prête à une fiche. Aucune succession de dates à représenter.",
+    "Frise sans objet · aucun échec à relancer.",
+    "4",
+    "Ouvrir la séance",
+  ],
+  "GP-07": [
+    "Schéma 03 isolé",
+    "Libellés manquants. Le texte reste disponible. La version invalide ne doit pas être diffusée.",
+    "Réexaminer seulement le schéma, sans autoriser de dépense.",
+    "retryOne",
+    "Simuler le réexamen",
+  ],
+  "CPUB-07": [
+    "Sortie interrompue",
+    "Fin du complément absente. Ne pas publier de fragment ni l’utiliser comme source.",
+    "Les autres supports autonomes gardent leur version.",
+    "retryOne",
+    "Simuler le réexamen",
+  ],
+};
+function controlEvidence() {
+  const c = checkpoints[S.profile];
+  if (!c) return "";
+  return group(
+    "Contrôle de la séance",
+    S.reviewed
+      ? box(
+          "Réexamen simulé",
+          note(
+            S.profile === "IM-11"
+              ? "Lien retrouvé · une seule entrée en attente. Aucun nouvel import."
+              : "Support encore isolé · contrôle à refaire. Aucun envoi ni changement de publication.",
+          ),
+          "time",
+        )
+      : row("checkpoint", c[0], "Motif, portée et suites possibles", "list"),
+  );
+}
+function journeyAction(a) {
+  if (/^stored[0-9]+$/.test(a)) {
+    const card = S.retained.splice(+a.slice(6), 1)[0];
+    if (S.saved)
+      S.retained.unshift({ term: S.savedTerm ?? 1, label: S.label, ai: S.ai });
+    Object.assign(S, {
+      saved: true,
+      savedTerm: card.term,
+      label: card.label,
+      ai: card.ai,
+    });
+    draw(scrollY, "card");
+    act("card");
+    return true;
+  }
+  if (a === "checkpoint") {
+    const [label, body, detail, action, title] = checkpoints[S.profile];
+    modal(label, note(body) + note(detail) + btn(action, title));
+    return true;
+  }
+  if (a === "retryOne") {
+    S.reviewed = true;
+    draw();
+    return true;
+  }
+  if (a === "simulateArrival") {
+    if (S.late) {
+      go(6);
+      return true;
+    }
+    S.late = true;
+    // Replace only the label inside the reserved area. Never rebuild or scroll the article.
+    const slot = app.querySelector("[data-arrival]");
+    slot.textContent = "v2 disponible";
+    app.querySelector("[data-act=simulateArrival]").textContent = "Versions";
+    return true;
+  }
+  if (a === "meaning" || a === "meaningText") {
+    const sign = a === "meaningText";
+    modal(
+      sign ? "Sens · signification" : "Sens · direction",
+      cap(sign ? "Langue · séance 02" : "Lecture · séance 01") +
+        Ar(sign ? "الْمَعْنَى" : "الاِتِّجَاهُ") +
+        note(
+          sign
+            ? "La définition précise ce que veut dire un terme."
+            : "La consigne indique de lire de droite à gauche.",
+        ) +
+        row(
+          sign ? "readLeaf3" : "readLeaf6",
+          "Passage d’origine",
+          "v1 · Texte du cours",
+          "book",
+        ),
+    );
+    return true;
+  }
+  if (a === "compareAnchor") {
+    anchorComparison();
+    return true;
+  }
+  if (a === "copyAnchor" || a === "viewTarget") {
+    const key = "Cours complet|2|2";
+    const source = S.notes[S.noteKey];
+    const target = (S.notes[key] ??= {});
+    if (a === "copyAnchor" && !target.draft && !target.comment) {
+      target.draft = source.draft || source.comment;
+      target.selection = definition;
+    }
+    go(14, {
+      version: 2,
+      part: 2,
+      kind: "Cours complet",
+      selection: target.selection,
+      noteKey: key,
+    });
+    return true;
+  }
+  if (/^category[0-3]$/.test(a)) {
+    S.category = +a.at(-1);
+    draw(scrollY, a);
+    return true;
+  }
+  if (a === "collectLeaf") {
+    const l = S.folio;
+    const shelf = (S.shelf ??= []);
+    if (!shelf.some((x) => x.id === l.id))
+      shelf.push({ id: l.id, memo: l.text, cat: 3 });
+    go(11, { category: 0 });
+    return true;
+  }
+  if (a === "trip" || a === "nextRound") {
+    const trip = (S.trip ??= { index: 0, exercises: [] });
+    if (
+      a === "nextRound" &&
+      trip.exercises[trip.index] === S.exercise &&
+      S.logged &&
+      trip.index < 2
+    )
+      trip.index++;
+    const round = trip.index;
+    const exercise = (trip.exercises[round] ??= {
+      fe: rounds[round].fe,
+      round,
+      pick: null,
+      attempt: "",
+    });
+    go(exercise.logged ? 19 : exercise.revealed ? 18 : 17, { exercise });
+    return true;
+  }
+  if (a === "endTrip") {
+    S.trip = null;
+    go(16, { exercise: {} });
+    return true;
+  }
+  if (a === "unclear") {
+    if (S.logged) {
+      notice("Réponse déjà conservée");
+      return true;
+    }
+    S.outcome =
+      (rounds[S.exercise.round]?.source || "Séance 04 · v2") +
+      " · Réponse ambiguë · sans évaluation";
+    S.logged = true;
+    (S.log ??= []).unshift(S.outcome);
+    go(19);
+    return true;
+  }
+  if (a === "inspectLocal") {
+    S.localSession = true;
+    go(5, { kind: "Cours complet", version: 2, part: 2 });
+    return true;
+  }
+  if (a === "reconnect") {
+    S.localSession = false;
+    go(23);
+    return true;
+  }
+  return false;
+}
+
 // Motion follows the destination. Never retain a copy of the outgoing document.
 const quiet = matchMedia("(prefers-reduced-motion: reduce)");
 const activeMoves = new Set();
@@ -6249,6 +6765,7 @@ function save() {
         "block",
         "selection",
         "noteKey",
+        "category",
         "picked",
       ].map((k) => [k, S[k]]),
     ),
@@ -6463,6 +6980,9 @@ function dispatch(a) {
       S.part || 2,
     ].join("|");
     S.notes[noteKey] ??= {};
+    S.selection = S.notes[noteKey].selection || S.selection;
+    S.notes[noteKey].selection = S.selection;
+    S.picked = "";
     return go(14, { noteKey });
   }
   return handle(a);

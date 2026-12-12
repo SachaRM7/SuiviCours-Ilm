@@ -177,6 +177,14 @@
       "tag": "B",
       "text": "Retour contesté"
     },
+    "rgb(255, 254, 249) / rgb(18, 97, 106)": {
+      "ratio": 7.065,
+      "look": "atlas",
+      "num": 11,
+      "state": "collection",
+      "tag": "BUTTON",
+      "text": "Tout"
+    },
     "rgb(153, 74, 44) / rgb(228, 237, 231)": {
       "ratio": 5.212,
       "look": "atlas",
@@ -296,6 +304,14 @@
       "state": "PR-07",
       "tag": "B",
       "text": "Retour contesté"
+    },
+    "rgb(30, 50, 68) / rgb(146, 218, 206)": {
+      "ratio": 8.24,
+      "look": "night",
+      "num": 11,
+      "state": "collection",
+      "tag": "BUTTON",
+      "text": "Tout"
     },
     "rgb(239, 170, 128) / rgb(41, 67, 87)": {
       "ratio": 5.274,

@@ -1,5 +1,6 @@
 function notebook() {
   return (
+    (space!==11&&historyStack.length?back("Retour au contexte"):"")+
     head("Carnet", "", "Espace personnel") +
     '<div class="switch">' +
     btn(11, "Connaissances", "note") +
@@ -23,7 +24,17 @@ function notebook() {
         ) +
         btn(8, "Voir une notion", "compass") +
         "</div></div>") +
-    notebookShelf() +
+    (S.retained || [])
+      .map((card, i) =>
+        row(
+          "stored" + i,
+          esc(card.label) || terms[card.term][1],
+          card.ai ? "Proposition IA conservée · v2" : "Fiche personnelle · v2",
+          "note",
+        ),
+      )
+      .join("") +
+    personalGroups() +
     group("Annotations", allNotes()) +
     actions(btn(13, "Créer une fiche", "plus"), btn(25, "Exporter", "down"))
   );
@@ -101,6 +112,10 @@ function annotation() {
     esc(S.selection || definition) +
     "</blockquote>" +
     field("draft", "Ma note", S.draft ?? S.comment, true) +
+    (S.localSession ? note("Copie locale · aucune transmission.") : "") +
+    (S.version === 1 && (S.part || 2) === 2
+      ? btn("compareAnchor", "Comparer avec la v2", "compare")
+      : "") +
     actions(
       btn("mark", S.mark ? "Retirer la couleur" : "Surligner", "pen"),
       btn("flag", S.flag ? "Marque posée" : "À revoir", "flag"),
@@ -165,17 +180,26 @@ function guided() {
 function results() {
   return (
     back("Retour") +
-    head("Bilan", "", edition()) +
-    box(
-      testData()[0],
-      note(S.outcome || "Aucune réponse enregistrée pour cette activité."),
-      "cards",
-    ) +
+    head("Bilan", "", S.exercise.round == null ? edition() : "Révisions") +
+    itinerary() +
+    nextRound() +
+    (S.exercise.round === 2
+      ? ""
+      : box(
+          testData()[0],
+          note(
+            S.outcome?.replace(
+              (rounds[S.exercise.round]?.source || "") + " · ",
+              "",
+            ) || "Aucune réponse enregistrée pour cette activité.",
+          ),
+          "cards",
+        )) +
     group(
       "Pour poursuivre",
       row(
-        "resume",
-        "Relire la distinction",
+        rounds[S.exercise.round]?.origin || "resume",
+        S.exercise.round == null ? "Relire la distinction" : "Relire la source",
         "Revenir au cours sans changer la tentative",
         "book",
       ) +
@@ -214,7 +238,19 @@ function attempts() {
   return (
     back("Retour") +
     head("Historique", "Distinctions · Séance 04", "La définition") +
-    (S.log || []).map((t) => box(t, note("12 déc. · v2"), "cards")).join("") +
+    (S.log || [])
+      .map((t) =>
+        box(
+          t,
+          note(
+            t.includes(" · v1") || t.includes(" · v2")
+              ? "12 déc."
+              : "12 déc. · v2",
+          ),
+          "cards",
+        ),
+      )
+      .join("") +
     box(
       "5 décembre · 10 h 30",
       note(
@@ -228,6 +264,19 @@ function attempts() {
 }
 function personalAction(a) {
   if (["keep", "keepAI"].includes(a)) {
+    const term = page === 8 ? (S.term ?? 1) : 1,
+      ai = a === "keepAI";
+    if (S.saved && ((S.savedTerm ?? 1) !== term || !!S.ai !== ai)) {
+      (S.retained ??= []).unshift({
+        term: S.savedTerm ?? 1,
+        label: S.label,
+        ai: S.ai,
+      });
+      const found = S.retained.findIndex(
+        (c) => c.term === term && !!c.ai === ai,
+      );
+      S.label = found < 0 ? "" : S.retained.splice(found, 1)[0].label;
+    }
     S.saved = true;
     S.savedTerm = page === 8 ? (S.term ?? 1) : 1;
     S.ai = a === "keepAI";
@@ -236,9 +285,14 @@ function personalAction(a) {
     return true;
   }
   if (a === "card") {
+    S.editLabel = S.label;
     modal(
       "Fiche personnelle",
-      field("label", "Nom de la fiche", S.label || terms[S.savedTerm ?? 1][1]) +
+      field(
+        "editLabel",
+        "Nom de la fiche",
+        S.label || terms[S.savedTerm ?? 1][1],
+      ) +
         note(
           S.ai
             ? "La définition sert à distinguer une notion des notions voisines."
@@ -253,6 +307,7 @@ function personalAction(a) {
     return true;
   }
   if (a === "rename" || a === "drop") {
+    if (a === "rename") S.label = S.editLabel ?? S.label;
     if (a === "drop") {
       S.saved = false;
       S.label = "";

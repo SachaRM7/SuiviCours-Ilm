@@ -18,5 +18,5 @@ for a in assets:
     assert all(not e.tag.endswith(('script','image','foreignObject')) for e in tree.iter())
     a['svg']=Path(a['file']).read_text()
 def meta(f):return json.loads(Path(f+'.json').read_text()) if Path(f+'.json').exists() else {}
-data=dict(assets=assets,fonts=fonts,system=meta("system"),moves=meta("moves"))
+data=dict(assets=assets,fonts=fonts,system=meta("system"),moves=meta("moves"),journeys=meta("journeys"))
 Path('Atelier.html').write_text('<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ilm · Atelier ATLAS</title><style>'+css+Path('atelier.css').read_text()+'</style><body><header></header><main></main><dialog></dialog><script>'+Path('index.js').read_text()+';const data='+js(data)+';const page64="'+encoded('Ilm.html')+'";'+Path('atelier.js').read_text()+'</script></body></html>')

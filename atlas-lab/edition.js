@@ -59,7 +59,7 @@ window.addEventListener("popstate", (e) => {
   historyStack = slot.trail.slice();
   tabs = { ...slot.tabs };
   restore(slot.at);
-  enterMotion('back');
+  enterMotion("back");
 });
 function entryButton() {
   if (page === space) return "";
@@ -67,7 +67,11 @@ function entryButton() {
   return (
     '<button class="entry" data-act="entry" aria-label="Index · Entrée de ' +
     label +
-    '" title="Entrée de '+label+'">Index<span> · '+label+'</span></button>'
+    '" title="Entrée de ' +
+    label +
+    '">Index<span> · ' +
+    label +
+    "</span></button>"
   );
 }
 function rememberReading() {
@@ -115,13 +119,14 @@ const localStates = new Set([
 function initEdition(id) {
   S.profile = id;
   if (id === "panolong") S.reading = { part: 3, version: 2, label: long };
+  if (id === "drift") S.version = 1;
   if (id === "collection") {
     S.saved = true;
     S.comment = "Vérifier la formulation du cours.";
     S.shelf = [
-      { id: 3, memo: "Revoir la graphie · التَّعْرِيفُ" },
+      { id: 3, cat: 1, memo: "Revoir la graphie · التَّعْرِيفُ" },
       { id: 6, memo: "Comparer les consignes." },
-      { id: 0, memo: "Classer par séance." },
+      { id: 0, cat: 2, memo: "Classer par séance." },
     ];
   }
   S.partial = ["CPUB-09", "CPUB-12"].includes(id);
@@ -170,6 +175,21 @@ function initEdition(id) {
   }
 }
 function readingInfo(v) {
+  if (S.localSession)
+    return box(
+      "Copie de démonstration",
+      note("Hors ligne · note locale jusqu’à l’accusé.") +
+        btn("reconnect", "Simuler le retour du réseau"),
+      "down",
+    );
+  if (S.profile === "drift" && v === 1)
+    return (
+      '<div class="arrival"><span role="status" data-arrival>' +
+      (S.late ? "v2 disponible" : "Lecture v1") +
+      "</span>" +
+      btn("simulateArrival", S.late ? "Versions" : "Simuler la v2", "time") +
+      "</div>"
+    );
   return (
     (v === 1
       ? '<div class="marginNote">' +
@@ -188,6 +208,34 @@ function restriction() {
   );
 }
 function contextualView(fn) {
+  if (
+    S.profile === "CPUB-10" &&
+    !S.folio &&
+    [1, 5, 8, 10, 13, 16, 22].includes(page)
+  ) {
+    if (page === 5)
+      return () =>
+        back("Retour aux versions") +
+        head(
+          "Archive de consultation",
+          "Contexte manquant · dérivés suspendus",
+          edition(S.version || 2),
+        ) +
+        note(S.version === 1 ? raw : definition) +
+        btn(6, "Original et versions", "time");
+    return () =>
+      head(
+        ref.sf[page - 1],
+        "Séance 04 · contexte indispensable manquant",
+        "Accès limité",
+      ) +
+      unavailable(
+        "Supports suspendus",
+        "L’original reste disponible pour examen.",
+      ) +
+      row(6, "Original et versions", "Lecture seule", "time") +
+      row(2, "Autres cours", "Consulter une séance indépendante", "book");
+  }
   if (!S.folio && page === 4 && S.profile === "CPUB-10")
     return () =>
       back("Retour") +
@@ -246,6 +294,24 @@ function editionAction(a) {
     notice("Dérivés suspendus · contexte manquant");
     return true;
   }
+  if (
+    S.profile === "CPUB-10" &&
+    [
+      "keep",
+      "propose",
+      "copy",
+      "write",
+      "fav",
+      "24",
+      "trip",
+      "start",
+      "edit",
+      "restore",
+    ].includes(a)
+  ) {
+    notice("Contexte insuffisant · action suspendue");
+    return true;
+  }
   if (S.partial) {
     if (a === "scopeInfo") {
       modal(
@@ -282,7 +348,9 @@ function editionAction(a) {
       return true;
     }
   }
-  return corpusAction(a) || domainAction(a) || learningAction(a);
+  return (
+    journeyAction(a) || corpusAction(a) || domainAction(a) || learningAction(a)
+  );
 }
 
 const shelves = [
@@ -453,7 +521,11 @@ function folioView() {
     Ar(f.arabic) +
     "</div></div>" +
     note("Enseignement du professeur · Extrait fictif") +
-    actions(btn("type", "Aa", ""), btn("leaf" + f.id, "La séance", "book")) +
+    actions(
+      btn("type", "Aa", ""),
+      btn("leaf" + f.id, "La séance", "book"),
+      btn("collectLeaf", "Garder dans le carnet", "tag"),
+    ) +
     "</article>"
   );
 }
@@ -549,18 +621,30 @@ function corpusAction(a) {
   if (a.startsWith("memo")) {
     S.memoId = +a.at(-1);
     const l = leaves[S.memoId];
-    S.memo = S.shelf.find((x) => x.id === l.id).memo;
+    const item = S.shelf.find((x) => x.id === l.id);
+    S.memo = item.memo;
+    S.folderName = ["", "Langue", "Méthode", "Sans collection"][item.cat || 3];
     modal(
       l.name,
       cap("Note personnelle") +
         field("memo", "Mon repère", S.memo, true) +
+        select("folderName", "Collection", [
+          "Langue",
+          "Méthode",
+          "Sans collection",
+        ]) +
         row("readLeaf" + l.id, "Origine", l.meta) +
         actions(primary("recordMemo", "Conserver"), btn("dismiss", "Annuler")),
     );
     return true;
   }
   if (a === "recordMemo") {
-    S.shelf.find((x) => x.id === S.memoId).memo = S.memo;
+    const item = S.shelf.find((x) => x.id === S.memoId);
+    item.memo = S.memo;
+    item.cat = ["", "Langue", "Méthode", "Sans collection"].indexOf(
+      S.folderName,
+    );
+    if (S.category) S.category = item.cat;
     draw(scrollY, "memo" + S.memoId);
     return true;
   }

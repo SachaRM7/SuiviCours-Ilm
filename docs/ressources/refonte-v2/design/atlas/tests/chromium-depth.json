@@ -1,0 +1,132 @@
+{
+  "name": "chromium",
+  "checks": [
+    {
+      "what": "Arrivée sans changement de nœud, sélection, ancre ou version",
+      "ok": true
+    },
+    {
+      "what": "Copie v2 sans écrasement",
+      "ok": true
+    },
+    {
+      "what": "Aucun remplacement de brouillon",
+      "ok": true
+    },
+    {
+      "what": "Deux repères en langue",
+      "ok": true
+    },
+    {
+      "what": "Trois séances, ambiguïté sans note",
+      "ok": true
+    },
+    {
+      "what": "Historique sans relance",
+      "ok": true
+    },
+    {
+      "what": "Archive suspendue sans diffusion",
+      "ok": true
+    },
+    {
+      "what": "Aucune proposition dépendante",
+      "ok": true
+    },
+    {
+      "what": "Extrait propre sans texte privé",
+      "ok": true
+    },
+    {
+      "what": "Double réception",
+      "ok": true
+    },
+    {
+      "what": "Troncature sans publication",
+      "ok": true
+    },
+    {
+      "what": "Intersection vide",
+      "ok": true
+    },
+    {
+      "what": "Réinitialisation de la liste",
+      "ok": true
+    },
+    {
+      "what": "Deux fiches K2 sans écrasement",
+      "ok": true
+    },
+    {
+      "what": "Avis ancien cloisonné",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 320 · 0",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 320 · 1",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 320 · 2",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 320 · 3",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 390 · 0",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 390 · 1",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 390 · 2",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 390 · 3",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 844 · 0",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 844 · 1",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 844 · 2",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 844 · 3",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 1280 · 0",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 1280 · 1",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 1280 · 2",
+      "ok": true
+    },
+    {
+      "what": "Atelier local · 1280 · 3",
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "version": "156.0.8078.79",
+  "journeysLoaded": 15
+}

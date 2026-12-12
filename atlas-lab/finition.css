@@ -31,3 +31,14 @@ dialog .heading{display:grid;grid-template-columns: minmax(0,1fr) 44px;align-ite
 @media (max-width:1023px){
 .detail .back::after{content:"";width:32px;height:4px;border-radius:4px;background:var(--line);margin-inline-start:10px}
 }
+
+.arrival,.facets,.itinerary{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.arrival{justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:20px;font-size:14px}
+.arrival button{width:152px}
+.itinerary{margin:18px 0 12px}
+.itinerary i{flex:1;background:var(--line);height:4px;border-radius:4px}
+.itinerary .past{background:var(--sea)}
+.itinerary .now{background:var(--rust)}
+.facets{margin-bottom:8px}
+.facets button{border:1px solid var(--line);padding:6px 12px;border-radius:22px;font-size:14px}
+.facets button[aria-pressed=true]{background:var(--sea);color:var(--sheet)}

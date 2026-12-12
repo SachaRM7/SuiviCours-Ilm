@@ -1,10 +1,8 @@
-# Ilm · laboratoire ATLAS · P05-E édition 2
+# Ilm · laboratoire ATLAS · P06 à P09
 
-Démonstration P05, uniquement sur textes fictifs. Sans compte et sans serveur distant. Aucun élément saisi ne doit être privé. Toutes les actions sont simulées, l'état en mémoire disparaît au rechargement.
+[Atelier.html](Atelier.html) contient les gravures, le système, les démonstrations de mouvements et quinze trajets. [Ilm.html](Ilm.html) ouvre directement l’application fictive, avec accès à la galerie depuis Démo. Chaque HTML est autonome. Télécharger le fichier puis l’ouvrir dans un navigateur. Aucun compte ni saisie privée. Les actions sont simulées, l’état en mémoire disparaît au rechargement.
 
-- **Ouvrir Ilm.html** dans un navigateur. C'est l'édition autonome. Le bouton Démo permet de changer de surface, d'état et de composition. Ouvrir une maquette réinitialise les données. Ne pas confondre ce bouton de laboratoire avec une destination de l'application.
-- **Ouvrir Galerie.html** en conservant Ilm.html et index.js à côté. Sélectionner la taille et la variante. Les cadres reproduisent les pixels CSS à taille réelle. Si le cadre est plus grand que la fenêtre, le faire défiler ou ouvrir la maquette en plein écran.
-- [Carnet de revue PDF](../docs/ressources/refonte-v2/design/p05/ed2/Atlas-ED2.pdf) · [Dossier de conception](../docs/ressources/refonte-v2/design/p05/ed2/README.md).
+[Revue de conception](../docs/ressources/refonte-v2/design/atlas/README.md) · [PDF](../docs/ressources/refonte-v2/design/atlas/Atlas-revue.pdf) · [Film](../docs/ressources/refonte-v2/design/atlas/ATLAS.mp4).
 
 ## Visite en cinq minutes
 
@@ -24,19 +22,26 @@ Démonstration P05, uniquement sur textes fictifs. Sans compte et sans serveur d
 | art/col.svg, icons.js | Panorama original et dessins SVG générés localement. Signet et étoile provisoires, aucun logo final |
 | build.py | Assemble Ilm.html avec scripts, styles, polices, licences, illustration et libellés IF2 intégrés |
 | audit.cjs, ed2.cjs, review.cjs, fond.cjs | Playwright sur boucle locale. Régression et index, parcours ciblés et captures, galerie, contraste sous les textes |
-| concordance.py, book.py | Rapproche les références et les reçus, vérifie les empreintes des textes sources par Git, compose les planches PDF |
+| engrave.js, catalogue.cjs, art/exports | Dessins paramétrés, inventaire et SVG autonomes |
+| system.py, system.json, roles.css | Contrats de galerie, rôles candidats et styles partagés |
+| moves.json, motion.js, motion.cjs | Interactions, interruption, rejeu, film et tests |
+| routes.js, journeys.json, cases.txt | Scènes approfondies, parcours de revue et assertions |
+| atelier.py, atelier.js, atelier.css | Galerie autonome intégrant le rendu compilé |
+| patrimoine.cjs, system.cjs, paths.cjs, depth.cjs | Rendus, navigation et cas négatifs |
+| recette.py, carnet.py | Concordance, empreintes et planches P09 |
+
+Les générateurs book.py et concordance.py sont historiques. Les utiliser uniquement au commit ED2 dans une copie distincte. Leur destination est l’archive P05.
 
 ## Reproduire sur Linux
 
-Utiliser la branche avec accès Git local à la base b1b858e et à l’édition 1 (3bfe4fb sur codex/atlas-design, nécessaire au PDF uniquement). Aucun paquet à installer pour consulter la maquette. Pour la recette, installer les outils publics hors du produit. Versions essayées avec Python 3.12, Node 24, Chromium système 156 et WebKit Playwright 27.2.
+Utiliser la branche de livraison avec les objets Git ED1, ED2, e7a9bda et la révision P09 indiquée dans le dossier. Les commandes suivantes régénèrent les preuves actives. Les fichiers de mesure peuvent varier avec la machine. Installer les outils publics hors du produit. Python 3.12, Node 24, Chromium système 156, WebKit Playwright 27.2 avec ses bibliothèques Linux. Depuis le dépôt dans un premier terminal, lancer un serveur sur la boucle locale uniquement.
 
 ```bash
 cd atlas-lab
-python3 build.py
 python3 -m http.server 4367 --bind 127.0.0.1
 ```
 
-Dans un autre terminal depuis le dépôt, avec les bibliothèques système requises par Chromium et WebKit disponibles, exécuter séquentiellement les commandes ci-dessous. Le dossier de preuves est régénéré. Le serveur local n’est utile que pour les tests ou si le navigateur refuse l’ouverture directe.
+Dans un autre terminal depuis le dépôt, préserver les reçus de la version figée dans Git. La comparaison et l’index de livraison se régénèrent depuis un arbre propre avant toute nouvelle mesure.
 
 ```bash
 cd atlas-lab
@@ -45,20 +50,24 @@ npm install --prefix "$work" --ignore-scripts --no-audit --no-fund playwright@1.
 export NODE_PATH="$work/node_modules"
 "$work/node_modules/.bin/playwright" install webkit
 export CHROMIUM=/usr/bin/chromium
-node audit.cjs chromium
-node audit.cjs webkit
-node ed2.cjs chromium
-node ed2.cjs webkit
-node review.cjs
 python3 -m venv "$work/venv"
 "$work/venv/bin/python" -m pip install fonttools==4.61.1 brotli==1.2.1 reportlab==4.4.9 pillow==13.0.0
 export PYTHON="$work/venv/bin/python"
+revision=$(git log -1 --format=%H -- Ilm.html)
+"$PYTHON" recette.py "$revision"
+"$PYTHON" system.py
+"$PYTHON" build.py
 for moteur in chromium webkit; do
-  node fond.cjs "$moteur" --essai
-  node fond.cjs "$moteur"
+  node audit.cjs "$moteur"
 done
-"$work/venv/bin/python" concordance.py
-"$work/venv/bin/python" book.py
+"$PYTHON" atelier.py
+for moteur in chromium webkit; do
+  for suite in ed2 fond patrimoine system motion paths depth; do
+    node "$suite.cjs" "$moteur"
+  done
+done
+node review.cjs
+"$PYTHON" carnet.py
 ```
 
 Arrêter le serveur local après la recette. Dans le Cloud utilisé ici, les bibliothèques Debian de WebKit manquantes ont été extraites dans un répertoire temporaire, reliées au moteur WPE. La prévalidation système Playwright a été désactivée pour ce moteur local, son lancement et ses scénarios ont été effectivement exécutés. Chromium administré bloque file://, les tests Chromium passent par HTTP local. WebKit a aussi ouvert directement Ilm.html. Les mesures peuvent varier avec le moteur, le système et le rendu des polices.

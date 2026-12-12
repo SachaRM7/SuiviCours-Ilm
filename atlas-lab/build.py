@@ -24,5 +24,5 @@ for line in read("states.txt").splitlines():
     data[f"{prefix}-{i:02}"]=line.split("|")
 assert data.keys()==states.keys(),data.keys()^states.keys()
 payload=json.dumps(dict(states=states,sf=sf,data=data),ensure_ascii=False)
-js='const motionSpec='+read('moves.json')+';const ref='+payload+';\n'+'\n'.join(read(f+'.js') for f in ['icons','engrave','views','library','study','personal','manage','scenes','edition','motion','app'])
+js='const motionSpec='+read('moves.json')+';const ref='+payload+';\n'+'\n'.join(read(f+'.js') for f in ['icons','engrave','views','library','study','personal','manage','scenes','edition','routes','motion','app'])
 (src/'Ilm.html').write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;font-src data:"><title>Ilm · Atlas | Maquette sur données fictives</title><style>{css}</style><body><div id="app"></div><dialog id="lab" aria-label="Galerie"></dialog><div role="status" id="toast"></div><script>{js}</script><!--{licenses.replace('--','—')}--></body></html>""")

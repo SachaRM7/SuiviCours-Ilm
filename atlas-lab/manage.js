@@ -50,6 +50,9 @@ function copies() {
           "Téléchargement contextuel sur accord",
           "tuning",
         ) +
+        (S.copied
+          ? btn("inspectLocal", "Simuler l’ouverture hors ligne", "book")
+          : "") +
         (S.copied ? btn("remove", "Retirer la copie locale", "close") : "") +
         note(
           "Les droits locaux seront contrôlés à l’ouverture. Une révocation à distance ne peut pas être connue immédiatement sans réseau.",

@@ -1,7 +1,7 @@
 const main = document.querySelector("main"),
   dialog = document.querySelector("dialog");
-const { assets, system, moves } = data;
-const tabs = ["Patrimoine", "Système", "Mouvement"];
+const { assets, system, moves, journeys } = data;
+const tabs = ["Patrimoine", "Système", "Mouvement", "Parcours"];
 const pageHTML = new TextDecoder().decode(
   Uint8Array.from(atob(page64), (c) => c.charCodeAt(0)),
 );

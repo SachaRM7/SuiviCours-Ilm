@@ -439,3 +439,15 @@ summary {
     font-size: 34px;
   }
 }
+.art,
+.art svg {
+  overflow: hidden;
+}
+.grid .art {
+  width: 100%;
+  min-width: 0;
+}
+.tools .art {
+  aspect-ratio: auto;
+  height: 88px;
+}

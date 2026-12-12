@@ -1,5 +1,5 @@
 const extra = {
-  panolong: [1],
+  drift:[5],panolong: [1],
   collection: [11],
   lock: [
     27,
@@ -79,7 +79,7 @@ const extra = {
 };
 const names = {
   collection: "Collection et notes",
-  panolong: "Panorama · titre long",
+  drift:"Arrivée pendant la lecture",panolong: "Panorama · titre long",
   long: "Titre long",
   compare: "Comparer les versions",
   proposal: "Proposition IA",

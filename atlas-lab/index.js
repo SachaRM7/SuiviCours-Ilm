@@ -535,6 +535,10 @@ const index={
       28,
       "Hors ligne, état partiel ou erreur d'accès"
     ],
+    "drift": [
+      5,
+      "Arrivée pendant la lecture"
+    ],
     "panolong": [
       1,
       "Panorama · titre long"

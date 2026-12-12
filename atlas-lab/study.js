@@ -52,6 +52,27 @@ const drills = [
 ];
 function testData() {
   let f = S.fe || 1;
+  if (S.exercise.round === 2)
+    return [
+      "Reformulation",
+      "Comment distinguer vos annotations des mots du cours ?",
+      leaves[0].text,
+      "Pensez à la source.",
+    ];
+  if (S.exercise.round === 1)
+    return S.reverse
+      ? [
+          "Vocabulaire",
+          "Quel sens a " + Ar("التَّعْرِيفُ") + " ici ?",
+          "La définition",
+          "Nom commun",
+        ]
+      : [
+          "Vocabulaire",
+          "Comment dire « la définition » en arabe ?",
+          Ar("التَّعْرِيفُ"),
+          "Relisez mentalement la phrase.",
+        ];
   if (f === 2 && S.reverse)
     return [
       "Vocabulaire",
@@ -66,7 +87,8 @@ function drill() {
   return (
     back("Quitter la question") +
     '<div class="practice">' +
-    cap(t + " · Séance 04", "cards") +
+    itinerary() +
+    cap(t + (S.exercise.round == null ? " · Séance 04" : ""), "cards") +
     "<h1>" +
     q +
     "</h1>" +
@@ -121,7 +143,10 @@ function drill() {
       S.fe === 2 ? btn("direction", "Inverser le sens", "lang") : "",
     ) +
     "</div>" +
-    note("Méthodologie d’étude · Activité issue du cours v2")
+    note(
+      rounds[S.exercise.round]?.source ||
+        "Méthodologie d’étude · Activité issue du cours v2",
+    )
   );
 }
 function feedback() {
@@ -147,6 +172,7 @@ function feedback() {
   let blocked = ["CF-06", "CF-09", "CF-10"].includes(S.scene);
   return (
     back("Retour") +
+    itinerary() +
     head(blocked ? "Évaluation suspendue" : verdict, "", t + " · " + help) +
     (S.scene === "CF-09" ? delayed() : "") +
     '<div class="answer">' +
@@ -159,7 +185,11 @@ function feedback() {
         ? definition + " Un exemple illustre un seul cas."
         : "Cherchez le sens et les distinctions, même si les mots diffèrent.",
     ) +
-    btn("resume", "Lire le passage", "book") +
+    btn(
+      rounds[S.exercise.round]?.origin || "resume",
+      "Lire le passage",
+      "book",
+    ) +
     "</div>" +
     (S.fe === 6 ? relationResults() : "") +
     (response ? box("Votre réponse", note(bilingual(response)), "pen") : "") +
@@ -189,7 +219,10 @@ function feedback() {
               btn("pass", "Sans avis"),
             ),
           )) +
-    (S.fe === 7 && !blocked && S.scene !== "CF-08"
+    (S.fe === 7 && !blocked
+      ? btn("unclear", "Réponse ambiguë · ne pas évaluer", "flag")
+      : "") +
+    (S.fe === 7 && S.exercise.round == null && !blocked && S.scene !== "CF-08"
       ? btn("assist", "Demander un avis Claude", "compass")
       : "")
   );
@@ -214,6 +247,7 @@ function review() {
         ) +
         primary("fe1", "Commencer") +
         "</div></div>") +
+    (!unavailable && !S.partial && S.profile !== "CPUB-10" ? crossing() : "") +
     group(
       "Choisir une activité",
       drills
@@ -234,20 +268,21 @@ function control() {
       "Espace personnel",
     ) +
     pair(
-      (S.profile === "IM-05"
-        ? group(
-            "Importation interrompue",
-            unavailable(
-              "Source 09 · Résumé seul",
-              S.waiting
-                ? "Demande simulée · en attente du texte intégral. Production bloquée."
-                : "Original incomplet · aucune génération.",
-            ) +
-              (S.waiting
-                ? ""
-                : btn("completeSource", "Examiner la source", "list")),
-          )
-        : "") +
+      controlEvidence() +
+        (S.profile === "IM-05"
+          ? group(
+              "Importation interrompue",
+              unavailable(
+                "Source 09 · Résumé seul",
+                S.waiting
+                  ? "Demande simulée · en attente du texte intégral. Production bloquée."
+                  : "Original incomplet · aucune génération.",
+              ) +
+                (S.waiting
+                  ? ""
+                  : btn("completeSource", "Examiner la source", "list")),
+            )
+          : "") +
         (S.limit
           ? group(
               "Production suspendue",
@@ -448,6 +483,9 @@ function reviewAction(a) {
     }
     S.logged = true;
     S.outcome =
+      (S.exercise.round != null
+        ? rounds[S.exercise.round].source + " · "
+        : "") +
       (testData()[4] || [5, 6].includes(S.fe)
         ? "Reconnaissance · "
         : "Auto-évaluation · ") +

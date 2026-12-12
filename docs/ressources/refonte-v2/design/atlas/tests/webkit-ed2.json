@@ -1,0 +1,348 @@
+{
+  "engine": "webkit",
+  "version": "27.2",
+  "panoramas": [
+    {
+      "w": 320,
+      "h": 568,
+      "state": "",
+      "navTop": 497,
+      "commands": [
+        {
+          "action": "resume",
+          "bottom": 271.890625,
+          "visible": true
+        },
+        {
+          "action": "fe1",
+          "bottom": 418.078125,
+          "visible": true
+        },
+        {
+          "action": "3",
+          "bottom": 418.078125,
+          "visible": true
+        },
+        {
+          "action": "summary",
+          "bottom": 418.078125,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "state": "panolong",
+      "navTop": 497,
+      "commands": [
+        {
+          "action": "resume",
+          "bottom": 296.84375,
+          "visible": true
+        },
+        {
+          "action": "fe1",
+          "bottom": 443.03125,
+          "visible": true
+        },
+        {
+          "action": "3",
+          "bottom": 443.03125,
+          "visible": true
+        },
+        {
+          "action": "summary",
+          "bottom": 443.03125,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "w": 320,
+      "h": 640,
+      "state": "",
+      "navTop": 569,
+      "commands": [
+        {
+          "action": "resume",
+          "bottom": 291.46875,
+          "visible": true
+        },
+        {
+          "action": "fe1",
+          "bottom": 493.65625,
+          "visible": true
+        },
+        {
+          "action": "3",
+          "bottom": 493.65625,
+          "visible": true
+        },
+        {
+          "action": "summary",
+          "bottom": 493.65625,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "w": 320,
+      "h": 640,
+      "state": "panolong",
+      "navTop": 569,
+      "commands": [
+        {
+          "action": "resume",
+          "bottom": 349.6875,
+          "visible": true
+        },
+        {
+          "action": "fe1",
+          "bottom": 551.875,
+          "visible": true
+        },
+        {
+          "action": "3",
+          "bottom": 551.875,
+          "visible": true
+        },
+        {
+          "action": "summary",
+          "bottom": 551.875,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "",
+      "navTop": 773,
+      "commands": [
+        {
+          "action": "resume",
+          "bottom": 337.34375,
+          "visible": true
+        },
+        {
+          "action": "fe1",
+          "bottom": 577.234375,
+          "visible": true
+        },
+        {
+          "action": "3",
+          "bottom": 577.234375,
+          "visible": true
+        },
+        {
+          "action": "summary",
+          "bottom": 577.234375,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "state": "panolong",
+      "navTop": 773,
+      "commands": [
+        {
+          "action": "resume",
+          "bottom": 405.0625,
+          "visible": true
+        },
+        {
+          "action": "fe1",
+          "bottom": 644.953125,
+          "visible": true
+        },
+        {
+          "action": "3",
+          "bottom": 644.953125,
+          "visible": true
+        },
+        {
+          "action": "summary",
+          "bottom": 644.953125,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "state": "",
+      "navTop": 861,
+      "commands": [
+        {
+          "action": "resume",
+          "bottom": 344.25,
+          "visible": true
+        },
+        {
+          "action": "fe1",
+          "bottom": 602.046875,
+          "visible": true
+        },
+        {
+          "action": "3",
+          "bottom": 602.046875,
+          "visible": true
+        },
+        {
+          "action": "summary",
+          "bottom": 602.046875,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "state": "panolong",
+      "navTop": 861,
+      "commands": [
+        {
+          "action": "resume",
+          "bottom": 418.875,
+          "visible": true
+        },
+        {
+          "action": "fe1",
+          "bottom": 676.671875,
+          "visible": true
+        },
+        {
+          "action": "3",
+          "bottom": 676.671875,
+          "visible": true
+        },
+        {
+          "action": "summary",
+          "bottom": 676.671875,
+          "visible": true
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "H2 · toucher → lecteur",
+    "Filtre du groupe B",
+    "Reprise d’une autre séance",
+    "Recherche vocalisée, 3 séances",
+    "Retour natif à l’occurrence",
+    "Retour natif au terme",
+    "Avance native",
+    "PU2 · séance",
+    "Sommaire borné",
+    "Passage différé absent des résultats",
+    "Seul extrait v2 exportable",
+    "Schéma absent, cours disponible",
+    "Limite ciblée",
+    "Lecture indépendante du plafond",
+    "Ouverture volontaire v2",
+    "v1 préservée",
+    "Correction sur copie",
+    "Copie v1 après annulation",
+    "Retrait local même au retour natif",
+    "Résumé insuffisant · aucun lancement",
+    "Bilan désactivé",
+    "Choix périmé",
+    "Nouvelle décision v2",
+    "Avis tardif isolé",
+    "Conflit · trois contributions",
+    "Restauration bloquée",
+    "Application · choix et justification distincts",
+    "Guidage · reprise puis application",
+    "Clavier · deuxième lien",
+    "Retour par relation",
+    "NT2 · tentative et retap",
+    "Index puis retour · tentative isolée",
+    "Ancre et focus du passage",
+    "Brouillon retrouvé",
+    "Aucun mélange avec v1",
+    "Brouillon v2 depuis le carnet",
+    "Note éditée",
+    "Focus de lecture visible",
+    "Reflow · 30 px, arabe RTL",
+    "Contour visible après défilement",
+    "Zoom CSS 200 % · titre long"
+  ],
+  "contrasts": [
+    {
+      "selector": ".hero .cap",
+      "colors": [
+        "rgb(18, 97, 106)",
+        "rgb(228, 236, 227)"
+      ],
+      "ratio": 5.912992522133241
+    },
+    {
+      "selector": ".hero h1",
+      "colors": [
+        "rgb(32, 54, 81)",
+        "rgb(228, 236, 227)"
+      ],
+      "ratio": 10.191583957568724
+    },
+    {
+      "selector": ".hero p",
+      "colors": [
+        "rgb(64, 86, 106)",
+        "rgb(228, 236, 227)"
+      ],
+      "ratio": 6.312914778890281
+    },
+    {
+      "selector": ".hero .primary",
+      "colors": [
+        "rgb(255, 255, 255)",
+        "rgb(18, 97, 106)"
+      ],
+      "ratio": 7.133833513466624
+    },
+    {
+      "selector": ".shortcut small",
+      "colors": [
+        "rgb(82, 100, 122)",
+        "rgb(255, 254, 249)"
+      ],
+      "ratio": 6.005963257285777
+    },
+    {
+      "selector": "nav [aria-current]",
+      "colors": [
+        "rgb(18, 97, 106)",
+        "rgb(255, 254, 249)"
+      ],
+      "ratio": 7.064749142299284
+    },
+    {
+      "selector": ".deferred b",
+      "colors": [
+        "rgb(153, 74, 44)",
+        "rgb(255, 254, 249)"
+      ],
+      "ratio": 6.170481260483638
+    },
+    {
+      "selector": ".deferred p",
+      "colors": [
+        "rgb(32, 54, 81)",
+        "rgb(255, 254, 249)"
+      ],
+      "ratio": 12.176741937926359
+    },
+    {
+      "selector": ".ar bdi",
+      "colors": [
+        "rgb(18, 97, 106)",
+        "rgb(255, 254, 249)"
+      ],
+      "ratio": 7.064749142299284
+    }
+  ],
+  "errors": []
+}

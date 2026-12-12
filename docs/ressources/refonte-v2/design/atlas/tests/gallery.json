@@ -1,0 +1,14 @@
+[
+  [
+    "chromium",
+    "156.0.8078.79",
+    "HTTP",
+    "Galerie → FE-06 · 1440 → lecteur → Démo → EXC-09"
+  ],
+  [
+    "webkit",
+    "27.2",
+    "HTTP + file://",
+    "Galerie → FE-06 · 1440 → lecteur → Démo → EXC-09"
+  ]
+]
