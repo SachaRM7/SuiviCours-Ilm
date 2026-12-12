@@ -536,6 +536,11 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Rapports/contrats/relevés/code ciblé : 35 Node, 159/158 contrôles, 259 vues, 4 reprises ; 48 mesures par mode de latence ; Claude deux traces 48/48, 0 syscalls réseau, 10 blobs historiques identiques ; feuille préconditions rapprochée de RECETTE E.0. Recommandations non actées.
 - Aucun rejeu indépendant, inspection ZIP/HTML/captures, recalcul SHA-256, audit exhaustif, vérification publique prix/contrats, accès privé, appel, dépense, changement de code, fusion, migration ou déploiement. D060 dernière décision.
 
+## 2026-12-12 — J0080 : recentrage sur le premier cours réel
+
+- 12 décembre 2026 — Réorientation demandée par le propriétaire : priorité à l'utilisation de son vrai cours enregistré dans Granola, plutôt qu'à la multiplication des essais fictifs, des dossiers et des rôles de contrôle disproportionnés pour une application personnelle. Proposition de travail : un seul parcours réel borné (cours choisi → transcription intégrale → Claude → supports dans V2), réutiliser les acquis E.0 et T04, contrôler concrètement la fidélité et l'intégrité, corriger les défauts rencontrés ; aucun nouvel essai fictif général ni recrutement de vérificateurs comme préalable à ce premier usage. Maintenir les garanties essentielles : original intact, séparation des enrichissements, aucune référence inventée, aucune donnée privée dans Git, V1 préservée et aucune migration/écriture de masse. Les modalités d'accès au cours choisi, de traitement Claude, de coût et de mise à disposition restent à préciser et autoriser au périmètre nécessaire ; cette réorientation ne valide pas D061 ni n'ouvre implicitement un service. D016 reste applicable aux opérations concernées.
+- Référentiel c9206c1 consulté ; aucun accès privé, appel, dépense, modification applicative ni déploiement effectué. Aucune nouvelle décision architecturale actée.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
