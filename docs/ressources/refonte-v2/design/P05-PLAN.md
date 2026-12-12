@@ -28,3 +28,7 @@ Pour chaque maquette : identifiant SF/état/PC/PD/PE/FT/RC applicable, intention
 ## D053 — transfert de réalisation à Codex
 
 12 décembre 2026 : le propriétaire confie la réalisation P05–P09 à Codex. [Mandat maître ATLAS](../missions/P05-P09-ATLAS-DESIGN-CODEX.md), applicable à P05 et aux phases suivantes dans un environnement isolé. P05-A reste cadré, aucun rendu haute fidélité produit à la date du mandat. Les lots, critères de couverture, portes de validation et limites ci-dessus restent applicables. ChatGPT assure le pilotage et la revue indépendante ; ne pas considérer le transfert comme une validation des maquettes ni une autorisation d'intégration P10.
+
+## Première édition reçue — revue indépendante
+
+12 décembre 2026 : [livraison Codex](https://github.com/SachaRM7/SuiviCours-Ilm/blob/3bfe4fb12176af62ce49fa3ecf5d090899adf7af/docs/ressources/refonte-v2/design/p05/README.md) à `3bfe4fb12176af62ce49fa3ecf5d090899adf7af` sur `codex/atlas-design`, base `9a52c59dd9aa4a6a6c2bedbc4e1f84f43462afad`. Première proposition P05-A–D et laboratoire de maquettes livrés, P05-E ouvert. [Revue indépendante ciblée](P05-E-REVUE-INDEPENDANTE-ED1.md) : 21 captures examinées, fichiers et décomptes contrôlés, aucune réexécution indépendante. Conserver ATLAS, recommander une édition 2 ciblée sur ergonomie mobile, sous-vues, états métier, continuité et contrôles de rendu. Aucun choix majeur supplémentaire acté, P05 non validé, portes P06/P07 et P10 maintenues. D-T-PAUSE maintenue.
