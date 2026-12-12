@@ -40,3 +40,8 @@ Dossier de qualité suffisante pour validation documentaire, pas clôture des pr
 4. Autoriser P10-C/T08 local, avec concordance des interfaces comme porte interne préalable, pas de P10-D ni services réels implicites.
 5. Autoriser au besoin préparation documentaire de P10-D et des qualifications externes, sans accès ni dépense ; aucune exécution avant décision distincte.
 D016/P09/P11/P12 et autres T ouverts. D057 demeure active sans nouvelle décision, aucune fusion, mise en production ou dépense.
+
+## Arbitrage propriétaire — D058
+
+D058 (12 décembre 2026) : P10-B/T08 locaux validés avec réserves (640484c), T05-A documentaire/expérimental (1eb3c55), T06-A graphique expérimental (5ed3848), T07-A pédagogique expérimental (31c56d9) validés dans leurs limites ; dossier T01-B0 validé (5f66d69), préconditions privées ouvertes, B1–B4 non autorisés. P10-C/T08 local autorisés avec concordance préalable read/2–pu2/1 et ports associés ; préparation documentaire P10-D et qualifications externes autorisée sans accès ni dépense. [Coordination et mandats D058](D058-COORDINATION-CODEX.md). D016 et réserves D055/D057/P09/P11/P12 maintenues. Exécution P10-D, P10-E/F, P11–P13, services réels, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+Les réserves précédentes restent applicables ; aucune nouvelle preuve technique exécutée pour cet accord.

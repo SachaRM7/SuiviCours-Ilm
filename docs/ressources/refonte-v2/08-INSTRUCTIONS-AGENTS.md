@@ -76,3 +76,8 @@ ChatGPT accompagne le pilotage, les recherches, la coordination documentaire et 
 ## Point d'application D057
 
 Pour la vague autorisée, appliquer [coordination et cinq mandats D057](missions/D057-COORDINATION-CODEX.md). Les missions locales sont distinctes et ne donnent aucun droit de production ni de connexion réelle. La validation propriétaire demeure obligatoire à leur sortie.
+
+## État actif — D058
+
+D058 (12 décembre 2026) : P10-B/T08 locaux validés avec réserves (640484c), T05-A documentaire/expérimental (1eb3c55), T06-A graphique expérimental (5ed3848), T07-A pédagogique expérimental (31c56d9) validés dans leurs limites ; dossier T01-B0 validé (5f66d69), préconditions privées ouvertes, B1–B4 non autorisés. P10-C/T08 local autorisés avec concordance préalable read/2–pu2/1 et ports associés ; préparation documentaire P10-D et qualifications externes autorisée sans accès ni dépense. [Coordination et mandats D058](missions/D058-COORDINATION-CODEX.md). D016 et réserves D055/D057/P09/P11/P12 maintenues. Exécution P10-D, P10-E/F, P11–P13, services réels, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+Les mentions historiques D056/D057 restent traçables ; D058 prévaut pour les seuls périmètres désormais validés ou autorisés.

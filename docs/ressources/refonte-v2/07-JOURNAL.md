@@ -497,6 +497,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Base f8da162c9aa2a2e771808b2dd761bc3dff40d98c, têtes et arbres complets vérifiés ; 95/18/39/19/6 chemins respectivement, exclusivement dans périmètres locaux/docs. Cinq livraisons D057 reçues : P10-B/T08 `640484c`, T05-A `1eb3c55`, T06-A `5ed3848`, T07-A `31c56d9`, T01-B0 `5f66d69`. [Revue indépendante documentaire](missions/D057-REVUE-INDEPENDANTE.md) favorable à validations limitées avec réserves, accords propriétaire attendus. Concordance `ilm.read/2` / `ilm.pu2/1` à éprouver avant intégration. B0 documentaire livré, préconditions privées inconnues ; B1–B4 interdits. P10-C/D et services réels non autorisés.
 - Relevés, contrats et rapports ciblés examinés, trois blobs de compatibilité identiques. Aucun rejeu indépendant, examen des captures/PDF, vérification externe des tarifs ou sources, audit exhaustif, accès privé, dépense, modification applicative, fusion ou déploiement. Recommandations non actées, D057 dernière décision.
 
+## 2026-12-12 — J0074 : validation des livraisons D057 et autorisation D058
+
+- Accord propriétaire explicite sur sept décisions. Base 5a39efdd0944c49053a7c5299d6d8dab97249ea4, documents de pilotage, plan P10, revue D057, contrats P10-B/T05–T07, dossier B0, recettes Dot/Claude et D016 consultés.
+- D058 (12 décembre 2026) : P10-B/T08 locaux validés avec réserves (640484c), T05-A documentaire/expérimental (1eb3c55), T06-A graphique expérimental (5ed3848), T07-A pédagogique expérimental (31c56d9) validés dans leurs limites ; dossier T01-B0 validé (5f66d69), préconditions privées ouvertes, B1–B4 non autorisés. P10-C/T08 local autorisés avec concordance préalable read/2–pu2/1 et ports associés ; préparation documentaire P10-D et qualifications externes autorisée sans accès ni dépense. [Coordination et mandats D058](missions/D058-COORDINATION-CODEX.md). D016 et réserves D055/D057/P09/P11/P12 maintenues. Exécution P10-D, P10-E/F, P11–P13, services réels, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+- Mandat P10-C/T08 local C.0–C.5 et mandat documentaire P10-D/qualifications préparés. Organisation proposée : deux flux parallèles, priorité à un parcours local inspectable, aucune échéance ne dispense des portes ni ne vaut autorisation de données réelles. B0 reste ouvert pour paramètres privés.
+- Aucune réexécution des essais, aucun accès privé, coût, changement de code, fusion, migration ni déploiement ; missions à transmettre à Codex. Réserves J0073 conservées.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
