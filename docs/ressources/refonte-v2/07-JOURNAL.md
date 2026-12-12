@@ -530,6 +530,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Trois mandats et coordination préparés ; flux indépendants proposés, E.0 priorité de convergence, transport désactivé et préconditions sans accès. P-F mis en attente, aucun P-L. Préparation de preview mobile fictive proposée uniquement à arbitrer, pas d'hébergement ni ouverture.
 - Aucun test réexécuté, accès privé, appel, dépense, changement de code, fusion, migration ou déploiement. Réserves J0077 conservées.
 
+## 2026-12-12 — J-T04-TRANSPORT · réception locale sur doubles
+
+- D060, branche `codex/t04-claude-transport-local` issue de `c58e7d0`. [Port et tests](../../../experiments/t04-claude-transport-local) en `50dbdec`, [rapport, preuves, correspondance E.0 et conditions A](missions/t04-claude-transport-local/README.md) en `1c1fedd`. Dix fichiers de `aaca282` identiques, y compris garde MockTransport et six cas A–F.
+- Réception bornée avant copie, contrôle des droits et de l'époque, exposition durable, rapprochement séparé et coupure après incident. Deux archives propres, 48 tests sur 48 réussis chacune dont 27 régressions. Aucun appel système réseau observé, aucun marqueur retrouvé sur les surfaces inspectées.
+- Livraison pour revue indépendante puis décision du propriétaire. HTTPX 0.28.1 isolé, 0.29.0 non qualifié. Aucun émetteur opérationnel, IAM, chiffrement, usage réel, coût, fidélité ou raccordement E.0 qualifié. Aucun appel Claude, dépense, modèle choisi, changement de v2 ou des branches historiques, fusion ou déploiement. A et B–F restent soumis à décisions distinctes.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
