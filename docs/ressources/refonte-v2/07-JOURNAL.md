@@ -552,6 +552,10 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Copie privée hors Git, texte et ordre vérifiés dans le lecteur sur Chromium et WebKit, recherche arabe et retour, aucune sortie du lecteur. Contrôle du PDF privé. Construction, types et lint réussis. Pas de comparaison avec le service source ni de Safari physique.
 - Lecture du seul secret visé bloquée avant accès faute de session Google. Aucun envoi à Claude, aucune réservation ou dépense, aucun support généré. Émission, fidélité des résultats et parcours d’étude encore à éprouver. Aucun changement de V1, migration, ouverture ou déploiement. Reprendre après authentification et vérification des conditions de la seule opération autorisée.
 
+## 2026-12-12 — J0083 · D061, contrôle d’accès sans texte
+
+- Sur codex/premier-cours-reel, [contrôle de disponibilité](../../../v2/private/README.md) isolé du chargement du cours. Liaison HTTP gérée disponible, authentification refusée sur les métadonnées (HTTP 401). Client contrôlé sur ce chemin et lint Python réussi. Aucun texte envoyé au fournisseur, aucune réservation ou génération. D061 reste bloqué sur l’authentification.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

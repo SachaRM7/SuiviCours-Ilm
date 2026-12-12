@@ -108,6 +108,10 @@ def call(client, route, payload=None):
         ORIGIN + route,
         content=None if payload is None else canonical(payload).encode(),
     ) as response:
+        if response.status_code != 200:
+            raise SystemExit(
+                f"Claude HTTP {response.status_code}. Arrêt sans relance."
+            )
         h = response.headers
         check(
             response.status_code == 200
@@ -197,6 +201,31 @@ def active(src, start):
     check(read_source() == src)
 
 
+def client():
+    # The protected Cloud HTTP binding is substituted on the managed route.
+    # No service-account fallback, application proxy, redirects or retries here.
+    managed = os.getenv("ILM_D061_HTTP_SECRET") == "1"
+    if managed:
+        check(os.getenv("ANTHROPIC_API_KEY") and os.getenv("HTTPS_PROXY"))
+    return httpx.Client(
+        headers={
+            "anthropic-version": t04.VERSION,
+            "x-api-key": key(),
+            "content-type": "application/json",
+            "accept-encoding": "identity",
+        },
+        trust_env=managed,
+        follow_redirects=False,
+        timeout=httpx.Timeout(540, connect=15),
+        transport=None if managed else httpx.HTTPTransport(retries=0, trust_env=False),
+    )
+
+
+def available(api):
+    model, _ = call(api, "models/" + MODEL)
+    check(model["id"] == MODEL)
+
+
 def send(db, src):
     check(not db.execute("SELECT id FROM receipt").fetchone())
     check(not (HOME / "candidate.json").exists() and not (HOME / "Etude.html").exists())
@@ -216,23 +245,10 @@ def send(db, src):
             [GUARD, src["sha"], t04.VERSION, req, MAX_OUTPUT, RESERVE_EUR]
         ).encode()
     )
-    headers = {
-        "anthropic-version": t04.VERSION,
-        "x-api-key": key(),
-        "content-type": "application/json",
-        "accept-encoding": "identity",
-    }
-    with httpx.Client(
-        headers=headers,
-        trust_env=False,
-        follow_redirects=False,
-        timeout=httpx.Timeout(540, connect=15),
-        transport=httpx.HTTPTransport(retries=0, trust_env=False),
-    ) as client:
-        model, _ = call(client, "models/" + MODEL)
-        check(model["id"] == MODEL)
+    with client() as api:
+        available(api)
         active(src, start)
-        count, _ = call(client, "messages/count_tokens", req)
+        count, _ = call(api, "messages/count_tokens", req)
         n = count["input_tokens"]
         check(t04.exact_int(n, 1, 80000))
         with tx(db):
@@ -262,7 +278,7 @@ def send(db, src):
                 "UPDATE receipt SET state='not_sent',held_eur=0 WHERE state='uncertain'"
             )
             raise
-        body, ref = call(client, "messages", {**req, "max_tokens": MAX_OUTPUT})
+        body, ref = call(api, "messages", {**req, "max_tokens": MAX_OUTPUT})
         msg = t04.reference(body.get("id"), "msg")
         usage, over = t04.measure(
             body, {"model": MODEL, "max_in": 100000, "max_out": MAX_OUTPUT}
@@ -311,6 +327,12 @@ if __name__ == "__main__":
     os.umask(0o077)
     try:
         action = sys.argv[1]
+        if action == "access":
+            # Never open the course or transmit a prompt on this path.
+            with client() as api:
+                available(api)
+            print("Accès au modèle confirmé.")
+            sys.exit(0)
         src = read_source()
         db = registry()
         if action == "generate":
