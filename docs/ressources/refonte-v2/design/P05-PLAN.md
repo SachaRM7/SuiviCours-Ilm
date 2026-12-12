@@ -32,3 +32,7 @@ Pour chaque maquette : identifiant SF/état/PC/PD/PE/FT/RC applicable, intention
 ## Première édition reçue — revue indépendante
 
 12 décembre 2026 : [livraison Codex](https://github.com/SachaRM7/SuiviCours-Ilm/blob/3bfe4fb12176af62ce49fa3ecf5d090899adf7af/docs/ressources/refonte-v2/design/p05/README.md) à `3bfe4fb12176af62ce49fa3ecf5d090899adf7af` sur `codex/atlas-design`, base `9a52c59dd9aa4a6a6c2bedbc4e1f84f43462afad`. Première proposition P05-A–D et laboratoire de maquettes livrés, P05-E ouvert. [Revue indépendante ciblée](P05-E-REVUE-INDEPENDANTE-ED1.md) : 21 captures examinées, fichiers et décomptes contrôlés, aucune réexécution indépendante. Conserver ATLAS, recommander une édition 2 ciblée sur ergonomie mobile, sous-vues, états métier, continuité et contrôles de rendu. Aucun choix majeur supplémentaire acté, P05 non validé, portes P06/P07 et P10 maintenues. D-T-PAUSE maintenue.
+
+## P05-E · édition 2 soumise à revue
+
+Le propriétaire a demandé le 12 décembre de traiter les cinq priorités de la revue. Les [comparatifs](p05/ed2/Atlas-ED2.pdf), [essais et écarts](p05/ed2/README.md) et la [concordance](p05/ed2/MATRICE.md) accompagnent la [maquette autonome](../../../../atlas-lab/README.md) sur `codex/atlas-p05-e2`. P05 reste ouvert. Prochaine étape réservée au propriétaire, apprécier la composition, le niveau de finition et les limites des cas secondaires. P06 et P07 attendent cette validation. D-T-PAUSE reste en vigueur.

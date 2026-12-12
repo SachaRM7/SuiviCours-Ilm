@@ -3,6 +3,8 @@
 Initialisé le 11 décembre 2026. Référentiel du chantier de refonte de SuiviCours-Ilm.
 Branche de travail : `refonte/v2`. Socle de référence : `a49c6f8e3608e96b96354a42aa917b8013dc2b98`.
 
+**Point de reprise P05-E · 12 décembre 2026** — [Deuxième édition ATLAS](design/p05/ed2/README.md), [comparatif](design/p05/ed2/Atlas-ED2.pdf) et [maquette locale](../../../atlas-lab/README.md). Revue du propriétaire attendue. P05 ouvert, P06/P07 non lancés, D-T-PAUSE maintenue.
+
 ## Lire avant toute intervention
 
 Le fichier [AGENTS.md](../../../AGENTS.md) à la racine oriente Codex vers ce référentiel. Au début d'une nouvelle discussion de travail, vérifier le dernier commit et consulter ce README, la vision, la roadmap, le registre des décisions, le journal et les instructions agents, puis les documents pertinents.

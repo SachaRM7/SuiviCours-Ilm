@@ -445,6 +445,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Appréciation favorable à l'identité ATLAS ; proposition de consolidation ciblée sur équilibre mobile, corpus et sous-vues complexes, états sémantiques/PU2 et coexistences, continuité NT2 et qualité/accessibilité. Pas de nouvelle DA, de validation de P05 ou de clôture de P06–P09. Attendre essai/validation propriétaire ; pas d'intégration P10.
 - README, roadmap, suivi décisions, plan P05 et revue actualisés ; D053/D052/D051/D016 et D-T-PAUSE préservées. Aucune fusion, modification de la branche Codex, nouvelle mission technique, dépense, accès privé ou déploiement.
 
+## 2026-12-12 — J0065 · P05-E, deuxième édition ATLAS soumise à revue
+
+- Après J0064 le propriétaire demande un approfondissement ciblé. Référence `b1b858e38f0c198e04c895780cfbd40051892754`, reprise des sources de `3bfe4fb12176af62ce49fa3ecf5d090899adf7af` sans fusion. [Maquettes et preuves](https://github.com/SachaRM7/SuiviCours-Ilm/commit/faadbb37652ed5babc8868ea1de158fcb54f10aa) sur `codex/atlas-p05-e2`.
+- Accueil H2, corpus et sous-vues, états locaux PU2, contrôle et conflits, navigation NT2 et retours navigateur. [Comparatif en neuf planches](design/p05/ed2/Atlas-ED2.pdf), [rapport et écarts](design/p05/ed2/README.md), [sources et commandes](../../../atlas-lab/README.md). Onze captures ciblées. Branche de l’édition 1 conservée.
+- Chromium et WebKit exécutés sur boucle locale. 731 et 615 configurations, 36 séquences par moteur, 41 assertions ciblées supplémentaires par moteur, contrôles de visibilité et de contraste. Correction du chevauchement à 320 × 568, du focus coupé et du contraste sur le panorama à 1280. Mesures et limites dans les reçus. Aucun test physique, aucune conclusion de conformité WCAG ou de recette complète des 66 parcours.
+- Revue du propriétaire attendue. P05 ouvert, P06/P07 non engagés, D016 et D-T-PAUSE inchangés. Aucun accès aux cours ou services réels, achat, changement produit, déploiement, fusion ou lancement P10.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

@@ -15,7 +15,9 @@ for name, font, weight in [('Ui','dm-sans',450),('Bold','dm-sans',700),('Display
     face=Source(Path(__file__).parent / 'fonts' / (font+'.woff2'))
     face.flavor=None
     buf=BytesIO()
-    instantiateVariableFont(face,{'wght':weight}).save(buf)
+    subset=instantiateVariableFont(face,{'wght':weight})
+    subset.recalcTimestamp=False
+    subset.save(buf)
     buf.seek(0)
     pdfmetrics.registerFont(TTFont(name,buf))
 
