@@ -1,6 +1,6 @@
 # T07-A · Exercices et observations sur corpus fictif
 
-12 décembre 2026 · **À valider**. Le [mandat](../T07-A-PEDAGOGIE-CODEX.md) autorise un laboratoire sans connexion. Base documentaire `refonte/v2` à `f8da162c9aa2a2e771808b2dd761bc3dff40d98c`, branche `codex/t07-a-local`, code `9b70f63cd587c21d7b773503e8bc0571b4b6bc07`. Aucun changement applicatif. La décision D057 prévaut sur les mentions antérieures de pause pour ce seul périmètre.
+12 décembre 2026 · **À valider**. Le [mandat](../T07-A-PEDAGOGIE-CODEX.md) autorise un laboratoire sans connexion. Base documentaire `refonte/v2` à `f8da162c9aa2a2e771808b2dd761bc3dff40d98c`, branche `codex/t07-a-local`, code `028bc26510f59aeeef2c8b74aa2e34731948057a`. Aucun changement applicatif. La décision D057 prévaut sur les mentions antérieures de pause pour ce seul périmètre.
 
 ## Résultat reproductible
 
@@ -17,9 +17,11 @@ python3 demo.py | cmp "$P/demo.json" -
 python3 schemas.py | sha256sum -c "$P/schema.sha256"
 ```
 
-[Journal expurgé](preuves/tests.txt) obtenu sur archive Git propre du code. Les 14 tests passent, dont 22 cas de réponses écrites avec attendus littéraux et huit mutations d'items. Deux exécutions de la démonstration donnent le même JSON. [Empreinte du schéma généré](preuves/schema.sha256). Contrôle supplémentaire facultatif avec `python3 check_schema.py` et `jsonschema==4.26.0` déjà disponible ici, 12 exemples acceptés et 3 refusés. Les durées du journal peuvent varier.
+[Journal expurgé](preuves/tests.txt) obtenu sur archive Git propre du code. Les 15 tests passent, dont 22 cas de réponses écrites avec attendus littéraux et huit mutations d'items. Deux exécutions de la démonstration donnent le même JSON. [Empreinte du schéma généré](preuves/schema.sha256). Contrôle supplémentaire facultatif avec `python3 check_schema.py` et `jsonschema==4.26.0` déjà disponible ici, 12 exemples acceptés et 3 refusés. Les durées du journal peuvent varier.
 
 Un défaut initial plaçait les activités de découverte dans l'ordre des blocs regroupés. Deux attentes fixes ont échoué, notamment la position de la proposition suspendue. La règle locale départage maintenant les égalités par l'ordre du catalogue annoté. Ce choix n'établit aucune supériorité pédagogique.
+
+La revue a relevé qu'une réouverture de la base avec le catalogue initial pouvait réactiver des éléments retirés. Depuis le correctif, toute ouverture durable exige les parents et le catalogue courants transmis explicitement par l'autorité factice. La fiabilité et la fraîcheur de cette autorité ne sont pas prouvées. Le test `restart_requires_current_authority` refuse l'ouverture sans ce contexte, puis vérifie la suspension après retrait et après réouverture en époque 2. Une nouvelle version reste sans évaluation et l'historique brut est préservé.
 
 ## Contrats proposés et lecture du code
 
