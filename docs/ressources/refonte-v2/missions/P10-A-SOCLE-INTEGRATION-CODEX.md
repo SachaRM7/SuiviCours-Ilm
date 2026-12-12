@@ -1,6 +1,8 @@
 # Mission Codex — P10-A / socle d'intégration et reprise locale
 
-**Autorisée par D056 (12 décembre 2026), prête à transmettre. Exécution non constatée.** D055 valide ATLAS ; D056 valide le plan et autorise exclusivement P10-A, T08 local et reprise locale B. Ce document est la première tranche du [plan P10](../P10-PLAN-INTEGRATION-REPRISE.md), pas un mandat d'intégration complète ni une levée générale de D-T-PAUSE.
+**Autorisée par D056 (12 décembre 2026), exécutée localement sur la branche isolée codex/p10-a-local. Validation attendue.** D055 valide ATLAS ; D056 valide le plan et autorise exclusivement P10-A, T08 local et reprise locale B. Ce document est la première tranche du [plan P10](../P10-PLAN-INTEGRATION-REPRISE.md), pas un mandat d'intégration complète ni une levée générale de D-T-PAUSE.
+
+[Livraison et reproduction](p10-a/README.md) · [Comparaisons](p10-a/Comparaisons.pdf) · [Matrice et T08](p10-a/RECETTE.md) · [Chaîne B](p10-a/CHAINE-B.md) · [Architecture et cadrage B0](p10-a/ARCHITECTURE.md). J0070 consigne le résultat. Le mandat de lancement ci-dessous est conservé.
 
 ## Mandat de lancement autorisé
 

@@ -478,6 +478,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Référentiel relu sur `19c5e73d6ee820ad7c8846b95f88bddec7363327`, branches ATLAS `cd8ac75` (laboratoire `3c9f171`) et chaîne B `7159324` (code `26da3eb`) vérifiées, documents de pilotage, plan, mission, référence ATLAS et D016 consultés. [Plan validé](P10-PLAN-INTEGRATION-REPRISE.md) et [mission autorisée](missions/P10-A-SOCLE-INTEGRATION-CODEX.md) actualisés : tranche React/TypeScript/Vite isolée sur fixtures, T08 local, réexamen/rejeu B, cadrage B0 documentaire et note d'architecture. Arrêt avant intégration engageante suivante ; validation propriétaire distincte.
 - AGENTS.md, README, vision, roadmap, décisions, journal, plan, mission et référence ATLAS actualisés. Aucune exécution Codex constatée, aucun code modifié, test rejoué, accès privé, dépense, fusion, migration ou déploiement. D016 et réserves P09/P12 maintenues.
 
+## 2026-12-12 — J0070 · P10-A et T08 locaux, reprise B soumises à revue
+
+- D056, départ vérifié refonte/v2 f6c64a5eed01613fa9378f866cc7cc4872dcc7fa. Branche isolée codex/p10-a-local, [code et preuves 94a5f6a](https://github.com/SachaRM7/SuiviCours-Ilm/commit/94a5f6a50715217e4c0ec0ccb9765dc960c7d140). ATLAS cd8ac75 et 3c9f171 préservés. Passage du laboratoire de conception à une première entrée applicative React/TS/Vite dans v2. [Dossier de livraison](missions/p10-a/README.md).
+- M1-R, H2, modules, S1, L1 bilingue, A1, révision FE-01/R3 et retours NT2 sur données fictives. Accès secondaires bornés. Build, types, lint et 11 tests réussis. 82 vues par moteur, 35 contrôles Chromium et 34 WebKit. [16 planches](missions/p10-a/Comparaisons.pdf) et 70 paires mesurées. Largeur de rappel et taille explicite corrigées puis retestées.
+- [T08](missions/p10-a/RECETTE.md) réutilise P01-A.1 et T01-A. A-13/14/16 reproduits sur émulateurs. Test conditionnel séparé, aucun correctif de production. [B 7159324](missions/p10-a/CHAINE-B.md) rejouée localement, 19 tests réussis et quatre sorties identiques. Aucun branchement réel ou liaison frontend/B.
+- Restent la couverture complète, l'appareil physique, la persistance multiappareil et la qualification des services. Aucune modification V1, migration, fusion, dépense, donnée réelle ou mise en service. D016 et tous les lots techniques restent ouverts. Arrêt pour validation P10-A, décision B distincte et [arbitrages](missions/p10-a/ARCHITECTURE.md). B0 documentaire, autres travaux toujours en pause.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
