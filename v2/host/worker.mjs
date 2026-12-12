@@ -1,3 +1,4 @@
+import legacy from "./legacy-index.mjs";
 import { heritage } from "./heritage.mjs";
 import { mcp } from "./intake.mjs";
 // Only the Sites dispatch identity is trusted. No client-supplied account or cookie.
@@ -91,6 +92,13 @@ function validEvent(event, book) {
     Object.keys(event).length !== 3
   )
     return false;
+  if (book === legacy) {
+    if (!Object.hasOwn(legacy.anchors, at)) return false;
+    if (at.includes("/word/"))
+      return kind === "recall" && ["again", "partial", "alone"].includes(value);
+    if (kind === "note") return !!value.trim() && value.length <= 3000;
+    return ["read", "star"].includes(kind) && ["1", "0"].includes(value);
+  }
   const m =
     /^(blocks|passages|synthesis|chapters|graphics|words|references|practice|cards):([0-9]{1,3})$/.exec(
       at,
@@ -148,6 +156,27 @@ async function record(db, key, account, version, book, input) {
   return JSON.stringify(item.event) === JSON.stringify(event)
     ? reply({ ...item, seq: row.seq, op })
     : reply({}, 409);
+}
+async function loadEntries(db, key, account, version) {
+  const { results } = await db
+    .prepare(
+      "SELECT seq,op,body FROM journal WHERE account=? AND edition=? ORDER BY seq",
+    )
+    .bind(account, version)
+    .all();
+  const entries = await Promise.all(
+    results.map(async ({ seq, op, body }, i) => {
+      if (seq !== i + 1) throw Error();
+      return {
+        ...JSON.parse(
+          await open(key, account + ":" + version + ":" + seq + ":" + op, body),
+        ),
+        seq,
+        op,
+      };
+    }),
+  );
+  return entries;
 }
 async function route(req, env) {
   const u = new URL(req.url),
@@ -210,6 +239,13 @@ async function route(req, env) {
       first: documentOf,
     });
   if (!id || !env.ILM_ORIGIN) return deny();
+  if (req.method === "GET" && /^\/r\/[a-f0-9]{64}$/.test(path)) {
+    const target = legacy.targets[path.slice(3)] || "unknown";
+    return new Response(null, {
+      status: 302,
+      headers: { ...headers, Location: u.origin + "/#v1/" + target },
+    });
+  }
   if (path === "/" && req.method === "GET") {
     return new Response(shell.html, {
       headers: {
@@ -224,12 +260,45 @@ async function route(req, env) {
     });
   }
   if (
-    !["/api/session", "/api/record"].includes(path) ||
+    !["/api/session", "/api/record", "/api/study"].includes(path) ||
     h.get("X-Ilm") !== "2" ||
     (h.has("Sec-Fetch-Site") && h.get("Sec-Fetch-Site") !== "same-origin")
   )
     return deny();
   const account = await sha(env.ILM_KEY + ":user:" + id);
+  if (path === "/api/study") {
+    const edition = legacy.edition;
+    if (
+      !edition ||
+      (
+        await db
+          .prepare("SELECT digest FROM heritage_release WHERE id=1")
+          .first()
+      )?.digest !== edition
+    )
+      return reply({}, 409);
+    if (req.method === "GET")
+      return reply({
+        version: edition,
+        entries: await loadEntries(db, key, account, edition),
+      });
+    if (
+      req.method !== "POST" ||
+      h.get("Origin") !== u.origin ||
+      h.get("Content-Type") !== "application/json"
+    )
+      return deny();
+    const text = await req.text();
+    if (text.length > 24000) return reply({}, 413);
+    let input;
+    try {
+      input = JSON.parse(text);
+    } catch {
+      return reply({}, 400);
+    }
+    if (input?.version !== edition) return reply({}, 409);
+    return record(db, key, account, edition, legacy, input);
+  }
   const selected = h.get("X-Ilm-Edition") ?? env.ILM_DIGEST;
   const extra = selected !== env.ILM_DIGEST;
   if (extra && (env.ILM_CATALOG !== "1" || !/^[a-f0-9]{64}$/.test(selected)))
@@ -238,28 +307,7 @@ async function route(req, env) {
   if (!doc || doc.version !== selected) return reply({}, extra ? 403 : 503);
   const { book, version } = doc;
   if (path === "/api/session" && req.method === "GET") {
-    const { results } = await db
-      .prepare(
-        "SELECT seq,op,body FROM journal WHERE account=? AND edition=? ORDER BY seq",
-      )
-      .bind(account, version)
-      .all();
-    const entries = await Promise.all(
-      results.map(async ({ seq, op, body }, i) => {
-        if (seq !== i + 1) throw Error();
-        return {
-          ...JSON.parse(
-            await open(
-              key,
-              account + ":" + version + ":" + seq + ":" + op,
-              body,
-            ),
-          ),
-          seq,
-          op,
-        };
-      }),
-    );
+    const entries = await loadEntries(db, key, account, version);
     const catalog = [
       {
         version: env.ILM_DIGEST,

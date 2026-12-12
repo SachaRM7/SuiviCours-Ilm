@@ -196,3 +196,7 @@ Après la proposition du référentiel 85369e9, le propriétaire autorise l’in
 ### D064 — mesure des quotas
 
 Le propriétaire a donné un accord distinct plafonné à 0,01 € TTC pour la vérification des quotas uniquement. Aucune extension du budget de transfert, des autorisations D063 ou de la production V1. La bascule reste à valider séparément.
+
+### D064 — accord direct du propriétaire sur la bascule réversible
+
+Le propriétaire valide le principe de la reprise et autorise le rapprochement final, la vérification des anciens liens et la redirection de l’adresse Firebase vers la V2 privée existante. Conserver V1, sa dernière version Hosting et ses données comme recours. Préserver la cible, la configuration et la programmation de D063. Étendre l’étude, les notes, les révisions et le suivi aux anciens supports sans les régénérer. Aucun effacement ni coût supplémentaire autorisé. L’accord ne vaut pas constat de bascule.

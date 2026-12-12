@@ -189,6 +189,76 @@ const pause = () => new Promise((r) => setTimeout(r, 45));
     supports += details.items.length;
   }
   const words = JSON.parse(await bytes(catalog.lexicon)).length;
+  step = "routes";
+  const { default: legacy } = await import(
+    path.join(
+      path.dirname(process.env.ILM_TEST_WORKER),
+      "../../legacy-index.mjs",
+    )
+  );
+  for (const [alias, target] of Object.entries(legacy.targets)) {
+    const r = await handle("/r/" + alias);
+    assert.equal(r.status, 302);
+    assert.equal(r.headers.get("Location"), url + "/#v1/" + target);
+    const [key, assetKey, sub] = target.split("/");
+    if (
+      ["index", "words", "review"].includes(key) ||
+      catalog.modules.some((m) => m.key === key)
+    )
+      continue;
+    const c = catalog.courses.find((x) => x.key === key);
+    assert(c);
+    if (!assetKey || assetKey === "refs") continue;
+    const data = JSON.parse(await bytes(c.file));
+    if (assetKey === "images") assert(data.images[+sub]);
+    else assert(data.items.find((x) => x.key === assetKey));
+  }
+  step = "study";
+  const study = (data, origin = url) =>
+    handle("/api/study", {
+      headers: {
+        "X-Ilm": "2",
+        "Content-Type": "application/json",
+        Origin: origin,
+      },
+      method: data ? "POST" : "GET",
+      body: JSON.stringify(data),
+    });
+  assert.equal(
+    (
+      await worker.fetch(
+        new Request(url + "/api/study", { headers: { "X-Ilm": "2" } }),
+        env,
+      )
+    ).status,
+    403,
+  );
+  const version = legacy.edition,
+    at = catalog.courses[0].key;
+  const post = {
+    base: 0,
+    version,
+    op: crypto.randomUUID(),
+    event: { kind: "note", at, value: "isolated" },
+  };
+  assert.equal((await study(post, "https://other.invalid")).status, 403);
+  assert.equal(
+    (await study({ ...post, event: { ...post.event, at: "bad" } })).status,
+    400,
+  );
+  const concurrent = await Promise.all([
+    study(post),
+    study({ ...post, op: crypto.randomUUID() }),
+  ]);
+  assert.deepEqual(concurrent.map((r) => r.status).sort(), [200, 409]);
+  const winner = (await (await study()).json()).entries[0];
+  assert.equal((await study({ ...post, op: winner.op })).status, 200);
+  assert.equal((await (await study()).json()).entries.length, 1);
+  assert.equal(
+    (await (await handle("/api/session", { headers: { "X-Ilm": "2" } })).json())
+      .entries.length,
+    0,
+  );
   step = "dom";
   let w = await boot();
   const el = (id) => w.document.getElementById(id);
@@ -281,12 +351,52 @@ const pause = () => new Promise((r) => setTimeout(r, 45));
     );
     fresh++;
   }
+  w.close();
+  const ref = catalog.courses.find((x) => x.supports);
+  w = await boot(url + "/#v1/" + ref.key);
+  await click("study-begin");
+  await until(() => el("study-next"));
+  await click("archive-star");
+  await click("archive-read");
+  await click("archive-note");
+  const area = w.document.querySelector(".marks textarea");
+  Object.getOwnPropertyDescriptor(
+    w.HTMLTextAreaElement.prototype,
+    "value",
+  ).set.call(area, "test • العلم");
+  area.dispatchEvent(new w.Event("input", { bubbles: true }));
+  await click("archive-save");
+  await until(() =>
+    w.document.querySelector(".marks .mine")?.textContent.includes("العلم"),
+  );
+  w.close();
+  w = await boot(url + "/#v1/review");
+  await click("recall-reveal");
+  await click("recall-alone");
+  w.close();
+  w = await boot(url + "/#v1/notebook");
+  await until(() =>
+    w.document.querySelector(".heritage")?.textContent.includes("العلم"),
+  );
+  const persisted = (await (await study()).json()).entries;
+  assert.deepEqual(
+    persisted.map((e) => e.event.kind),
+    ["note", "star", "read", "note", "recall"],
+  );
+  assert.equal(db.prepare("select count(*) as n from recovery").get().n, 5);
+  assert.equal(
+    db.prepare("select * from journal except select * from recovery").all()
+      .length,
+    0,
+  );
   assert.equal(bad, 0);
   say({
     ok: true,
     courses: visited.size,
     displayed,
     fresh,
+    links: Object.keys(legacy.targets).length,
+    study: persisted.length,
     versions,
     refs,
     files,

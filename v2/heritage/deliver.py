@@ -116,6 +116,15 @@ class Transport:
         )
         if mode == "check":
             return
+        if mode == "audit":
+            check(initial["published"])
+            for i in range(0, len(packets), 3):
+                group = list(packets)[i : i + 3]
+                check(self.send("audit", ident, "", group)["verified"] == len(group))
+            final = self.send("check", ident, "", None)
+            check(final["published"] and final["events"] >= initial["events"])
+            print("Audit verified:", len(packets), "parts", flush=True)
+            return
         check(not initial["occupied"] or initial["published"])
         if not self.offline:
             if not RECEIPT.exists():
@@ -176,7 +185,7 @@ if __name__ == "__main__":
     mode = sys.argv[1]
     if mode == "pin":
         pin()
-    elif mode in ("local", "live", "check"):
+    elif mode in ("local", "live", "check", "audit"):
         try:
             Transport(mode).run(mode)
         except Exception as exc:  # noqa: BLE001 - never log payloads

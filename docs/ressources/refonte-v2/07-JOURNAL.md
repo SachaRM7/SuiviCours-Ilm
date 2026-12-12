@@ -647,3 +647,10 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Prochaine action :
 
 Un commit ne prouve pas qu'une fonctionnalité a été testée. Ne jamais présenter comme déployé un changement simplement poussé sur une branche.
+
+## 2026-12-12 — J0100 · D064, étude des anciens cours activée en privé
+
+- Référentiel a8013a8, réception J0099, mandat D064 et décision directe de bascule consultés. Continuité du lot 3158cc1 sur codex/reprise-patrimoine-d064. L’accord couvre la redirection réversible après rapprochement et exclut toute suppression, régénération, dépense supplémentaire ou modification de D063.
+- Livré sur la même V2 privée, après comparaison de la sauvegarde restaurée avec les tables correspondantes. Journal d’étude sur édition distincte avec double enregistrement chiffré, lecture guidée, notes, favoris, rappel du vocabulaire et progression. Table des alias générée hors du dépôt public, résolution réservée au propriétaire. Aucun changement de schéma, de tâche, d’origine, de configuration MCP ou de droits.
+- Vérifiés localement avec la reprise existante : TypeScript, lint, build, correspondances et variantes, ouvertures directes, notes bilingues, réouverture, conflit et rejeu, copie du journal, isolation du cours initial. Navigation simulée sous WebKit mobile avec en-têtes et contenu du relais, sans paramètres ni référent. En service, publication privée confirmée, accès anonyme refusé, contrôle de l’audience, de l’automatisation et des tables préexistantes, relecture signée de tous les fragments de la reprise, empreintes et journal vérifiés. Aucun contenu, alias personnel ni chiffre de patrimoine dans Git.
+- Limite : la session Google de la sauvegarde a été fermée. Le contrôle final des écritures V1, la vérification authentifiée de la version de repli, la redirection et le contrôle après bascule restent à faire après reconnexion. V1 sert encore son contenu, sans modification de données ni du canal. Le parcours de reconnexion sur Safari physique et les caches anciens restent à vérifier.

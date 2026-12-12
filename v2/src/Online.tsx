@@ -771,6 +771,15 @@ export function App({
           <>
             <div className="cap">Espace personnel</div>
             <h1>Carnet</h1>
+            <Row
+              id="old-notes"
+              icon="note"
+              run={() => {
+                location.hash = "v1/notebook";
+              }}
+            >
+              Notes et favoris des anciens cours
+            </Row>
             <Group title="Mes annotations">
               {notes.size ? (
                 [...notes].map(([key, v]) =>
@@ -797,6 +806,15 @@ export function App({
           <>
             <div className="cap">Rappel actif</div>
             <h1>Révisions</h1>
+            <Row
+              id="old-review"
+              icon="lang"
+              run={() => {
+                location.hash = "v1/review";
+              }}
+            >
+              Réviser mes anciens cours
+            </Row>
             <div className="feature">
               <div>
                 <h2>

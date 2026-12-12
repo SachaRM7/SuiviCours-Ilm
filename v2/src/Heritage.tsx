@@ -1,3 +1,11 @@
+import { Pathway } from "./ArchiveStudy";
+import {
+  StudyProvider,
+  Notebook,
+  Mark,
+  Progress,
+  Review,
+} from "./ArchiveStudy";
 import { useState, useEffect, type ReactNode } from "react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -21,7 +29,7 @@ type Course = {
   images: number;
   audio: number;
 };
-type Book = {
+export type Book = {
   modules: { key: string; name: string; teacher: string }[];
   courses: Course[];
   lexicon: FileRef;
@@ -60,7 +68,7 @@ type Details = {
     choixSource?: string;
   }[];
 };
-type Term = {
+export type Term = {
   arabe: string;
   translitteration: string;
   glose: string;
@@ -295,6 +303,16 @@ function Reader({
   const go = (suffix: string) => {
     location.hash = "v1/" + c.key + "/" + suffix;
   };
+  const rank = (t: string) =>
+    [
+      "transcription_corrigee",
+      "synthese",
+      "fiche",
+      "transcription_brute",
+    ].indexOf(t);
+  const steps = [...d.items]
+    .sort((a, b) => rank(a.type) - rank(b.type))
+    .map((x) => ({ at: c.key + "/" + x.key, title: names[x.type] || x.type }));
   const a = d.items.find((x) => x.key === part);
   if (a) {
     const item = sub ? a.history?.find((x) => x.key === sub) : a;
@@ -305,7 +323,9 @@ function Reader({
         <Meta>
           {c.name} · Version {item.version} · {date(item.createdAt)}
         </Meta>
+        <Mark at={[c.key, part, sub].filter(Boolean).join("/")} />
         <Prose text={item.contenu} />
+        {!sub && <Pathway steps={steps} current={c.key + "/" + part} />}
         {!sub && !!a.history?.length && (
           <Group title="Versions conservées">
             {a.history.map((v) => (
@@ -323,6 +343,12 @@ function Reader({
       </>
     );
   }
+  if (part === "review")
+    return (
+      <FileView<Term[]> file={book.lexicon}>
+        {(words) => <Review words={words} course={c.key} book={book} />}
+      </FileView>
+    );
   if (part === "words")
     return (
       <FileView<Term[]> file={book.lexicon}>
@@ -333,6 +359,11 @@ function Reader({
     return (
       <>
         <h1>Références</h1>
+        {d.refs.length ? (
+          <Mark at={c.key + "/refs"} />
+        ) : (
+          <Meta>Aucune référence enregistrée.</Meta>
+        )}
         <Meta>Statuts repris de la V1. Aucune nouvelle vérification.</Meta>
         {d.refs.map((v, i) => (
           <details key={i}>
@@ -393,6 +424,7 @@ function Reader({
           {part === "audio" ? "Audio" : "Image"} {Number(sub) + 1}
         </h1>
         <Meta>{c.name}</Meta>
+        <Mark at={[c.key, part, sub].join("/")} />
         <Viewer file={file} label={c.name + " · " + (Number(sub) + 1)} />
       </>
     );
@@ -404,6 +436,12 @@ function Reader({
         Séance {c.number} · {date(c.date)}
       </div>
       <h1>{c.name}</h1>
+      <Progress course={c.key} />
+      <Pathway steps={steps} />
+      <Mark at={c.key} />
+      <Button id="v1-review" cls="primary" run={() => go("review")}>
+        Réviser le vocabulaire
+      </Button>
       <Group title="Supports">
         {!d.items.length && (
           <Meta>Aucun support enregistré dans cette séance en V1.</Meta>
@@ -441,6 +479,7 @@ function Reader({
           Vocabulaire de la séance
         </Row>
       </Group>
+      <Notebook book={book} course={c.key} />
       {Object.keys(d.draft).map((k) => (
         <Row id={"draft-" + k} key={k} icon="note" run={() => go("draft/" + k)}>
           Brouillon · {names[k] || k}
@@ -544,10 +583,32 @@ export function Heritage({
     return (
       <div key={route} className="heritage study">
         <Back run={back} />
-        <div className="cap">Archives privées · Lecture seule</div>
-        {id === "words" ? (
+        <div className="cap">Bibliothèque · Supports préservés</div>
+        {id === "review" ? (
+          <FileView<Term[]> file={book.lexicon}>
+            {(words) => <Review words={words} book={book} />}
+          </FileView>
+        ) : id === "notebook" ? (
+          <>
+            <h1>Carnet des anciens cours</h1>
+            <Progress />
+            <Notebook book={book} />
+          </>
+        ) : id === "index" || id === "unknown" ? (
+          <>
+            {id === "unknown" && (
+              <Meta>
+                Ce lien ancien n’a pas de correspondance exacte. Choisissez un
+                module.
+              </Meta>
+            )}
+            <h1>Bibliothèque</h1>
+            {list()}
+          </>
+        ) : id === "words" ? (
           <>
             <h1>Vocabulaire</h1>
+            <a href="#v1/review">Réviser le lexique</a>
             {book.revision && (
               <Meta>
                 Révision V1 · Position {Number(book.revision.index) + 1} ·{" "}
@@ -597,5 +658,5 @@ export function Heritage({
       </div>
     );
   }
-  return route ? page(route) : list();
+  return route ? <StudyProvider>{page(route)}</StudyProvider> : list();
 }

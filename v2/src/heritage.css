@@ -42,3 +42,41 @@
 .heritage .mine {
   white-space: pre-wrap;
 }
+.heritage .archive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 12px;
+}
+.heritage .archive-actions button {
+  color: var(--sea);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 8px 13px;
+  min-height: 44px;
+  font-size: 15px;
+}
+.heritage .archive-actions button[aria-pressed="true"] {
+  background: var(--sea);
+  color: white;
+}
+.heritage .marks textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  font: inherit;
+  line-height: 1.55;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px;
+  min-height: 120px;
+}
+.heritage .marks .mine {
+  margin: 12px 0;
+  padding: 12px 18px;
+  border-inline-start: 3px solid var(--sea);
+}
+.heritage button:disabled {
+  opacity: 0.55;
+}
