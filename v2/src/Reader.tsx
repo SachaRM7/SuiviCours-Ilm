@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+import { get, ref, bookId } from "./corpus";
 import { useState, type CSSProperties } from "react";
 import { canOpen } from "./domain";
 import { Arabic, Button, Group, Icon, Meta, Row, Tool } from "./ui";
@@ -87,7 +89,10 @@ export function Reader({
     l = c.lesson;
   const { kind = "course", part = 2 } = page;
   const f = l.fragments.find((p) => p.part === part);
-  if (!f || !canOpen(c, kind, part)) return <Meta>Passage indisponible.</Meta>;
+  const r = get(s.book, kind, part);
+  const anchor = ref(s.book, kind, part);
+  if (!r || !f || !canOpen(c, kind, part))
+    return <Meta>Passage indisponible.</Meta>;
   const names = {
     course: "Cours complet",
     summary: "Synthèse",
@@ -153,23 +158,29 @@ export function Reader({
       desc="Approfondir le terme et son origine"
       run={() => n.go({ sf: 8 }, "M04")}
     >
-      La définition <Arabic>{l.term}</Arabic>
+      {get(s.book, "term")?.body[1].split(" · ")[0]} <Arabic>{l.term}</Arabic>
     </Row>
   );
   const limit = () =>
     s.show(
       "Extrait autonome",
       <Meta>
-        Seule la partie 2 peut être étudiée. L’attribution d’un autre passage
-        reste ambiguë.
+        {s.model.offline
+          ? "Seules les parties conservées et leurs dépendances sont disponibles."
+          : "Seule la partie 2 peut être étudiée. L’attribution d’un autre passage reste ambiguë."}
       </Meta>,
     );
   return (
     <>
-      <div className="tools">
+      <div
+        className="tools"
+        onMouseDown={(e) => {
+          if ((e.target as Element).closest("#fav,#write")) e.preventDefault();
+        }}
+      >
         <Tool id={id("back")} label="Retour" icon="back" run={n.back} />
         <span>
-          {c.partial && local ? "Extrait" : names[kind]} · v{l.version}
+          {c.partial && local ? "Extrait" : names[kind]} · v{r.revision}
         </span>
         <Tool
           id={id("toc")}
@@ -195,15 +206,15 @@ export function Reader({
         />
         <Tool
           id={id("fav")}
-          label="Favoris · indisponibles"
+          label="Ajouter ou retirer le favori"
           icon="tag"
-          run={() => s.unavailable("Favoris")}
+          run={() => s.edit(r, "favorite")}
         />
         <Tool
           id={id("write")}
-          label="Annotations · indisponibles"
+          label="Annoter ou surligner"
           icon="pen"
-          run={() => s.unavailable("Annotations")}
+          run={() => s.edit(r, "note")}
         />
       </div>
       <article
@@ -223,8 +234,8 @@ export function Reader({
                   "Versions",
                   <Meta>
                     Vous consultez la v{l.version}. La version actuelle v
-                    {c.current} est distincte. La comparaison n’est pas
-                    disponible dans cette tranche.
+                    {c.current} est distincte. Retrouvez les deux textes dans
+                    Original et versions.
                   </Meta>,
                   "M19",
                 )
@@ -239,7 +250,7 @@ export function Reader({
             <span>
               <b>Extrait autonome · v{l.version}</b>
               <br />
-              Partie 2 uniquement
+              Parties disponibles · {l.fragments.map((p) => p.part).join(", ")}
             </span>
             <Button id={id("limits")} run={limit}>
               Limites
@@ -250,59 +261,51 @@ export function Reader({
           {local ? "Partie 0" + part + " / 03 · " : ""}
           {label(c)}
         </div>
-        <h1>
-          {local
-            ? f.title
-            : kind === "summary"
-              ? "Organiser les connaissances"
-              : l.title}
-        </h1>
+        <h1>{r.title}</h1>
         <div className="prose">
-          {local ? (
-            <>
-              <p>{f.paragraphs[0]}</p>
-              {part === 1 && <h2>Trois repères</h2>}
-              {f.arabic && (
-                <div className="ar">
-                  <Arabic>{f.arabic}</Arabic>
-                </div>
-              )}
-              {f.paragraphs[1] && (
-                <p>
-                  <Bilingual text={f.paragraphs[1]} />
-                </p>
-              )}
-              {part === 2 && (
-                <>
-                  {term}
-                  <h2>Du général au particulier</h2>
-                </>
-              )}
-              {f.paragraphs.slice(2).map((text) => (
-                <p key={text}>{text}</p>
-              ))}
-            </>
-          ) : kind === "summary" ? (
-            <>
-              <p>{l.definition} Un exemple en illustre un cas particulier.</p>
-              {term}
-            </>
-          ) : (
-            <>
-              <h2>
-                Notion · <Arabic>المفهوم</Arabic>
-              </h2>
-              <p>Ce que l’on cherche à comprendre.</p>
-              <h2>
-                Définition · <Arabic>{l.term}</Arabic>
-              </h2>
-              <p>{l.definition}</p>
-              <h2>
-                Exemple · <Arabic>المثال</Arabic>
-              </h2>
-              <p>Un cas particulier qui illustre une notion.</p>
-            </>
-          )}
+          {r.body.map((t, i) => {
+            const quotes = s.entries
+              .filter(
+                (x) =>
+                  x.value.kind === "highlight" && x.value.anchor === anchor,
+              )
+              .map((x) => x.value.quote);
+            const ranges = quotes
+              .map((q) => [t.indexOf(q), t.indexOf(q) + q.length])
+              .filter(([a]) => a !== -1);
+            const boundaries = [
+              ...new Set([0, ...ranges.flat(), t.length]),
+            ].sort((a, b) => a - b);
+            const content = boundaries.slice(0, -1).map((a, j) => {
+              const segment = t.slice(a, boundaries[j + 1]);
+              const piece =
+                t === f.arabic ? segment : <Bilingual text={segment} />;
+              return ranges.some(([from, to]) => a >= from && a < to) ? (
+                <mark key={a}>{piece}</mark>
+              ) : (
+                <Fragment key={a}>{piece}</Fragment>
+              );
+            });
+            return (
+              <Fragment key={i}>
+                {local && part === 2 && i === 3 && (
+                  <>
+                    {term}
+                    <h2>Du général au particulier</h2>
+                  </>
+                )}
+                {local && part === 1 && i === 1 && <h2>Trois repères</h2>}
+                {t === f.arabic ? (
+                  <div className="ar">
+                    <Arabic>{content}</Arabic>
+                  </div>
+                ) : (
+                  <p>{content}</p>
+                )}
+              </Fragment>
+            );
+          })}
+          {(!local || r.body.length <= 3) && part === 2 && term}
         </div>
         <Meta>
           {local
@@ -311,6 +314,28 @@ export function Reader({
           · {label(c)}
         </Meta>
         <div className="actions">
+          <Button
+            id={id("keep")}
+            retainSelection
+            icon="note"
+            run={() => s.edit(r, "knowledge")}
+          >
+            Conserver le passage
+          </Button>
+          <Button
+            id={id("history")}
+            icon="time"
+            run={() => n.go({ sf: 6, part })}
+          >
+            Original et versions
+          </Button>
+          <Button
+            id={id("print")}
+            icon="down"
+            run={() => n.go({ sf: 24, anchor, part })}
+          >
+            Exporter
+          </Button>
           <Button id={id("session")} icon="book" run={() => n.go({ sf: 4 })}>
             Sommaire de séance
           </Button>
@@ -342,22 +367,39 @@ export function Detail({ study: s }: { study: Study }) {
       <div className="word">
         <Arabic>{l.term}</Arabic>
       </div>
-      <h1>Définition</h1>
+      <h1>
+        {l.term === "التعريف"
+          ? "Définition"
+          : get(s.book, "term")?.body[1].split(" · ")[0]}
+      </h1>
       <p className="lead">{l.definition}</p>
       <Meta>Sens dans cette séance · Enseignement du professeur</Meta>
       <Group title="Autres occurrences">
-        <Meta>
-          <Arabic>التَّعْرِيفُ</Arabic> · at-taʿrīf · Même sens, autre graphie.
-        </Meta>
-        <Row
-          id="read-again"
-          cover={3}
-          desc="Les mots du cours · Aperçu indisponible"
-          run={() => s.unavailable("Une définition en contexte")}
-        >
-          Une définition en contexte
-        </Row>
+        <Meta>{get(s.book, "term")?.body[1]}</Meta>
+        {s.model.data.books
+          .filter(
+            (e) =>
+              e.id.course !== l.id.course && get(e, "term")?.title === l.term,
+          )
+          .map((e, i) => (
+            <Row
+              key={bookId(e)}
+              id={"occurrence" + i}
+              cover={3}
+              desc={"Séance " + e.number + " · v" + e.version}
+              run={() => s.nav.go({ sf: 8, book: bookId(e) })}
+            >
+              {e.title}
+            </Row>
+          ))}
       </Group>
+      <Button
+        id="keep"
+        icon="note"
+        run={() => s.edit(get(s.book, "term")!, "knowledge")}
+      >
+        Conserver dans le carnet
+      </Button>
       <Group title="Origine">
         <Row
           id="source"

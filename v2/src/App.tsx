@@ -1,90 +1,173 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import {
-  canOpen,
-  key,
-  record,
-  type Attempt,
-  type Catalog,
-  type StudyPort,
-} from "./domain";
+import { useEffect, useState, type ReactNode } from "react";
+import { canOpen, key, record, type Attempt } from "./domain";
+import { asCatalog, bookId, get, ref } from "./corpus";
 import { menu, useNavigation, type Page } from "./navigation";
 import { Home, Library, ModuleView, Session } from "./Course";
 import { Reader, Detail } from "./Reader";
 import { Review } from "./Review";
 import { Button, Dialog, Icon, Meta, Notice, Tool } from "./ui";
+import { Personal, Editor, Downloads, Continuity, PrintView } from "./Personal";
+import { Directory, Versions, Graphic } from "./Directory";
 import type { Study } from "./study";
 import type { Move } from "./motion";
-
-type State =
-  { status: "loading" | "error" } | { status: "ready"; data: Catalog };
+import type { Scenario } from "./scenarios";
+import {
+  current,
+  enqueue,
+  load,
+  storageKey,
+  visible,
+  type Model,
+  offline,
+  setMode,
+  queue,
+} from "./store";
+import { legacy } from "./links";
+const params = new URLSearchParams(location.search);
+const link = params.get("legacy");
 type Props = {
-  port: StudyPort;
-  options: ReactNode;
+  scenario: Scenario;
   entry?: Page;
   long?: boolean;
+  options: ReactNode;
 };
 export function App(props: Props) {
-  const [state, set] = useState<State>({ status: "loading" });
-  const [round, retry] = useState(0);
+  const [model, set] = useState<Model>();
+  const [error, fail] = useState(false),
+    [round, retry] = useState(0);
+  const [auth, login] = useState(!link || params.get("auth") !== "required");
   useEffect(() => {
-    const controller = new AbortController();
-    set({ status: "loading" });
-    props.port
-      .load(controller.signal)
-      .then((data) => {
-        if (!controller.signal.aborted) set({ status: "ready", data });
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) set({ status: "error" });
-      });
-    return () => controller.abort();
-  }, [props.port, round]);
-  if (
-    state.status === "ready" &&
-    state.data.canRead &&
-    state.data.modules.length &&
-    state.data.schema === props.port.contract
-  )
+    let live = true;
+    if (auth && props.scenario !== "loading") {
+      if (props.scenario === "error") fail(true);
+      else
+        load()
+          .then((m) => {
+            if (live) set(m);
+          })
+          .catch(() => {
+            if (live) fail(true);
+          });
+    }
+    return () => {
+      live = false;
+    };
+  }, [props.scenario, round, auth]);
+  useEffect(() => {
+    if (!model) return;
+    const reset = () => location.reload();
+    function watch(e: StorageEvent) {
+      if (e.key?.endsWith(".offline") || !current(model!.data)) reset();
+    }
+    addEventListener("storage", watch);
+    addEventListener("offline", reset);
+    const timer = setTimeout(
+      reset,
+      Math.max(1, model.data.expires - Date.now()),
+    );
+    return () => {
+      clearTimeout(timer);
+      removeEventListener("storage", watch);
+      removeEventListener("offline", reset);
+    };
+  }, [model]);
+  const denied = model?.revoked;
+  const empty = model && !model.data.books.length;
+  const resolved =
+    model && link ? legacy(link, model.data, model.data.account) : null;
+  const invalid = resolved && "error" in resolved ? resolved.error : "";
+  if (model && !empty && !denied && !invalid)
     return (
       <Workspace
-        c={state.data}
-        entry={props.entry}
-        options={props.options}
-        long={props.long}
+        {...props}
+        entry={
+          resolved && "page" in resolved
+            ? resolved.page
+            : props.scenario === "old" &&
+                model.data.books.some((e) => e.number === 4 && e.version === 1)
+              ? {
+                  ...props.entry!,
+                  book: bookId(
+                    model.data.books.find(
+                      (e) => e.number === 4 && e.version === 1,
+                    )!,
+                  ),
+                }
+              : props.entry
+        }
+        model={model}
+        key={model.data.account + model.data.epoch}
+        update={set}
       />
     );
-  const loading = state.status === "loading",
-    fail = state.status === "error";
-  const denied =
-    state.status === "ready" &&
-    (!state.data.canRead || state.data.schema !== props.port.contract);
+  const again = () => {
+    fail(false);
+    retry(round + 1);
+  };
   return (
     <main className="sf1">
       <div className="blank">
         <div className="cap">Ilm · Données fictives</div>
-        <div role={fail || denied ? "alert" : "status"}>
+        <div role={error || denied ? "alert" : "status"}>
           <h1>
-            {loading
-              ? "Ouverture de votre espace"
-              : fail
-                ? "Lecture interrompue"
-                : denied
-                  ? "Accès refusé"
-                  : "Votre espace d’étude"}
+            {!auth
+              ? "Connexion simulée"
+              : denied
+                ? "Accès refusé"
+                : invalid
+                  ? "Lien indisponible"
+                  : error
+                    ? "Lecture interrompue"
+                    : empty
+                      ? "Votre espace d’étude"
+                      : "Ouverture de votre espace"}
           </h1>
           <Meta>
-            {loading
-              ? "En attente de la bibliothèque locale."
-              : fail
-                ? "Le chargement a échoué. Aucun contenu n’a été remplacé."
-                : denied
-                  ? "Les ressources ne sont pas accessibles avec ces droits."
-                  : "Aucun module disponible dans cette bibliothèque."}
+            {!auth
+              ? "Reprendre le lien avec le compte fictif de ce navigateur."
+              : denied
+                ? "Accès retiré. Les écritures en attente restent isolées."
+                : invalid ||
+                  (error
+                    ? "Accès ou copie indisponible. Aucune modification envoyée."
+                    : empty
+                      ? offline()
+                        ? "Aucun support préparé sur cet appareil."
+                        : "Aucun module disponible dans cette bibliothèque."
+                      : "En attente de la bibliothèque locale.")}
           </Meta>
         </div>
-        {fail && (
-          <Button id="retry" icon="time" run={() => retry(round + 1)}>
+        {!auth && (
+          <Button id="login" cls="primary" run={() => login(true)}>
+            Continuer
+          </Button>
+        )}
+        {error && (
+          <Button id="retry" run={again}>
             Réessayer
+          </Button>
+        )}
+        {offline() && (
+          <Button
+            id="online"
+            run={() => {
+              setMode(false);
+              location.reload();
+            }}
+          >
+            Revenir en ligne
+          </Button>
+        )}
+        {denied && props.scenario !== "denied" && !offline() && (
+          <Button
+            id="restore"
+            run={() =>
+              void load("restore")
+                .then(set)
+                .catch(() => fail(true))
+            }
+          >
+            Rétablir les droits fictifs
           </Button>
         )}
         {props.options}
@@ -92,21 +175,22 @@ export function App(props: Props) {
     </main>
   );
 }
-
 function Workspace({
-  c,
   entry,
-  options,
   long,
-}: {
-  c: Catalog;
-  entry?: Page;
-  long?: boolean;
-  options: ReactNode;
-}) {
-  const n = useNavigation(entry ?? { sf: 1 }, long);
+  options,
+  model,
+  update,
+}: Props & { model: Model; update: (m: Model) => void }) {
+  const catalog = model.data,
+    store = storageKey(catalog) + "." + catalog.epoch;
+  const n = useNavigation(entry ?? { sf: 1 }, long, store + ".position");
   const { page, space } = n,
     sf = page.sf;
+  const books = catalog.books;
+  const wanted = sf === 1 ? n.reading?.book : page.book;
+  const book = books.find((e) => bookId(e) === wanted) ?? books[0];
+  const c = asCatalog(catalog, book);
   const [filters, setFilters] = useState(["", ""]);
   const [size, resize] = useState<number>();
   const [panel, setPanel] = useState<{
@@ -114,15 +198,31 @@ function Workspace({
     body: ReactNode;
     move?: Move;
   }>();
-  const [history, save] = useState<Attempt[]>([]);
   const [hints, remember] = useState<number[]>([]);
-  const next = useRef(0);
+  const [status, message] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => message(""), 3600);
+    return () => clearTimeout(t);
+  }, [status]);
   const close = () => setPanel(undefined);
+  const refresh = (m?: Model) => update(m ?? { ...model });
+  const entries = visible(model);
+  const history = entries
+    .filter(
+      (x) =>
+        x.value.kind === "attempt" && x.value.anchor === ref(book, "recall"),
+    )
+    .map((x) => JSON.parse(x.value.text) as Attempt);
   const s: Study = {
     data: c,
+    book,
+    model,
+    entries,
     nav: n,
-    show: (title, body, move) => setPanel({ title, body, move }),
     close,
+    refresh,
+    message,
+    show: (title, body, move) => setPanel({ title, body, move }),
     unavailable: (title) =>
       setPanel({
         title,
@@ -133,13 +233,50 @@ function Workspace({
           </Meta>
         ),
       }),
-    start: () => {
+    put(value, item, remove, id) {
+      try {
+        enqueue(model, value, item, remove, id);
+        refresh();
+        message("Enregistré sur cet appareil · En attente");
+        return true;
+      } catch {
+        message("Échec local · Conservez votre saisie.");
+        return false;
+      }
+    },
+    edit(r, action, item) {
+      const anchor = ref(book, r.kind, r.part);
+      const selected = window.getSelection()?.toString().trim() ?? "";
+      const quote =
+        item?.value.quote ??
+        (selected && r.body.some((t) => t.includes(selected))
+          ? selected
+          : r.body[0]);
+      if (action === "favorite") {
+        const prev = entries.find(
+          (x) =>
+            x.value.anchor === anchor &&
+            x.value.kind === "favorite" &&
+            x.value.quote === quote,
+        );
+        s.put({ kind: action, anchor, quote, text: "" }, prev, !!prev);
+      } else
+        n.go({
+          sf: action === "note" ? 14 : 13,
+          anchor,
+          quote,
+          mark: item?.id,
+          book: bookId(book),
+        });
+    },
+    start() {
       if (n.pending) return n.tab(16);
       if (canOpen(c, "recall", 2))
         n.go({
           sf: 17,
+          book: bookId(book),
           attempt: {
-            id: ++next.current,
+            id: crypto.getRandomValues(new Uint32Array(1))[0] + 1,
             identity: key(c.lesson.id),
             version: c.lesson.version,
             help: false,
@@ -149,9 +286,22 @@ function Workspace({
   };
   function rate(a: Attempt, result: NonNullable<Attempt["result"]>) {
     const updated = record(c, a, history, result);
-    if (updated === history) return;
-    save(updated);
-    n.go({ sf: 19, attempt: a }, "M11");
+    const r = get(book, "recall");
+    if (updated === history || !r) return;
+    if (
+      s.put(
+        {
+          kind: "attempt",
+          anchor: ref(book, "recall"),
+          quote: r.body[0],
+          text: JSON.stringify(updated.at(-1)),
+        },
+        undefined,
+        false,
+        "try-" + a.id,
+      )
+    )
+      n.go({ sf: 19, attempt: a }, "M11");
   }
   const readers = { study: s, size, resize };
   const label = menu.find((x) => x[0] === space)![1];
@@ -164,8 +314,17 @@ function Workspace({
     q.addEventListener("change", update);
     return () => q.removeEventListener("change", update);
   }, []);
-  const context = large && sf === 8 && n.previous?.sf === 5 ? n.previous : null;
+  const context =
+    large && sf === 8 && n.previous?.sf === 5 && n.previous.book === page.book
+      ? n.previous
+      : null;
   function screen() {
+    if (page.book && page.book !== bookId(book))
+      return (
+        <Notice title="Version indisponible">
+          Revenez aux cours pour choisir une version accessible.
+        </Notice>
+      );
     switch (sf) {
       case 1:
         return <Home study={s} />;
@@ -177,33 +336,34 @@ function Workspace({
         return <Session study={s} />;
       case 5:
         return <Reader {...readers} page={page} />;
+      case 6:
+        return <Versions s={s} />;
+      case 7:
+        return <Graphic s={s} />;
       case 8:
         return canOpen(c, "term", 2) ? (
           <Detail study={s} />
         ) : (
           <Meta>Terme indisponible.</Meta>
         );
-      case 11:
+      case 9:
       case 10:
+        return <Directory s={s} key={sf} />;
+      case 11:
+      case 12:
+        return <Personal s={s} />;
+      case 13:
+      case 14:
         return (
-          <>
-            <div className="title">
-              <div className="cap">Version locale</div>
-              <h1>{label}</h1>
-            </div>
-            <Notice
-              title="Fonction indisponible"
-              icon={sf === 11 ? "note" : "lang"}
-            >
-              {sf === 11
-                ? "Aucun ajout automatique au carnet. La gestion des fiches, favoris et annotations n’est pas encore intégrée."
-                : "Le lexique global n’est pas encore intégré. Les termes disponibles restent consultables depuis leur passage."}
-            </Notice>
-            <Button id="courses" run={() => n.tab(2)} icon="book">
-              Retour aux cours
-            </Button>
-          </>
+          <Editor s={s} key={String(page.anchor) + ":" + page.mark + sf} />
         );
+      case 22:
+        return <Downloads s={s} />;
+      case 23:
+        return <Continuity s={s} />;
+      case 24:
+      case 25:
+        return <PrintView s={s} />;
       default:
         return (
           <Review
@@ -215,6 +375,10 @@ function Workspace({
           />
         );
     }
+  }
+  function open(sf: 22 | 23) {
+    close();
+    n.go({ sf });
   }
   return (
     <>
@@ -260,7 +424,7 @@ function Workspace({
               id="search"
               label="Recherche globale"
               icon="find"
-              run={() => s.unavailable("Recherche globale")}
+              run={() => n.go({ sf: 9 })}
             />
             <Tool
               id="menu"
@@ -270,6 +434,12 @@ function Workspace({
                 s.show(
                   "Menu",
                   <>
+                    <Button id="downloads" icon="down" run={() => open(22)}>
+                      Copies locales
+                    </Button>
+                    <Button id="sync" icon="time" run={() => open(23)}>
+                      Continuité · {queue(catalog).length} en attente
+                    </Button>
                     <Notice title="Supervision indisponible">
                       Aucune connexion, importation ou production active. Les
                       cours et les révisions utilisent des données fictives.
@@ -296,8 +466,20 @@ function Workspace({
             <Reader {...readers} page={context} passive />
           </div>
         )}
-        <div>{screen()}</div>
+        <div key={sf + String(page.book)}>
+          {model.offline && sf !== 22 && sf !== 23 && (
+            <Button id="local-state" icon="down" run={() => open(23)}>
+              Copie locale · Continuité
+            </Button>
+          )}
+          {screen()}
+        </div>
       </main>
+      {status && (
+        <div className="receipt" role="status">
+          {status}
+        </div>
+      )}
       {panel && (
         <Dialog close={close} title={panel.title} move={panel.move}>
           {panel.body}

@@ -24,6 +24,7 @@ export type Lesson = Readonly<{
   id: Identity;
   title: string;
   version: number;
+  number?: number;
   partCount: number;
   fragments: Fragment[];
   documents: DocumentRef[];

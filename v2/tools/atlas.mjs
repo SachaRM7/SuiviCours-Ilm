@@ -34,7 +34,8 @@ for (const f of ["style", "edition", "finition"]) {
     const keep = rule.selectors.filter(
       (s) =>
         // Excluding an out-of-scope screen inside :not() still constrains the others.
-        s.startsWith("main:not(") || !/(?:\.(?:editorial|night|typography|mapWindow|tree|plate|mapPlate|diagram|illustrated|switch|paper|itinerary|facets|arrival|marked|sf(?:7|11|12|14|15|2[0-9]))\b|#toast)/.test(
+        s.startsWith("main:not(") ||
+        !/(?:\.(?:editorial|night|typography|plate|mapPlate|diagram|illustrated|paper|itinerary|facets|arrival|marked|sf(?:15|2[06789]))\b|#toast)/.test(
           s,
         ),
     );

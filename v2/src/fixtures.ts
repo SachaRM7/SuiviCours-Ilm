@@ -1,3 +1,4 @@
+import type { Scenario } from "./scenarios.ts";
 import { key } from "./domain.ts";
 import type {
   StudyPort,
@@ -6,18 +7,6 @@ import type {
   Identity,
   Fragment,
 } from "./domain.ts";
-export const scenarios = {
-  normal: "Lecture libre",
-  long: "Titre long",
-  partial: "Publication partielle",
-  suspended: "Supports suspendus",
-  old: "Version ancienne",
-  empty: "Bibliothèque vide",
-  loading: "Chargement en attente",
-  error: "Erreur de lecture",
-  denied: "Accès refusé",
-};
-export type Scenario = keyof typeof scenarios;
 export const moduleName = "Méthodologie d’étude";
 export const longTitle =
   "Organiser les connaissances et distinguer les exemples";

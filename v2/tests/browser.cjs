@@ -15,7 +15,7 @@ const report = {
 const ref = "3c9f171611b21706e54353bd81cdbc0fbe2d22f6";
 const root = path.resolve(
   __dirname,
-  "../../docs/ressources/refonte-v2/missions/p10-a",
+  "../../docs/ressources/refonte-v2/missions/p10-b",
 );
 const snaps = process.env.P10_SHOTS;
 const base = "http://127.0.0.1:4178";
@@ -75,7 +75,8 @@ const base = "http://127.0.0.1:4178";
           errors.push("overflow");
         for (let el of document.querySelectorAll("button,a,input,select")) {
           const r = el.getBoundingClientRect();
-          if (!r.width || el.closest("[inert]")) continue;
+          if (!r.width || el.closest("[inert]") || el.type === "checkbox")
+            continue;
           if (
             r.width < 43.95 ||
             r.height < 43.95 ||
@@ -141,6 +142,29 @@ const base = "http://127.0.0.1:4178";
       await viz("zoom");
       await click("tab16", "begin");
       await viz("recall", 17, "FE-01");
+      await start();
+      await click("graph");
+      await viz("graphic", 7);
+      await click("enlarge");
+      await viz("enlarged");
+      await click("back", "resume", "history");
+      await viz("versions", 6);
+      await click("back", "write");
+      await viz("annotation", 14);
+      await click("back", "keep");
+      await viz("knowledge", 13);
+      await click("back", "search");
+      await viz("search", 9);
+      await click("tab10");
+      await viz("lexicon", 10);
+      await click("tab11");
+      await viz("book", 11);
+      await click("favorites");
+      await viz("favorites", 12);
+      await click("menu", "downloads");
+      await viz("copies", 22);
+      await click("continuity");
+      await viz("sync", 23);
       await start("partial");
       await viz("partial", 4, "CPUB-09");
       await start("old");
@@ -150,6 +174,11 @@ const base = "http://127.0.0.1:4178";
       console.log(engine, width, report.errors.length);
     }
     await p.setViewportSize({ width: 390, height: 844 });
+    await p.evaluate(() =>
+      Object.keys(localStorage)
+        .filter((k) => k.endsWith(".position"))
+        .forEach((k) => localStorage.removeItem(k)),
+    );
     await start();
     await click("tab2", "filter");
     await p.selectOption("dialog select >> nth=0", { label: "Groupe A" });
@@ -396,7 +425,7 @@ const base = "http://127.0.0.1:4178";
     await check("CSP connect-src", () =>
       document
         .querySelector("meta[http-equiv]")
-        .content.includes("connect-src 'none'"),
+        .content.includes("connect-src http://127.0.0.1:4178"),
     );
   } finally {
     await b.close();

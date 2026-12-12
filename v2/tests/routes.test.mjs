@@ -54,7 +54,7 @@ test("ATLAS · empreintes des sources, polices locales et gravures identiques", 
 });
 test("Isolation · entrée locale uniquement et CSP restrictive", () => {
   const html = read("v2/index.html");
-  assert.match(html, /connect-src 'none'/);
-  assert.doesNotMatch(html, /https?:|iframe|\.env|firebase/i);
+  assert.match(html, /connect-src http:\/\/127\.0\.0\.1:4178;/);
+  assert.doesNotMatch(html, /https:|iframe|\.env|firebase/i);
   assert.match(read("v2/vite.config.ts"), /envDir: false/);
 });

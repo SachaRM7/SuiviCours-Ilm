@@ -72,7 +72,7 @@ export function Review({
           <Meta>Les autres activités ne sont pas encore disponibles.</Meta>
         </Group>
         {history.length > 0 && (
-          <Group title="Dans cette session">
+          <Group title="Rappels conservés">
             {history.map((t) => (
               <Row
                 key={t.id}

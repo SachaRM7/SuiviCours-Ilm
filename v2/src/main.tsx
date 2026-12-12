@@ -1,6 +1,6 @@
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { scenarios, localAdapter, type Scenario } from "./fixtures";
+import { scenarios, type Scenario } from "./scenarios";
 import type { Page } from "./navigation";
 import "./atlas/roles.css";
 import "./atlas/foundation.css";
@@ -19,7 +19,8 @@ const chooser = (
   <section className="choices" aria-label="Jeu fictif">
     <h2>Données fictives</h2>
     <p className="meta">
-      Changer de situation réinitialise la session locale. Aucune donnée privée.
+      Chaque situation conserve ses données fictives séparément. N’utilisez
+      aucun contenu privé.
     </p>
     {Object.entries(scenarios).map(([id, title]) => (
       <a
@@ -36,8 +37,13 @@ createRoot(document.getElementById("app")!).render(
   <App
     key={scenario}
     options={chooser}
-    port={localAdapter(scenario)}
+    scenario={scenario}
     entry={entry}
     long={scenario === "long"}
   />,
 );
+if ("serviceWorker" in navigator && navigator.onLine) {
+  void navigator.serviceWorker.register("/offline.js").catch(() => {
+    document.documentElement.dataset.shell = "unavailable";
+  });
+}

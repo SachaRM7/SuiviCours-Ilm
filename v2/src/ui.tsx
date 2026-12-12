@@ -30,6 +30,7 @@ type Action = {
   run: () => void;
   cls?: string;
   label?: string;
+  retainSelection?: boolean;
 };
 export function Button({
   id,
@@ -38,9 +39,16 @@ export function Button({
   run,
   icon,
   cls = "link",
+  retainSelection,
 }: Action) {
   return (
-    <button id={id} aria-label={label} className={cls} onClick={run}>
+    <button
+      onMouseDown={retainSelection ? (e) => e.preventDefault() : undefined}
+      id={id}
+      aria-label={label}
+      className={cls}
+      onClick={run}
+    >
       {icon && <Icon name={icon} />}
       {children}
       {cls === "primary" && <Icon name="arr" />}
@@ -138,6 +146,7 @@ export function Notice({
   icon?: Glyph;
   cls?: string;
   label?: string;
+  retainSelection?: boolean;
 }) {
   return (
     <div className={cls}>

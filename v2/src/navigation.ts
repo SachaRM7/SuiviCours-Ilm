@@ -11,7 +11,32 @@ export const menu = [
 export type Space = (typeof menu)[number][0];
 export type Kind = "course" | "summary" | "sheet";
 export type Page = {
-  sf: Space | 3 | 4 | 5 | 8 | 17 | 18 | 19;
+  sf:
+    | Space
+    | 3
+    | 4
+    | 5
+    | 6
+    | 7
+    | 8
+    | 9
+    | 12
+    | 13
+    | 14
+    | 17
+    | 18
+    | 19
+    | 22
+    | 23
+    | 24
+    | 25;
+  book?: string;
+  rayon?: string;
+  q?: string;
+  scope?: string;
+  anchor?: string;
+  mark?: string;
+  quote?: string;
   part?: number;
   kind?: Kind;
   module?: string;
@@ -25,9 +50,9 @@ type Trail = {
   stack: Stack;
   tabs: Partial<Record<Space, Stack>>;
 };
-export function useNavigation(initial: Page, long = false) {
+export function useNavigation(initial: Page, long = false, resumeKey = "") {
   const [trail, setTrail] = useState<Trail>({
-    space: initial.sf === 1 ? 1 : 2,
+    space: menu.find((x) => x[0] === initial.sf)?.[0] ?? 2,
     stack: [initial],
     tabs: {},
   });
@@ -36,19 +61,37 @@ export function useNavigation(initial: Page, long = false) {
   const saved = useRef(new Map<string, Trail>());
   const position = useRef("");
   const reading = useRef<Page | undefined>(
-    long ? { sf: 5, kind: "course", part: 3 } : undefined,
+    long
+      ? { sf: 5, kind: "course", part: 3 }
+      : (JSON.parse(localStorage.getItem(resumeKey) ?? "null") ?? undefined),
   );
   const move = useRef<Move | null>(null);
   const prev = useRef(space);
   const main = useRef<HTMLElement>(null);
+  const fields = useRef(new WeakMap<Page, { q: string; scope: string }>());
+  function query(q: string, scope: string) {
+    fields.current.set(page, { q, scope });
+  }
   function snapshot() {
     const active = document.activeElement;
     const focus =
       active instanceof HTMLElement && active.closest("main")
         ? active.id
         : undefined;
-    const here = { ...page, y: scrollY, focus: focus || page.focus };
-    if (page.sf === 5 && space === 2) reading.current = here;
+    const here = {
+      ...page,
+      ...fields.current.get(page),
+      y: scrollY,
+      focus: focus || page.focus,
+    };
+    if (page.sf === 5 && space === 2) {
+      reading.current = here;
+      try {
+        localStorage.setItem(resumeKey, JSON.stringify(here));
+      } catch {
+        /* local writes have separate receipts */
+      }
+    }
     return { ...trail, stack: [...stack.slice(0, -1), here] };
   }
   function commit(current: Trail, next: Trail, m: Move) {
@@ -60,6 +103,8 @@ export function useNavigation(initial: Page, long = false) {
   }
   function go(to: Page, m: Move = "M09") {
     const cur = snapshot();
+    if ([4, 5, 6, 7, 8, 13, 14, 17, 18, 19, 24].includes(to.sf) && !to.book)
+      to = { ...to, book: page.book };
     if (to.sf === 17 && space !== 16) {
       const nextTabs = { ...tabs, [space]: cur.stack };
       delete nextTabs[16];
@@ -115,9 +160,11 @@ export function useNavigation(initial: Page, long = false) {
       )
         back();
     }
+    addEventListener("pagehide", snapshot);
     addEventListener("popstate", pop);
     addEventListener("keydown", escape);
     return () => {
+      removeEventListener("pagehide", snapshot);
       removeEventListener("popstate", pop);
       removeEventListener("keydown", escape);
     };
@@ -146,6 +193,7 @@ export function useNavigation(initial: Page, long = false) {
     tab,
     back,
     main,
+    query,
     reading: reading.current,
     pending: space !== 16 && [17, 18].includes(tabs[16]?.at(-1)?.sf ?? 0),
     previous: stack.at(-2),

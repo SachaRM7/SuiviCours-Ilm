@@ -1,3 +1,4 @@
+import { bookId, get, names } from "./corpus";
 import { useState } from "react";
 import { canOpen, type Module } from "./domain";
 import { Back, Button, Cover, Group, Icon, Meta, Notice, Row } from "./ui";
@@ -82,7 +83,7 @@ export function Library({
         >
           Filtrer
         </Button>
-        <Button id="local" icon="down" run={() => s.unavailable("Hors ligne")}>
+        <Button id="local" icon="down" run={() => s.nav.go({ sf: 22 })}>
           Hors ligne
         </Button>
       </div>
@@ -133,42 +134,74 @@ export function ModuleView({ study: s }: { study: Study }) {
         </div>
         <Cover num={m.cover} />
       </div>
-      {m.id === s.data.lesson.id.module ? (
-        <div className="pair">
-          <div>
-            <Group title="Séances">
-              <Row
-                id="session"
-                cover={0}
-                desc={
-                  "04 · 10 décembre · " +
-                  (s.data.partial
-                    ? "Extrait autonome"
-                    : canOpen(s.data, "course", 2)
-                      ? "Supports disponibles"
-                      : "Supports suspendus")
-                }
-                run={() => s.nav.go({ sf: 4 })}
-              >
-                {s.data.lesson.title}
-              </Row>
-              {[
-                "Ordonner ses notes",
-                "Lire les exemples",
-                "Relever les termes",
-              ].map((t, i) => (
-                <Row
-                  key={t}
-                  id={"previous-" + i}
-                  cover={3 - i}
-                  desc={"0" + (3 - i) + " · Aperçu indisponible"}
-                  run={() => s.unavailable(t)}
-                >
-                  {t}
-                </Row>
-              ))}
+      <div className="pair">
+        <div>
+          {m.state === 1 ? (
+            <Notice title={m.description}>
+              Aucun support avant la première séance.
+            </Notice>
+          ) : (
+            <Group title={s.nav.page.rayon ?? "Séances"}>
+              {s.model.data.books
+                .filter(
+                  (e) =>
+                    e.id.module === m.id &&
+                    (e.version === e.current || s.model.offline),
+                )
+                .map((e, i) => {
+                  const ray = s.nav.page.rayon;
+                  const kind =
+                    ray === "syntheses"
+                      ? "summary"
+                      : ray === "fiches"
+                        ? "sheet"
+                        : ray === "images"
+                          ? "image"
+                          : "course";
+                  const r = get(e, kind);
+                  return (
+                    <Row
+                      key={bookId(e)}
+                      id={i ? "previous-" + i : "session"}
+                      cover={i % 7}
+                      desc={
+                        String(e.number).padStart(2, "0") +
+                        " · " +
+                        e.date +
+                        " · " +
+                        (!r
+                          ? "Accès limité"
+                          : e.items.filter((x) => x.kind === "course").length <
+                              e.count
+                            ? "Extrait autonome"
+                            : "Supports disponibles")
+                      }
+                      run={() => {
+                        const book = bookId(e);
+                        if (!ray) return s.nav.go({ sf: 4, book });
+                        if (!r) return s.unavailable(ray);
+                        if (kind === "image") return s.nav.go({ sf: 7, book });
+                        s.nav.go({ sf: 5, book, part: 2, kind });
+                      }}
+                    >
+                      {e.title}
+                    </Row>
+                  );
+                })}
+              {!s.model.data.books.some((e) => e.id.module === m.id) && (
+                <Meta>Aucune copie de ce module.</Meta>
+              )}
             </Group>
-          </div>
+          )}
+          <Button
+            id="copies"
+            icon="down"
+            run={() => s.nav.go({ sf: 22, module: m.id })}
+          >
+            Copies du module
+          </Button>
+        </div>
+        {m.id === "module-0" && (
           <aside>
             <Group title="À venir">
               <Notice title="Mardi 15 décembre à 18 h" icon="cal">
@@ -178,20 +211,20 @@ export function ModuleView({ study: s }: { study: Study }) {
                 id="prepare"
                 icon="book"
                 desc="Dernier support accessible"
-                run={() => s.nav.go({ sf: 4 })}
+                run={() => {
+                  const available = s.model.data.books.find(
+                    (e) => e.id.module === m.id && get(e, "course"),
+                  );
+                  if (available) s.nav.go({ sf: 4, book: bookId(available) });
+                  else s.unavailable("Préparation");
+                }}
               >
                 Préparer la séance
               </Row>
             </Group>
           </aside>
-        </div>
-      ) : (
-        <Notice title={m.description}>
-          {m.state === 1
-            ? "Aucun support avant la première séance."
-            : "Le contenu de ce module ne fait pas partie du corpus local."}
-        </Notice>
-      )}
+        )}
+      </div>
     </>
   );
 }
@@ -201,15 +234,17 @@ export function Home({ study: s }: { study: Study }) {
   const module = modules.find((m) => m.id === l.id.module)!;
   const part = reading?.part ?? 2,
     kind = reading?.kind ?? "course";
-  const ready = canOpen(s.data, kind, part);
-  const prepare = () => go({ sf: 3, module: module.id });
-  const open = (kind: Kind) => go({ sf: 5, kind, part: 2 });
+  const book = bookId(s.book);
+  const ready =
+    (!reading?.book || reading.book === book) && canOpen(s.data, kind, part);
+  const prepare = () => go({ sf: 3, module: "module-0" });
+  const open = (kind: Kind) => go({ sf: 5, book, kind, part: 2 });
   const current = l.fragments.find((p) => p.part === part);
   const title =
     kind === "summary"
-      ? "Organiser les connaissances"
+      ? get(s.book, "summary")?.title
       : kind === "sheet"
-        ? "Les termes de la définition"
+        ? get(s.book, "sheet")?.title
         : part === 2
           ? l.title
           : current?.title;
@@ -232,11 +267,19 @@ export function Home({ study: s }: { study: Study }) {
             <Icon name="tag" />
             {ready ? "Reprendre" : "À consulter"} · {module.title}
           </div>
-          <h1>{ready ? title : "Publication suspendue"}</h1>
+          <h1>
+            {ready
+              ? title
+              : s.model.offline
+                ? "Copie partielle"
+                : "Publication suspendue"}
+          </h1>
           <p>
             {ready
               ? (s.data.partial ? "Extrait · " : "") +
-                "Séance 04 · Partie " +
+                "Séance " +
+                String(s.book.number).padStart(2, "0") +
+                " · Partie " +
                 part +
                 " · v" +
                 l.version
@@ -247,14 +290,16 @@ export function Home({ study: s }: { study: Study }) {
               <Button
                 id="resume"
                 cls="primary"
-                run={() => go(reading ?? { sf: 5, part, kind }, "M02")}
+                run={() =>
+                  go({ book, ...(reading ?? { sf: 5, part, kind }) }, "M02")
+                }
               >
                 <span>
                   Reprendre<span> la lecture</span>
                 </span>
               </Button>
             )}
-            <Button id="session" icon="book" run={() => go({ sf: 4 })}>
+            <Button id="session" icon="book" run={() => go({ sf: 4, book })}>
               La séance
             </Button>
           </div>
@@ -278,7 +323,7 @@ export function Home({ study: s }: { study: Study }) {
           id="discover"
           cls="shortcut"
           icon="page"
-          run={summary ? () => open("summary") : () => go({ sf: 4 })}
+          run={summary ? () => open("summary") : () => go({ sf: 4, book })}
         >
           <b>Découvrir</b>
           <small>{summary ? "Synthèse" : "La séance"}</small>
@@ -298,32 +343,32 @@ export function Home({ study: s }: { study: Study }) {
               <Row
                 id="summary"
                 cover={1}
-                desc="Synthèse · Méthodologie d’étude"
+                desc={"Synthèse · " + module.title}
                 run={() => open("summary")}
               >
-                Organiser les connaissances
+                {get(s.book, "summary")?.title}
               </Row>
             ) : (
               <Meta>Aucun dérivé disponible pour cette version.</Meta>
             )}
-            {summary && !s.data.partial && (
+            {get(s.book, "image") && !s.data.partial && (
               <Row
                 id="graph"
                 cover={0}
-                desc="Schéma · Indisponible"
-                run={() => s.unavailable("Schéma")}
+                desc="Schéma · Support dérivé"
+                run={() => s.nav.go({ sf: 7, book: bookId(s.book) })}
               >
-                De la notion à l’exemple
+                {get(s.book, "image")?.title}
               </Row>
             )}
             {canOpen(s.data, "sheet", 2) && (
               <Row
                 id="sheet"
                 cover={2}
-                desc="Fiche · Séance 04"
+                desc={"Fiche · Séance " + s.book.number}
                 run={() => open("sheet")}
               >
-                Les termes de la définition
+                {get(s.book, "sheet")?.title}
               </Row>
             )}
           </Group>
@@ -366,7 +411,9 @@ export function Session({ study: s }: { study: Study }) {
       <Back run={n.back} />
       <div className="opening">
         <div>
-          <div className="cap">Séance 04 · 10 décembre 2026</div>
+          <div className="cap">
+            Séance {String(s.book.number).padStart(2, "0")} · {s.book.date}
+          </div>
           <h1>{l.title}</h1>
           <Button id="module" run={() => n.go({ sf: 3, module: l.id.module })}>
             {c.modules.find((m) => m.id === l.id.module)?.title}{" "}
@@ -375,7 +422,32 @@ export function Session({ study: s }: { study: Study }) {
         </div>
         <Cover num={0} />
       </div>
-      {!canOpen(c, "course", 2) ? (
+      {s.model.offline && s.book.items.length > 0 ? (
+        <Group title="Sur cet appareil">
+          <Meta>
+            Seuls les éléments préparés sont accessibles. Les autres supports
+            restent indisponibles ici.
+          </Meta>
+          {s.book.items.map((r) => (
+            <Row
+              key={r.kind + r.part}
+              id={"local-" + r.kind + r.part}
+              icon="book"
+              desc={names[r.kind] + " · Partie " + r.part + " · v" + r.revision}
+              run={() => {
+                const k = r.kind;
+                if (k === "recall") return s.start();
+                if (k === "image") return n.go({ sf: 7 });
+                if (k === "original") return n.go({ sf: 6, part: r.part });
+                if (k === "term") return n.go({ sf: 8 });
+                open(k, r.part);
+              }}
+            >
+              {r.title}
+            </Row>
+          ))}
+        </Group>
+      ) : !canOpen(c, "course", 2) ? (
         <Notice title="Publication suspendue" cls="deferred">
           Le contexte indispensable manque. L’original est conservé. Aucun
           dérivé disponible.
@@ -389,7 +461,7 @@ export function Session({ study: s }: { study: Study }) {
                   <Row
                     id="read"
                     icon="book"
-                    desc="Partie 2 sur 3 · v2 · Lire la distinction"
+                    desc={"Partie 2 sur 3 · v" + v + " · Lire la distinction"}
                     run={() => open("course")}
                   >
                     Texte structuré · Extrait
@@ -428,7 +500,7 @@ export function Session({ study: s }: { study: Study }) {
                 <Row
                   id="summary"
                   icon="page"
-                  desc={"Les idées essentielles · v" + v}
+                  desc={"Les idées essentielles · v" + s.book.revisions.summary}
                   run={() => open("summary")}
                 >
                   Synthèse
@@ -438,7 +510,9 @@ export function Session({ study: s }: { study: Study }) {
                 <Row
                   id="sheet"
                   icon="cards"
-                  desc="Définitions et distinctions"
+                  desc={
+                    "Définitions et distinctions · v" + s.book.revisions.sheet
+                  }
                   run={() => open("sheet")}
                 >
                   Fiche de révision
@@ -447,27 +521,40 @@ export function Session({ study: s }: { study: Study }) {
               <Row
                 id="graph"
                 icon="tree"
-                desc="Visuel indisponible"
-                run={() => s.unavailable("Schéma")}
+                desc={
+                  get(s.book, "image")
+                    ? "Trois notions reliées"
+                    : "Indisponible"
+                }
+                run={() => s.nav.go({ sf: 7, book: bookId(s.book) })}
               >
                 Schéma
               </Row>
               <Row
                 id="source"
-                desc="Provenance · Historique indisponible"
+                desc="Transcription et historique"
                 icon="time"
                 run={() =>
                   s.show(
                     "Provenance",
                     <>
                       <Meta>
-                        {label(c)} · Original 04 v{l.id.revision} · Texte
-                        structuré à partir du cours fictif.
+                        {label(c)} · Original{" "}
+                        {String(s.book.number).padStart(2, "0")} v
+                        {l.id.revision} · Texte structuré à partir du cours
+                        fictif.
                       </Meta>
-                      <Meta>
-                        Historique complet indisponible. Aucune référence
-                        externe vérifiée.
-                      </Meta>
+                      <Meta>Aucune référence externe vérifiée.</Meta>
+                      <Button
+                        id="history"
+                        icon="time"
+                        run={() => {
+                          s.close();
+                          n.go({ sf: 6 });
+                        }}
+                      >
+                        Consulter l’original et les versions
+                      </Button>
                     </>,
                     "M19",
                   )
@@ -497,9 +584,14 @@ export function Session({ study: s }: { study: Study }) {
                   Réviser
                 </Row>
               )}
-              <Meta>
-                Le guidage et les copies hors ligne ne sont pas disponibles ici.
-              </Meta>
+              <Meta>Guidage indisponible.</Meta>
+              <Button
+                id="copies"
+                run={() => n.go({ sf: 22, module: l.id.module })}
+                icon="down"
+              >
+                Copies locales
+              </Button>
             </Group>
           </aside>
         </div>
