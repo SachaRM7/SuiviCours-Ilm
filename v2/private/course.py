@@ -103,6 +103,12 @@ def read_source():
     if not stamp.exists():
         once(stamp, digest(raw).encode())
     check(stamp.read_text() == digest(raw), "Original différent. Arrêt.")
+    return split_source(raw)
+
+
+def split_source(raw):
+    value = raw.decode("utf8")
+    check(0 < len(raw) < 200000 and nonempty(value))
     # Keep every delimiter. Never normalize or silently merge two voices.
     blocks = []
     for line in value.splitlines(keepends=True):
@@ -131,7 +137,7 @@ def valid_strings(value):
     return type(value) is int or (nonempty(value) and bool(value.encode()))
 
 
-def validate(src, result):
+def validate(src, result, *, partial=False):
     blocks = src["blocks"]
     check(
         jsonschema.Draft202012Validator(schema).is_valid(result)
@@ -154,7 +160,22 @@ def validate(src, result):
                 check(len(item["proof"].strip()) >= 8)
             if category == "words":
                 check(re.search(r"[\u0621-\u064a]", item["ar"]))
-    check(result["chapters"] and result["synthesis"])
+    if partial:
+        check(
+            any(
+                result[k]
+                for k in (
+                    "chapters",
+                    "synthesis",
+                    "cards",
+                    "practice",
+                    "words",
+                    "graphics",
+                )
+            )
+        )
+    else:
+        check(result["chapters"] and result["synthesis"])
     return result
 
 

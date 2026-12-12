@@ -1,3 +1,4 @@
+import { mcp } from "./intake.mjs";
 // Only the Sites dispatch identity is trusted. No client-supplied account or cookie.
 import shell from "./shell.mjs";
 const enc = new TextEncoder();
@@ -41,7 +42,7 @@ const headers = {
   "Cache-Control": "private, no-store, max-age=0",
   "CDN-Cache-Control": "no-store",
   Vary: "Cookie",
-  "X-Ilm-Build": "4",
+  "X-Ilm-Build": "5",
   "Referrer-Policy": "no-referrer",
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "DENY",
@@ -61,10 +62,15 @@ function owner(h, env) {
     ? id
     : null;
 }
-async function documentOf(db, key) {
-  const row = await db
-    .prepare("SELECT edition,body FROM library WHERE slot=1")
-    .first();
+async function documentOf(db, key, extra) {
+  const row = extra
+    ? await db
+        .prepare(
+          "SELECT edition,body FROM intake WHERE edition=? AND state='published'",
+        )
+        .bind(extra)
+        .first()
+    : await db.prepare("SELECT edition,body FROM library WHERE slot=1").first();
   if (!row) return null;
   const text = await open(key, "book:" + row.edition, row.body);
   if ((await sha(text)) !== row.edition) throw Error();
@@ -185,6 +191,16 @@ async function route(req, env) {
     return new Response(null, { status: 204, headers });
   }
   const id = owner(h, env);
+  if (path === "/mcp" || path === "/task")
+    return mcp(req, env, id, {
+      reply,
+      deny,
+      sha,
+      seal,
+      open,
+      key,
+      first: documentOf,
+    });
   if (!id || !env.ILM_ORIGIN) return deny();
   if (path === "/" && req.method === "GET") {
     return new Response(shell.html, {
@@ -206,8 +222,12 @@ async function route(req, env) {
   )
     return deny();
   const account = await sha(env.ILM_KEY + ":user:" + id);
-  const doc = await documentOf(db, key);
-  if (!doc || doc.version !== env.ILM_DIGEST) return reply({}, 503);
+  const selected = h.get("X-Ilm-Edition") ?? env.ILM_DIGEST;
+  const extra = selected !== env.ILM_DIGEST;
+  if (extra && (env.ILM_CATALOG !== "1" || !/^[a-f0-9]{64}$/.test(selected)))
+    return deny();
+  const doc = await documentOf(db, key, extra ? selected : null);
+  if (!doc || doc.version !== selected) return reply({}, extra ? 403 : 503);
   const { book, version } = doc;
   if (path === "/api/session" && req.method === "GET") {
     const { results } = await db
@@ -232,7 +252,27 @@ async function route(req, env) {
         };
       }),
     );
-    return reply({ version, book, entries });
+    const catalog = [
+      {
+        version: env.ILM_DIGEST,
+        subtitle: extra
+          ? (await documentOf(db, key)).book.subtitle
+          : book.subtitle,
+      },
+    ];
+    if (env.ILM_CATALOG === "1") {
+      const list = await db
+        .prepare(
+          "SELECT edition,label FROM intake WHERE state='published' ORDER BY created,grant_id",
+        )
+        .all();
+      for (const v of list.results)
+        catalog.push({
+          version: v.edition,
+          subtitle: await open(key, "label:" + v.edition, v.label),
+        });
+    }
+    return reply({ version, book, entries, catalog });
   }
   if (
     req.method !== "POST" ||

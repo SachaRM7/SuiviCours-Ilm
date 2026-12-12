@@ -1,5 +1,5 @@
 import { Line } from "./Line";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Spaces, ModuleList, Panorama } from "./Atlas";
 
@@ -56,10 +56,10 @@ function locked() {
     </main>,
   );
 }
-async function load(): Promise<Session> {
+async function load(version?: string): Promise<Session> {
   const r = await fetch("/api/session", {
     cache: "no-store",
-    headers: secHeaders,
+    headers: version ? { ...secHeaders, "X-Ilm-Edition": version } : secHeaders,
     redirect: "error",
   });
   if (!r.ok) throw Error();
@@ -71,7 +71,13 @@ async function load(): Promise<Session> {
     new Uint8Array(await crypto.subtle.digest("SHA-256", raw)),
     (x) => x.toString(16).padStart(2, "0"),
   ).join("");
-  if (!navigator.onLine || digest !== d.book.sha) throw Error();
+  if (
+    (version && d.version !== version) ||
+    !d.catalog.some((x) => x.version === d.version) ||
+    !navigator.onLine ||
+    digest !== d.book.sha
+  )
+    throw Error();
   return d;
 }
 window.addEventListener("offline", locked);
@@ -82,8 +88,33 @@ window.addEventListener("pagehide", () => {
 window.addEventListener("pageshow", (e) => {
   if (e.persisted) location.reload();
 });
-export function App({ session }: { session: Session }) {
-  const n = useNavigation({ sf: 1 }, false, null);
+function mount(session: Session, opened = false) {
+  root.render(<App key={session.version} session={session} opened={opened} />);
+}
+export function App({
+  session,
+  opened,
+}: {
+  session: Session;
+  opened: boolean;
+}) {
+  const number =
+    1 + session.catalog.findIndex((x) => x.version === session.version);
+  const automatic = number > 1;
+  const select = async (version: string) => {
+    if (version === session.version) {
+      openSession();
+      return;
+    }
+    if (!(await queue.current)) return;
+    try {
+      const data = await load(version);
+      if (navigator.onLine && (await queue.current)) mount(data, true);
+    } catch {
+      warn("Séance indisponible. Réessayez en ligne.");
+    }
+  };
+  const n = useNavigation({ sf: opened ? 2 : 1 }, false, null);
   const { sf, anchor } = n.page;
   const {
     items,
@@ -112,7 +143,8 @@ export function App({ session }: { session: Session }) {
   const next =
     items.find((x) => x.at === position) ??
     chapters.find((x) => !read.has(x.at)) ??
-    chapters[0];
+    chapters[0] ??
+    of("passages")[0];
   const pending = questions.filter((q) =>
     ["again", "partial", "seen"].includes(latest.get(q.at) ?? ""),
   );
@@ -133,7 +165,11 @@ export function App({ session }: { session: Session }) {
         const res = await fetch("/api/record", {
           method: "POST",
           cache: "no-store",
-          headers: { ...secHeaders, "Content-Type": "application/json" },
+          headers: {
+            ...secHeaders,
+            "X-Ilm-Edition": session.version,
+            "Content-Type": "application/json",
+          },
           redirect: "error",
           body,
           keepalive: true,
@@ -156,7 +192,7 @@ export function App({ session }: { session: Session }) {
         return true;
       } catch {
         try {
-          const fresh = await load();
+          const fresh = await load(session.version);
           if (
             fresh.version === session.version &&
             fresh.entries.some((x) => x.op === op)
@@ -206,6 +242,33 @@ export function App({ session }: { session: Session }) {
       area: section === "words" ? 10 : 2,
     });
   const openSession = () => n.go({ sf: 4, area: 2, book: id });
+  const activated = useRef(false);
+  useEffect(() => {
+    if (opened && !activated.current) {
+      activated.current = true;
+      openSession();
+    }
+  });
+  const sessions =
+    session.catalog.length > 1 ? (
+      <Group title="Séances">
+        {session.catalog.map((v, i) => (
+          <Row
+            key={v.version}
+            id={"edition-" + i}
+            icon="book"
+            desc={
+              v.version === session.version
+                ? "Séance active"
+                : "Ouvrir cette séance"
+            }
+            run={() => void select(v.version)}
+          >
+            {v.subtitle}
+          </Row>
+        ))}
+      </Group>
+    ) : null;
   const label = (k: Section) => sections.find(([key]) => key === k)![1];
   const edit = () => {
     setDraft(notes.get(item!.at) ?? "");
@@ -232,24 +295,30 @@ export function App({ session }: { session: Session }) {
     </Row>
   );
   const count = (s: Section) => of(s).length;
-  const links = sections.map(([key, title, icon]) => (
-    <Row
-      key={key}
-      id={key}
-      icon={icon}
-      desc={count(key) + (key === "practice" ? " exercices" : " éléments")}
-      run={() => (key === "practice" ? n.tab(16, true) : list(key))}
-    >
-      {title}
-    </Row>
-  ));
+  const links = sections.map(([key, title, icon]) =>
+    !count(key) ? (
+      <Meta key={key}>{title} · indisponible</Meta>
+    ) : (
+      <Row
+        key={key}
+        id={key}
+        icon={icon}
+        desc={count(key) + (key === "practice" ? " exercices" : " éléments")}
+        run={() => (key === "practice" ? n.tab(16, true) : list(key))}
+      >
+        {title}
+      </Row>
+    ),
+  );
   const stats = (
     <Group title="Mon parcours">
       <div className="progress">
         <b>
           {progress} sur {chapters.length} sections lues
         </b>
-        <progress value={progress} max={chapters.length} />
+        {!!chapters.length && (
+          <progress value={progress} max={chapters.length} />
+        )}
         <Meta>
           {history.length} tentatives · {pending.length} à reprendre
         </Meta>
@@ -286,10 +355,13 @@ export function App({ session }: { session: Session }) {
       };
       const attempt = history.filter((h) => h.event.at === item.at);
       const voice =
-        item.section === "blocks"
+        item.section === "blocks" ||
+        b.origins[item.section][item.i][0] === "original"
           ? "Texte original"
           : b.origins[item.section][item.i][0] === "claude"
-            ? "Claude · révision Codex"
+            ? automatic
+              ? "Claude · contrôle automatique"
+              : "Claude · révision Codex"
             : "Édition Codex";
       const source = (
         <details>
@@ -373,7 +445,12 @@ export function App({ session }: { session: Session }) {
                       {b.blocks[item.i].speaker} ·{" "}
                       {item.section === "blocks"
                         ? "Copie reçue, sans correction"
-                        : "Lecture corrigée sans vérification audio"}
+                        : b.result.passages[item.i].status === "ambiguous"
+                          ? "Passage incertain · consulter l’original"
+                          : b.result.passages[item.i].status ===
+                              "reported_unverified"
+                            ? "Parole rapportée · non vérifiée"
+                            : "Lecture corrigée sans vérification audio"}
                     </Meta>
                     <p className="verbatim">
                       <Line text={item.body[0]} />
@@ -512,7 +589,8 @@ export function App({ session }: { session: Session }) {
             <Panorama>
               <div className="cap">
                 <Icon name="tag" />
-                {position ? "Reprendre" : "À découvrir"} · Séance 01
+                {position ? "Reprendre" : "À découvrir"} · Séance{" "}
+                {String(number).padStart(2, "0")}
               </div>
               <h1>{b.title}</h1>
               <p>{position ? next.title : b.subtitle}</p>
@@ -543,19 +621,31 @@ export function App({ session }: { session: Session }) {
                 id="summary"
                 cls="shortcut"
                 icon="page"
-                run={() => go(of("synthesis")[0])}
+                run={() =>
+                  count("synthesis") ? go(of("synthesis")[0]) : openSession()
+                }
               >
                 <b>Synthèse</b>
-                <small>{count("synthesis")} points</small>
+                <small>
+                  {count("synthesis")
+                    ? count("synthesis") + " points"
+                    : "Indisponible"}
+                </small>
               </Button>
               <Button
                 id="figures"
                 cls="shortcut"
                 icon="tree"
-                run={() => list("graphics")}
+                run={() =>
+                  count("graphics") ? list("graphics") : openSession()
+                }
               >
                 <b>Schémas</b>
-                <small>{count("graphics")} visuels</small>
+                <small>
+                  {count("graphics")
+                    ? count("graphics") + " visuels"
+                    : "Indisponible"}
+                </small>
               </Button>
             </div>
             <div className="pair">
@@ -575,6 +665,7 @@ export function App({ session }: { session: Session }) {
               </Group>
               {stats}
             </div>
+            {sessions}
           </>
         );
       case 2:
@@ -582,7 +673,9 @@ export function App({ session }: { session: Session }) {
           <>
             <div className="cap">Bibliothèque</div>
             <h1>Cours</h1>
-            <ModuleList matches={catalog.modules} open={openSession} />
+            {sessions ?? (
+              <ModuleList matches={catalog.modules} open={openSession} />
+            )}
           </>
         );
       case 4:
@@ -591,14 +684,24 @@ export function App({ session }: { session: Session }) {
             <Back run={n.back} />
             <div className="opening">
               <div>
-                <div className="cap">Séance 01 · Français & arabe</div>
+                <div className="cap">
+                  Séance {String(number).padStart(2, "0")} · Français & arabe
+                </div>
                 <h1>{b.title}</h1>
                 <Meta>{b.subtitle}</Meta>
               </div>
               <Cover num={4} />
             </div>
             <div className="pair">
-              <Group title="Étudier">{links.slice(0, 6)}</Group>
+              <div>
+                {b.withheld && Object.values(b.withheld).some((n) => n > 0) && (
+                  <Notice title="Édition partielle">
+                    Les éléments insuffisamment étayés sont écartés. Le texte
+                    original reste intégral.
+                  </Notice>
+                )}
+                <Group title="Étudier">{links.slice(0, 6)}</Group>
+              </div>
               <aside>
                 <Group title="Sources">{links.slice(6)}</Group>
                 {stats}
@@ -685,9 +788,13 @@ export function App({ session }: { session: Session }) {
                       : "Revoir à votre rythme"}
                 </h2>
                 <p>Essayez sans regarder, puis comparez votre réponse.</p>
-                <Button id="train" cls="primary" run={() => go(first)}>
-                  Commencer
-                </Button>
+                {first ? (
+                  <Button id="train" cls="primary" run={() => go(first)}>
+                    Commencer
+                  </Button>
+                ) : (
+                  <Meta>Aucun exercice admissible pour cette séance.</Meta>
+                )}
               </div>
               <Cover num={3} />
             </div>
@@ -812,9 +919,11 @@ export function App({ session }: { session: Session }) {
             Les écrits sont conservés par version.
           </p>
           <p>
-            Copie fournie par le propriétaire. Supports Claude relus et
-            complétés par Codex. Aucun contrôle audio ou religieux externe. Les
-            références restent à vérifier.
+            {automatic
+              ? "Verbatim Granola. Supports Claude contrôlés automatiquement."
+              : "Copie fournie par le propriétaire. Supports Claude relus et complétés par Codex."}{" "}
+            Aucun contrôle audio ou religieux externe. Les références restent à
+            vérifier.
           </p>
           <Meta>
             Révision {b.release.slice(0, 12)} · Original {b.sha.slice(0, 12)}
@@ -920,5 +1029,5 @@ function Practice({
   );
 }
 void load()
-  .then((session) => root.render(<App session={session} />))
+  .then((session) => mount(session))
   .catch(locked);

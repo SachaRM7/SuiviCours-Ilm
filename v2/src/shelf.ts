@@ -7,12 +7,19 @@ import {
   type Resource,
 } from "./corpus";
 import { choices, type Edition as Reviewed } from "./Edition";
-export type Book = Required<Omit<Reviewed, "editorial">>;
+export type Book = Required<Omit<Reviewed, "editorial">> & {
+  withheld?: Record<string, number>;
+};
 export type Section = "blocks" | (typeof choices)[number][0];
 export type Kind = "note" | "star" | "read" | "position" | "attempt";
 export type Event = { at: string; kind: Kind; value: string };
 export type Entry = { op: string; seq: number; time: number; event: Event };
-export type Session = { book: Book; version: string; entries: Entry[] };
+export type Session = {
+  catalog: { version: string; subtitle: string }[];
+  book: Book;
+  version: string;
+  entries: Entry[];
+};
 export type Item = {
   section: Section;
   i: number;
@@ -39,7 +46,7 @@ const families: Record<Section, Family> = {
   references: "original",
 };
 // D061 resources carry individual source indices. No fabricated ancestry via a fixture.
-export function shelf({ book: b, version }: Session) {
+export function shelf({ book: b, version, catalog: library }: Session) {
   const r = b.result;
   const e: Edition = {
     id: {
@@ -52,7 +59,7 @@ export function shelf({ book: b, version }: Session) {
     version: 1,
     current: 1,
     title: b.subtitle,
-    number: 1,
+    number: library.findIndex((x) => x.version === version) + 1,
     date: "Date non renseignée",
     count: r.chapters.length,
     revisions: {
@@ -138,7 +145,10 @@ export function shelf({ book: b, version }: Session) {
         subject: "Étude personnelle",
         group: "Privé",
         cover: 4,
-        description: "1 séance · " + e.title,
+        description:
+          library.length === 1
+            ? "1 séance · " + e.title
+            : library.length + " séances",
       },
     ],
     books: [e],

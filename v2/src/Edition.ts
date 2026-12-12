@@ -33,7 +33,7 @@ export type Edition = {
   editorial?: boolean;
   release?: string;
   parent?: string;
-  origins?: Record<keyof Products, ["claude" | "codex", number][]>;
+  origins?: Record<keyof Products, ["claude" | "codex" | "original", number][]>;
 };
 export const choices: [keyof Omit<Products, "notes">, string, Glyph][] = [
   ["chapters", "Cours structuré", "book"],
