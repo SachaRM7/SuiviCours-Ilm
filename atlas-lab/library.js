@@ -92,7 +92,7 @@ function versions() {
     cap("Original conservé · Extrait fictif") +
     '<p class="lead">une définition précise ce qui caractérise une notion et permet de la distinguer des notions voisines</p>' +
     actions(
-      btn("compare", "Comparer", "stack"),
+      btn("compare", "Comparer", "compare"),
       btn("edit", "Corriger une copie", "pen"),
     ) +
     group(
@@ -131,7 +131,7 @@ function graphic() {
     Ar("المثال") +
     "</span></div></figure>" +
     actions(
-      btn("zoom", S.zoom ? "Réduire" : "Agrandir", "find"),
+      btn("zoom", S.zoom ? "Réduire" : "Agrandir", S.zoom?"minus":"zoom"),
       btn("alt", "Lire en texte", "list"),
       btn("graph", "Exporter le visuel", "down"),
     ) +
@@ -323,7 +323,7 @@ function libraryAction(a) {
       "Sens · Direction",
       "Dans une consigne de lecture, sens peut désigner la direction. Le sens d’une notion désigne sa signification.",
     ],
-    alt: ["Relations · v2", definition + " L’exemple illustre la notion."],
+    alt: ["Relations · v2", diagramText],
     compare: [
       "Comparaison",
       "v1 · une définition précise ce qui caractérise une notion… / v2 · Une définition précise ce qui caractérise une notion…",

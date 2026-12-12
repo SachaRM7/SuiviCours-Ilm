@@ -15,8 +15,8 @@ function notebook() {
             2,
           ),
         )
-      : '<div class="feature">' +
-        print(2) +
+      : '<div class="feature illustrated">' +
+        landscape(2) +
         "<div><h2>Un recueil à composer</h2>" +
         note(
           "Gardez une notion ou un passage à votre rythme. Les supports de cours restent dans Cours.",

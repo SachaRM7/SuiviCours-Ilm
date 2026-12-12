@@ -90,7 +90,7 @@ print(json.dumps(out))
       );
     fs.writeFileSync(
       __dirname +
-        "/../docs/ressources/refonte-v2/design/p05/ed2/" +
+        "/../docs/ressources/refonte-v2/design/atlas/tests/" +
         engine +
         (essai ? "-essai.json" : "-fond.json"),
       JSON.stringify(store, null, 2) + "\n",

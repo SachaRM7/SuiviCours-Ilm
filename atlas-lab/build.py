@@ -16,7 +16,7 @@ for p in sorted(src.glob('fonts/*.woff2')):
     fonts+='@font-face{font-family:"'+p.stem+'";src:url(data:font/woff2;base64,'+base64.b64encode(p.read_bytes()).decode()+');font-weight:100 900;}'
     licenses+='\n'+p.stem+'\n'+p.with_suffix('.txt').read_text()
 css=fonts+read("style.css").replace("col.svg","data:image/svg+xml;base64,"+base64.b64encode((src/"art/col.svg").read_bytes()).decode())
-css+=read("edition.css")
+css+=read("edition.css")+read("finition.css")
 data={}
 for line in read("states.txt").splitlines():
     if line.isalpha(): prefix=line; i=0;continue
@@ -24,5 +24,5 @@ for line in read("states.txt").splitlines():
     data[f"{prefix}-{i:02}"]=line.split("|")
 assert data.keys()==states.keys(),data.keys()^states.keys()
 payload=json.dumps(dict(states=states,sf=sf,data=data),ensure_ascii=False)
-js='const ref='+payload+';\n'+'\n'.join(read(f+'.js') for f in ['icons','views','library','study','personal','manage','scenes','edition','app'])
+js='const ref='+payload+';\n'+'\n'.join(read(f+'.js') for f in ['icons','engrave','views','library','study','personal','manage','scenes','edition','app'])
 (src/'Ilm.html').write_text(f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;font-src data:"><title>Ilm · Atlas | Maquette sur données fictives</title><style>{css}</style><body><div id="app"></div><dialog id="lab" aria-label="Galerie"></dialog><div role="status" id="toast"></div><script>{js}</script><!--{licenses.replace('--','—')}--></body></html>""")

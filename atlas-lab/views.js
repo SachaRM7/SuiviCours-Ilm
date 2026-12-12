@@ -30,7 +30,7 @@ const primary = (a, t) => btn(a, t + icon("arr"), "", "primary");
 const row = (a, t, s = "", k = "page") =>
   btn(
     a,
-    (typeof k === "number" ? print(k) : k ? "<i>" + icon(k) + "</i>" : "") +
+    (typeof k === "number" ? (/^fe[1-8]$/.test(a)?stamp(k):print(k)) : k ? "<i>" + icon(k) + "</i>" : "") +
       "<span><b>" +
       t +
       "</b>" +

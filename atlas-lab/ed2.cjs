@@ -1,7 +1,7 @@
 const pw = require("playwright"),
   fs = require("node:fs"),
   assert = require("node:assert/strict");
-const out = __dirname + "/../docs/ressources/refonte-v2/design/p05/ed2/";
+const out = __dirname + "/../docs/ressources/refonte-v2/design/atlas/tests/";
 const base = "http://127.0.0.1:4367/Ilm.html";
 async function test(engine) {
   const b = await pw[engine].launch(

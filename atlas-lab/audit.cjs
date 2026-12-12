@@ -5,7 +5,7 @@ const fs = require("node:fs"),
 const assert = require("node:assert/strict");
 const root = path.join(
   __dirname,
-  "../docs/ressources/refonte-v2/design/p05/ed2",
+  "../docs/ressources/refonte-v2/design/atlas/tests",
 );
 const base = "http://127.0.0.1:4367/Ilm.html";
 const engine = process.argv[2] || "chromium",

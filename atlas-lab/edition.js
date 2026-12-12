@@ -182,7 +182,7 @@ function readingInfo(v) {
 function restriction() {
   return (
     '<div class="marginNote"><span><b>Extrait autonome · v2</b><br>Partie 2 uniquement</span>' +
-    btn("scopeInfo", "Limites", "list") +
+    btn("scopeInfo", "Limites", "branch") +
     "</div>"
   );
 }

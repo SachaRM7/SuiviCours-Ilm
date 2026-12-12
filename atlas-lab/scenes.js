@@ -143,7 +143,7 @@ function sceneMsg() {
   if (blocked.includes(S.scene))
     return (
       '<div class="blank">' +
-      print(["CP-07", "lock", "RV-05", "HC-10"].includes(S.scene) ? 0 : 2) +
+      landscape(({lock:0,future:3,loading:3,error:1,fail:1,obsolete:5,"HC-10":4,"CP-02":3,"GD-10":5,"RV-05":2,"RV-07":4,"EXC-12":1})[S.scene]??0) +
       head(t, s, ref.sf[page - 1].split(" :")[0]) +
       (a ? primary(a, l) : "") +
       "</div>"

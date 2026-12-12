@@ -136,7 +136,7 @@ function exporter() {
         note(esc(S.include || "Sélection par défaut")) +
         "<p>" +
         (graphic
-          ? "Exemple → illustre → notion"
+          ? mapPlate()
           : personal && !S.saved
             ? "Aucune fiche sélectionnée."
             : definition) +

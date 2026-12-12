@@ -2,7 +2,7 @@ const pw = require("playwright"),
   fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
-const root = path.join(__dirname, "../docs/ressources/refonte-v2/design/p05/ed2");
+const root = path.join(__dirname, "../docs/ressources/refonte-v2/design/atlas/tests");
 (async () => {
   let output = [];
   for (let name of ["chromium", "webkit"]) {
