@@ -1,0 +1,30 @@
+test_draft_change_before_dispatch (test_chain.Contract.test_draft_change_before_dispatch) ... ok
+test_graphic_and_multi_parent_invalidation (test_chain.Contract.test_graphic_and_multi_parent_invalidation) ... ok
+test_no_replay_without_receipt (test_chain.Contract.test_no_replay_without_receipt) ... ok
+test_original_cannot_be_overwritten (test_chain.Contract.test_original_cannot_be_overwritten) ... ok
+test_refusal_without_any_available_part (test_chain.Contract.test_refusal_without_any_available_part) ... ok
+test_revoke_after_dispatch (test_chain.Contract.test_revoke_after_dispatch) ... ok
+test_commit_race (test_chain.HTTP.test_commit_race) ... ok
+test_long_short_and_replay (test_chain.HTTP.test_long_short_and_replay) ... ok
+test_process_crash_after_effect_and_http_replay (test_chain.HTTP.test_process_crash_after_effect_and_http_replay) ... ok
+test_real_http_auth_discovery_expiry_origin (test_chain.HTTP.test_real_http_auth_discovery_expiry_origin) ... ok
+test_scope_revocation_mismatches_and_audit (test_chain.HTTP.test_scope_revocation_mismatches_and_audit) ... ok
+test_ceiling_and_confirmation (test_claude.Adapter.test_ceiling_and_confirmation) ... ok
+test_estimates (test_claude.Adapter.test_estimates) ... ok
+test_no_blind_retry_and_hold (test_claude.Adapter.test_no_blind_retry_and_hold) ... ok
+test_no_live_transport_no_send_and_late (test_claude.Adapter.test_no_live_transport_no_send_and_late) ... ok
+test_parallel_reservations_disk (test_claude.Adapter.test_parallel_reservations_disk) ... ok
+test_rate_limit_no_retry (test_claude.Adapter.test_rate_limit_no_retry) ... ok
+test_strict_envelope_and_separate_human_review (test_claude.Adapter.test_strict_envelope_and_separate_human_review) ... ok
+test_pinned_key_subject_audience_scope_revocation (test_signed.SignedTest.test_pinned_key_subject_audience_scope_revocation) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 8.647s
+
+OK
+{"effects": 15, "integrity": "ok", "pages": 1, "receipt": {"course": "M1", "item": 1, "state": "queued"}, "replay": "duplicate", "status": {"course": "M1", "digest": "8dec20457d64d88b657cea9dcef1a7eea01098b27c84c43c76d0d9ea64870cf0", "expected": 4, "hash": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d", "id": 1, "received": 4, "state": "done"}}
+{"effects": 15, "integrity": "ok", "pages": 33, "receipt": {"course": "M3", "item": 2, "state": "queued"}, "replay": "duplicate", "status": {"course": "M3", "digest": "24a8a6efde86180e7dad3eddb3cc32415cac8e3624b440d81ebad3db52648b24", "expected": 1028, "hash": "0281ac306b9451c253bc3aec8a2ffd6224a22b4b40567a90b3c2dd035aaae8c3", "id": 2, "received": 1028, "state": "done"}}
+claude-haiku-5-5 420 900
+claude-sonnet-5-5 8400 18000
+claude-opus-5-5 16800 36000
+claude-fable-5-2 33600 72000

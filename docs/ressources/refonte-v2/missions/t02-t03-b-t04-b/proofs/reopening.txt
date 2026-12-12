@@ -1,0 +1,2 @@
+Missing original rejected
+Extra newline rejected

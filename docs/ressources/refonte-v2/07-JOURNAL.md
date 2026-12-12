@@ -425,6 +425,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [P05](design/P05-PLAN.md) : organisation proposée des 29 SF, P05-A cadré sur accueil/séance/lecteur/détail/révision/feedback/contrôle, mobile/desktop et états secondaires. Maquettes à produire, aucune P05 validée.
 - README, vision, roadmap, décisions, journal, méthode et plans actualisés. Aucune modification applicative, accès privé, test produit, dépense, appel Claude ou déploiement.
 
+## 2026-12-12 — Codex · T02/T03-B et T04-B, préparation locale
+
+- D-T04-A selon le mandat du propriétaire. Reprise à 4870fee, dernière tête vérifiée 7f3146d (J0061). ATLAS, P04 et cadrage P05 conservés. Branche isolée `codex/t02-t03-b-t04-b`, [code 26da3eb](https://github.com/SachaRM7/SuiviCours-Ilm/tree/26da3ebabaea210497532de34c38f013f304e057/experiments/chain).
+- [Rapport et preuves](missions/t02-t03-b-t04-b/README.md). De trois socles séparés à un passage effectif par deux serveurs MCP HTTP locaux, Dot simulé, import SQLite, IM2, file, contrôle et publication fictive. Réserves J0060 traitées sur le cas fermé, deux parents directs, états des indisponibilités, condition graphique visible exigée dans le contrat, aucun remplissage du Carnet.
+- 19 tests réussis deux fois depuis archive propre. 406 et 92 568 octets relus à l'identique, 15 parties par séance, déduplication et reprise après arrêt brutal, contrôles d'accès, révocation, expurgation et réservations concurrentes. Aucune preuve de fidélité Claude ou d'autonomie distante.
+- [Recette Dot](missions/t02-t03-b-t04-b/RECETTE-DOT.md) et [évaluation Claude](missions/t02-t03-b-t04-b/CLAUDE.md) préparées. Aucun accès aux cours, connexion réelle, dépense, exposition, modification produit, fusion, migration ou déploiement. T01/T02/T03/T04/T08 et D016 ouverts. Validation locale attendue avant toute suite, autorisations distinctes à obtenir pour les étapes connectées.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
