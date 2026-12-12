@@ -1,0 +1,62 @@
+Python 3.12.14 SQLite 3.53.1
+Pinned dependencies OK
+evaluation.json SHA-256 e6e33dd45daec65717cd45ffb3ebb5c8e80c5182b96444934f9aa42b7b1b2d8e
+test_ceiling_and_confirmation (test_claude.Adapter.test_ceiling_and_confirmation) ... ok
+test_estimates (test_claude.Adapter.test_estimates) ... ok
+test_no_blind_retry_and_hold (test_claude.Adapter.test_no_blind_retry_and_hold) ... ok
+test_no_live_transport_no_send_and_late (test_claude.Adapter.test_no_live_transport_no_send_and_late) ... ok
+test_parallel_reservations_disk (test_claude.Adapter.test_parallel_reservations_disk) ... ok
+test_rate_limit_no_retry (test_claude.Adapter.test_rate_limit_no_retry) ... ok
+test_strict_envelope_and_separate_human_review (test_claude.Adapter.test_strict_envelope_and_separate_human_review) ... ok
+test_authorization_failure_before_or_after (test_contract.Accounting.test_authorization_failure_before_or_after) ... ok
+test_bound_overrun_freezes_even_if_cheaper (test_contract.Accounting.test_bound_overrun_freezes_even_if_cheaper) ... ok
+test_collision_each_id_locks_both (test_contract.Accounting.test_collision_each_id_locks_both) ... ok
+test_concurrent_send_then_reconcile (test_contract.Accounting.test_concurrent_send_then_reconcile) ... ok
+test_crash_after_effect (test_contract.Accounting.test_crash_after_effect) ... ok
+test_http_failure_does_not_follow_or_retry (test_contract.Accounting.test_http_failure_does_not_follow_or_retry) ... ok
+test_non_mock_sentinels_and_subclass_never_entered (test_contract.Accounting.test_non_mock_sentinels_and_subclass_never_entered) ... ok
+test_overrun_blocks_previously_reserved_before_effect (test_contract.Accounting.test_overrun_blocks_previously_reserved_before_effect) ... ok
+test_strict_preflight_and_frozen_request (test_contract.Accounting.test_strict_preflight_and_frozen_request) ... ok
+test_unknown_then_independent_reconciliation (test_contract.Accounting.test_unknown_then_independent_reconciliation) ... ok
+test_closed_structured_data (test_contract.Contract.test_closed_structured_data) ... ok
+test_envelope_and_stops_keep_valid_usage (test_contract.Contract.test_envelope_and_stops_keep_valid_usage) ... ok
+test_four_pinned_models_and_inclusive_totals (test_contract.Contract.test_four_pinned_models_and_inclusive_totals) ... ok
+test_nullable_breakdown_and_zero_tariffs (test_contract.Contract.test_nullable_breakdown_and_zero_tariffs) ... ok
+test_substitution_never_prices_at_requested_rate (test_contract.Contract.test_substitution_never_prices_at_requested_rate) ... ok
+test_unknown_ambiguous_malformed_or_unexpected_blocks (test_contract.Contract.test_unknown_ambiguous_malformed_or_unexpected_blocks) ... ok
+test_unpriced_or_incoherent (test_contract.Contract.test_unpriced_or_incoherent) ... ok
+test_unusable_identifiers (test_contract.Contract.test_unusable_identifiers) ... ok
+test_wire_and_duplicate_keys (test_contract.Contract.test_wire_and_duplicate_keys) ... ok
+test_marker_across_receipt_errors_disk_and_reopening (test_contract.NonRetention.test_marker_across_receipt_errors_disk_and_reopening) ... ok
+test_expiry_at_return_and_before_reservation (test_transport.Circuit.test_expiry_at_return_and_before_reservation) ... ok
+test_isolated_from_legacy_sender_and_http_client (test_transport.Circuit.test_isolated_from_legacy_sender_and_http_client) ... ok
+test_refusal_or_failure_cannot_restart_on_billing (test_transport.Circuit.test_refusal_or_failure_cannot_restart_on_billing) ... ok
+test_unqualified_dependency_version_is_closed (test_transport.Circuit.test_unqualified_dependency_version_is_closed) ... ok
+test_abrupt_exit_with_opaque_bytes_in_buffer (test_transport.Durability.test_abrupt_exit_with_opaque_bytes_in_buffer) ... ok
+test_markers_sql_files_buffers_errors_and_logs (test_transport.Durability.test_markers_sql_files_buffers_errors_and_logs) ... ok
+test_preserved_six_cases_and_pinned_dependency (test_transport.Durability.test_preserved_six_cases_and_pinned_dependency) ... ok
+test_storage_fault_before_and_after_effect (test_transport.Durability.test_storage_fault_before_and_after_effect) ... ok
+test_usage_meters_and_revocable_review (test_transport.Durability.test_usage_meters_and_revocable_review) ... ok
+test_budget_and_independent_confirmation (test_transport.Gates.test_budget_and_independent_confirmation) ... ok
+test_closed_default_direct_calls_and_ambient_settings (test_transport.Gates.test_closed_default_direct_calls_and_ambient_settings) ... ok
+test_concurrent_claim_and_independent_billing (test_transport.Gates.test_concurrent_claim_and_independent_billing) ... ok
+test_identity_collisions_quarantine_both (test_transport.Gates.test_identity_collisions_quarantine_both) ... ok
+test_identity_rights_epoch_and_version (test_transport.Gates.test_identity_rights_epoch_and_version) ... ok
+test_rights_or_deadline_at_commit (test_transport.Gates.test_rights_or_deadline_at_commit) ... ok
+test_withdrawal_between_claim_and_effect (test_transport.Gates.test_withdrawal_between_claim_and_effect) ... ok
+test_admission_independent_of_accounting (test_transport.Stream.test_admission_independent_of_accounting) ... ok
+test_cumulative_timeout_and_no_retry (test_transport.Stream.test_cumulative_timeout_and_no_retry) ... ok
+test_exact_cap_and_multibyte_splits (test_transport.Stream.test_exact_cap_and_multibyte_splits) ... ok
+test_frame_limits_truncation_and_interruption (test_transport.Stream.test_frame_limits_truncation_and_interruption) ... ok
+test_header_gate_before_first_byte (test_transport.Stream.test_header_gate_before_first_byte) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 2.712s
+
+OK
+claude-haiku-5-5 420 900
+claude-sonnet-5-5 8400 18000
+claude-opus-5-5 16800 36000
+claude-fable-5-2 33600 72000
+socket audit events: 0
+Network syscalls, process tree: 0

@@ -1,0 +1,47 @@
+# Premier essai Claude A · Bulletin à instruire hors Git
+
+**État au 12 décembre 2026 · Maintien fermé.** Autorisation D060 limitée aux doubles. Le propriétaire peut examiner la livraison locale. A exige encore les preuves ci-dessous et sa propre décision. Aucun compte, quota, budget, accord de rétention ou intervenant habilité présumé disponible. Toute création de cible, achat ou fourniture d'identité demande un accord préalable.
+
+[Décisions de référence](https://github.com/SachaRM7/SuiviCours-Ilm/blob/aaca282d841f532a712c1ae16437f00ba1b90afa/docs/ressources/refonte-v2/missions/t04-claude-contract-local/DECISIONS.md) · [Bulletin D](https://github.com/SachaRM7/SuiviCours-Ilm/blob/da9335c5cf9d3d7ac1d48a7c1a9439e91939095c/docs/ressources/refonte-v2/missions/p10-d-preparation/DECISION.md) · [Profil et sources datées](https://github.com/SachaRM7/SuiviCours-Ilm/blob/aaca282d841f532a712c1ae16437f00ba1b90afa/docs/ressources/refonte-v2/missions/t04-claude-contract-local/CONTRAT.md)
+
+## Décision proposée sous conditions cumulatives
+
+Autoriser exclusivement la comparaison du transcript synthétique A sur Claude API directe avec `claude-sonnet-5-5` et `claude-opus-5-5`, version candidate `2026-10-21`, profil local validé. Aucun modèle définitif. Une tentative de comptage et une de génération par modèle au maximum, échecs compris. Toute étape manquante maintient l'interdiction.
+
+| Demande indépendante | Limite de temps incluant révocation | Appels métier maximum | Réserve standard théorique HT | Plafond total TTC proposé, non approuvé |
+|---|---|---|---|---|
+| A seul | 30 min dont les dernières 7 min 30 pour fermer | 2 comptages et 2 Messages | 0,054 USD | **0,10 USD** |
+| B–F après bilan A favorable, soldé et nouvelle décision | 90 min dont le dernier quart pour fermer | 10 comptages et 10 Messages | 0,270 USD | **0,50 USD** |
+
+Ni transfert entre enveloppes, ni reprise automatique, ni rejeu de A dans B–F. Le contrôle des appels de comptage reste à construire séparément. Ces appels transmettent aussi le contenu. Aucun crédit minimum, forfait, appel d'administration ou outil supplémentaire autorisé par le bulletin.
+
+## Préconditions privées et responsabilités
+
+| Porte | Responsable à désigner | Preuve requise avant décision A |
+|---|---|---|
+| Revue locale | Revue indépendante puis propriétaire | Révision du code et des traces, acceptation limitée des résultats et écarts HTTPX. |
+| Cible | Propriétaire de recette et responsable sécurité | Projet éphémère ou isolé vérifié, séparé de V1 et des cours. Accès Claude direct disponible pour les deux modèles, régions et quotas compatibles. Aucun droit sur production, fichiers, outils, organisation ou historique. |
+| Émetteur | Réalisateur puis vérificateur indépendant | Mandat séparé couvrant le composant réellement émetteur, révision figée, test de fermeture et coupe-circuit. Ne modifier aucun garde historique. Aucun droit d'envoi déduit du code livré. |
+| Mandat et identité | Autorité serveur et opérateur temporaire | Preuve privée signée liant cible, compte, rôle, époque, dossier et empreintes exactes, quotas, début et fin UTC, plafond et procédure d'arrêt. Secret temporaire côté serveur en coffre, retrait et rotation vérifiés. Aucune valeur sensible dans Git ou la conversation. |
+| Budget | Contrôleur distinct de l'opérateur | Tarifs, minimum, change, frais, taxes et marge documentés. Disponibilité d'une preuve indépendante par référence et d'un contrôle des réservations concurrentes. Si seuls des agrégats sont fournis, instruire une méthode fiable avant ouverture. |
+| Fidélité | Relecteur FR/AR et vérificateur indépendant | Disponibilité confirmée, grille cachée, présentation en aveugle et contrôle de retrait des copies. Autorisation fournisseur et rétention acceptées explicitement. |
+| Arbitrage final | Propriétaire | Sur support privé, dater et signer accord A, refus ou report, avec référence des preuves, opérateur, révocateur, vérificateur, relecteur, horodatage, limites et cible. Une case absente vaut report. |
+
+Les preuves de droits, coûts et disponibilité des lecteurs peuvent avancer en parallèle avec E.0. Une recette A autonome sur fixtures n'exige aucune migration ou connexion Granola. Elle reste bloquée par les portes ci-dessus. T03/T08 avant toute exposition, D016 avant les opérations concernées. L'intégration E connectée et les essais B–F suivent leurs propres décisions.
+
+## Plan de sécurité du composant futur
+
+1. **Destination fermée.** Liste de sortie côté serveur limitée à HTTPS sur `api.anthropic.com` port 443, POST uniquement vers les chemins figés `/v1/messages/count_tokens` et `/v1/messages`. Vérifier nom TLS, certificats, résolution et filtrage réseau. Bloquer destination personnalisée, relais, proxy d'environnement, redirection, réessai, outil, fichier, mode accéléré, cache payant et fournisseur tiers. Valider ces contrôles sur doubles avant toute ouverture. Aucun de ces chemins n'existe dans le port livré.
+2. **Contrôle avant effet.** L'autorité vérifie le mandat et l'époque avant réservation, juste avant remise et au retour. Fermer par défaut si état indisponible, heure incertaine, prix ou version changé. Plafond sur l'ensemble des essais et limites par opération atomiques. Inscrire l'incertitude avant tout envoi. Réserver la fenêtre de retrait et couper les effets en cours. Aucun secret dans le client, le dépôt, le schéma ou les journaux.
+3. **Réception.** Exiger à la couche réseau des plafonds avant lecture et décompression, un délai global monotone de 60 s au plus par opération, y compris connexion et lecture, annulation et fermeture de la ressource. Rejouer fragments, cadrage HTTP réellement négocié, version, erreurs, délais et limites du [port](TRANSFERT.md). Une réponse réelle différente impose arrêt et retour au double. Le contrat de réponse de comptage et ses bornes doivent disposer de tests propres.
+4. **Données.** Envoyer uniquement le transcript A fictif, le schéma neutre et la consigne générique, sans grille ni contexte de compte. Supprimer la collecte de corps, paramètres sensibles, exceptions brutes et dumps sur bibliothèques, passerelles, serveur et télémétrie. Refaire les sondes de marqueurs sur toute la cible. Chiffrer les seuls candidats recevables avec clés séparées, accès tracé au binôme, retrait contrôlé sous sept jours au plus, copies et sauvegardes comprises. Conserver les preuves comptables minimales expurgées selon durée approuvée séparément.
+5. **Arrêt et révocation.** Au premier refus, défaut de fidélité critique, troncature, identité ambiguë, dépassement, perte de droits, fuite, incertitude sur remise ou prix, suspendre toute nouvelle opération. Interdire tout renvoi, même sur 429, 5xx ou crash. Isoler l'incident, retenir la réserve, rapprocher une fois indépendamment. Fermer les sorties, invalider l'époque, retirer la clé et les accès de recette. Vérifier la fermeture par contrôle local des droits et preuve de révocation, sans appel métier de contrôle. Produire un bilan privé expurgé et l'échéance de purge.
+
+## Conditions à revalider publiquement avant signature
+
+Les valeurs ci-dessous reprennent les lectures du contrat D059 du 12 décembre 2026. Aucune nouvelle interrogation du fournisseur pendant D060. Contrôler à la date d'exécution [catalogue](https://platform.claude.com/docs/en/models/overview), [versions](https://platform.claude.com/docs/en/api/versioning), [blocs](https://platform.claude.com/docs/en/build-with-claude/thinking), [JSON structuré](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [comptage](https://platform.claude.com/docs/en/build-with-claude/token-counting), [tarifs](https://platform.claude.com/docs/en/about-claude/pricing) et [rétention](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data). Réexaminer la durée standard annoncée de 30 jours et ses exceptions, ainsi que les 24 h possibles de conservation des grammaires après dernier usage. Aucun engagement de rétention nulle supposé.
+
+- Justifier une borne conservatrice de 3 000 jetons d'entrée pour le corps complet, système et schéma compris. Le comptage annoncé gratuit reste estimatif. Si son écart ne peut être borné, arrêter. Aucune troncature silencieuse. Sortie maximale de 1 200 jetons au total, raisonnement compris.
+- Prix standard indicatifs par million entrée/sortie de 2/10 USD pour Sonnet et 4/20 USD pour Opus. Réserves de base respectives de 0,018 et 0,036 USD. Le banc calcule ces montants hors taxes. Refuser si la borne TTC réelle ne peut être garantie avant effet.
+- Critères de réussite de A pour les deux candidats, à contrôler en aveugle sur chaque segment avec justification conservé, omis, contredit ou indécidable. Préserver la condition de carte valide, deux ouvrages, l'exception des manuscrits et la voix de l'élève. Aucune attribution ou vérification inventée. Respect D018, D019 et PU2, maintien de la parole claire du professeur même sans bibliographie et séparation des enrichissements IA. Exiger aussi deux reçus admissibles, coûts rapprochés, aucune fuite observée et révocation prouvée. Aucun résultat n'est publiable.
+- Pour B–F, reprendre la grille indépendante inchangée et les conditions du [dossier validé](https://github.com/SachaRM7/SuiviCours-Ilm/blob/aaca282d841f532a712c1ae16437f00ba1b90afa/docs/ressources/refonte-v2/missions/t04-claude-contract-local/DECISIONS.md). Tout changement de modèle, version ou réglage rouvre l'examen.
