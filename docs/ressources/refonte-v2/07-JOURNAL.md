@@ -445,6 +445,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Appréciation favorable à l'identité ATLAS ; proposition de consolidation ciblée sur équilibre mobile, corpus et sous-vues complexes, états sémantiques/PU2 et coexistences, continuité NT2 et qualité/accessibilité. Pas de nouvelle DA, de validation de P05 ou de clôture de P06–P09. Attendre essai/validation propriétaire ; pas d'intégration P10.
 - README, roadmap, suivi décisions, plan P05 et revue actualisés ; D053/D052/D051/D016 et D-T-PAUSE préservées. Aucune fusion, modification de la branche Codex, nouvelle mission technique, dépense, accès privé ou déploiement.
 
+## 2026-12-12 — J0065 : réception et revue indépendante de P05-E ED2
+
+- Référentiel `b1b858e38f0c198e04c895780cfbd40051892754`, ED2 `330d9de914a9bf9f526dc9dcbfa85dfcd72e411a` sur `codex/atlas-p05-e2`, ED1 vérifiée à `3bfe4fb12176af62ce49fa3ecf5d090899adf7af`. Comparaison intégrale des arbres : 66 chemins différents, 11 JPEG ED2, uniquement laboratoire/docs ; aucun code produit, règle ou workflow modifié.
+- [Revue ED2](design/P05-E-REVUE-INDEPENDANTE-ED2.md) : rapport, matrice, parcours, variantes, relevés et extraits de scripts consultés ; 11 captures inspectées. Décomptes confirmés : 731/615 configurations uniques, 36 séquences et 41 vérifications ciblées par moteur, 0 erreur listée, 29 SF/126 états/66 parcours/24 EX et 176 variantes. Pas de réexécution indépendante, manipulation du prototype, lecture exhaustive PDF, test physique ou conformité globale.
+- Cinq axes ED1 approfondis : accueil mobile, corpus et sous-vues, PU2/états métier, continuité et contrôles d'accessibilité. Recommandation non actée : validation limitée P05 avec ED2 référence principale et ED1 pour vues non remplacées, approfondissements aux jalons suivants, sans troisième revue générale. Accord propriétaire attendu ; P06/P07 non engagés, D-T-PAUSE/D016 maintenues, aucun P10 ou déploiement.
+- README, roadmap, suivi décisions, plan P05 et revue actualisés ; aucun changement de branche de mission, aucune fusion, dépense ou accès privé.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
