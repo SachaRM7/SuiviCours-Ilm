@@ -508,3 +508,9 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Prochaine action :
 
 Un commit ne prouve pas qu'une fonctionnalité a été testée. Ne jamais présenter comme déployé un changement simplement poussé sur une branche.
+
+## 2026-12-12 — J-T07-A · livraison isolée à valider
+
+- Depuis la base D057 f8da162, [rapport et preuves](missions/t07-a/README.md) sur `codex/t07-a-local`, commit `58e00b09ea789cb43aff5ec0e95b02481552774b`. Huit familles et observations locales. Correction tardive et reprise après interruption éprouvées, sans mesure de rétention réelle.
+- [Contrat commun proposé](missions/t07-a/CONTRAT.md) et 17 vecteurs fictifs rejoués. Aucun changement de décision, intégration, service connecté ou déploiement. D016 et réserves maintenues.
+- Lot autorisé → livré pour revue indépendante et décision du propriétaire. La ligne de roadmap de cette branche concerne uniquement ce lot.
