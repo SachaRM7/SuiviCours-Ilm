@@ -14,6 +14,7 @@ from urllib.parse import quote
 
 import httpx
 from mapping import inspect_archive
+from usage import recent, usage
 from vault import BASE, Vault, check, get, private_bytes, raw, restore
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -101,7 +102,9 @@ class Source:
             and limits["extra_cost"] == 0
         )
         self.limits = limits
-        self.left = {k: limits[k] for k in ("reads", "list", "get", "bytes")}
+        self.left = {
+            k: limits[k] for k in ("reads", "fire_bytes", "list", "get", "bytes")
+        }
         check(all(type(n) is int and n >= 0 for n in self.left.values()))
         self.client = httpx.Client(
             timeout=45,
@@ -118,7 +121,6 @@ class Source:
             .isoformat(timespec="microseconds")
             .replace("+00:00", "Z")
         )
-        self.v = Vault("v1")
         self.paths = set()
 
     def charge(self, kind, n=1):
@@ -140,6 +142,14 @@ class Source:
         )
         return sorted(set(perms) - set(answer.get("permissions", [])))
 
+    def fire_request(self, method, url, **kwargs):
+        # Keep a conservative headroom for the largest possible page.
+        check(url.startswith(FIRE + "/documents"))
+        check(self.left["fire_bytes"] >= 32 * 1024 * 1024)
+        reply = self.client.request(method, url, **kwargs)
+        self.charge("fire_bytes", len(reply.content) + 2048)
+        return reply
+
     def walk(self, parent=()):
         check(len(parent) <= 200)
         root = FIRE + "/documents" + "".join("/" + q(s) for s in parent)
@@ -148,7 +158,8 @@ class Source:
         while True:
             self.charge("reads")
             res = (
-                self.client.post(
+                self.fire_request(
+                    "POST",
                     root + ":listCollectionIds",
                     json={"readTime": self.stamp, "pageSize": 100, "pageToken": cursor},
                 )
@@ -166,8 +177,8 @@ class Source:
             path = root + "/" + q(group)
             if not parent and group == "users":
                 self.charge("reads")
-                r = self.client.get(
-                    path + "/" + q(OWNER[0]), params={"readTime": self.stamp}
+                r = self.fire_request(
+                    "GET", path + "/" + q(OWNER[0]), params={"readTime": self.stamp}
                 )
                 if r.status_code != 404:
                     user = r.raise_for_status().json()
@@ -177,11 +188,12 @@ class Source:
                 continue
             cursor = ""
             while True:
-                cap = min(100, self.left["reads"])
+                cap = min(10, self.left["reads"])
                 check(cap > 0)
                 self.charge("reads", cap)
                 res = (
-                    self.client.get(
+                    self.fire_request(
+                        "GET",
                         path,
                         params={
                             "readTime": self.stamp,
@@ -309,6 +321,7 @@ class Source:
                         reserve
                         < int(capacity) - int((cgroup / "memory.current").read_text())
                     )
+            self.v = Vault("v1")
             self.walk()
             for item in objects.values():
                 self.download(item)
@@ -344,7 +357,9 @@ class Source:
             check(
                 n == int(data["metadata"]["size"]) and digest.hexdigest() == data["sha"]
             )
-        return inspect_archive(db)
+        counts = inspect_archive(db)
+        counts["budget_used"] = {k: self.limits[k] - v for k, v in self.left.items()}
+        return counts
 
 
 if __name__ == "__main__":
@@ -367,14 +382,85 @@ if __name__ == "__main__":
                     .json()
                 )
                 check(result["name"] == DATABASE)
-                print(
-                    json.dumps(
-                        {
-                            k: result.get(k)
-                            for k in ("freeTier", "locationId", "databaseEdition")
-                        }
-                    )
+                report = {
+                    k: result.get(k)
+                    for k in ("freeTier", "locationId", "databaseEdition")
+                }
+                c.headers.update(
+                    {
+                        "Authorization": "Bearer " + session(),
+                        "X-Goog-User-Project": PROJECT,
+                    }
                 )
+                # Firebase control plane only. No Cloud Storage object or bucket data operations.
+                for field, url, keys in [
+                    (
+                        "defaultBucket",
+                        "https://firebasestorage.googleapis.com/v1alpha/projects/"
+                        + PROJECT
+                        + "/defaultBucket",
+                        ["location", "storageClass"],
+                    ),
+                    (
+                        "billing",
+                        "https://cloudbilling.googleapis.com/v1/projects/"
+                        + PROJECT
+                        + "/billingInfo",
+                        ["billingEnabled"],
+                    ),
+                ]:
+                    try:
+                        res = c.get(
+                            url,
+                            params={"fields": ",".join(keys)},
+                        )
+                        report[field] = {"status": res.status_code}
+                        if res.status_code >= 400:
+                            report[field]["error"] = [
+                                i.get("reason")
+                                for i in res.json().get("error", {}).get("details", [])
+                                if i.get("reason")
+                                in (
+                                    "SERVICE_DISABLED",
+                                    "RATE_LIMIT_EXCEEDED",
+                                    "USER_PROJECT_DENIED",
+                                    "BILLING_DISABLED",
+                                    "IAM_PERMISSION_DENIED",
+                                    "CONSUMER_INVALID",
+                                )
+                            ]
+                        if res.is_success:
+                            report[field].update({k: res.json().get(k) for k in keys})
+                    except httpx.HTTPError:
+                        report[field] = {"status": 0}
+                response = c.post(
+                    "https://cloudresourcemanager.googleapis.com/v1/projects/"
+                    + PROJECT
+                    + ":testIamPermissions",
+                    json={
+                        "permissions": [
+                            "monitoring.timeSeries.list",
+                            "serviceusage.services.use",
+                            "serviceusage.quotas.get",
+                        ]
+                    },
+                )
+                report["usageAccess"] = (
+                    response.json().get("permissions", [])
+                    if response.is_success
+                    else response.status_code
+                )
+                report["recent"] = recent(c, PROJECT)
+                # Independent consent gate, single use across rechecks.
+                marker = BASE / "measure-allowed"
+                if marker.is_file() and not (BASE / "measure-started").exists():
+                    with (BASE / "measure-started").open("xb") as f:
+                        f.write(b"1")
+                    check(int(private_bytes(marker)) > time.time())
+                    report["usage"] = usage(c, PROJECT, bucket)
+                    with (BASE / "aggregates").open("xb") as f:
+                        f.write(raw(report["usage"]))
+                print(json.dumps(report))
         elif sys.argv[1] in ("capture", "documents", "bucket"):
             bounds = json.loads(
                 private_bytes(BASE / ("verified-free-" + sys.argv[1] + ".json"))

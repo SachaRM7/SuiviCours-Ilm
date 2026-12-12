@@ -617,6 +617,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Contrôles dissociés. Vérification du filtre Firestore sur le résultat réel précédent, formatage et analyse statique réussis. Une archive de documents seuls indique explicitement que les pièces restent à vérifier. Le test IAM direct du bucket est une [opération de classe B](https://cloud.google.com/storage/pricing) réservée à une enveloppe gratuite vérifiée.
 - Restent à établir la nouvelle session temporaire, les quotas, les lectures et la restauration V1 avant copie privée. Aucun changement de V1, V2 ou D063.
 
+## 2026-12-12 — J0097 · D064, précontrôle de la capacité gratuite
+
+- Session temporaire rétablie. Les métadonnées confirment l’éligibilité de la base au quota gratuit, la localisation du stockage dans une région éligible et la facturation active du projet. Les descripteurs récents ne quantifient ni les lectures ni le transfert disponible. Aucun document ni objet privé V1 lu à ce stade.
+- Le lecteur réserve une marge pour le volume Firestore et distingue les requêtes des transferts. Les six mesures agrégées éventuelles sont séparées du contrôle de session, sans accès à d’autres projets. Collecte désactivée en attente de confirmation du quota de mesure ou d’un accord distinct. Les mesures sont indicatives, décalées et limitées à un seul projet. Les quotas partagés et les transferts demandent une vérification complémentaire avant capture. Aucun changement de cible ou de tâche.
+- Tarifs consultés le 12 décembre 2026 pour [Monitoring](https://cloud.google.com/stackdriver/pricing), [Firestore](https://cloud.google.com/firestore/pricing) et [Storage](https://cloud.google.com/storage/pricing). Aucune autorisation de dépassement déduite des seuils publiés.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
