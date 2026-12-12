@@ -374,6 +374,14 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Accord explicite du propriétaire : validation P03-E/E.6, autorisation F.4. D050 actée ; D045–D049 maintenues. Base `2abc0f1bdff90e0e6f32da3d1ecf8e80f7b392e5`. IF2/NT2/CR2 actées, réserves E à réconcilier. Aucun P04 autorisé.
 - AGENTS.md, README, vision, pipeline, roadmap, décisions, journal et plans actualisés ; P03-E validé, F.4 engagée. Contrôles documentaires de consolidation à mener ; aucun accès privé, test applicatif, appel Claude, dépense, code, migration ou déploiement.
 
+## 2026-12-12 — J0055 : consolidation finale F.4 livrée pour validation
+
+- D050 actée au commit `50cdcff32034a504b88218aad892188ce86d8b81` ; [catalogue IF2](design/P03-F4-CATALOGUE-IF2.md) et [matrice CR2](design/P03-F4-MATRICE-RECETTE.md) au commit `074c116492028952698f768eeea9568ab59b6e4d` ; [index états](design/P03-F4-ETATS-RECETTE.md) au commit `fde6fe0d61391fd5f1a12c909168f22e21a37a88`. Première tentative de regroupement interrompue par limite du nombre d'appels du connecteur, avant écriture ; séparation des livrables en commits cohérents et conservation de l'historique.
+- [F.4 référence finale](design/P03-F4-CONSOLIDATION.md) livrée avec trois annexes. Réconciliation IF2/NT2/CR2, réserves E, 29 repères SF préservés, sous-vues historiques et variantes, entrées/retours, PE et états, risques et reports. Aucun Q-F04 indépendant nécessaire identifié ; D051 proposée, P04 reste soumis à accord distinct.
+- Contrôles documentaires exécutés : comparaison des 37 IDs B-A (source A/F.3) et 24 EX (C.6/F.3), comptage 29 SF/9 RC, 18 PC/15 PD/20 PE/13 FT, 8 FE, 11 tâches B, 10 UX, 35 constats P01 distincts ; extraction de 126 états numérotés C/D/E et 126 lignes uniques dans index, liens SF/RC/PC/PD/PE/FT vérifiés dans le périmètre des scripts. Contrôle documentaire et liens proposés seulement, pas couverture sémantique exhaustive ni recette. États qualitatifs non numérotés repris au catalogue ; variantes/non-applicabilité à contrôler.
+- Instructions et référentiel, sections pertinentes des documents de pilotage, références A/B/C/D/E, F.1–F.4 et P02-E, audit et D016 consultés. D013/D014 propositions, D016 maintenue, aucun défaut déclaré corrigé. Préservation du pré-cadrage et comparaisons historiques.
+- AGENTS.md, README, vision, roadmap, décisions, journal, plans et E.6/F.1–F.4 actualisés. P03-A–E validés ; P03-F/P03 livrés pour validation, P04 à faire. Aucun code, nouvelle recherche externe, test applicatif, accès privé, source religieuse réelle consultée, achat, appel Claude, notification, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

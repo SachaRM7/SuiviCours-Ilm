@@ -57,3 +57,7 @@ Aucun des 35 constats déclaré corrigé. Les contrôles P01 sur échantillons/s
 P04 explore 3–5 directions distinctes, aucune ne doit copier Flo ni introduire de représentation incompatible ; P05 couvre les surfaces et états IF2 en haute fidélité iPhone/ordinateur, P06 assets, P07 design system, P08 comportements/motion, P09 prototype et recette. P10 intègre selon spécifications validées ; P11 contrôle de fidélité, P12 recette finale, P13 seulement sur accord explicite. Les études techniques T01–T09 restent soumises aux dépendances et validations ; ne pas convertir ce point de reprise en mission de développement.
 
 **État :** choix IF2/NT2/CR2 actés ; travail indépendant de F effectué. F.4 finale et P03 non validés, E en cours. Aucun accès privé, test produit, génération, code, migration, dépense ou déploiement. Reprendre cette liste après E.6 ; ne pas considérer son existence comme la clôture du lot.
+
+## 6. Suite après validation E — historique conservé
+
+D050 actée le 12 décembre 2026. Ce point de reprise demeure la trace du pré-cadrage et n'est plus le statut courant. [F.4 référence finale](P03-F4-CONSOLIDATION.md) et ses trois annexes livrées pour validation (D051 proposée). Les étapes documentaires ont été traitées ; les contrôles techniques, visuels et la validation explicite restent dus. Ne pas interpréter les anciennes cases non cochées comme une réserve documentaire encore bloquante ; aucune preuve produit ou accès réel n'a été validé.

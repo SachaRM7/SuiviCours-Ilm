@@ -90,6 +90,8 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D050 | Actée (12 décembre 2026) | Le propriétaire valide explicitement P03-E et sa [référence fonctionnelle consolidée](design/P03-E-CONSOLIDATION.md), D045–D049, et autorise la réconciliation et consolidation finale P03-F.4. Vingt parcours PE et soixante états reliés, contrats et reports maintenus. Aucun choix technique, recette, intégration opérationnelle, permission, dépense, budget, P04 ou mise en production validés. |
 
+| D051 | Proposée (12 décembre 2026) | Valider P03-F.4, sa [référence fonctionnelle](design/P03-F4-CONSOLIDATION.md), son [catalogue IF2](design/P03-F4-CATALOGUE-IF2.md), sa [matrice CR2](design/P03-F4-MATRICE-RECETTE.md) et son [index des états](design/P03-F4-ETATS-RECETTE.md), puis P03-F/P03 comme architecture d'expérience documentée. D050 et D-F01–03 maintenues ; 29 SF, 66 PC/PD/PE/FT, 126 états numérotés, 37 besoins/24 scénarios, 35 constats et dix principes reliés. Accord distinct pour passage P04 ; aucun design final, test produit, architecture technique, droit, coût, migration ou déploiement validé. |
+
 ## Décisions du lot F (identifiants réservés au travail parallèle)
 
 Les IDs D-Fxx restent stables et distincts de la série Dxxx pour éviter les collisions avec D/E ; aucun renumérotage des décisions antérieures.
@@ -104,10 +106,10 @@ Les IDs D-Fxx restent stables et distincts de la série Dxxx pour éviter les co
 
 ## Questions ouvertes
 
-- P03-F : IF2/D-F01, NT2/D-F02 et CR2/D-F03 actées. [F.4 préparation](design/P03-F4-PREPARATION-CONSOLIDATION.md) livrée ; consolidation finale engagée après D050. Aucun autre arbitrage F indépendant identifié ; soumettre P03 seulement après réconciliation E et contrôle documentaire de couverture.
+- P03-F : IF2/D-F01, NT2/D-F02 et CR2/D-F03 actées. [F.4 référence finale](design/P03-F4-CONSOLIDATION.md) livrée après D050 et réconciliation, D051 proposée ; aucun Q-F04 indépendant nécessaire identifié. P03-F/P03 à valider ; P04 soumis à accord distinct.
 
 - Identité visuelle, nom final, condition D023 maintenue si le périmètre du carnet change, libellés/présentation, adaptation ordinateur, emplacement du menu et détails des surfaces D024–D027 à concevoir en P03-C–F puis phases visuelles ; H2 retenu D029, règles détaillées de suggestion à instruire ; S1 retenu D030 pour la première ouverture volontaire ; L1 retenu D031 ; A1 retenu D032, K2 + K3 facultatif retenus D033 ; N3 retenu D034, contrats de K3 à qualifier et tester ; O3 retenu D035, U3 retenu D036, E2 retenu D037 ; P03-C validé D038, modalités de synchronisation et formats à qualifier.
-- P03-D validé D044 ; D039–D043 maintenues. P03-E engagé ; IM2 retenu (D045), E.1 livré pour consolidation ; AU2 retenu (D046), E.2 livré pour consolidation ; PU2 retenu (D047), E.3 livré pour consolidation ; AR2 retenu (D048), E.4 livré pour consolidation ; NO2 retenu (D049), E.5 livré pour consolidation ; E.6 validée (D050), P03-E validé. Droits, coûts et canaux à qualifier et autoriser séparément ; F.4 finale engagée. Échelle d'auto-évaluation, contrats et fiabilité R3, modèle de planification, progression et éligibilité U3 à instruire. Aucun algorithme ou barème validé.
+- P03-D validé D044 ; D039–D043 maintenues. P03-E engagé ; IM2 retenu (D045), E.1 livré pour consolidation ; AU2 retenu (D046), E.2 livré pour consolidation ; PU2 retenu (D047), E.3 livré pour consolidation ; AR2 retenu (D048), E.4 livré pour consolidation ; NO2 retenu (D049), E.5 livré pour consolidation ; E.6 validée (D050), P03-E validé. Droits, coûts et canaux à qualifier et autoriser séparément ; F.4 livrée pour validation (D051 proposée). Échelle d'auto-évaluation, contrats et fiabilité R3, modèle de planification, progression et éligibilité U3 à instruire. Aucun algorithme ou barème validé.
 - Quels supports visuels produire automatiquement et avec quels contrats ?
 - Quels modèles Claude, quotas, budgets et paramètres de contrôle ?
 - Modalités effectives d'accès et de surveillance Granola par le Dot ; fallback backend.

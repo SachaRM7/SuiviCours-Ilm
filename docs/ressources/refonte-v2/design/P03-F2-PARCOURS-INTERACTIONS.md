@@ -70,3 +70,7 @@ Le propriétaire retient NT2 — Continuité indépendante par espace. NT1 conse
 | Recherche globale et lien direct | Objet ciblé, retour réel à la requête/aux filtres ou contexte d'origine ; aucune ancienne vue imposée. |
 
 FT-03 applique NT2 ; FT-01–13 maintenus. Si cible devenue indisponible ou interdite, expliquer et proposer un repli autorisé ; pas de restitution privée ni changement silencieux de version. Distinguer contexte de navigation, reprise durable d'étude et retour ponctuel. Aucun double tap, durée de conservation après fermeture, synchronisation des piles, architecture, DA ou geste final décidé. F.2 livré pour consolidation partielle ; D044 actée, E à consolider. Aucun test effectué.
+
+## 7. Réconciliation finale après D050
+
+NT2/D-F02 maintenue. Les 13 FT sont conservés et reliés à PC/PD/PE dans [F.4](P03-F4-CONSOLIDATION.md) et ses annexes. FT-09 : NO2/AR2, Auth, objet et version revalidés, aucun ancien contexte imposé. FT-10 : U3 et droits effectifs, version/résultat tardif, aucun écrasement. FT-12 : détail et secours depuis contrôle ou contexte, décision AR2 explicite, retour à l'étude sans perte ni sollicitation ordinaire. D045–D050 intégrées, aucun changement de NT2, geste, route ou canal décidé. F.2 consolidé ; F.4/P03 à valider.
