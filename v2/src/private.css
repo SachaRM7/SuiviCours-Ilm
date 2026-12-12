@@ -1,0 +1,101 @@
+.privtop {
+  position: static;
+  background: var(--base);
+  padding: 0 var(--pad);
+}
+.privtop > div,
+.privtools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: auto;
+  max-width: 795px;
+  gap: 12px;
+}
+.privtop > div {
+  height: 64px;
+}
+.privtools {
+  margin: 12px 0;
+}
+.privtools .meta {
+  flex: 1;
+}
+.private {
+  padding-top: 0;
+}
+.private .opening h1 {
+  font-size: clamp(34px, 6vw, 58px);
+}
+.private .opening .print {
+  width: clamp(72px, 24vw, 144px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.private .feature {
+  margin: 24px 0;
+  padding: clamp(20px, 5vw, 36px);
+}
+.private .feature .meta {
+  margin: 10px 0 20px;
+}
+.private .prose .meta {
+  font: 500 15px/1.5 var(--sans);
+  color: var(--sub);
+}
+.private .verbatim {
+  white-space: pre-wrap;
+  unicode-bidi: plaintext;
+}
+.private .chosen {
+  background: var(--pale);
+  padding-inline: 12px;
+}
+.private figure {
+  margin: 24px 0;
+}
+.private .practice {
+  margin: 18px 0;
+}
+.private .relation {
+  margin: 20px auto;
+  color: var(--sea);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.private .relation b {
+  background: var(--pale);
+  border-radius: 16px;
+  padding: 24px;
+  font: var(--size)/1.4 var(--serif);
+}
+.private .leaf {
+  scroll-margin: 20px;
+}
+.private .prose p {
+  white-space: pre-wrap;
+}
+.private textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+}
+@media print {
+  .privtop,
+  .privtools,
+  input,
+  button {
+    display: none !important;
+  }
+  .private .leaf {
+    break-inside: avoid;
+  }
+  .private .prose p {
+    font-size: 12pt;
+  }
+  .private {
+    width: 100%;
+  }
+}
