@@ -510,6 +510,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Documents et relevés ciblés consultés : 24 Node, 15 T07, 44 refus T06, 134/133 contrôles, 206 vues par moteur et 164 paires. C.0 sur témoins fermés, D.0 à réconcilier ; pas de qualification connectée. Recommandations non actées.
 - Aucun rejeu indépendant, manipulation, inspection captures/PDF, recalcul SHA-256, vérification externe tarifs/contrats, audit exhaustif, accès privé, dépense, modification applicative, fusion ou déploiement. D058 dernière décision.
 
+## 2026-12-12 — J0076 : validation des livraisons D058 et autorisation D059
+
+- Accord propriétaire explicite sur cinq décisions. Base cb1af971260944f523728b06ae1bc5dc2914c4f0, pilotage, plan, revue D058, C.0, mandat D et oracles référencés, pilote, fiche Claude et adaptateur B consultés. Le code B conserve response.text brut ; le nouveau mandat demande de tester son remplacement par une persistance expurgée sur doubles, sans modifier B historique.
+- D059 (12 décembre 2026) : P10-C/T08 validés localement avec réserves (d2062b0), dossier documentaire P10-D et qualifications externes validé (da9335c). P10-D/T08 local autorisés avec concordance D.0 préalable ; P-F exclusivement fictif, sans dépense, sous réserve d'une copie licite ultérieure ; qualification locale du contrat Claude sur doubles, aucun appel API ni dépense. [Coordination et mandats D059](missions/D059-COORDINATION-CODEX.md). D016 et réserves D055/D057/D058/P09/P11/P12 maintenues ; T08 global ouvert. P-L, B1–B4, services réels, P10-E/F, P11–P13, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+- Trois mandats préparés, flux indépendants proposés ; C validé, D.0 porte interne préalable, P-F fictif distinct de P-L, contrat Claude sur doubles sans ouverture du transport. Fenêtres de cadrage proposées et noms de branches réversibles ; aucun choix engageant adopté.
+- Aucun test réexécuté, accès privé, appel, dépense, code modifié, fusion, migration ou déploiement. Réserves J0075 maintenues.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

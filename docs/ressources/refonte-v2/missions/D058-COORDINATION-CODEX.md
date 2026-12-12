@@ -19,3 +19,8 @@ Rapports par lot, résultats bruts expurgés, commandes reproductibles, matrice 
 ## Réception D058 (aucune nouvelle décision)
 
 Livraisons D058 reçues : P10-C/T08 `d2062b0` et préparation documentaire P10-D/qualifications `da9335c`. [Revue indépendante documentaire](D058-REVUE-INDEPENDANTE.md) favorable à validations limitées, accords propriétaire attendus. Concordance C.0 éprouvée localement sur témoins fermés, chaîne B et T05 non raccordées ; D.0 à traiter. Pilote P-F et correction locale du contrat Claude proposés, non autorisés. P-L, B1–B4, exécution P10-D et services réels non autorisés ; D016/T08 global ouverts.
+
+## Arbitrage propriétaire — D059
+
+D059 (12 décembre 2026) : P10-C/T08 validés localement avec réserves (d2062b0), dossier documentaire P10-D et qualifications externes validé (da9335c). P10-D/T08 local autorisés avec concordance D.0 préalable ; P-F exclusivement fictif, sans dépense, sous réserve d'une copie licite ultérieure ; qualification locale du contrat Claude sur doubles, aucun appel API ni dépense. [Coordination et mandats D059](D059-COORDINATION-CODEX.md). D016 et réserves D055/D057/D058/P09/P11/P12 maintenues ; T08 global ouvert. P-L, B1–B4, services réels, P10-E/F, P11–P13, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+Les appréciations et limites précédentes restent applicables ; aucune nouvelle preuve technique exécutée.

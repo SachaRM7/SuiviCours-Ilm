@@ -31,3 +31,8 @@ P-L n'est pas autorisé : essai unique ultérieur de consultation en mémoire su
 5. Autoriser qualification locale ciblée du contrat de réponse Claude sur doubles, sans débloquer transport ni appel ni dépense ; aucune sélection définitive de modèle. Préparer décisions réelles séparées lorsque préconditions réunies. T01-B0 déjà validé documentaire, B1–B4 restent interdits ; compléter paramètres privés séparément, ne pas retarder la sauvegarde avant migration.
 
 Organisation proposée : D local voie principale, P-F indépendant et borné si utile, adaptation Claude sur doubles isolée ; pas de modification concurrente du même code. Aucune autorisation G0/G1, M0–M2, L/I/S, A/B–F, Kutub/Qaf, P-L, P10-E/F, P11–P13, migration, dépense ou exposition ; ne pas lancer de mission avant accord. D058 demeure dernière décision. 
+
+## Arbitrage propriétaire — D059
+
+D059 (12 décembre 2026) : P10-C/T08 validés localement avec réserves (d2062b0), dossier documentaire P10-D et qualifications externes validé (da9335c). P10-D/T08 local autorisés avec concordance D.0 préalable ; P-F exclusivement fictif, sans dépense, sous réserve d'une copie licite ultérieure ; qualification locale du contrat Claude sur doubles, aucun appel API ni dépense. [Coordination et mandats D059](D059-COORDINATION-CODEX.md). D016 et réserves D055/D057/D058/P09/P11/P12 maintenues ; T08 global ouvert. P-L, B1–B4, services réels, P10-E/F, P11–P13, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+Les appréciations et limites précédentes restent applicables ; aucune nouvelle preuve technique exécutée.
