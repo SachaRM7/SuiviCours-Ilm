@@ -1,0 +1,17 @@
+original admis
+compte refus
+professeur refus
+module refus
+cours refus
+source refus
+révision refus
+unité refus
+version refus
+retrait refus
+réouverture refus
+attribution refus
+fausse preuve refus
+type refus
+contrat refus
+champ inconnu refus
+sortie du fictif refus
