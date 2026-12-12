@@ -405,3 +405,9 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Prochaine action :
 
 Un commit ne prouve pas qu'une fonctionnalité a été testée. Ne jamais présenter comme déployé un changement simplement poussé sur une branche.
+
+## 12 décembre 2026 — T01-A, qualification sur données fictives
+
+- Mission explicitement lancée par le propriétaire en parallèle de P04. Base GitHub `refonte/v2` vérifiée à `6b83154`, branche dérivée `codex/t01-a-integrite`, code `1ddd1d3`. [Rapport et preuves](missions/t01-a/README.md).
+- Build réussi. Rejeu ciblé P01-A.1 sur Chromium et émulateurs. Défauts A-13/14/16/17 reproduits. Restauration isolée de 30 documents et 4 objets avec empreintes identiques, refus d'une copie incomplète et de 11 anomalies simulées. Contrats A-23/24/25 sur doubles en mémoire uniquement.
+- À revoir. Aucun accès privé, changement du produit, déploiement ou choix d'architecture. D013/D016 maintenues, T01 et T08 ouverts. T01-B soumis à validation distincte. T02/T03 factices proposés.

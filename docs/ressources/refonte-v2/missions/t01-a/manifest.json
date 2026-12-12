@@ -1,0 +1,76 @@
+{
+  "format": "t01-a/demo-1",
+  "counts": {
+    "professeurs": 1,
+    "professeurs/p-audit/modules": 1,
+    "professeurs/p-audit/modules/m-audit/cours": 2,
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts": 5,
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/synthese/versions": 2,
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/fiche/versions": 2,
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/transcription_brute/versions": 2,
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/transcription_corrigee/versions": 2,
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/prompt_image/versions": 2,
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/images": 2,
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/references": 2,
+    "slugs": 1,
+    "prompts": 1,
+    "vocabulaire": 1,
+    "reviewMarks": 1,
+    "users/audit-owner/aiJobs": 1,
+    "users/audit-owner/appState": 2
+  },
+  "documents": {
+    "professeurs/p-audit": "3c69498a799f4abfbd4ea40fc78784220ae3c09ae4262967ae8e905bfe8a4880",
+    "professeurs/p-audit/modules/m-audit": "447ad4e34a1f14e1e01c7e0031b69a0ec4e0a7a4b50fc6a98651f7662f9c3be8",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1": "3772b42cf539c5fc35b0fb3960255192534fecf158236a7ca2291361e5560bc0",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/fiche": "c3f07d3d524c103a0d32483c6eeb7763ead12664a1fcd681156d868e39e2c41f",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/fiche/versions/v1": "66ba0067c7c36c09bb26a457c3a06b3e5ba0e89f4af21fa8074b2aaba22e7fec",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/fiche/versions/v2": "c3f07d3d524c103a0d32483c6eeb7763ead12664a1fcd681156d868e39e2c41f",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/prompt_image": "da74836f740987bb228c2ef2718083928196cff389e05cfad4d60195b625d142",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/prompt_image/versions/v1": "2a492094159a548feaa96159a07df8ceae6281be66276f796b167e69c0dc0358",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/prompt_image/versions/v2": "da74836f740987bb228c2ef2718083928196cff389e05cfad4d60195b625d142",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/synthese": "44dbba6523a0b3fe522d922328ecc8ecca97cc1fb45892cb4731c36b8e2f1aa0",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/synthese/versions/v1": "e4bcfac8a699328b1d5f6ad1099c26b9e71593b715a37608ab90c9f1d1d77e09",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/synthese/versions/v2": "44dbba6523a0b3fe522d922328ecc8ecca97cc1fb45892cb4731c36b8e2f1aa0",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/transcription_brute": "0c919394bc6b436ba4ec5df87001e6210c94c422d8fe2038cff1115b48628d80",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/transcription_brute/versions/v1": "e4e5694c22bf33f9564d6ea2db1744d5515d360cb096270f19e6ee012c57347e",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/transcription_brute/versions/v2": "0c919394bc6b436ba4ec5df87001e6210c94c422d8fe2038cff1115b48628d80",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/transcription_corrigee": "7c0fd25b032f3a9ffe132300269708d4b6f1821b09033d811c965c06a568014c",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/transcription_corrigee/versions/v1": "5ba56d12f02033d0e29f53d545016c89cbd5697b5af0c7f6eed072232b75ef28",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/artefacts/transcription_corrigee/versions/v2": "7c0fd25b032f3a9ffe132300269708d4b6f1821b09033d811c965c06a568014c",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/images/image-1": "13e2e79929e452eb853c18f60c89ed5c630d3df3bd748b5067733d505cf4b920",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/images/image-2": "ca987648c0705b7c6b128d0c58e765b60d5a3aad4bdc8fa625cd7a10ccf33525",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/references/ref-01": "fac3d40cd966c05cc16c39bc4c4e566ce49a035ad7d118241356fa09098e180e",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/references/ref-02": "f4f470d087c117b765375fab937083384557ee07fe9d04b0e63d3becfc522ca1",
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-2": "79d93abd7b74d237262b6ef84bdd9a9504bb9661f219a820c6b932a0d42e34a0",
+    "prompts/synthese": "3f44759b277f9d58029ef8a7cb750c359c7bdc08a6550affe8120dcf957a478c",
+    "reviewMarks/course_m-audit-1": "722161233ca45fda54a4e248d0640487c83e5e389df8fd24590550900b032771",
+    "slugs/m-audit": "03b1691ec1137228f2193169845324cadd17caf0c21c1a36761f6adcfd0a43e2",
+    "users/audit-owner/aiJobs/demo-job": "62f75e3f0bb6b107cd65c7695441adca8339aa0d1cb83cd7e6bf23be4193577e",
+    "users/audit-owner/appState/revision": "03281375fb44efb632e9f547e527e62080ee1df03a02060e716a5e739822a6ff",
+    "users/audit-owner/appState/treatment-m-audit-1": "3165b2eff16057388732b0b71a1d9165d94683cc4a34cc0ca1fc6d63f1e16b55",
+    "vocabulaire/kitab": "a5d78fd26f11b09055ef4b27f71dc6bd3761cab04a92faa8cb84e67d695d6b54"
+  },
+  "objects": {
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/audio/part-1.mp3": {
+      "size": 11,
+      "contentType": "audio/mpeg",
+      "sha256": "e099bb625933f68aa404a5143070d9cd9ca616d5d163eae9125ea8261f0b8b6c"
+    },
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/audio/part-2.mp3": {
+      "size": 11,
+      "contentType": "audio/mpeg",
+      "sha256": "41a1ace9677119c45ea11efd72eb5f97b6fa03eec018f686f9ba7544cca193c6"
+    },
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/images/audit-1.png": {
+      "size": 68,
+      "contentType": "image/png",
+      "sha256": "cad752505fb7c5f16f10ba5f947fa748c74c0d6e4c25b9c1b761f4eeebdb5079"
+    },
+    "professeurs/p-audit/modules/m-audit/cours/m-audit-1/images/audit-2.png": {
+      "size": 68,
+      "contentType": "image/png",
+      "sha256": "cad752505fb7c5f16f10ba5f947fa748c74c0d6e4c25b9c1b761f4eeebdb5079"
+    }
+  }
+}

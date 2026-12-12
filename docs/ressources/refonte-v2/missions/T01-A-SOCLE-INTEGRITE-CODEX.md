@@ -1,6 +1,6 @@
-# Mission Codex proposée — T01-A / socle d'intégrité et tests isolés
+# Mission Codex — T01-A / socle d'intégrité et tests isolés
 
-12 décembre 2026. **Proposée, non lancée.** D051 valide P03 et autorise P04. La roadmap permet les études techniques parallèles ; cette mission ne vaut pas autorisation d'exécution ou de dépenses. À lancer par le propriétaire dans Codex s'il accepte ce périmètre.
+12 décembre 2026. **Exécutée sur demande du propriétaire, soumise à revue.** [Rapport, commandes, preuves et protocole proposé](t01-a/README.md). Code expérimental `1ddd1d3` sur `codex/t01-a-integrite`. D051 valide P03 et autorise P04. T01/T08 restent ouverts. Aucune autorisation de T01-B, de dépense ou d'intégration.
 
 ## Objectif
 

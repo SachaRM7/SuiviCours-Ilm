@@ -1,0 +1,27 @@
+✔ A-17 — le ZIP de consultation ne fournit pas les documents requis (1.447032ms)
+✔ A-23 / PE-06 — double livraison, coupure avant envoi et rejeu (0.789694ms)
+✔ A-24 / PE-16 — résultat tardif conservé sans effacer le brouillon (0.165616ms)
+✔ A-25 / PE-16 — lot indivisible, correction et restauration non destructives (0.401768ms)
+ℹ tests 4
+ℹ pass 4
+ℹ fail 0
+Refus confirmé : compteur
+Refus confirmé : version absente
+Refus confirmé : tête divergente
+Refus confirmé : parent circulaire
+Refus confirmé : référence absente
+Refus confirmé : décision altérée
+Refus confirmé : objet manquant
+Refus confirmé : empreinte audio
+Refus confirmé : orphelin
+Refus confirmé : ordre audio
+Refus confirmé : mauvaise image
+before 30 documents 4 objets 75c56bd9000512672e0bd396116bcda6e73287bac455faa50d5375cdd7d030fd
+✔  Script exited successfully (code 0)
+Copie incomplète refusée avant import (ENOENT, blob Storage)
+15 fichiers du dump vérifiés
+after 30 documents 4 objets 75c56bd9000512672e0bd396116bcda6e73287bac455faa50d5375cdd7d030fd
+Restauration vérifiée après reconnexion, sans réinjection
+✔  Script exited successfully (code 0)
+✔  Script exited successfully (code 0)
+Défauts P01 reproduits.

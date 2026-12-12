@@ -1,0 +1,24 @@
+{
+  "reconstructionMemoire": {
+    "synthese": "texte identique",
+    "fiche": "texte identique",
+    "transcription_corrigee": "texte identique"
+  },
+  "imagesAnnoncees": 3,
+  "imagesArchivees": 2,
+  "artefactsAnnonces": [
+    "fiche",
+    "prompt_image",
+    "synthese",
+    "transcription_brute",
+    "transcription_corrigee"
+  ],
+  "fichiers": [
+    "m-audit/fiches/01-seance-fictive.md",
+    "m-audit/images/01-seance-fictive-1.png",
+    "m-audit/images/01-seance-fictive-2.png",
+    "m-audit/module.json",
+    "m-audit/syntheses/01-seance-fictive.md",
+    "m-audit/transcriptions/01-seance-fictive.md"
+  ]
+}
