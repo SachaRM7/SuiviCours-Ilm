@@ -1,8 +1,8 @@
-# Mission proposée Codex — P10-A / socle d'intégration et reprise locale
+# Mission Codex — P10-A / socle d'intégration et reprise locale
 
-**Prête à transmettre après accord explicite du propriétaire. Non lancée.** D055 valide ATLAS, P10 reste à autoriser. Ce document est la première tranche du [plan P10](../P10-PLAN-INTEGRATION-REPRISE.md), pas un mandat d'intégration complète ni une levée générale de D-T-PAUSE.
+**Autorisée par D056 (12 décembre 2026), prête à transmettre. Exécution non constatée.** D055 valide ATLAS ; D056 valide le plan et autorise exclusivement P10-A, T08 local et reprise locale B. Ce document est la première tranche du [plan P10](../P10-PLAN-INTEGRATION-REPRISE.md), pas un mandat d'intégration complète ni une levée générale de D-T-PAUSE.
 
-## Mandat si le propriétaire donne l'accord de lancement
+## Mandat de lancement autorisé
 
 Lis intégralement AGENTS.md et les documents obligatoires (README, vision, roadmap, décisions, journal, instructions), P03-F.4 et annexes, pipeline, D016, [ATLAS validé](../design/ATLAS-REFERENCE-VALIDEE.md) et le dossier de livraison `cd8ac75be99cca3931570536e42e66e904ad286e`, laboratoire `3c9f171611b21706e54353bd81cdbc0fbe2d22f6`. Lis [chaîne B](https://github.com/SachaRM7/SuiviCours-Ilm/blob/715932469d3ac69b17fc0da39b0a97f777b52eca/docs/ressources/refonte-v2/missions/t02-t03-b-t04-b/README.md), les preuves T01-A et le protocole T01-B pour les frontières ; ne recommence pas le design ni les audits. Vérifie dernière tête de refonte/v2 et statuts ; signale toute divergence. Partir d'une branche isolée de la référence actuelle, importer seulement les assets et contrats nécessaires depuis la référence ATLAS figée, jamais fusionner les branches de conception/expériences entières. Préserver V1 et la CI ; vérifier workflows avant push.
 
@@ -21,3 +21,7 @@ Code réel testable et démonstration V2 locale de la tranche, sources et instru
 ## Arrêt obligatoire
 
 Soumettre P10-A et la décision d'architecture/validation B avant intégration engageante suivante. Cette mission locale n'autorise aucun accès Firebase réel, Granola, Dot, MCP distant, Claude, Kutub/Qaf connecté, dépense, service, tunnel, migration, suppression, fusion, modification des règles ou mise en service. D016 et D-T-PAUSE restent valides hors périmètre expressément autorisé. Aucun push main, aucun workflow Deploy. Les autres T01-B, T05–T09 et P10-B–F restent soumis à leurs contrats/accords. Ne pas confondre prototype, application V2 locale, production et validation.
+
+## Point de lancement
+
+D056 est l'autorisation explicite du propriétaire. Commencer immédiatement le travail local décrit, sans demander un nouvel accord sur le plan ni reprendre P04/P05. D-T-PAUSE est levée seulement pour cette mission. Les contrôles et la validation de B demeurent distincts : un rejeu réussi n'est pas une décision de validation. Ne pas aller au-delà de P10-A ; la préparation documentaire B0 n'autorise aucun accès ni inventaire privé. Livrer la première tranche exécutable et les preuves, pas seulement une note d'intention. Présenter en une revue cohérente la livraison P10-A, les résultats T08 locaux, la proposition de validation B et les arbitrages d'architecture nécessaires aux lots suivants.

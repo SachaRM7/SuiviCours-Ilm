@@ -472,6 +472,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [Plan de passage P10 et reprise](P10-PLAN-INTEGRATION-REPRISE.md) proposé : P10-A–F, intégration/ intégrité/automatisation parallèles, première autorisation locale P10-A/T08 et revue B, protection T01-B par portes, qualification externe séparée, P11/P12/P13. [Mission P10-A](missions/P10-A-SOCLE-INTEGRATION-CODEX.md) prête, non lancée. D-T-PAUSE maintenue ; B non validé, aucune ouverture de service, permission, dépense ou architecture approuvée par D055.
 - AGENTS.md, README, vision, roadmap, registre, journal, référence P05, revue et continuation design actualisés. Aucune modification du produit ou des branches de mission, aucune nouvelle exécution de tests, fusion, accès privé, appel réel, migration ni déploiement.
 
+## 2026-12-12 — J0069 : plan P10 validé et lancement local autorisé (D056)
+
+- Le propriétaire valide explicitement le plan P10 et autorise P10-A, T08 local et reprise locale de la chaîne B selon les limites documentées. D056 actée. D-T-PAUSE levée seulement pour ce périmètre ; aucune validation B ni architecture de production présumée, T01-B/B0–B4 et services réels à autoriser séparément.
+- Référentiel relu sur `19c5e73d6ee820ad7c8846b95f88bddec7363327`, branches ATLAS `cd8ac75` (laboratoire `3c9f171`) et chaîne B `7159324` (code `26da3eb`) vérifiées, documents de pilotage, plan, mission, référence ATLAS et D016 consultés. [Plan validé](P10-PLAN-INTEGRATION-REPRISE.md) et [mission autorisée](missions/P10-A-SOCLE-INTEGRATION-CODEX.md) actualisés : tranche React/TypeScript/Vite isolée sur fixtures, T08 local, réexamen/rejeu B, cadrage B0 documentaire et note d'architecture. Arrêt avant intégration engageante suivante ; validation propriétaire distincte.
+- AGENTS.md, README, vision, roadmap, décisions, journal, plan, mission et référence ATLAS actualisés. Aucune exécution Codex constatée, aucun code modifié, test rejoué, accès privé, dépense, fusion, migration ou déploiement. D016 et réserves P09/P12 maintenues.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

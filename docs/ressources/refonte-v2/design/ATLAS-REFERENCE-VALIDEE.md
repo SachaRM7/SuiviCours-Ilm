@@ -24,3 +24,7 @@ Ne pas recommencer la direction artistique ni la conception générale. Comparer
 - P10, P11, P12 et P13 restent distincts : réalisation, comparaison, recette, mise en service. Aucune autorisation de fusion, écriture réelle, migration, accès, achat ou déploiement.
 
 [Plan proposé de passage P10 et reprise technique](../P10-PLAN-INTEGRATION-REPRISE.md). Les réalisations de ce plan ne sont pas lancées par D055.
+
+## Transmission P10-A (D056)
+
+Le 12 décembre 2026, le propriétaire valide le plan et autorise [P10-A, T08 local et reprise locale B](../missions/P10-A-SOCLE-INTEGRATION-CODEX.md) sur fixtures. La référence ATLAS convergée et les réserves ne changent pas. Les autres intégrations, services, tests privés et physiques, choix structurants, dépenses et déploiement restent soumis aux accords et contrôles prévus.
