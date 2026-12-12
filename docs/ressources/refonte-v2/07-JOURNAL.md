@@ -382,6 +382,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Instructions et référentiel, sections pertinentes des documents de pilotage, références A/B/C/D/E, F.1–F.4 et P02-E, audit et D016 consultés. D013/D014 propositions, D016 maintenue, aucun défaut déclaré corrigé. Préservation du pré-cadrage et comparaisons historiques.
 - AGENTS.md, README, vision, roadmap, décisions, journal, plans et E.6/F.1–F.4 actualisés. P03-A–E validés ; P03-F/P03 livrés pour validation, P04 à faire. Aucun code, nouvelle recherche externe, test applicatif, accès privé, source religieuse réelle consultée, achat, appel Claude, notification, migration ou déploiement.
 
+## 2026-12-12 — J0056 : validation P03 et engagement P04
+
+- Accord explicite du propriétaire : P03-F.4, trois annexes et P03 validés ; P04 autorisé. D051 actée, base `8bb02744088cb652aa42425bb22c89bdb0f384c3`. P00–P03 validés comme conception/audit selon leurs limites, aucune recette V2 ni DA sélectionnée.
+- [Plan P04](design/P04-PLAN.md) créé : brief ancré P03/P02, exploration 3–5 DA comparables, corpus documentaire déjà validé et pistes de recherche non sélectionnées. P04-A engagé au cadrage, nouvelle recherche artistique et rendus à produire. Aucun code/maquette/benchmark externe revendiqué.
+- Le propriétaire exprime le souhait de lancer Codex sans attendre l'ensemble des phases visuelles. La roadmap permet déjà des études techniques parallèles. [Mission T01-A](missions/T01-A-SOCLE-INTEGRITE-CODEX.md) proposée : socle d'intégrité/restauration et tests sur fixtures isolées, réutilisation P01, pas de nouvel audit général, préparation T01-B sans accès privé. Proposition non lancée, aucune réorganisation de jalons, autorisation technique ou dépense présumée.
+- AGENTS.md, README, vision, roadmap, registre, journal, plans et référence F.4/annexes actualisés. Aucune modification applicative, accès privé, appel Claude, achat, migration ou déploiement. D016 et validations majeures maintenus.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

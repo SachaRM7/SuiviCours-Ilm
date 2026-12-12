@@ -1,6 +1,6 @@
 # P03-F.4 — Matrice CR2 réconciliée (annexe B)
 
-12 décembre 2026. D050 actée. [Catalogue IF2](P03-F4-CATALOGUE-IF2.md), [index des états](P03-F4-ETATS-RECETTE.md), [F.3 historique](P03-F3-COUVERTURE-RECETTE.md). Statut des tests V2 ci-dessous : **non exécuté**. Les preuves P01 restent historiques. Les liens proposés ne démontrent ni exhaustivité sémantique ni conformité.
+12 décembre 2026. D050 et D051 actées ; annexe validée comme référentiel de conception, aucun résultat de test V2 validé. [Catalogue IF2](P03-F4-CATALOGUE-IF2.md), [index des états](P03-F4-ETATS-RECETTE.md), [F.3 historique](P03-F3-COUVERTURE-RECETTE.md). Statut des tests V2 ci-dessous : **non exécuté**. Les preuves P01 restent historiques. Les liens proposés ne démontrent ni exhaustivité sémantique ni conformité.
 
 ## 1. Groupes de contrôle et preuves attendues
 

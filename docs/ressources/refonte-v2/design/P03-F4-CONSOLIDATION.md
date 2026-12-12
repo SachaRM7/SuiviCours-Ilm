@@ -1,6 +1,6 @@
 # P03-F.4 — Référence fonctionnelle consolidée de P03
 
-12 décembre 2026. **Livrée pour validation explicite du propriétaire (D051 proposée).** Base initiale contrôlée : `2abc0f1bdff90e0e6f32da3d1ecf8e80f7b392e5`. D050 actée : P03-E et sa référence E.6 validés, consolidation F.4 autorisée (commit `50cdcff32034a504b88218aad892188ce86d8b81`). P03-A/B/C/D/E validés ; IF2/NT2/CR2 actées D-F01–03. P03-F/P03 ne sont pas validés avant accord ; P04 non engagé. Ce document et ses trois annexes constituent le référentiel de transmission à la conception visuelle, sans validation technique.
+12 décembre 2026. **Validée explicitement par le propriétaire (D051, 12 décembre 2026).** Base initiale contrôlée : `2abc0f1bdff90e0e6f32da3d1ecf8e80f7b392e5`. D050 actée : P03-E et sa référence E.6 validés, consolidation F.4 autorisée (commit `50cdcff32034a504b88218aad892188ce86d8b81`). P03-A/B/C/D/E validés ; IF2/NT2/CR2 actées D-F01–03. P03-F/P03 et les trois annexes validés par D051 ; P04 engagé. Ce document et ses trois annexes constituent le référentiel de transmission à la conception visuelle, sans validation technique.
 
 - [Annexe A — Catalogue IF2 réconcilié](P03-F4-CATALOGUE-IF2.md) : 29 repères, sous-vues, outils, états, entrées/retours et variantes.
 - [Annexe B — Matrice CR2 réconciliée](P03-F4-MATRICE-RECETTE.md) : 37 besoins, 24 scénarios, 66 parcours PC/PD/PE/FT, huit familles FE, neuf groupes RC, onze tâches M1-R, 35 constats P01 et dix principes UX. Annexes A/B au commit `074c116492028952698f768eeea9568ab59b6e4d`.
@@ -73,6 +73,6 @@ Extraction des lignes et rapprochement des IDs des sources F.1–F.3, C.6, D.6, 
 
 Les études techniques peuvent être instruites selon roadmap et dépendances, sans franchir les jalons D016 ni autoriser un budget/accès par la seule validation P03. Restent notamment ouverts : nom final, DA, ordre fin/labels/menu/desktop, exactitude des contrôles et seuils, taxonomie et format des supports visuels, modèles, tarifs et plafonds, droits réels et intégrations, fenêtres privées/notifications, cache et synchronisation, métriques et planification, preuves d'accessibilité et performance. Pas de nouveaux choix techniques ici.
 
-## 6. Validation proposée
+## 6. Validation actée
 
-D051 proposée : valider P03-F.4, ses trois annexes et P03-F/P03 comme **architecture d'expérience documentée** ; autoriser séparément l'engagement de P04 — recherche de directions artistiques. Cette proposition ne valide pas les futures maquettes, les contrats techniques, les tests, les coûts ou l'implémentation. P03-F et P03 restent à valider ; P04 à faire. Ne pas pousser main, déclencher un déploiement ou effectuer une migration. [Plan P03](P03-PLAN.md), [roadmap](../05-ROADMAP.md), [registre](../06-DECISIONS.md).
+D051 actée le 12 décembre 2026 : le propriétaire valide P03-F.4, ses trois annexes et l'ensemble de P03 comme **architecture d'expérience documentée**, et autorise explicitement l'engagement de [P04 — recherche et exploration des directions artistiques](P04-PLAN.md). Cette validation ne valide pas les futures maquettes, les contrats techniques, les tests, les coûts ou l'implémentation. Ne pas pousser main, déclencher un déploiement ou effectuer une migration. [Plan P03](P03-PLAN.md), [roadmap](../05-ROADMAP.md), [registre](../06-DECISIONS.md).

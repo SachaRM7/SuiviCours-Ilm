@@ -1,8 +1,8 @@
 # P03-F — Plan de consolidation de l'architecture d'expérience
 
-12 décembre 2026. **F.4 livrée pour validation (D051 proposée).** Historique : pré-cadrage engagé sur demande explicite du propriétaire, en parallèle du traitement P03-E dans une autre discussion. Base vérifiée après réconciliation concurrente : `b3386ddd7a7111733f6e91c42100c0bdcb250395`. P03-A/B/C validés, D.1–D.5 actés (I2/D043), D.6 livrée pour validation (D044 proposée). P03-D et P03-E non validés à cette base. Ce travail parallèle ne vaut pas clôture ou validation de D/E, ni lancement de P04.
+12 décembre 2026. **Validé (D051 actée).** Historique : pré-cadrage engagé sur demande explicite du propriétaire, en parallèle du traitement P03-E dans une autre discussion. Base vérifiée après réconciliation concurrente : `b3386ddd7a7111733f6e91c42100c0bdcb250395`. P03-A/B/C validés, D.1–D.5 actés (I2/D043), D.6 livrée pour validation (D044 proposée). P03-D et P03-E non validés à cette base. Ce travail parallèle ne vaut pas clôture ou validation de D/E, ni lancement de P04.
 
-État actualisé au 12 décembre : D044 et D050 actées, D/E validés. F.4 finale livrée, D051 proposée ; P04 non engagé.
+État actualisé au 12 décembre : D044 et D050 actées, D/E validés. F.4 et P03 validés D051 ; P04 engagé.
 
 ## Finalité et dépendances
 
@@ -17,9 +17,9 @@ Sources : [P03-A](P03-A-BESOINS-USAGES.md) (37 besoins et 24 scénarios), [M1-R]
 | F.1 | [Inventaire fonctionnel](P03-F1-INVENTAIRE-ECRANS-ETATS.md) : granularité des surfaces, états et variantes, entrées/retours, réserve D/E ; arbitrage Q-F01 | Consolidé : IF2/D-F01, SF-01–29, [catalogue réconcilié](P03-F4-CATALOGUE-IF2.md) |
 | F.2 | [Parcours et interactions transversales](P03-F2-PARCOURS-INTERACTIONS.md) : navigation, contexte, retours, reprise, états croisés, 13 situations FT ; cohérence mobile/ordinateur | Consolidé : NT2/D-F02, FT-01–13 reliés à C/D/E |
 | F.3 | [Couverture et critères de recette](P03-F3-COUVERTURE-RECETTE.md) : matrices de travail 37 besoins/24 scénarios, neuf groupes RC, reports T01–T09, réserves E | Consolidé : CR2/D-F03, [matrice réconciliée](P03-F4-MATRICE-RECETTE.md) et [index états](P03-F4-ETATS-RECETTE.md) |
-| F.4 | [Référence finale A–F](P03-F4-CONSOLIDATION.md), trois annexes IF2/CR2/états, arbitrages et preuves, inconnues, reports et conditions de passage P04 ; [préparation historique](P03-F4-PREPARATION-CONSOLIDATION.md) | Livrée pour validation P03-F/P03 (D051 proposée) |
+| F.4 | [Référence finale A–F](P03-F4-CONSOLIDATION.md), trois annexes IF2/CR2/états, arbitrages et preuves, inconnues, reports et conditions de passage P04 ; [préparation historique](P03-F4-PREPARATION-CONSOLIDATION.md) | Validée P03-F/P03 (D051 actée) |
 
-État de reprise : IF2, NT2 et CR2 actées (D-F01–03), D050 actée. Réserves E réconciliées dans F.4 et trois annexes. Validation D051 attendue ; P04 non engagé.
+État de reprise : IF2, NT2 et CR2 actées (D-F01–03), D050 actée. Réserves E réconciliées dans F.4 et trois annexes. D051 actée ; P04 engagé selon son [plan](P04-PLAN.md).
 
 ## Travail parallèle et contrôle de sortie
 

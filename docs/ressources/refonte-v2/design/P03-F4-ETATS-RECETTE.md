@@ -1,6 +1,6 @@
 # P03-F.4 — Index des états et contrôles (annexe C)
 
-12 décembre 2026. D050 actée. 126 états numérotés des références C/D/E, tous conservés avec leurs attendus sources, surfaces IF2, parcours et contrôles CR2. Les liens proposés ne démontrent ni fonctionnement ni exhaustivité sémantique. Statut de recette V2 de toutes les lignes : **non exécuté**. [Catalogue](P03-F4-CATALOGUE-IF2.md) ; [matrice](P03-F4-MATRICE-RECETTE.md). Les jalons et preuves attendues sont définis par les RC de la matrice et les contrats sources, D016 prime.
+12 décembre 2026. D050 et D051 actées ; annexe validée comme référentiel de conception, aucun résultat de test V2 validé. 126 états numérotés des références C/D/E, tous conservés avec leurs attendus sources, surfaces IF2, parcours et contrôles CR2. Les liens proposés ne démontrent ni fonctionnement ni exhaustivité sémantique. Statut de recette V2 de toutes les lignes : **non exécuté**. [Catalogue](P03-F4-CATALOGUE-IF2.md) ; [matrice](P03-F4-MATRICE-RECETTE.md). Les jalons et preuves attendues sont définis par les RC de la matrice et les contrats sources, D016 prime.
 
 | ID | Situation | Attendu source | Surfaces | Parcours | RC | Source |
 |---|---|---|---|---|---|---|
