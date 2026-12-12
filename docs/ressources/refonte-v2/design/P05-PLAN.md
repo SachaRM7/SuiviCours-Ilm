@@ -28,3 +28,8 @@ Pour chaque maquette : identifiant SF/état/PC/PD/PE/FT/RC applicable, intention
 ## D053 — transfert de réalisation à Codex
 
 12 décembre 2026 : le propriétaire confie la réalisation P05–P09 à Codex. [Mandat maître ATLAS](../missions/P05-P09-ATLAS-DESIGN-CODEX.md), applicable à P05 et aux phases suivantes dans un environnement isolé. P05-A reste cadré, aucun rendu haute fidélité produit à la date du mandat. Les lots, critères de couverture, portes de validation et limites ci-dessus restent applicables. ChatGPT assure le pilotage et la revue indépendante ; ne pas considérer le transfert comme une validation des maquettes ni une autorisation d'intégration P10.
+
+
+## Première édition de revue · 12 décembre 2026
+
+Le cadrage initial ci-dessus reste l'historique du mandat. [Dossier P05-E](p05/README.md) sur `codex/atlas-design`, [maquettes](p05/Atlas.pdf), [matrice et rendus](p05/MATRICE.md), [galerie locale](../../../../atlas-lab/README.md). Première proposition A–D et revue transversale engagée, sans verrouillage. Les contrats des annexes A–C restent la référence de non-perte et les limites sont consignées dans le dossier. Aucune validation implicite des paramètres fins ni de la phase.
