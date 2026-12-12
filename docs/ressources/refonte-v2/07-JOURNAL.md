@@ -517,6 +517,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Trois mandats préparés, flux indépendants proposés ; C validé, D.0 porte interne préalable, P-F fictif distinct de P-L, contrat Claude sur doubles sans ouverture du transport. Fenêtres de cadrage proposées et noms de branches réversibles ; aucun choix engageant adopté.
 - Aucun test réexécuté, accès privé, appel, dépense, code modifié, fusion, migration ou déploiement. Réserves J0075 maintenues.
 
+## 2026-12-12 — J0077 : réception des trois livraisons D059
+
+- Base e95206c864f283c22146ba70865657ac8955e9c7, têtes et arbres intégraux comparés : 187/17/21 chemins, v2/expérience/pilote/docs seulement. Livraisons D059 reçues : P10-D/T08 `cebdc43`, contrat Claude sur doubles `aaca282`, pilote P-F `30da320`. [Revue indépendante documentaire](missions/D059-REVUE-INDEPENDANTE.md) favorable aux validations locales/fictives avec réserves, accords propriétaire attendus. P-L non qualifié (Linux/Qt, entrée fermée A, poste et résidus hors preuve). P10-E.0 préparatoire et transport Claude dédié désactivé proposés, non autorisés. B1–B4, services réels, P10-E/F, P11–P13 et déploiement non autorisés ; D016/T08 global ouverts.
+- Rapports/contrats/relevés et code ciblé consultés : 30 Node, 8 Python, 159/158 contrôles, 259 vues, 192 paires ; Claude deux traces 27/27 et 0 syscalls réseau ; P-F six parcours par mode, contrôle ciblé sur fichiers et traces. Aucun rejeu indépendant, inspection visuelle ou ZIP, audit exhaustif, vérification publique des tarifs/contrats ou recalcul d'empreintes.
+- Propositions non actées, D059 dernière décision ; aucun accès privé, appel, dépense, changement de code, fusion, migration ou déploiement.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
