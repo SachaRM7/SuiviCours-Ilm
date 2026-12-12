@@ -1,6 +1,6 @@
 # P05 — Maquettes haute fidélité ATLAS
 
-12 décembre 2026. **P05-A engagé au cadrage, maquettes à produire.** D052 choisit ATLAS ; [P04-C référence de travail](P04-C-ATLAS.md), [P03-F.4 validé](P03-F4-CONSOLIDATION.md), [catalogue IF2](P03-F4-CATALOGUE-IF2.md), [états](P03-F4-ETATS-RECETTE.md), [matrice CR2](P03-F4-MATRICE-RECETTE.md), [méthode](../04-DESIGN-UX.md). Ce plan ne choisit pas les layouts finaux et n'autorise aucun code applicatif, achat, accès privé ou déploiement. Palette et échelle v0.1 candidates à éprouver, P07 après maquettes.
+12 décembre 2026. **P05 validé comme référence de conception sur ED2 (D054, 12 décembre 2026).** D052 choisit ATLAS ; [P04-C référence de travail](P04-C-ATLAS.md), [P03-F.4 validé](P03-F4-CONSOLIDATION.md), [catalogue IF2](P03-F4-CATALOGUE-IF2.md), [états](P03-F4-ETATS-RECETTE.md), [matrice CR2](P03-F4-MATRICE-RECETTE.md), [méthode](../04-DESIGN-UX.md). Ce plan ne choisit pas les layouts finaux et n'autorise aucun code applicatif, achat, accès privé ou déploiement. Palette et échelle v0.1 candidates à éprouver, P07 après maquettes.
 
 ## Organisation proposée des lots (sans multiplier les validations théoriques)
 
@@ -33,6 +33,10 @@ Pour chaque maquette : identifiant SF/état/PC/PD/PE/FT/RC applicable, intention
 
 12 décembre 2026 : [livraison Codex](https://github.com/SachaRM7/SuiviCours-Ilm/blob/3bfe4fb12176af62ce49fa3ecf5d090899adf7af/docs/ressources/refonte-v2/design/p05/README.md) à `3bfe4fb12176af62ce49fa3ecf5d090899adf7af` sur `codex/atlas-design`, base `9a52c59dd9aa4a6a6c2bedbc4e1f84f43462afad`. Première proposition P05-A–D et laboratoire de maquettes livrés, P05-E ouvert. [Revue indépendante ciblée](P05-E-REVUE-INDEPENDANTE-ED1.md) : 21 captures examinées, fichiers et décomptes contrôlés, aucune réexécution indépendante. Conserver ATLAS, recommander une édition 2 ciblée sur ergonomie mobile, sous-vues, états métier, continuité et contrôles de rendu. Aucun choix majeur supplémentaire acté, P05 non validé, portes P06/P07 et P10 maintenues. D-T-PAUSE maintenue.
 
-## P05-E · édition 2 soumise à revue
+## Deuxième édition reçue — revue indépendante
 
-Le propriétaire a demandé le 12 décembre de traiter les cinq priorités de la revue. Les [comparatifs](p05/ed2/Atlas-ED2.pdf), [essais et écarts](p05/ed2/README.md) et la [concordance](p05/ed2/MATRICE.md) accompagnent la [maquette autonome](../../../../atlas-lab/README.md) sur `codex/atlas-p05-e2`. P05 reste ouvert. Prochaine étape réservée au propriétaire, apprécier la composition, le niveau de finition et les limites des cas secondaires. P06 et P07 attendent cette validation. D-T-PAUSE reste en vigueur.
+12 décembre 2026 : [Deuxième édition P05-E](https://github.com/SachaRM7/SuiviCours-Ilm/blob/330d9de914a9bf9f526dc9dcbfa85dfcd72e411a/docs/ressources/refonte-v2/design/p05/ed2/README.md) reçue (`330d9de`, `codex/atlas-p05-e2`) ; [revue indépendante ED2](design/P05-E-REVUE-INDEPENDANTE-ED2.md) favorable à une validation de conception limitée, accord explicite du propriétaire attendu ; réserves tracées P06–P09/P12 et lots techniques en pause. ED1 préservée ; proposition ED2 référence principale et ED1 pour les vues non remplacées, index actif à maintenir. Ne pas solliciter de troisième édition générale ; les limites de conception/recette restent tracées et doivent être levées aux jalons appropriés. P05 ouvert jusqu'à accord du propriétaire. Aucun changement de DA, accès réel, P10 ou reprise technique autorisé.
+
+## Validation P05 et transmission P06–P09
+
+12 décembre 2026 : le propriétaire valide explicitement P05 sur la base de la deuxième édition ATLAS (D054). [Référence validée et reports](P05-REFERENCE-VALIDEE.md), [mandat de continuation](../missions/P06-P09-ATLAS-CONTINUATION-CODEX.md). Les états précédents du plan documentent la progression historique. P06 est autorisé ; P07–P09 suivent les dépendances et validations du mandat D053. Pas de nouvelle édition générale P05 ; approfondissements ciblés, index de référence active et preuves aux jalons appropriés. Aucune réalisation P06–P09 constatée ici ; aucun P10, accès réel ou reprise technique autorisé.
