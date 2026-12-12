@@ -10,15 +10,173 @@ export default async function run(tools) {
   }
   return result;
 }
+// Granola can return XML fragments rather than structuredContent. Only the
+// envelope is interpreted. Unknown formats must never become raw transcripts.
+function unpackGranola(xml, kind) {
+  const check = (ok) => {
+    if (!ok) throw Error("unsupported envelope");
+  };
+  check(xml.length < 600000 && !/<!DOCTYPE|<!ENTITY/i.test(xml));
+  const entities = { lt: "<", gt: ">", amp: "&", apos: "'", quot: '"' };
+  const decode = (s) =>
+    s.replace(/&(lt|gt|amp|apos|quot|#\d+|#x[\da-fA-F]+);/g, (_, k) =>
+      k.startsWith("#")
+        ? String.fromCodePoint(
+            k[1] === "x" ? parseInt(k.slice(2), 16) : Number(k.slice(1)),
+          )
+        : entities[k],
+    );
+  function fields(head) {
+    const values = Object.create(null);
+    for (const [, key, , value] of head.matchAll(
+      /([\w-]+)\s*=\s*(["'])(.*?)\2/gs,
+    )) {
+      check(!Object.hasOwn(values, key));
+      values[key] = decode(value);
+    }
+    return values;
+  }
+  function field(text, name) {
+    const found = text.match(
+      new RegExp("<" + name + ">([^<]*)</" + name + ">"),
+    );
+    return found ? decode(found[1]) : undefined;
+  }
+  if (kind === "search") {
+    const meta = xml.match(/<pagination\b([^>]*)>/);
+    const data = xml.match(/<meetings_data\b[^>]*>([\s\S]*?)<\/meetings_data>/);
+    check(meta && data);
+    const p = fields(meta[1]);
+    const next_cursor = p.next_cursor ?? field(xml, "next_cursor");
+    check(p.has_more === "false" || (p.has_more === "true" && next_cursor));
+    const meetings = [];
+    for (const [, attrs, body] of data[1].matchAll(
+      /<meeting\b([^>]*?)(?:\/>|>([\s\S]*?)<\/meeting>)/g,
+    )) {
+      const a = fields(attrs);
+      for (const name of [
+        "id",
+        "meeting_id",
+        "title",
+        "start_time",
+        "calendar_start",
+        "created_at",
+        "date",
+        "captured_by_me",
+      ])
+        a[name] ??= field(body ?? "", name);
+      check(
+        a.title &&
+          (a.meeting_id || a.id) &&
+          !/<duplicate_recordings\b/.test(body ?? ""),
+      );
+      meetings.push({ ...a, captured_by_me: a.captured_by_me !== "false" });
+    }
+    check(meetings.length || p.total_count === "0" || next_cursor);
+    return { meetings, next_cursor, completion_status: p.completion_status };
+  }
+  check(kind === "verbatim");
+  const parts = [
+    ...xml.matchAll(/<transcript\b([^>]*)>([\s\S]*?)<\/transcript>/g),
+  ];
+  const outer = xml.replace(/<transcript\b[^>]*>[\s\S]*?<\/transcript>/g, "");
+  const a = fields(parts[0]?.[1] ?? "");
+  for (const [, attrs] of outer.matchAll(
+    /<(?:pagination|transcript_metadata|meeting_transcript|transcript_data|meeting)\b([^>]*)>/g,
+  )) {
+    const values = fields(attrs);
+    for (const k of Object.keys(values)) {
+      if (
+        [
+          "meeting_id",
+          "total_chars",
+          "offset",
+          "next_offset",
+          "truncated",
+          "transcript_version",
+        ].includes(k)
+      )
+        check(a[k] === undefined || a[k] === values[k]);
+      a[k] ??= values[k];
+    }
+  }
+  for (const k of [
+    "meeting_id",
+    "transcript_unavailable",
+    "total_chars",
+    "truncated",
+    "offset",
+    "next_offset",
+    "transcript_version",
+    "starts_mid_utterance",
+    "ends_mid_utterance",
+  ])
+    a[k] ??= field(outer, k);
+  if (!parts.length && a.transcript_unavailable)
+    return { ...a, transcript: null };
+  check(
+    parts.length === 1 &&
+      /^(true|false)$/.test(a.truncated) &&
+      /^\d+$/.test(a.total_chars),
+  );
+  let raw = parts[0][2];
+  if (raw.startsWith("<![CDATA[") && raw.endsWith("]]>"))
+    raw = raw.slice(9, -3);
+  else {
+    check(!/<\/?\w+[\s>]/.test(raw));
+    raw = decode(raw);
+  }
+  for (const k of ["total_chars", "offset", "next_offset"]) {
+    if (a[k] === "null" || a[k] === "") delete a[k];
+    if (a[k] !== undefined) {
+      check(/^\d+$/.test(a[k]));
+      a[k] = Number(a[k]);
+    }
+  }
+  for (const k of ["truncated", "starts_mid_utterance", "ends_mid_utterance"])
+    if (a[k] !== undefined) {
+      check(/^(true|false)$/.test(a[k]));
+      a[k] = a[k] === "true";
+    }
+  if (a.truncated) check(a.next_offset !== undefined);
+  // Do not strip whitespace unless both wrapper newlines are outside the declared length.
+  const length = (a.next_offset ?? a.total_chars) - (a.offset ?? 0);
+  const matches = (s) =>
+    [
+      s.length,
+      Array.from(s).length,
+      encodeURIComponent(s).replace(/%../g, "x").length,
+    ].includes(length);
+  if (
+    !matches(raw) &&
+    raw.startsWith("\n") &&
+    raw.endsWith("\n") &&
+    matches(raw.slice(1, -1))
+  )
+    raw = raw.slice(1, -1);
+  return { ...a, transcript: raw };
+}
 async function iteration(tools) {
   const requireOk = (ok) => {
     if (!ok) throw Error("refused");
   };
-  const safe = async (result) => {
+  const safe = async (result, kind) => {
+    if (
+      result.structuredContent?.content &&
+      "isError" in result.structuredContent
+    )
+      result = result.structuredContent;
     requireOk(!result.isError);
-    if (result.structuredContent) return result.structuredContent;
+    if (
+      result.structuredContent &&
+      Object.keys(result.structuredContent).length
+    )
+      return result.structuredContent;
     requireOk(result.content.length === 1 && result.content[0].type === "text");
-    return JSON.parse(result.content[0].text);
+    const raw = result.content[0].text;
+    if (kind && raw.trimStart().startsWith("<"))
+      return unpackGranola(raw, kind);
+    return JSON.parse(raw);
   };
   const command = "cd /workspace/Ilm/v2 && python3 -B private/next_course.py";
   const fold = (t) =>
@@ -113,6 +271,7 @@ async function iteration(tools) {
                 limit: 10,
               },
         ),
+        "search",
       );
       requireOk(batch.completion_status !== "incomplete");
       for (const hit of batch.meetings ?? batch.results) {
@@ -162,6 +321,7 @@ async function iteration(tools) {
             include_timestamps: false,
             ...(version ? { transcript_version: version } : {}),
           }),
+          "verbatim",
         );
         const page = data.meetings?.[0] ?? data;
         if (

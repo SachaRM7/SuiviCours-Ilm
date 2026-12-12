@@ -88,3 +88,32 @@ assert.equal(await run(tools), "interrupted");
 console.log(
   "Dot isolé ✓ fenêtre, sélection unique, pagination, intégrité FR/AR, refus du résumé",
 );
+const xml = (text) => ({
+  content: [{ type: "text", text }],
+  structuredContent: null,
+  isError: false,
+});
+tools.mcp__codex_apps__granola_search_meetings = async () =>
+  xml(
+    '<pagination has_more="false" total_count="0" completion_status="exhausted" /><meetings_data>Empty</meetings_data>',
+  );
+assert.equal(await run(tools), "waiting");
+tools.mcp__codex_apps__granola_search_meetings = async () =>
+  xml(
+    '<pagination has_more="false" total_count="1" completion_status="exhausted" /><meetings_data><meeting id="a-test" title="Séminaire" date="' +
+      hit.created_at +
+      '"></meeting></meetings_data>',
+  );
+const transcript = "سلام & bonjour";
+tools.mcp__codex_apps__granola_get_meeting_transcript = async () =>
+  xml(
+    '<transcript meeting_id="a-test" truncated="false" total_chars="' +
+      transcript.length +
+      '">سلام &amp; bonjour</transcript>',
+  );
+assert.equal(await run(tools), "published");
+assert.equal(seen.pages[0].text, transcript);
+tools.mcp__codex_apps__granola_get_meeting_transcript = async () =>
+  xml("<summary>other</summary>");
+assert.equal(await run(tools), "interrupted");
+console.log("Enveloppes XML ✓ vide, source, refus du résumé");
