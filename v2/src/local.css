@@ -1,0 +1,50 @@
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 4px 16px;
+}
+.choices h2,
+.choices p {
+  grid-column: 1/-1;
+}
+.choices a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--sea);
+  font-weight: 600;
+  text-decoration-line: none;
+  border-bottom: 1px solid var(--line);
+}
+.choices a:hover,
+.choices [aria-current] {
+  color: var(--rust);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.choices a:focus-visible {
+  outline: 3px solid var(--focus);
+}
+input[type="search"] {
+  width: 100%;
+  min-height: 44px;
+}
+main.sf8:not(.split) {
+  overflow-x: clip;
+}
+.print {
+  object-fit: cover;
+}
+.brand svg {
+  aspect-ratio: 1;
+  mask: url(./atlas/signe.svg) center/contain no-repeat;
+  background: currentColor;
+}
+dialog .heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+}
+/* The responsive optical adjustment only applies before an explicit choice. */
+article[data-sized] .prose p {
+  font-size: var(--size);
+}
