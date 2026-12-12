@@ -7,3 +7,7 @@ Respecter les lots, la validation préalable des choix majeurs, les critères de
 ## D061 — priorité premier cours réel
 
 Le [mandat unique D061](docs/ressources/refonte-v2/missions/D061-PREMIER-COURS-REEL-CODEX.md) autorise un seul cours fourni en privé, Claude API directe dans une limite cumulée de 2 € TTC et préparation de consultation privée séparée. D060 reste applicable ailleurs. Aucun cours privé dans Git, pas de migration, fusion, ouverture ou déploiement sans accord distinct. Pas de campagne fictive supplémentaire générale.
+
+## D062 — V2 privée sur iPhone
+
+Le [mandat unique D062](docs/ressources/refonte-v2/missions/D062-V2-PRIVEE-CODEX.md) autorise l'intégration du seul cours D061 et le déploiement d'une instance privée authentifiée distincte, sur capacité existante sans surcoût. Aucun workflow Deploy V1, push main, migration, accès public ou dépense nouvelle. D016 et D060/D061 restent applicables ailleurs.

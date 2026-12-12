@@ -1,1 +1,4 @@
 /dist-private/
+/host/shell.mjs
+
+/private/__pycache__/

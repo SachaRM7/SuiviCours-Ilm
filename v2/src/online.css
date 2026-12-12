@@ -1,0 +1,144 @@
+.online .study {
+  max-width: var(--reader);
+  margin: auto;
+}
+.online .bar {
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 26px;
+}
+.online .bar button {
+  padding-inline: 6px;
+  min-width: 40px;
+}
+.online .bar .back {
+  padding-inline: 0;
+  margin: 0;
+}
+.online .bar button[aria-pressed="true"],
+.online #read[aria-pressed="true"] {
+  color: var(--rust);
+  background: var(--warningBg);
+  border-radius: var(--actionRadius);
+}
+.online .study h1 {
+  font-size: clamp(30px, 5vw, 45px);
+  margin: 18px 0;
+}
+.online .study .meta {
+  font: 500 15px/1.5 var(--sans);
+  color: var(--muted);
+}
+.online .study .prose .meta {
+  font-size: 15px;
+}
+.online .study .prose .practice {
+  position: relative;
+}
+.online .study .practice summary {
+  padding-right: 22px;
+}
+.online .mine {
+  white-space: pre-wrap;
+  line-height: 1.75;
+}
+.online .progress {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+}
+.online progress {
+  accent-color: var(--sea);
+  width: 100%;
+  height: 10px;
+  margin: 12px auto;
+}
+.online .saved {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  padding-top: 36px;
+}
+.online .feature {
+  margin: 24px 0;
+  justify-content: space-between;
+}
+.online .feature p,
+dialog p {
+  margin-block: 16px;
+}
+.online .feature > div {
+  z-index: 1;
+}
+.online .feature .print {
+  width: 19%;
+  max-width: 104px;
+}
+.online .row small {
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.online .row span {
+  min-width: 0;
+}
+.online input,
+dialog textarea {
+  width: 100%;
+  margin: 16px 0;
+}
+dialog textarea {
+  min-height: 180px;
+}
+dialog a {
+  display: block;
+  color: var(--sea);
+  padding: 16px 0;
+  font-weight: 650;
+}
+.online summary {
+  cursor: pointer;
+}
+.online .prose .actions button,
+.online #read {
+  white-space: normal;
+  padding-inline: 12px;
+}
+.online textarea {
+  font-size: 18px;
+}
+.online .relation b {
+  overflow-wrap: anywhere;
+}
+button:disabled {
+  opacity: 0.55;
+}
+@media (max-width: 480px) {
+  .online .bar {
+    gap: 0;
+  }
+  .online .bar .back svg {
+    display: none;
+  }
+  .online .bar button {
+    min-width: 44px;
+    padding: 0;
+  }
+  .online .feature .print {
+    display: none;
+  }
+  .online .feature {
+    padding: 22px;
+  }
+  .online .study article {
+    margin-top: 0;
+  }
+  .online .heroText {
+    padding-top: 22px;
+  }
+}

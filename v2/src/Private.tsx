@@ -1,76 +1,14 @@
+import { Line } from "./Line";
 import { useState, useLayoutEffect, useRef, Fragment } from "react";
 import { createRoot } from "react-dom/client";
-import {
-  Arabic,
-  Button,
-  Cover,
-  Group,
-  Icon,
-  Meta,
-  Row,
-  type Glyph,
-} from "./ui";
+import { Arabic, Button, Cover, Group, Icon, Meta, Row } from "./ui";
 import { enter } from "./motion";
 import "./atlas/roles.css";
 import "./atlas/foundation.css";
 import "./local.css";
 import "./private.css";
 
-type Block = { speaker: string; text: string };
-type Link = { source: number; proof: string };
-type Products = {
-  passages: (Block & { status: string; constraints: string[] })[];
-  notes: { source: number; reading: string; caution: string }[];
-  synthesis: (Link & { point: string })[];
-  chapters: (Link & { title: string; body: string })[];
-  cards: (Link & { concept: string; explanation: string })[];
-  words: (Link & { ar: string; fr: string; use: string })[];
-  graphics: (Link & {
-    title: string;
-    left: string;
-    relation: string;
-    right: string;
-    context: string;
-  })[];
-  practice: (Link & {
-    question: string;
-    answer: string;
-    criteria: string;
-    explanation: string;
-  })[];
-  references: Link[];
-};
-type Edition = {
-  sha: string;
-  blocks: Block[];
-  result?: Products;
-  model?: string;
-  title?: string;
-  subtitle?: string;
-  editorial?: boolean;
-  release?: string;
-  parent?: string;
-  origins?: Record<keyof Products, ["claude" | "codex", number][]>;
-};
-export function Line({ text }: { text: string }) {
-  return (
-    <>
-      {text
-        .split(/([\u0600-\u06ff]+(?:[ \t]+[\u0600-\u06ff]+)*)/u)
-        .map((part, i) => (i % 2 ? <Arabic key={i}>{part}</Arabic> : part))}
-    </>
-  );
-}
-const choices: [keyof Omit<Products, "notes">, string, Glyph][] = [
-  ["chapters", "Cours structuré", "book"],
-  ["synthesis", "Synthèse", "page"],
-  ["cards", "Fiches de connaissances", "cards"],
-  ["graphics", "Schémas", "tree"],
-  ["words", "Vocabulaire", "lang"],
-  ["practice", "Exercices et révision", "compass"],
-  ["references", "Références citées", "tag"],
-  ["passages", "Transcription corrigée", "pen"],
-];
+import { type Link, choices, type Edition, type Products } from "./Edition";
 type View = "home" | "source" | "origin" | (typeof choices)[number][0];
 
 export function Reader({ data }: { data: Edition }) {

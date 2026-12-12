@@ -573,6 +573,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Lecteur et export personnel vérifiés. Construction, types, lint, contrôle des séquences arabes, rattachements, refus d’un doublon avant tout transport et d’une empreinte invalide. Parcours des supports et du rappel sous Chromium et WebKit. Rendu et vérification de chaque destination interne du PDF. Aucun hébergement ni changement de V1.
 - Restent hors preuve la facturation TTC finale, le réglage de recharge du compte, l’audio, la validation religieuse et l’iPhone physique. Aucune automatisation récurrente engagée.
 
+## 2026-12-12 — J0089 · D062, accès privé au premier cours
+
+- [Accord D062](missions/D062-V2-PRIVEE-CODEX.md) sur refonte/v2 à cd4c515. Branche codex/v2-privee-d062 depuis 15867dc. Intégration du seul contenu relu dans le catalogue et les parcours ATLAS. Original et édition antérieure conservés hors Git. Aucun nouvel appel de génération.
+- Instance Sites distincte réservée au propriétaire. HTTPS, accès anonyme refusé (401), service sans visiteur refusé sur le lecteur et les API (403), canal d’import retiré. Contrôle signé de relecture et des deux empreintes (204). Écriture et relecture chiffrées de contrôle sur la cible dans un périmètre éphémère avec vérification de la copie de secours. Aucun test avec le compte réel du propriétaire ou un autre compte réel.
+- Types, lint, compilation, intégrité de l’édition, refus de compte étranger sur le Worker isolé, conflit, répétition, fermeture, réouverture et reprise du parcours contrôlés. Le test DOM ne valide pas le rendu physique. Restent à confirmer la connexion du propriétaire et l’usage sur Safari iPhone. Hors ligne désactivé. Copie logique dans la même base. Aucune souscription, coût facturé non observable. V1, main et son workflow inchangés. D016, T08 global et P13 restent ouverts.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

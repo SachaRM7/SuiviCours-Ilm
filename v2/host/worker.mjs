@@ -1,0 +1,258 @@
+// Only the Sites dispatch identity is trusted. No client-supplied account or cookie.
+import shell from "./shell.mjs";
+const enc = new TextEncoder();
+const hex = (bytes) =>
+  Array.from(new Uint8Array(bytes), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
+const sha = async (data) =>
+  hex(await crypto.subtle.digest("SHA-256", enc.encode(data)));
+function bytes(v) {
+  if (!/^[a-f0-9]{64}$/.test(v)) throw Error();
+  return Uint8Array.from(v.match(/../g), (b) => parseInt(b, 16));
+}
+function b64(arr) {
+  let s = "";
+  for (let i = 0; i < arr.length; i += 4096)
+    s += String.fromCharCode(...arr.subarray(i, i + 4096));
+  return btoa(s);
+}
+const raw = (s) => Uint8Array.from(atob(s), (x) => x.charCodeAt(0));
+async function seal(key, scope, data) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const buf = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv, additionalData: enc.encode(scope) },
+    key,
+    enc.encode(data),
+  );
+  return b64(iv) + "." + b64(new Uint8Array(buf));
+}
+async function open(key, scope, value) {
+  const [iv, c] = value.split(".");
+  return new TextDecoder("utf-8", { fatal: true }).decode(
+    await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: raw(iv), additionalData: enc.encode(scope) },
+      key,
+      raw(c),
+    ),
+  );
+}
+const headers = {
+  "Cache-Control": "private, no-store, max-age=0",
+  "CDN-Cache-Control": "no-store",
+  Vary: "Cookie",
+  "X-Ilm-Build": "4",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "X-Robots-Tag": "noindex, nofollow, noarchive",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+  "Content-Security-Policy":
+    "default-src 'none'; frame-ancestors 'none'; connect-src 'self'; style-src 'unsafe-inline'; font-src data:; img-src data:; form-action 'none'; base-uri 'none'",
+};
+function reply(obj = {}, status = 200) {
+  return Response.json(obj, { status, headers });
+}
+const deny = () => reply({}, 403);
+function owner(h, env) {
+  const id = h.get("oai-authenticated-user-id");
+  const mail = h.get("oai-authenticated-user-email");
+  return id && mail && mail.toLowerCase() === env.ILM_OWNER && id.length < 256
+    ? id
+    : null;
+}
+async function documentOf(db, key) {
+  const row = await db
+    .prepare("SELECT edition,body FROM library WHERE slot=1")
+    .first();
+  if (!row) return null;
+  const text = await open(key, "book:" + row.edition, row.body);
+  if ((await sha(text)) !== row.edition) throw Error();
+  return { book: JSON.parse(text), version: row.edition };
+}
+function validEvent(event, book) {
+  if (!event || typeof event !== "object" || Array.isArray(event)) return false;
+  const { kind, at, value } = event;
+  if (
+    typeof at !== "string" ||
+    typeof value !== "string" ||
+    Object.keys(event).length !== 3
+  )
+    return false;
+  const m =
+    /^(blocks|passages|synthesis|chapters|graphics|words|references|practice|cards):([0-9]{1,3})$/.exec(
+      at,
+    );
+  if (
+    !m ||
+    Number(m[2]) >= (m[1] === "blocks" ? book.blocks : book.result[m[1]]).length
+  )
+    return false;
+  if (kind === "note") return value.length <= 3000;
+  if (kind === "star" || kind === "read") return ["0", "1"].includes(value);
+  if (kind === "position") return value === "";
+  if (kind === "attempt" && m[1] === "practice") {
+    const v = JSON.parse(value);
+    return (
+      typeof v?.answer === "string" &&
+      v.answer.length <= 3000 &&
+      ["again", "partial", "alone", "seen"].includes(v.rating) &&
+      (v.rating === "seen" || v.answer.trim().length > 0) &&
+      Object.keys(v).length === 2
+    );
+  }
+  return false;
+}
+async function record(db, key, account, version, book, input) {
+  const { base, op, event } = input;
+  if (
+    !Number.isSafeInteger(base) ||
+    base < 0 ||
+    typeof op !== "string" ||
+    !/^[a-f0-9-]{36}$/.test(op) ||
+    !validEvent(event, book)
+  )
+    return reply({}, 400);
+  const aad = account + ":" + version + ":" + (base + 1) + ":" + op;
+  const data = await seal(
+    key,
+    aad,
+    JSON.stringify({ event, time: Date.now() }),
+  );
+  await db
+    .prepare(
+      "INSERT OR IGNORE INTO journal(account,edition,seq,op,body) SELECT ?,?,?,?,? WHERE (SELECT COALESCE(MAX(seq),0) FROM journal WHERE account=? AND edition=?)=?",
+    )
+    .bind(account, version, base + 1, op, data, account, version, base)
+    .run();
+  const row = await db
+    .prepare(
+      "SELECT seq,body FROM journal WHERE account=? AND edition=? AND op=?",
+    )
+    .bind(account, version, op)
+    .first();
+  if (!row || row.seq !== base + 1) return reply({}, 409);
+  const item = JSON.parse(await open(key, aad, row.body));
+  return JSON.stringify(item.event) === JSON.stringify(event)
+    ? reply({ ...item, seq: row.seq, op })
+    : reply({}, 409);
+}
+async function route(req, env) {
+  const u = new URL(req.url),
+    path = u.pathname,
+    h = req.headers;
+  if (
+    u.protocol !== "https:" ||
+    u.search ||
+    !env.ILM_OWNER ||
+    !env.ILM_KEY ||
+    env.ILM_LOCK === "1" ||
+    (env.ILM_ORIGIN && u.origin !== env.ILM_ORIGIN)
+  )
+    return deny();
+  const key = await crypto.subtle.importKey(
+    "raw",
+    bytes(env.ILM_KEY),
+    "AES-GCM",
+    false,
+    ["encrypt", "decrypt"],
+  );
+  const db = env.DB;
+  // Private service check: no visitor impersonation and no response body.
+  if (
+    path === "/ready" &&
+    req.method === "POST" &&
+    !h.has("Origin") &&
+    env.ILM_ORIGIN &&
+    env.ILM_DIGEST
+  ) {
+    const [nonce, proof] = (h.get("X-Ilm-Check") ?? "").split(".");
+    if (
+      !/^[a-f0-9]{32}$/.test(nonce) ||
+      proof !== (await sha(env.ILM_KEY + ":ready:" + nonce))
+    )
+      return deny();
+    const doc = await documentOf(db, key);
+    if (
+      !doc ||
+      doc.version !== env.ILM_DIGEST ||
+      !shell.html ||
+      !doc.book.origins ||
+      (await sha(doc.book.blocks.map((block) => block.text).join(""))) !==
+        doc.book.sha
+    )
+      return reply({}, 503);
+    return new Response(null, { status: 204, headers });
+  }
+  const id = owner(h, env);
+  if (!id || !env.ILM_ORIGIN) return deny();
+  if (path === "/" && req.method === "GET") {
+    return new Response(shell.html, {
+      headers: {
+        ...headers,
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Security-Policy":
+          headers["Content-Security-Policy"] +
+          "; script-src 'sha256-" +
+          shell.hash +
+          "'",
+      },
+    });
+  }
+  if (
+    !["/api/session", "/api/record"].includes(path) ||
+    h.get("X-Ilm") !== "2" ||
+    (h.has("Sec-Fetch-Site") && h.get("Sec-Fetch-Site") !== "same-origin")
+  )
+    return deny();
+  const account = await sha(env.ILM_KEY + ":user:" + id);
+  const doc = await documentOf(db, key);
+  if (!doc || doc.version !== env.ILM_DIGEST) return reply({}, 503);
+  const { book, version } = doc;
+  if (path === "/api/session" && req.method === "GET") {
+    const { results } = await db
+      .prepare(
+        "SELECT seq,op,body FROM journal WHERE account=? AND edition=? ORDER BY seq",
+      )
+      .bind(account, version)
+      .all();
+    const entries = await Promise.all(
+      results.map(async ({ seq, op, body }, i) => {
+        if (seq !== i + 1) throw Error();
+        return {
+          ...JSON.parse(
+            await open(
+              key,
+              account + ":" + version + ":" + seq + ":" + op,
+              body,
+            ),
+          ),
+          seq,
+          op,
+        };
+      }),
+    );
+    return reply({ version, book, entries });
+  }
+  if (
+    req.method !== "POST" ||
+    path !== "/api/record" ||
+    h.get("Origin") !== u.origin ||
+    h.get("Content-Type") !== "application/json"
+  )
+    return deny();
+  const body = await req.text();
+  if (body.length > 24000) return reply({}, 413);
+  const input = JSON.parse(body);
+  if (input.version !== version) return reply({}, 409);
+  return record(db, key, account, version, book, input);
+}
+export default {
+  async fetch(req, env) {
+    try {
+      return await route(req, env);
+    } catch {
+      return reply({}, 503);
+    }
+  },
+};

@@ -1,0 +1,924 @@
+import { Line } from "./Line";
+import { useMemo, useRef, useState, type ReactNode } from "react";
+import { createRoot } from "react-dom/client";
+import { Spaces, ModuleList, Panorama } from "./Atlas";
+
+import {
+  journal,
+  shelf,
+  sections,
+  type Section,
+  type Session,
+  type Item,
+  type Event,
+  type Entry,
+} from "./shelf";
+import { useNavigation, type Space } from "./navigation";
+import {
+  Back,
+  Button,
+  Cover,
+  Dialog,
+  Group,
+  Icon,
+  Meta,
+  Notice,
+  Row,
+  Tool,
+} from "./ui";
+import "./atlas/roles.css";
+import "./atlas/foundation.css";
+import "./local.css";
+import "./private.css";
+import "./online.css";
+
+const root = createRoot(document.getElementById("app")!);
+const secHeaders = { "X-Ilm": "2" };
+const tidy = (t: string) =>
+  t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const ratings: Record<string, string> = {
+  seen: "Corrigé consulté",
+  alone: "Retrouvé seul",
+  partial: "En partie",
+  again: "À revoir",
+};
+function locked() {
+  root.render(
+    <main>
+      <h1>Bibliothèque privée</h1>
+      <p>
+        Une connexion active à votre compte est nécessaire pour lire et
+        enregistrer.
+      </p>
+      <Button id="again" run={() => location.reload()}>
+        Rouvrir Ilm
+      </Button>
+    </main>,
+  );
+}
+async function load(): Promise<Session> {
+  const r = await fetch("/api/session", {
+    cache: "no-store",
+    headers: secHeaders,
+    redirect: "error",
+  });
+  if (!r.ok) throw Error();
+  const d: Session = await r.json();
+  const raw = new TextEncoder().encode(
+    d.book.blocks.map((b) => b.text).join(""),
+  );
+  const digest = Array.from(
+    new Uint8Array(await crypto.subtle.digest("SHA-256", raw)),
+    (x) => x.toString(16).padStart(2, "0"),
+  ).join("");
+  if (!navigator.onLine || digest !== d.book.sha) throw Error();
+  return d;
+}
+window.addEventListener("offline", locked);
+window.addEventListener("pagehide", () => {
+  document.body.hidden = true;
+  locked();
+});
+window.addEventListener("pageshow", (e) => {
+  if (e.persisted) location.reload();
+});
+export function App({ session }: { session: Session }) {
+  const n = useNavigation({ sf: 1 }, false, null);
+  const { sf, anchor } = n.page;
+  const {
+    items,
+    catalog,
+    book: b,
+    of,
+    id,
+  } = useMemo(() => shelf(session), [session]);
+  const [entries, apply] = useState(session.entries),
+    current = useRef(session.entries);
+  const [warning, warn] = useState(""),
+    [busy, setBusy] = useState(false),
+    [size, setSize] = useState(21);
+  const queue = useRef(Promise.resolve(true));
+  const [panel, show] = useState<"info" | "edit" | null>(null),
+    [draft, setDraft] = useState("");
+  const [query, search] = useState("");
+  const { notes, stars, read, history, latest, position } = useMemo(
+    () => journal(entries),
+    [entries],
+  );
+  const item = items.find((x) => x.at === anchor);
+  const chapters = of("chapters"),
+    questions = of("practice");
+  const progress = chapters.filter((x) => read.has(x.at)).length;
+  const next =
+    items.find((x) => x.at === position) ??
+    chapters.find((x) => !read.has(x.at)) ??
+    chapters[0];
+  const pending = questions.filter((q) =>
+    ["again", "partial", "seen"].includes(latest.get(q.at) ?? ""),
+  );
+  const todo = questions.filter((q) => !latest.has(q.at));
+  const first = pending[0] ?? todo[0] ?? questions[0];
+  const send = (event: Event) => {
+    const op = crypto.randomUUID();
+    const run = async () => {
+      setBusy(true);
+      const base = current.current.length;
+      const body = JSON.stringify({
+        event,
+        op,
+        base,
+        version: session.version,
+      });
+      try {
+        const res = await fetch("/api/record", {
+          method: "POST",
+          cache: "no-store",
+          headers: { ...secHeaders, "Content-Type": "application/json" },
+          redirect: "error",
+          body,
+          keepalive: true,
+        });
+        if (res.status === 401 || res.status === 403) {
+          locked();
+          return false;
+        }
+        if (res.status === 409) {
+          warn(
+            "Une modification plus récente existe. Rechargez la bibliothèque avant de continuer.",
+          );
+          return false;
+        }
+        if (!res.ok) throw Error();
+        const reply: Entry = await res.json();
+        if (reply.seq !== base + 1 || reply.op !== op) throw Error();
+        current.current = [...current.current, reply];
+        apply(current.current);
+        return true;
+      } catch {
+        try {
+          const fresh = await load();
+          if (
+            fresh.version === session.version &&
+            fresh.entries.some((x) => x.op === op)
+          ) {
+            current.current = fresh.entries;
+            apply(fresh.entries);
+            return true;
+          }
+        } catch {
+          /* Keep the action unconfirmed. */
+        }
+        warn(
+          "Enregistrement non confirmé. Rouvrez la bibliothèque pour vérifier.",
+        );
+        return false;
+      } finally {
+        setBusy(false);
+      }
+    };
+    queue.current = queue.current.then((ok) => (ok ? run() : false));
+    return queue.current;
+  };
+  const go = (x: Item, area?: Space) => {
+    const target =
+      area ?? (x.section === "practice" ? 16 : x.section === "words" ? 10 : 2);
+    n.go(
+      {
+        sf: x.section === "practice" ? 17 : 5,
+        anchor: x.at,
+        book: id,
+        area: target,
+        part: x.i + 1,
+      },
+      "M02",
+    );
+    if (
+      ["chapters", "passages", "blocks"].includes(x.section) &&
+      position !== x.at
+    )
+      void send({ kind: "position", at: x.at, value: "" });
+  };
+  const list = (section: Section) =>
+    n.go({
+      sf: 6,
+      scope: section,
+      book: id,
+      area: section === "words" ? 10 : 2,
+    });
+  const openSession = () => n.go({ sf: 4, area: 2, book: id });
+  const label = (k: Section) => sections.find(([key]) => key === k)![1];
+  const edit = () => {
+    setDraft(notes.get(item!.at) ?? "");
+    show("edit");
+  };
+  const row = (x: Item, desc?: string) => (
+    <Row
+      key={x.at}
+      id={(sf === 11 && desc ? "note-" : "go-") + x.section + "-" + x.i}
+      icon={stars.has(x.at) ? "tag" : read.has(x.at) ? "tick" : "page"}
+      desc={
+        desc ??
+        (x.section === "practice"
+          ? (ratings[latest.get(x.at) ?? ""] ?? "À essayer")
+          : x.section === "words"
+            ? x.body[0]
+            : x.section === "cards"
+              ? "Fiche · " + (x.i + 1)
+              : x.body[0].slice(0, 95) + (x.body[0].length > 95 ? "…" : ""))
+      }
+      run={() => go(x)}
+    >
+      <Line text={x.title} />
+    </Row>
+  );
+  const count = (s: Section) => of(s).length;
+  const links = sections.map(([key, title, icon]) => (
+    <Row
+      key={key}
+      id={key}
+      icon={icon}
+      desc={count(key) + (key === "practice" ? " exercices" : " éléments")}
+      run={() => (key === "practice" ? n.tab(16, true) : list(key))}
+    >
+      {title}
+    </Row>
+  ));
+  const stats = (
+    <Group title="Mon parcours">
+      <div className="progress">
+        <b>
+          {progress} sur {chapters.length} sections lues
+        </b>
+        <progress value={progress} max={chapters.length} />
+        <Meta>
+          {history.length} tentatives · {pending.length} à reprendre
+        </Meta>
+        <Meta>
+          {questions.filter((x) => latest.get(x.at) === "alone").length} rappels
+          déclarés autonomes. La maîtrise n’a pas été évaluée.
+        </Meta>
+      </div>
+    </Group>
+  );
+  const close = () => show(null);
+  function index(s: Section) {
+    return (
+      <>
+        <Back run={n.back} />
+        <h1>{label(s)}</h1>
+        {s === "references" && (
+          <Notice title="À vérifier">
+            Extraits de la transcription. Aucune authentification externe.
+          </Notice>
+        )}
+        {s === "words" && <Meta>Équivalents pédagogiques en contexte.</Meta>}
+        <Group title={count(s) + " éléments"}>{of(s).map((x) => row(x))}</Group>
+      </>
+    );
+  }
+  function page(): ReactNode {
+    if (item) {
+      const peers = of(item.section);
+      const advance = () => {
+        const x = peers[item!.i + 1];
+        if (x) go(x);
+        else openSession();
+      };
+      const attempt = history.filter((h) => h.event.at === item.at);
+      const voice =
+        item.section === "blocks"
+          ? "Texte original"
+          : b.origins[item.section][item.i][0] === "claude"
+            ? "Claude · révision Codex"
+            : "Édition Codex";
+      const source = (
+        <details>
+          <summary>Source · passage {item.source}</summary>
+          <blockquote>
+            <Line text={item.proof} />
+          </blockquote>
+          {b.result.passages[item.source - 1].constraints.map((x, i) => (
+            <Meta key={i}>{x}</Meta>
+          ))}
+          <Button id="source" run={() => go(of("blocks")[item.source - 1])}>
+            Lire en contexte
+          </Button>
+        </details>
+      );
+      return (
+        <div key={item.at} className="study">
+          <div className="bar">
+            <Back run={n.back} />
+            <Tool
+              id="contents"
+              icon="list"
+              label="Sommaire"
+              run={() =>
+                item.section === "practice"
+                  ? n.tab(16, true)
+                  : list(item.section)
+              }
+            />
+            <Button
+              id="smaller"
+              run={() => setSize((x) => Math.max(17, x - 2))}
+            >
+              A−
+            </Button>
+            <Button id="bigger" run={() => setSize((x) => Math.min(33, x + 2))}>
+              A+
+            </Button>
+            <button
+              id="star"
+              aria-label="Favori"
+              aria-pressed={stars.has(item.at)}
+              disabled={busy}
+              onClick={() =>
+                send({
+                  kind: "star",
+                  at: item.at,
+                  value: stars.has(item.at) ? "0" : "1",
+                })
+              }
+            >
+              <Icon name="tag" />
+            </button>
+            <Tool id="annotate" icon="pen" label="Annoter" run={edit} />
+          </div>
+          <div className="cap">
+            {label(item.section)} · {item.i + 1} / {peers.length}
+          </div>
+          <article className="prose">
+            <h1>
+              <Line text={item.title} />
+            </h1>
+            <Meta>{voice}</Meta>
+            {item.section === "practice" ? (
+              <Practice
+                key={item.at + attempt.length}
+                x={item}
+                source={source}
+                save={send}
+                busy={busy}
+                next={advance}
+                last={item.i === peers.length}
+                finish={() => n.tab(16, true)}
+                attempt={attempt}
+              />
+            ) : (
+              <>
+                {item.section === "blocks" || item.section === "passages" ? (
+                  <>
+                    <Meta>
+                      {b.blocks[item.i].speaker} ·{" "}
+                      {item.section === "blocks"
+                        ? "Copie reçue, sans correction"
+                        : "Lecture corrigée sans vérification audio"}
+                    </Meta>
+                    <p className="verbatim">
+                      <Line text={item.body[0]} />
+                    </p>
+                    {b.result.notes
+                      .filter((x) => x.source === item.i + 1)
+                      .map((x, i) => (
+                        <aside key={i}>
+                          <Line text={x.reading} /> · <Line text={x.caution} />
+                        </aside>
+                      ))}
+                    <Button
+                      id="compare"
+                      run={() =>
+                        go(
+                          of(item.section === "blocks" ? "passages" : "blocks")[
+                            item.i
+                          ],
+                        )
+                      }
+                    >
+                      {item.section === "blocks"
+                        ? "Voir la correction"
+                        : "Comparer à l’original"}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    {item.section === "graphics" ? (
+                      <figure>
+                        <div className="relation">
+                          <b>
+                            <Line text={item.body[0]} />
+                          </b>
+                          <Icon name="down" />
+                          <Line text={item.body[1]} />
+                          <Icon name="down" />
+                          <b>
+                            <Line text={item.body[2]} />
+                          </b>
+                        </div>
+                        <figcaption>
+                          <Line text={item.body[3]} />
+                        </figcaption>
+                      </figure>
+                    ) : item.section === "cards" ? (
+                      <details className="practice">
+                        <summary>Retrouver l’idée</summary>
+                        <p>
+                          <Line text={item.body[0]} />
+                        </p>
+                      </details>
+                    ) : item.section === "references" ? (
+                      <>
+                        <aside>
+                          Extrait brut non authentifié. À vérifier avant de
+                          citer.
+                        </aside>
+                        <p>
+                          <Line text={item.proof} />
+                        </p>
+                      </>
+                    ) : (
+                      item.body.map((p, i) => (
+                        <p key={i}>
+                          <Line text={p} />
+                        </p>
+                      ))
+                    )}
+                    {source}
+                  </>
+                )}
+                <div className="actions">
+                  {item.i > 0 && (
+                    <Button id="prev" run={() => go(peers[item.i - 1])}>
+                      Précédent
+                    </Button>
+                  )}
+                  <Button id="next" cls="primary" run={advance}>
+                    {item.i + 1 < peers.length ? "Suivant" : "La séance"}
+                  </Button>
+                </div>
+                {item.section === "chapters" && (
+                  <button
+                    id="read"
+                    disabled={busy}
+                    aria-pressed={read.has(item.at)}
+                    onClick={() =>
+                      send({
+                        kind: "read",
+                        at: item.at,
+                        value: read.has(item.at) ? "0" : "1",
+                      })
+                    }
+                  >
+                    <Icon name="tick" />
+                    {read.has(item.at) ? "Lu · Annuler" : "Marquer comme lu"}
+                  </button>
+                )}
+              </>
+            )}
+          </article>
+          <Group
+            title="Mon carnet"
+            extra={
+              <Button id="note" run={edit}>
+                {notes.has(item.at) ? "Modifier" : "Annoter"}
+              </Button>
+            }
+          >
+            {notes.has(item.at) ? (
+              <p className="mine">
+                <Line text={notes.get(item.at)!} />
+              </p>
+            ) : (
+              <Meta>Aucune note sur ce passage.</Meta>
+            )}
+          </Group>
+        </div>
+      );
+    }
+    switch (sf) {
+      case 1:
+        return (
+          <>
+            <div className="day">
+              <h1>Aujourd’hui</h1>
+              <span className="date">
+                {new Date().toLocaleDateString("fr-FR", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </span>
+            </div>
+            <Panorama>
+              <div className="cap">
+                <Icon name="tag" />
+                {position ? "Reprendre" : "À découvrir"} · Séance 01
+              </div>
+              <h1>{b.title}</h1>
+              <p>{position ? next.title : b.subtitle}</p>
+              <div className="actions">
+                <Button id="resume" cls="primary" run={() => go(next)}>
+                  {position ? "Reprendre" : "Commencer"}
+                </Button>
+                <Button id="session" icon="book" run={openSession}>
+                  La séance
+                </Button>
+              </div>
+            </Panorama>
+            <div className="quick">
+              <Button
+                id="review"
+                cls="shortcut"
+                icon="cards"
+                run={() => n.tab(16, true)}
+              >
+                <b>Réviser</b>
+                <small>
+                  {pending.length
+                    ? pending.length + " à revoir"
+                    : "Rappel actif"}
+                </small>
+              </Button>
+              <Button
+                id="summary"
+                cls="shortcut"
+                icon="page"
+                run={() => go(of("synthesis")[0])}
+              >
+                <b>Synthèse</b>
+                <small>{count("synthesis")} points</small>
+              </Button>
+              <Button
+                id="figures"
+                cls="shortcut"
+                icon="tree"
+                run={() => list("graphics")}
+              >
+                <b>Schémas</b>
+                <small>{count("graphics")} visuels</small>
+              </Button>
+            </div>
+            <div className="pair">
+              <Group
+                title="Bibliothèque"
+                extra={
+                  <Button id="all" run={() => n.tab(2, true)}>
+                    Cours
+                  </Button>
+                }
+              >
+                <Row cover={4} id="module" run={openSession} desc={b.subtitle}>
+                  {b.title}
+                </Row>
+                {links[2]}
+                {links[4]}
+              </Group>
+              {stats}
+            </div>
+          </>
+        );
+      case 2:
+        return (
+          <>
+            <div className="cap">Bibliothèque</div>
+            <h1>Cours</h1>
+            <ModuleList matches={catalog.modules} open={openSession} />
+          </>
+        );
+      case 4:
+        return (
+          <>
+            <Back run={n.back} />
+            <div className="opening">
+              <div>
+                <div className="cap">Séance 01 · Français & arabe</div>
+                <h1>{b.title}</h1>
+                <Meta>{b.subtitle}</Meta>
+              </div>
+              <Cover num={4} />
+            </div>
+            <div className="pair">
+              <Group title="Étudier">{links.slice(0, 6)}</Group>
+              <aside>
+                <Group title="Sources">{links.slice(6)}</Group>
+                {stats}
+              </aside>
+            </div>
+          </>
+        );
+      case 6:
+        return index(n.page.scope as Section);
+      case 9:
+      case 10: {
+        const hits = (sf === 10 ? of("words") : items).filter((x) =>
+          tidy(
+            x.title +
+              " " +
+              (x.section === "practice" ? x.body[0] : x.body.join(" ")),
+          ).includes(tidy(query.trim())),
+        );
+        return (
+          <>
+            {sf === 9 && <Back run={n.back} />}
+            <h1>{sf === 9 ? "Recherche" : "Vocabulaire"}</h1>
+            <input
+              type="search"
+              autoComplete="off"
+              autoCorrect="off"
+              spellCheck={false}
+              aria-label="Recherche"
+              placeholder="Rechercher en français ou en arabe"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+            <Group title={hits.length + " résultats"}>
+              {hits.map((x) =>
+                row(
+                  x,
+                  x.section === "words"
+                    ? x.body[0]
+                    : label(x.section) + " · " + (x.i + 1),
+                ),
+              )}
+            </Group>
+          </>
+        );
+      }
+      case 11:
+        return (
+          <>
+            <div className="cap">Espace personnel</div>
+            <h1>Carnet</h1>
+            <Group title="Mes annotations">
+              {notes.size ? (
+                [...notes].map(([key, v]) =>
+                  row(
+                    items.find((x) => x.at === key)!,
+                    v,
+                  ),
+                )
+              ) : (
+                <Meta>Utilisez le stylo dans un support pour annoter.</Meta>
+              )}
+            </Group>
+            <Group title="Favoris">
+              {stars.size ? (
+                items.filter((x) => stars.has(x.at)).map((x) => row(x))
+              ) : (
+                <Meta>Ajoutez un favori depuis le lecteur.</Meta>
+              )}
+            </Group>
+          </>
+        );
+      case 16:
+        return (
+          <>
+            <div className="cap">Rappel actif</div>
+            <h1>Révisions</h1>
+            <div className="feature">
+              <div>
+                <h2>
+                  {pending.length
+                    ? pending.length + " à reprendre"
+                    : todo.length
+                      ? todo.length + " à découvrir"
+                      : "Revoir à votre rythme"}
+                </h2>
+                <p>Essayez sans regarder, puis comparez votre réponse.</p>
+                <Button id="train" cls="primary" run={() => go(first)}>
+                  Commencer
+                </Button>
+              </div>
+              <Cover num={3} />
+            </div>
+            {stats}
+            <Group title="Exercices">
+              {questions.map((x) => row(x, x.body[0]))}
+            </Group>
+            <Group title="Historique">
+              {history.length ? (
+                [...history].reverse().map((h) => {
+                  const x = JSON.parse(h.event.value);
+                  return (
+                    <details key={h.op}>
+                      <summary>
+                        {items.find((i) => i.at === h.event.at)?.title} ·{" "}
+                        {ratings[x.rating]}
+                      </summary>
+                      <Meta>{new Date(h.time).toLocaleString("fr-FR")}</Meta>
+                      <p className="mine">
+                        <Line text={x.answer || "Sans réponse"} />
+                      </p>
+                    </details>
+                  );
+                })
+              ) : (
+                <Meta>Vos tentatives enregistrées apparaîtront ici.</Meta>
+              )}
+            </Group>
+          </>
+        );
+    }
+  }
+  return (
+    <>
+      <header>
+        <div className="top">
+          <div>
+            <button className="brand" id="brand" onClick={() => n.tab(1, true)}>
+              <svg width="40" viewBox="0 0 48 48" aria-hidden="true" />
+              Ilm
+            </button>
+          </div>
+          <Spaces
+            space={n.space}
+            tab={(s) => {
+              search("");
+              n.tab(s, true);
+            }}
+          />
+          <div>
+            <Tool
+              id="search"
+              label="Recherche globale"
+              icon="find"
+              run={() => {
+                search("");
+                n.go({ sf: 9 });
+              }}
+            />
+            <Tool
+              id="menu"
+              label="Compte"
+              icon="menu"
+              run={() => show("info")}
+            />
+          </div>
+        </div>
+      </header>
+      <main
+        className={"online sf" + sf + (item ? " private" : "")}
+        ref={n.main}
+        tabIndex={-1}
+        style={{ "--size": size + "px" } as React.CSSProperties}
+      >
+        {warning && (
+          <Notice title="Synchronisation suspendue">
+            {warning}{" "}
+            <button onClick={() => location.reload()}>Recharger</button>
+          </Notice>
+        )}
+        {page()}
+        <div role="status" className="saved">
+          {busy
+            ? "Enregistrement…"
+            : warning
+              ? "Synchronisation suspendue"
+              : "Espace privé · En ligne"}
+        </div>
+      </main>
+      {panel === "edit" && item && (
+        <Dialog title="Annotation personnelle" close={close}>
+          <Meta>{item.title}</Meta>
+          <textarea
+            aria-label="Annotation"
+            spellCheck={false}
+            autoCorrect="off"
+            autoComplete="off"
+            maxLength={3000}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+          />
+          <button
+            className="primary"
+            disabled={busy || !!warning}
+            id="save"
+            onClick={async () => {
+              if (
+                await send({ kind: "note", at: item.at, value: draft.trim() })
+              )
+                close();
+            }}
+          >
+            {draft.trim() ? "Enregistrer" : "Effacer la note"}
+          </button>
+          {warning && <p>{warning}</p>}
+        </Dialog>
+      )}
+      {panel === "info" && (
+        <Dialog title="Ilm · Espace privé" close={close}>
+          <p>
+            Accès réservé à votre compte ChatGPT. Le hors-ligne est désactivé.
+            Les écrits sont conservés par version.
+          </p>
+          <p>
+            Copie fournie par le propriétaire. Supports Claude relus et
+            complétés par Codex. Aucun contrôle audio ou religieux externe. Les
+            références restent à vérifier.
+          </p>
+          <Meta>
+            Révision {b.release.slice(0, 12)} · Original {b.sha.slice(0, 12)}
+          </Meta>
+          <a href="/signout-with-chatgpt?return_to=/" target="_top">
+            Se déconnecter
+          </a>
+        </Dialog>
+      )}
+    </>
+  );
+}
+function Practice({
+  x,
+  source,
+  save,
+  busy,
+  next,
+  last,
+  finish,
+  attempt,
+}: {
+  x: Item;
+  source: ReactNode;
+  save: (e: Event) => Promise<boolean>;
+  busy: boolean;
+  next: () => void;
+  last: boolean;
+  finish: () => void;
+  attempt: Entry[];
+}) {
+  const [answer, set] = useState(""),
+    [revealed, reveal] = useState(false);
+  const guard = useRef(false);
+  async function rate(rating: string) {
+    if (guard.current) return;
+    guard.current = true;
+    if (
+      await save({
+        kind: "attempt",
+        at: x.at,
+        value: JSON.stringify({ answer, rating }),
+      })
+    ) {
+      if (last) finish();
+      else next();
+    } else guard.current = false;
+  }
+  return (
+    <div className="practice">
+      <Meta>Auto-évaluation · {attempt.length} essais</Meta>
+      <p>
+        <Line text={x.body[0]} />
+      </p>
+      {!revealed ? (
+        <>
+          <textarea
+            maxLength={3000}
+            aria-label="Votre réponse"
+            value={answer}
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            onChange={(e) => set(e.target.value)}
+          />
+          <Button id="reveal" cls="primary" run={() => reveal(true)}>
+            Comparer ma réponse
+          </Button>
+        </>
+      ) : (
+        <>
+          <Meta>Votre réponse</Meta>
+          <p>
+            <Line text={answer || "Sans réponse"} />
+          </p>
+          {x.body.slice(1).map((v, i) => (
+            <div key={i}>
+              <Meta>{["Corrigé", "Critères", "Explication"][i]}</Meta>
+              <p>
+                <Line text={v} />
+              </p>
+            </div>
+          ))}
+          {source}
+          <div className="actions">
+            {(answer.trim() ? ["again", "partial", "alone"] : ["seen"]).map(
+              (k) => (
+                <button
+                  key={k}
+                  className="link"
+                  id={k}
+                  disabled={busy}
+                  onClick={() => rate(k)}
+                >
+                  {ratings[k]}
+                </button>
+              ),
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+void load()
+  .then((session) => root.render(<App session={session} />))
+  .catch(locked);

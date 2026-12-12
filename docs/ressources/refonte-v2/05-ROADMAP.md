@@ -21,6 +21,10 @@ Dernière mise à jour : 12 décembre 2026 — P00/P01/P02 validés, P03-A valid
 | P12 | Recette finale | iPhone, ordinateur, PWA, données, performances, sources, E2E | À faire |
 | P13 | Mise en service | Sauvegarde, migration validée si nécessaire, rollback, accord explicite de déploiement | À faire |
 
+### D062 — premier accès privé · À valider
+
+[Mandat borné au cours D061](missions/D062-V2-PRIVEE-CODEX.md). Instance privée séparée en ligne. Contrôles et limites dans [J0089](07-JOURNAL.md). Prochaine vérification sur Safari avec le compte propriétaire. Aucune extension à la production générale ou aux imports récurrents.
+
 ## Découpage proposé de P01
 
 | Sous-lot | Responsable | Livrable | État |

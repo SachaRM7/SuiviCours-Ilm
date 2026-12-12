@@ -49,6 +49,7 @@ export type Page = {
   q?: string;
   scope?: string;
   anchor?: string;
+  area?: Space;
   mark?: string;
   quote?: string;
   part?: number;
@@ -64,7 +65,11 @@ type Trail = {
   stack: Stack;
   tabs: Partial<Record<Space, Stack>>;
 };
-export function useNavigation(initial: Page, long = false, resumeKey = "") {
+export function useNavigation(
+  initial: Page,
+  long = false,
+  resumeKey: string | null = "",
+) {
   const [trail, setTrail] = useState<Trail>({
     space: menu.find((x) => x[0] === initial.sf)?.[0] ?? 2,
     stack: [initial],
@@ -77,7 +82,9 @@ export function useNavigation(initial: Page, long = false, resumeKey = "") {
   const reading = useRef<Page | undefined>(
     long
       ? { sf: 5, kind: "course", part: 3 }
-      : (JSON.parse(localStorage.getItem(resumeKey) ?? "null") ?? undefined),
+      : resumeKey === null
+        ? undefined
+        : (JSON.parse(localStorage.getItem(resumeKey) ?? "null") ?? undefined),
   );
   const move = useRef<Move | null>(null);
   const prev = useRef(space);
@@ -98,7 +105,7 @@ export function useNavigation(initial: Page, long = false, resumeKey = "") {
       y: scrollY,
       focus: focus || page.focus,
     };
-    if (page.sf === 5 && space === 2) {
+    if (resumeKey !== null && page.sf === 5 && space === 2) {
       reading.current = here;
       try {
         localStorage.setItem(resumeKey, JSON.stringify(here));
@@ -130,7 +137,11 @@ export function useNavigation(initial: Page, long = false, resumeKey = "") {
     }
     const dest =
       page.sf === 1 ? ([16, 20, 21].includes(to.sf) ? 16 : 2) : space;
-    commit(cur, { ...cur, space: dest, stack: [...cur.stack, to] }, m);
+    commit(
+      cur,
+      { ...cur, space: to.area ?? dest, stack: [...cur.stack, to] },
+      m,
+    );
   }
   function tab(n: Space, root = false) {
     if (!root && space === n && n !== 1) return;

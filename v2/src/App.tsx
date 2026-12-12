@@ -1,3 +1,4 @@
+import { Spaces } from "./Atlas";
 import { useEffect, useState, type ReactNode } from "react";
 import { canOpen, key, record, type Attempt } from "./domain";
 import { asCatalog, bookId, get, ref } from "./corpus";
@@ -5,7 +6,7 @@ import { menu, useNavigation, type Page } from "./navigation";
 import { Home, Library, ModuleView, Session } from "./Course";
 import { Reader, Detail } from "./Reader";
 import { Review } from "./Review";
-import { Button, Dialog, Icon, Meta, Notice, Tool } from "./ui";
+import { Button, Dialog, Meta, Notice, Tool } from "./ui";
 import { Personal, Editor, Downloads, Continuity, PrintView } from "./Personal";
 import { Directory, Versions, Graphic } from "./Directory";
 import type { Study } from "./study";
@@ -454,19 +455,7 @@ function Workspace({
               </button>
             )}
           </div>
-          <nav aria-label="Espaces">
-            {menu.map(([id, text, k]) => (
-              <button
-                key={id}
-                id={"tab" + id}
-                aria-current={space === id ? "page" : undefined}
-                onClick={() => n.tab(id)}
-              >
-                <Icon name={k} />
-                {text}
-              </button>
-            ))}
-          </nav>
+          <Spaces space={space} tab={n.tab} />
           <div>
             <Tool
               id="search"

@@ -1,3 +1,4 @@
+import { ModuleList, Panorama } from "./Atlas";
 import { bookId, get, names } from "./corpus";
 import { Entrance } from "./Workshop";
 import { useState } from "react";
@@ -88,27 +89,10 @@ export function Library({
           Hors ligne
         </Button>
       </div>
-      {["En cours", "À venir", "Terminés"].map((t, i) => {
-        const items = matches.filter((m) => m.state === i);
-        return (
-          items.length > 0 && (
-            <Group key={i} title={t}>
-              {items.map((m) => (
-                <Row
-                  cls="module"
-                  id={m.id}
-                  key={m.id}
-                  cover={m.cover}
-                  desc={m.description}
-                  run={() => s.nav.go({ sf: 3, module: m.id })}
-                >
-                  {m.title}
-                </Row>
-              ))}
-            </Group>
-          )
-        );
-      })}
+      <ModuleList
+        matches={matches}
+        open={(id) => s.nav.go({ sf: 3, module: id })}
+      />
       {!matches.length && <Meta>Aucun module avec ces filtres.</Meta>}
       {filters.some(Boolean) && (
         <Button id="clear" icon="close" run={() => setFilters(["", ""])}>
@@ -262,51 +246,48 @@ export function Home({ study: s }: { study: Study }) {
           <time dateTime="2026-12-12">12 déc. 2026</time>
         </div>
       </div>
-      <section className="hero">
-        <div className="panorama" />
-        <div className="heroText">
-          <div className="cap">
-            <Icon name="tag" />
-            {ready ? "Reprendre" : "À consulter"} · {module.title}
-          </div>
-          <h1>
-            {ready
-              ? title
-              : s.model.offline
-                ? "Copie partielle"
-                : "Publication suspendue"}
-          </h1>
-          <p>
-            {ready
-              ? (s.data.partial ? "Extrait · " : "") +
-                "Séance " +
-                String(s.book.number).padStart(2, "0") +
-                " · Partie " +
-                part +
-                " · v" +
-                l.version
-              : "Le contexte nécessaire est incomplet."}
-          </p>
-          <div className="actions">
-            {ready && (
-              <Button
-                id="resume"
-                cls="primary"
-                run={() =>
-                  go({ book, ...(reading ?? { sf: 5, part, kind }) }, "M02")
-                }
-              >
-                <span>
-                  Reprendre<span> la lecture</span>
-                </span>
-              </Button>
-            )}
-            <Button id="session" icon="book" run={() => go({ sf: 4, book })}>
-              La séance
-            </Button>
-          </div>
+      <Panorama>
+        <div className="cap">
+          <Icon name="tag" />
+          {ready ? "Reprendre" : "À consulter"} · {module.title}
         </div>
-      </section>
+        <h1>
+          {ready
+            ? title
+            : s.model.offline
+              ? "Copie partielle"
+              : "Publication suspendue"}
+        </h1>
+        <p>
+          {ready
+            ? (s.data.partial ? "Extrait · " : "") +
+              "Séance " +
+              String(s.book.number).padStart(2, "0") +
+              " · Partie " +
+              part +
+              " · v" +
+              l.version
+            : "Le contexte nécessaire est incomplet."}
+        </p>
+        <div className="actions">
+          {ready && (
+            <Button
+              id="resume"
+              cls="primary"
+              run={() =>
+                go({ book, ...(reading ?? { sf: 5, part, kind }) }, "M02")
+              }
+            >
+              <span>
+                Reprendre<span> la lecture</span>
+              </span>
+            </Button>
+          )}
+          <Button id="session" icon="book" run={() => go({ sf: 4, book })}>
+            La séance
+          </Button>
+        </div>
+      </Panorama>
       <div className="quick">
         <Button
           id="review"
