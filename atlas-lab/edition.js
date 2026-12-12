@@ -66,7 +66,7 @@ function entryButton() {
   return (
     '<button class="entry" data-act="entry" aria-label="Index · Entrée de ' +
     label +
-    '">Index</button>'
+    '" title="Entrée de '+label+'">Index<span> · '+label+'</span></button>'
   );
 }
 function rememberReading() {

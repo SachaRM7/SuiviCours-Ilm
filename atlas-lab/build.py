@@ -15,7 +15,7 @@ licenses=''
 for p in sorted(src.glob('fonts/*.woff2')):
     fonts+='@font-face{font-family:"'+p.stem+'";src:url(data:font/woff2;base64,'+base64.b64encode(p.read_bytes()).decode()+');font-weight:100 900;}'
     licenses+='\n'+p.stem+'\n'+p.with_suffix('.txt').read_text()
-css=fonts+read("style.css").replace("col.svg","data:image/svg+xml;base64,"+base64.b64encode((src/"art/col.svg").read_bytes()).decode())
+css=fonts+read("roles.css")+read("style.css").replace("col.svg","data:image/svg+xml;base64,"+base64.b64encode((src/"art/col.svg").read_bytes()).decode())
 css+=read("edition.css")+read("finition.css")
 data={}
 for line in read("states.txt").splitlines():

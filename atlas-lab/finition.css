@@ -7,3 +7,18 @@
 .illustrated>div{padding-inline:19px}
 .blank{padding-top:12px}
 }
+.entry span{display:none}
+@media(min-width:1200px){.entry span{display:inline}}
+.entry{padding-inline:6px;min-width:52px}
+#toast {pointer-events:none}
+:focus-visible{scroll-margin-block:86px}
+.night{--focus:var(--rust);--hover:#1b5962;--selection:#634f24}
+@media(min-width:901px){
+.night .sf1 .panorama{mask-image:linear-gradient(to right,transparent 30%,black 65%)}
+}
+@media(prefers-contrast:more){:root{--line:var(--muted)}}
+
+@media(min-width:601px) and (max-width:900px){
+ .atlas .sf1 .hero .panorama{height:clamp(170px,30vw,245px);background-position:82% 55%}
+}
+.night{--warning:#ffe3bf;--warningBg:#46342f}

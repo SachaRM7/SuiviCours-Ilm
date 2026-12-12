@@ -1,26 +1,11 @@
 * {
   box-sizing: border-box;
 }
-:root {
-  --base: #f7f6ef;
-  --sheet: #fffef9;
-  --ink: #203651;
-  --muted: #52647a;
-  --sea: #12616a;
-  --pale: #e4ede7;
-  --line: #cbd4d1;
-  --rust: #994a2c;
-  --serif: "source-serif-4", serif;
-  --sans: "dm-sans", sans-serif;
-  --arab: "noto-naskh-arabic", serif;
-  --pad: 5vw;
-  --width: 1160px;
-}
 body {
   margin: 0;
   background: var(--base);
   color: var(--ink);
-  font: 16px/1.5 var(--sans);
+  font: var(--body)/var(--leading) var(--sans);
   overflow-wrap: anywhere;
 }
 button,
@@ -38,8 +23,8 @@ button {
   align-items: center;
   gap: 10px;
   font-weight: 600;
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--hit);
+  min-width: var(--hit);
   padding: 0;
   cursor: pointer;
   transition:
@@ -54,7 +39,7 @@ button:hover {
   color: var(--sea);
 }
 :focus-visible {
-  outline: 3px solid var(--rust);
+  outline: var(--focusRing) solid var(--focus);
   outline-offset: 3px;
 }
 main:focus {
@@ -222,7 +207,7 @@ main:not(.sf1, .sf4, .sf2, .sf3, .sf28, .split) {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: var(--largeRadius);
   background: #e4ece3;
 }
 .panorama {
@@ -260,12 +245,12 @@ main:not(.sf1, .sf4, .sf2, .sf3, .sf28, .split) {
   color: #40566a;
 }
 .actions {
-  gap: 12px 24px;
+  gap: var(--space3) 24px;
   flex-wrap: wrap;
   margin-top: 24px;
 }
 .primary {
-  border-radius: 12px;
+  border-radius: var(--actionRadius);
   background: var(--sea);
   padding: 14px 21px;
   min-height: 52px;
@@ -276,7 +261,7 @@ main:not(.sf1, .sf4, .sf2, .sf3, .sf28, .split) {
 }
 .primary:hover {
   color: #fff;
-  background: #134b54;
+  background: var(--hover);
 }
 .primary .icon,
 .heading .icon {
@@ -312,8 +297,8 @@ section:not(.hero) {
   margin: 34px 0 24px;
 }
 .heading {
-  gap: 12px;
-  min-height: 44px;
+  gap: var(--space3);
+  min-height: var(--hit);
   margin-bottom: 12px;
 }
 .row {
@@ -364,13 +349,13 @@ section:not(.hero) {
 .print {
   width: 54px;
   height: 54px;
-  border-radius: 9px;
+  border-radius: var(--smallRadius);
   flex: none;
 }
 .invites {
   background: #eeeee3;
   padding: 3px 22px;
-  border-radius: 16px;
+  border-radius: var(--coverRadius);
 }
 .invites .row {
   padding-block: 22px;
@@ -414,7 +399,7 @@ article .cap,
   display: flex;
   gap: 14px;
   padding: 17px;
-  border-radius: 12px;
+  border-radius: var(--actionRadius);
   background: var(--pale);
   margin: 18px 0;
   align-items: flex-start;
@@ -452,7 +437,7 @@ body:has(.sf5) {
   font-size: 14px;
 }
 article {
-  max-width: 674px;
+  max-width: var(--reader);
   margin: 40px auto;
 }
 article h1 {
@@ -460,7 +445,7 @@ article h1 {
   margin-bottom: 28px;
 }
 .prose p {
-  font: 400 var(--size)/1.72 var(--serif);
+  font: 400 var(--size)/var(--prose) var(--serif);
   color: var(--ink);
   margin: 1em 0;
   letter-spacing: -0.008em;
@@ -469,7 +454,7 @@ article h1 {
   margin-top: 1.2em;
 }
 [lang="ar"] {
-  font: 500 1.38em/1.85 var(--arab);
+  font: 500 1.38em/var(--vowels) var(--arab);
   letter-spacing: normal;
 }
 .ar {
@@ -480,7 +465,7 @@ article h1 {
   padding-right: 20px;
 }
 .marked p:first-child {
-  background: #f8eab9;
+  background: var(--selection);
 }
 .split {
   display: grid;
@@ -514,7 +499,7 @@ dialog {
   width: 100%;
   border-radius: 18px;
   max-height: 86dvh;
-  padding: 24px;
+  padding: var(--space6);
   animation: open 0.2s ease-out;
 }
 dialog::backdrop {
@@ -541,7 +526,7 @@ select {
   background: var(--sheet);
   font-size: 16px;
   font-weight: 400;
-  border-radius: 9px;
+  border-radius: var(--smallRadius);
 }
 #toast:not(:empty) {
   position: fixed;
@@ -551,7 +536,7 @@ select {
   padding: 12px 18px;
   background: var(--ink);
   color: var(--sheet);
-  border-radius: 12px;
+  border-radius: var(--actionRadius);
   width: max-content;
   max-width: 90%;
   z-index: 6;
@@ -733,7 +718,7 @@ select {
   }
   .primary {
     font-size: 15px;
-    gap: 12px;
+    gap: var(--space3);
     padding: 12px 16px;
     min-height: 48px;
   }
@@ -752,7 +737,7 @@ select {
     flex-wrap: wrap;
   }
   .row {
-    gap: 12px;
+    gap: var(--space3);
     padding: 14px 0;
   }
   .row b {
@@ -873,7 +858,7 @@ select {
   gap: 6%;
   padding: 32px;
   background: var(--pale);
-  border-radius: 16px;
+  border-radius: var(--coverRadius);
 }
 .feature .print {
   width: 26%;
@@ -888,8 +873,8 @@ select {
   background: var(--sheet);
   padding: clamp(22px, 6vw, 64px);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: 0 6px var(--pale);
+  border-radius: var(--coverRadius);
+  box-shadow: var(--shadowLeaf);
 }
 .practice {
   border-top: 5px solid var(--rust);
@@ -919,15 +904,15 @@ select {
 }
 .diagram {
   font: 500 24px/1.6 var(--serif);
-  padding: 24px;
+  padding: var(--space6);
   background: var(--pale);
   margin-bottom: 20px;
   text-align: center;
 }
 .sf29 .call,
 .warning .call {
-  background: #f7e7d6;
-  color: #633f2c;
+  background: var(--warningBg);
+  color: var(--warning);
 }
 .sf29 .call .meta,
 .warning .meta {
@@ -936,7 +921,7 @@ select {
 .sf28 .pair > aside {
   background: var(--sheet);
   padding: 0 24px;
-  border-radius: 16px;
+  border-radius: var(--coverRadius);
   align-self: start;
 }
 .sf28 .row[data-act="29"] i {
@@ -1162,7 +1147,7 @@ body {
     height: auto;
     grid-column: span 2;
     aspect-ratio: 1.55;
-    border-radius: 16px 16px 2px 2px;
+    border-radius: var(--coverRadius) 16px 2px 2px;
   }
   .sf2 .module b {
     font: 550 clamp(21px, 1.8vw, 28px)/1.2 var(--serif);
@@ -1410,7 +1395,7 @@ body:has(.sf5) header {
   .sf27 section:last-child {
     padding: 24px 32px;
     background: var(--sheet);
-    border-radius: 16px;
+    border-radius: var(--coverRadius);
   }
   :is(.sf24, .sf25) > div:has(.paper) {
     display: grid;

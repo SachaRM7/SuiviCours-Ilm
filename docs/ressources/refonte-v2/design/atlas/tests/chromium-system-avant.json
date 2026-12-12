@@ -1,0 +1,323 @@
+{
+  "name": "chromium",
+  "version": "156.0.8078.79",
+  "components": [
+    "Accueil",
+    "Bibliothèque",
+    "Module",
+    "Sommaire",
+    "Lecteur",
+    "Versions",
+    "Relation",
+    "Approfondissement",
+    "Recherche",
+    "Lexique",
+    "Recueil",
+    "Favoris",
+    "Fiche assistée",
+    "Note",
+    "Guidage",
+    "Révisions",
+    "Exercice",
+    "Retour pédagogique",
+    "Bilan",
+    "Progression",
+    "Historique",
+    "Copie",
+    "Conflit",
+    "Export",
+    "Export du carnet",
+    "Sauvegarde",
+    "Réglages",
+    "Supervision",
+    "Arbitrage",
+    "Navigation NT2",
+    "Action de reprise",
+    "Sommaire interne",
+    "Provenance",
+    "Consentement",
+    "Journal",
+    "Alerte locale",
+    "Confirmation"
+  ],
+  "combos": {
+    "rgb(18, 97, 106) / rgb(255, 254, 249)": {
+      "ratio": 7.065,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "BUTTON",
+      "text": "Ilm"
+    },
+    "rgb(82, 100, 122) / rgb(255, 254, 249)": {
+      "ratio": 6.006,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "BUTTON",
+      "text": "DÉMO"
+    },
+    "rgb(32, 54, 81) / rgb(247, 246, 239)": {
+      "ratio": 11.349,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "H1",
+      "text": "Aujourd’hui"
+    },
+    "rgb(82, 100, 122) / rgb(247, 246, 239)": {
+      "ratio": 5.598,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "SPAN",
+      "text": "Samedi 12 décembre 2026"
+    },
+    "rgb(18, 97, 106) / rgb(228, 236, 227)": {
+      "ratio": 5.913,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "DIV",
+      "text": "REPRENDRE · MÉTHODOLOGIE D’ÉTUDE"
+    },
+    "rgb(32, 54, 81) / rgb(228, 236, 227)": {
+      "ratio": 10.192,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "H1",
+      "text": "Définir et distinguer les notions"
+    },
+    "rgb(64, 86, 106) / rgb(228, 236, 227)": {
+      "ratio": 6.313,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "P",
+      "text": "Séance 04 · Partie 2 · v2"
+    },
+    "rgb(255, 255, 255) / rgb(18, 97, 106)": {
+      "ratio": 7.134,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "SPAN",
+      "text": "Reprendre"
+    },
+    "rgb(32, 54, 81) / rgb(255, 254, 249)": {
+      "ratio": 12.177,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "B",
+      "text": "Réviser"
+    },
+    "rgb(18, 97, 106) / rgb(247, 246, 239)": {
+      "ratio": 6.585,
+      "look": "atlas",
+      "num": 1,
+      "state": "",
+      "tag": "BUTTON",
+      "text": "Tous les cours"
+    },
+    "rgb(32, 54, 81) / rgb(228, 237, 231)": {
+      "ratio": 10.285,
+      "look": "atlas",
+      "num": 3,
+      "state": "",
+      "tag": "B",
+      "text": "Mardi 15 décembre à 18 h"
+    },
+    "rgb(82, 100, 122) / rgb(228, 237, 231)": {
+      "ratio": 5.073,
+      "look": "atlas",
+      "num": 11,
+      "state": "",
+      "tag": "P",
+      "text": "Gardez une notion ou un passage à votre rythme"
+    },
+    "rgb(18, 97, 106) / rgb(228, 237, 231)": {
+      "ratio": 5.967,
+      "look": "atlas",
+      "num": 11,
+      "state": "",
+      "tag": "BUTTON",
+      "text": "Voir une notion"
+    },
+    "rgb(99, 63, 44) / rgb(247, 231, 214)": {
+      "ratio": 7.619,
+      "look": "atlas",
+      "num": 29,
+      "state": "",
+      "tag": "B",
+      "text": "Pourquoi votre choix est nécessaire"
+    },
+    "rgb(18, 97, 106) / rgb(247, 231, 214)": {
+      "ratio": 5.896,
+      "look": "atlas",
+      "num": "1",
+      "state": "HC-09",
+      "tag": "BUTTON",
+      "text": "Examiner"
+    },
+    "rgb(153, 74, 44) / rgb(255, 254, 249)": {
+      "ratio": 6.17,
+      "look": "atlas",
+      "num": "22",
+      "state": "CP-04",
+      "tag": "B",
+      "text": "Schéma absent"
+    },
+    "rgb(99, 63, 44) / rgb(255, 254, 249)": {
+      "ratio": 9.13,
+      "look": "atlas",
+      "num": "21",
+      "state": "PR-07",
+      "tag": "B",
+      "text": "Retour contesté"
+    },
+    "rgb(153, 74, 44) / rgb(228, 237, 231)": {
+      "ratio": 5.212,
+      "look": "atlas",
+      "num": 6,
+      "state": "compare",
+      "tag": "DEL",
+      "text": "u"
+    },
+    "rgb(146, 218, 206) / rgb(30, 50, 68)": {
+      "ratio": 8.24,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "BUTTON",
+      "text": "Ilm"
+    },
+    "rgb(190, 205, 214) / rgb(30, 50, 68)": {
+      "ratio": 8.084,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "BUTTON",
+      "text": "DÉMO"
+    },
+    "rgb(250, 245, 232) / rgb(21, 39, 55)": {
+      "ratio": 14.007,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "H1",
+      "text": "Aujourd’hui"
+    },
+    "rgb(190, 205, 214) / rgb(21, 39, 55)": {
+      "ratio": 9.361,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "SPAN",
+      "text": "Samedi 12 décembre 2026"
+    },
+    "rgb(146, 218, 206) / rgb(41, 67, 87)": {
+      "ratio": 6.459,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "DIV",
+      "text": "REPRENDRE · MÉTHODOLOGIE D’ÉTUDE"
+    },
+    "rgb(250, 245, 232) / rgb(41, 67, 87)": {
+      "ratio": 9.481,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "H1",
+      "text": "Définir et distinguer les notions"
+    },
+    "rgb(255, 255, 255) / rgb(23, 102, 116)": {
+      "ratio": 6.585,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "SPAN",
+      "text": "Reprendre"
+    },
+    "rgb(250, 245, 232) / rgb(30, 50, 68)": {
+      "ratio": 12.095,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "B",
+      "text": "Réviser"
+    },
+    "rgb(146, 218, 206) / rgb(21, 39, 55)": {
+      "ratio": 9.542,
+      "look": "night",
+      "num": 1,
+      "state": "",
+      "tag": "BUTTON",
+      "text": "Tous les cours"
+    },
+    "rgb(190, 205, 214) / rgb(41, 67, 87)": {
+      "ratio": 6.336,
+      "look": "night",
+      "num": 11,
+      "state": "",
+      "tag": "P",
+      "text": "Gardez une notion ou un passage à votre rythme"
+    },
+    "rgb(146, 218, 206) / rgb(247, 231, 214)": {
+      "ratio": 1.321,
+      "look": "night",
+      "num": "1",
+      "state": "HC-09",
+      "tag": "BUTTON",
+      "text": "Examiner"
+    },
+    "rgb(239, 170, 128) / rgb(30, 50, 68)": {
+      "ratio": 6.729,
+      "look": "night",
+      "num": "22",
+      "state": "CP-04",
+      "tag": "B",
+      "text": "Schéma absent"
+    },
+    "rgb(99, 63, 44) / rgb(30, 50, 68)": {
+      "ratio": 1.428,
+      "look": "night",
+      "num": "21",
+      "state": "PR-07",
+      "tag": "B",
+      "text": "Retour contesté"
+    },
+    "rgb(239, 170, 128) / rgb(41, 67, 87)": {
+      "ratio": 5.274,
+      "look": "night",
+      "num": 6,
+      "state": "compare",
+      "tag": "DEL",
+      "text": "u"
+    }
+  },
+  "fail": [
+    {
+      "key": "rgb(146, 218, 206) / rgb(247, 231, 214)",
+      "ratio": 1.321,
+      "look": "night",
+      "num": "1",
+      "state": "HC-09",
+      "tag": "BUTTON",
+      "text": "Examiner"
+    },
+    {
+      "key": "rgb(99, 63, 44) / rgb(30, 50, 68)",
+      "ratio": 1.428,
+      "look": "night",
+      "num": "21",
+      "state": "PR-07",
+      "tag": "B",
+      "text": "Retour contesté"
+    }
+  ],
+  "skip": [],
+  "errors": []
+}
