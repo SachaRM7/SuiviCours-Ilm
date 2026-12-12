@@ -8,6 +8,7 @@ function need(ok) {
 const field = (type) => ({ type });
 const actions = {
   status: {},
+  checkpoint: {},
   pause: {},
   ingest: {
     source: field("string"),
@@ -40,6 +41,7 @@ const fold = (s) =>
 const schema = (name) => ({
   name: "ilm_" + name,
   description: {
+    checkpoint: "Contrôler le point de restauration",
     status: "État du prochain import et réserve en micro-unités",
     pause: "Suspendre définitivement cette autorisation",
     ingest: "Conserver le verbatim",
@@ -104,7 +106,7 @@ export async function mcp(req, env, owner, io) {
     id = m.id;
     const answer = (result) => reply({ jsonrpc: "2.0", id, result });
     const names = runner
-      ? ["status", "ingest", "claim", "finish"]
+      ? ["status", "checkpoint", "ingest", "claim", "finish"]
       : ["status", "pause"];
     if (m.method === "server/discover")
       return answer({
@@ -170,12 +172,70 @@ async function action(env, io, name, a) {
     "SELECT 1 FROM suspended WHERE grant_id=?",
     g,
   ).first());
+  async function checkpoint() {
+    // One immutable, consistent copy before admission. A failed CHECK aborts
+    // the whole D1 batch. No content or journal entries leave the database.
+    const tables = ["library", "journal", "recovery"];
+    const copies = tables.map((t) =>
+      db.prepare(
+        "INSERT OR IGNORE INTO before_next_" + t + " SELECT * FROM " + t,
+      ),
+    );
+    const tests = tables.map(
+      (t) =>
+        "NOT EXISTS(SELECT * FROM " +
+        t +
+        " EXCEPT SELECT * FROM before_next_" +
+        t +
+        ")",
+    );
+    await db.batch([
+      ...copies,
+      query(
+        "INSERT INTO checked_copy SELECT ?, (" +
+          tests.join(" AND ") +
+          ") WHERE true ON CONFLICT(grant_id) DO UPDATE SET valid=excluded.valid",
+        g,
+      ),
+    ]);
+  }
+  if (name === "checkpoint") {
+    need(!row && !stopped && Date.now() <= p.end + 86400000);
+    const root = await first(db, key);
+    need(
+      root?.version === p.parent &&
+        (await sha(root.book.blocks.map((b) => b.text).join(""))) ===
+          root.book.sha,
+    );
+    await checkpoint();
+    const { results } = await query(
+      "SELECT * FROM before_next_journal WHERE edition=? ORDER BY account,seq",
+      p.parent,
+    ).all();
+    const counters = new Map();
+    for (const entry of results) {
+      const { account, edition, seq, op, body } = entry;
+      need((counters.get(account) ?? 0) + 1 === seq);
+      counters.set(account, seq);
+      const event = JSON.parse(
+        await open(key, [account, edition, seq, op].join(":"), body),
+      );
+      need(event.event);
+    }
+    const test = await db
+      .prepare(
+        "SELECT COUNT(*) AS n FROM (SELECT * FROM before_next_journal EXCEPT SELECT * FROM before_next_recovery)",
+      )
+      .first();
+    need(!test.n);
+    return { state: "checked" };
+  }
   const now = Date.now(),
-    valid = now >= p.start && now <= p.end + 86400000;
+    valid = now >= p.end && now < p.end + 86400000;
   if (name === "status" || name === "pause")
     return {
-      state: row?.state ?? "waiting",
-      stopped: stopped || !valid,
+      state: row?.state ?? (now < p.end ? "scheduled" : "waiting"),
+      stopped: stopped || now >= p.end + 86400000,
       held: row?.held ?? 0,
       estimate: row?.estimate ?? null,
       actual: row?.actual ?? null,
@@ -200,38 +260,14 @@ async function action(env, io, name, a) {
         a.when <= now &&
         /^[\w-]{4,150}$/.test(a.source) &&
         a.title.length <= 300 &&
-        fold(a.title).includes(fold(p.module)),
+        [p.module, ...(p.aliases ?? [])].some(
+          (label) =>
+            fold(label).length >= 4 && fold(a.title).includes(fold(label)),
+        ),
     );
     const source = await sha(env.ILM_KEY + ":granola:" + a.source);
     need(fold(root.book.blocks.map((b) => b.text).join("")) !== fold(a.raw));
-    if (!row) {
-      // One immutable, consistent copy before admission. A failed CHECK aborts
-      // the whole D1 batch. No content or journal entries leave the database.
-      const tables = ["library", "journal", "recovery"];
-      const copies = tables.map((t) =>
-        db.prepare(
-          "INSERT OR IGNORE INTO before_next_" + t + " SELECT * FROM " + t,
-        ),
-      );
-      const tests = tables.map(
-        (t) =>
-          "NOT EXISTS(SELECT * FROM " +
-          t +
-          " EXCEPT SELECT * FROM before_next_" +
-          t +
-          ")",
-      );
-      await db.batch([
-        ...copies,
-        query(
-          "INSERT INTO checked_copy SELECT ?, (" +
-            tests.join(" AND ") +
-            ") WHERE NOT EXISTS(SELECT 1 FROM checked_copy WHERE grant_id=?)",
-          g,
-          g,
-        ),
-      ]);
-    }
+    if (!row) await checkpoint();
     const original = await seal(key, "inbox:" + g, JSON.stringify(a));
     await query(
       "INSERT OR IGNORE INTO intake(grant_id,source_id,raw_id,original,state,created) SELECT ?,?,?,?,'queued',? WHERE " +

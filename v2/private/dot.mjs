@@ -1,6 +1,16 @@
 // One Cloud task iteration. Execute with injected tools only. No raw tool
 // results, private configuration, credentials or message text in the return value.
 export default async function run(tools) {
+  const result = await iteration(tools);
+  if (!["scheduled", "waiting", "disabled"].includes(result)) {
+    // Local fail-closed latch, independent of scheduler cancellation.
+    await tools.exec_command({
+      cmd: "umask 077; test -d ~/.ilm-next && touch ~/.ilm-next/STOP",
+    });
+  }
+  return result;
+}
+async function iteration(tools) {
   const requireOk = (ok) => {
     if (!ok) throw Error("refused");
   };
@@ -70,7 +80,7 @@ export default async function run(tools) {
       const result = r.output.trim();
       requireOk(
         r.exit_code === 0 &&
-          /^(waiting|published|review|late|uncertain|stopped|disabled|restore_required)$/.test(
+          /^(scheduled|waiting|published|review|late|uncertain|stopped|disabled|restore_required)$/.test(
             result,
           ),
       );
@@ -84,9 +94,12 @@ export default async function run(tools) {
         p.keywords.every((k) => fold(k).length >= 4),
     );
     if (Date.now() < p.end) return "waiting";
+    const withinWindow = () =>
+      requireOk(Date.now() >= p.end && Date.now() < p.end + 86400000);
     const hits = new Map();
     let cursor;
     for (let i = 0; i < 32; i++) {
+      withinWindow();
       const batch = await safe(
         await tools.mcp__codex_apps__granola_search_meetings(
           cursor
@@ -107,7 +120,13 @@ export default async function run(tools) {
         const when = Date.parse(
           hit.start_time ?? hit.calendar_start ?? hit.created_at ?? hit.date,
         );
-        if (!fold(hit.title).includes(fold(p.module))) continue;
+        if (
+          ![p.module, ...(p.aliases ?? [])].some(
+            (label) =>
+              fold(label).length >= 4 && fold(hit.title).includes(fold(label)),
+          )
+        )
+          continue;
         requireOk(Number.isFinite(when) && typeof source === "string");
         if (
           when < p.start ||
@@ -134,6 +153,7 @@ export default async function run(tools) {
         version;
       const pages = [];
       for (let i = 0; i < 64; i++) {
+        withinWindow();
         const data = await safe(
           await tools.mcp__codex_apps__granola_get_meeting_transcript({
             meeting_id: meeting.source,
@@ -187,6 +207,7 @@ export default async function run(tools) {
     if (!pages) return "waiting";
     if (!pages[0].version)
       requireOk(JSON.stringify(pages) === JSON.stringify(await retrieve()));
+    withinWindow();
     return await send({ ...meeting, pages, kind: "granola.verbatim" });
   } catch {
     return "interrupted";

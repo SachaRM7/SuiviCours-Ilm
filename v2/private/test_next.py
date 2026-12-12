@@ -31,7 +31,7 @@ def run():
         "keywords": ["Test module"],
         "zone": "UTC",
         "start": now - 30000,
-        "end": now + 120000,
+        "end": now - 1,
         "cap": n.BILL,
         "origin": "https://test.local.chatgpt.site",
         "prepaid": True,
@@ -61,7 +61,7 @@ def run():
     ]
     meeting = {
         "title": "Test module",
-        "when": now,
+        "when": now - 100,
         "kind": "granola.verbatim",
         "source": source,
         "pages": pages,
@@ -183,6 +183,7 @@ def run():
     ):
         with patch.object(port, "signer", Ed25519PrivateKey.generate()):
             refused(lambda: port.call("status"))
+        check(port.call("checkpoint") == {"state": "checked"})
         check(n.process(port) == "waiting")
         refused(lambda: port.call("ingest", **{**raw, "kind": "summary"}))
         refused(lambda: port.call("ingest", **{**raw, "sha": "0" * 64}))

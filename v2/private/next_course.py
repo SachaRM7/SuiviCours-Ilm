@@ -47,9 +47,17 @@ def policy():
         re.fullmatch(r"https://[a-z0-9-]+[.][a-z0-9-]+[.]chatgpt[.]site", p["origin"])
     )
     check(isinstance(p["module"], str) and len(fold(p["module"])) >= 4)
-    check(all(fold(p["module"]) in fold(k) for k in p["keywords"]))
+    check(
+        all(
+            any(
+                len(fold(term)) >= 4 and fold(term) in fold(k)
+                for term in [p["module"], *p.get("aliases", [])]
+            )
+            for k in p["keywords"]
+        )
+    )
     check(p["start"] < p["end"] <= p["start"] + 86400000)
-    check(p["start"] <= clock() <= p["end"] + 86400000 and not (HOME / "STOP").exists())
+    check(clock() < p["end"] + 86400000 and not (HOME / "STOP").exists())
     return p
 
 
@@ -131,7 +139,12 @@ def original(p, meeting):
         meeting["kind"] == "granola.verbatim"
         and p["start"] <= meeting["when"] <= p["end"]
     )
-    check(fold(p["module"]) in fold(meeting["title"]))
+    check(
+        any(
+            len(fold(term)) >= 4 and fold(term) in fold(meeting["title"])
+            for term in [p["module"], *p.get("aliases", [])]
+        )
+    )
     pages = meeting["pages"]
     check(0 < len(pages) <= 64)
     total = pages[0]["total"]
@@ -378,6 +391,7 @@ if __name__ == "__main__":
                             "start",
                             "end",
                             "keywords",
+                            "aliases",
                         )
                     }
                 )
@@ -387,6 +401,12 @@ if __name__ == "__main__":
             check(
                 payload["origin"] == p["origin"] and payload["project"] == p["project"]
             )
-            print(process(Port(p, payload["auth"]), payload.get("meeting")))
+            port = Port(p, payload["auth"])
+            if sys.argv[1] == "checkpoint":
+                print(port.call("checkpoint")["state"])
+            elif clock() < p["end"]:
+                print(port.call("status")["state"])
+            else:
+                print(process(port, payload.get("meeting")))
     except BaseException:  # noqa: BLE001 - prevent disclosure of transport and course content
         sys.exit("interrupted")
