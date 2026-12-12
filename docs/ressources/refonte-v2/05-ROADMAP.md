@@ -64,7 +64,7 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 | T03 | Contrats MCP et sécurité | Scopes, authentification, permissions, journaux, tests | Expérience locale validée ; MCP HTTP B validé expérimentalement D057 ; émetteur OAuth et compatibilité distante à qualifier — pause maintenue |
 | T04 | Claude exclusif | Prototype de pipeline, modèles/quotas/coûts, reprise et conformité | T04-A validé expérimentalement ; T04-B validé expérimentalement D057 ; fidélité, coûts et interface réelle à qualifier — pause maintenue |
 | T05 | Sources Kutub/Qaf | Accès réel, fiabilité des citations, politique d'exceptions | T05-A autorisé documentation/cas fictifs D057 ; accès réel non autorisé |
-| T06 | Rendu graphique par code | Prototype FR/AR, qualité visuelle, exports, validation | T06-A autorisé sur fixtures D057 |
+| T06 | Rendu graphique par code | Prototype FR/AR, qualité visuelle, exports, validation | T06-A autorisé sur fixtures D057 · [T06-A livré pour revue](missions/t06-a/README.md), à valider dans le seul périmètre D057 |
 | T07 | Révision et suivi des acquis | Modèle pédagogique, fiabilité et parcours | T07-A autorisé sur fixtures D057 |
 | T08 | Qualité technique | Tests, CI hors production, accessibilité, performance, résilience | Preuves expérimentales T01-A, T02/T03, T04-A et chaîne B ; T08 local P10-A validé avec réserves D057 ; T08 P10-B autorisé localement ; preuves et réserves dans [revue](missions/P10-A-REVUE-INDEPENDANTE.md) ; T08 global ouvert |
 | T09 | Recette d'autonomie | Import jusqu'à publication sans geste manuel ordinaire ; tests d'erreurs, ambiguïtés et doublons | À faire |
