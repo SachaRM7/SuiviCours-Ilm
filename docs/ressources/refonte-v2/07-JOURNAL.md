@@ -452,6 +452,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Cinq axes ED1 approfondis : accueil mobile, corpus et sous-vues, PU2/états métier, continuité et contrôles d'accessibilité. Recommandation non actée : validation limitée P05 avec ED2 référence principale et ED1 pour vues non remplacées, approfondissements aux jalons suivants, sans troisième revue générale. Accord propriétaire attendu ; P06/P07 non engagés, D-T-PAUSE/D016 maintenues, aucun P10 ou déploiement.
 - README, roadmap, suivi décisions, plan P05 et revue actualisés ; aucun changement de branche de mission, aucune fusion, dépense ou accès privé.
 
+## 2026-12-12 — J0066 : validation P05 et autorisation de la continuation P06–P09
+
+- Accord explicite du propriétaire : validation P05 sur la base d'ATLAS ED2 et poursuite P06–P09 par Codex selon le mandat maître. D054 actée. Référence relue `dcd290504ce01a765b4e5f069f4d6c79d0c6577f`, branches de livraison vérifiées ED1 `3bfe4fb12176af62ce49fa3ecf5d090899adf7af` et ED2 `330d9de914a9bf9f526dc9dcbfa85dfcd72e411a`. P05 validé comme référence de conception, ED2 principale ; ED1 et preuves historiques préservées, index actif à maintenir.
+- [Référence validée](design/P05-REFERENCE-VALIDEE.md) créée, réserves et jalons P06–P09/P12/D016 tracés ; [mandat de continuation](missions/P06-P09-ATLAS-CONTINUATION-CODEX.md) prêt à transmettre à Codex, sans remplacement de D053. P06 autorisé, exécution non encore constatée ; P07–P09 selon dépendances et validations. Pas de troisième édition générale P05 ni nouvelle recherche P04. Choix locaux réversibles en autonomie, décisions majeures au propriétaire.
+- AGENTS.md, README, vision, roadmap, registre, journal, plan P05 et revue ED2 actualisés. Aucune nouvelle inspection de rendu, réexécution de test ou réalisation P06–P09 dans ce lot documentaire ; aucune fusion, modification des branches de mission, code applicatif, accès privé, achat, migration ou déploiement. D-T-PAUSE maintenue ; P10–P13 non autorisés. Le rapport historique P01-A.1 transmis juste avant cet accord ne rouvre pas P01 : D016 reste actée et contrôles résiduels ouverts.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
