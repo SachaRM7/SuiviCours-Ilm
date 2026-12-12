@@ -11,10 +11,13 @@ assert(
 );
 const original = fs.readFileSync(path.join(root, "source.txt"), "utf8");
 const fromAPI = path.basename(file) === "Etude-Claude.html";
-const result = fromAPI
-  ? JSON.parse(fs.readFileSync(path.join(root, "candidate.json"), "utf8"))
-  : JSON.parse(fs.readFileSync(path.join(root, "editorial.json"), "utf8"))
-      .result;
+const revised = fromAPI && fs.existsSync(path.join(root, "revision.json"));
+const result = revised
+  ? JSON.parse(fs.readFileSync(path.join(root, "revision.json"), "utf8")).result
+  : fromAPI
+    ? JSON.parse(fs.readFileSync(path.join(root, "candidate.json"), "utf8"))
+    : JSON.parse(fs.readFileSync(path.join(root, "editorial.json"), "utf8"))
+        .result;
 async function verify(engine) {
   const browser = await engine.launch(
     engine === chromium

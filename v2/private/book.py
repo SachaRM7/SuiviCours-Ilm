@@ -33,6 +33,8 @@ def book(data):
         if data.get("editorial")
         else "Claude · " + data["model"]
     )
+    if data.get("origins"):
+        byline = "Claude, avec révision et compléments de Codex"
     pages = []
 
     def page(tag, section, body, trail=""):
@@ -287,9 +289,17 @@ def book(data):
 
 if __name__ == "__main__":
     if sys.argv[1] == "Etude-Claude.html":
-        from direct import published
+        from direct import registry, published
+        from revision import revision
 
-        data = published()
+        db = registry()
+        try:
+            revised = db.execute(
+                "SELECT id FROM receipt WHERE state='revised'"
+            ).fetchone()
+        finally:
+            db.close()
+        data = revision() if revised else published()
     else:
         data = load()
     html = (HOME / sys.argv[1]).read_text()

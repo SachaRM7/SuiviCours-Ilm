@@ -567,6 +567,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Reprise demandée par le propriétaire. Métadonnées vérifiées et transmission autorisée au comptage gratuit d’Anthropic. Résultat conservé hors dépôt pour cette opération. Aucune génération payante à cette étape. Les paramètres de facturation restent à confirmer pour exclure une recharge qui dépasserait le plafond.
 - Séparation des fichiers de sortie pour préserver l’édition de lecture. Contrôles de syntaxe et de schéma, concordance de la copie existante et refus de l’export avant libération. Aucune écriture V1 ni ouverture de service.
 
+## 2026-12-12 — J0086 · D061, édition privée révisée
+
+- Après confirmation de la provision mensuelle par le propriétaire, une seule requête de génération directe. Arrêt normal du fournisseur et mesure d’usage disponible. Le contrôle de provenance a bloqué la diffusion du candidat brut. Révision locale avec les originaux et l’édition antérieure, sans nouvelle émission. Les deux versions et leurs empreintes sont distinctes. Aucun détail du cours dans Git.
+- Lecteur et export personnel vérifiés. Construction, types, lint, contrôle des séquences arabes, rattachements, refus d’un doublon avant tout transport et d’une empreinte invalide. Parcours des supports et du rappel sous Chromium et WebKit. Rendu et vérification de chaque destination interne du PDF. Aucun hébergement ni changement de V1.
+- Restent hors preuve la facturation TTC finale, le réglage de recharge du compte, l’audio, la validation religieuse et l’iPhone physique. Aucune automatisation récurrente engagée.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

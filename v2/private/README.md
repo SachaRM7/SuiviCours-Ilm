@@ -33,3 +33,9 @@ node private/print.cjs Etude-2.html
 ```
 
 Le contrôle exige la correspondance des passages et des locuteurs, les extraits littéraux du texte brut et la conservation des séquences arabes en lecture corrigée. Le contrôle Playwright relit la copie et les supports, parcourt les exercices, le retour aux sources et les largeurs de 320 à 1024 px. WebKit ouvre le fichier local. Chromium utilise une réponse en mémoire sur un domaine réservé, sans serveur. Le contrôle ne prouve ni l’exactitude audio, ni la validité des références, ni la compatibilité avec un iPhone physique.
+
+## Révision après refus du candidat
+
+Si le contrat de sortie est valide et que le contrôle des sources échoue, garder le reçu et le candidat intacts. Ne pas répéter la requête. Une édition relue peut reprendre les seuls éléments étayés et ceux de la copie locale. Le fichier privé revision.json porte les empreintes original, parent et local de la source, du candidat et de l’édition de travail, le résultat au même format et une liste origins par catégorie. Chaque paire d’origine indique le parent (claude ou codex) et l’indice de départ, à partir de zéro. Les indications de provenance désignent l’origine avant correction. La relecture du sens reste indispensable.
+
+Le contrôle de revision.py vérifie le reçu, la concordance du candidat avec la réponse, les dépendances, les extraits, l’ordre des voix, les annotations et la conservation des séquences arabes du texte fourni. Après relecture, conserver la révision en lecture seule et affecter son empreinte exacte à ILM_REVIEWED_SHA256. Depuis v2, utiliser `python3 -B private/revision.py`, puis les commandes de lecture et d’impression Etude-Claude.html ci-dessus. L’état revised conserve séparément la version reçue et la version libérée. Les montants du registre sont en micro-unités. La provision reste réservée localement dans l’attente du rapprochement avec la facturation. Elle ne représente pas un débit.

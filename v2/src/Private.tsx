@@ -49,6 +49,8 @@ type Edition = {
   subtitle?: string;
   editorial?: boolean;
   release?: string;
+  parent?: string;
+  origins?: Record<keyof Products, ["claude" | "codex", number][]>;
 };
 export function Line({ text }: { text: string }) {
   return (
@@ -75,7 +77,17 @@ export function Reader({ data }: { data: Edition }) {
   const { blocks, result: r } = data;
   const credit = data.editorial
     ? "Édition IA · Codex, sans appel API"
-    : "Support préparé par Claude";
+    : data.origins
+      ? "Support préparé par Claude · révision et compléments Codex"
+      : "Support préparé par Claude";
+  const originOf = (kind: keyof Products, index: number) => {
+    const record = data.origins?.[kind][index];
+    return record
+      ? record[0] === "claude"
+        ? "Claude · relu par Codex"
+        : "Édition Codex"
+      : "";
+  };
   const [view, setView] = useState<View>("home"),
     [query, search] = useState(""),
     [size, resize] = useState(21);
@@ -117,33 +129,38 @@ export function Reader({ data }: { data: Edition }) {
   const hits = blocks
     .map((b, i) => ({ b, i }))
     .filter(({ b }) => terms(b.text).includes(terms(query.trim())));
-  const proof = (x: Link) => (
-    <details>
-      <summary>Source · passage {x.source}</summary>
-      <Meta>Extrait original · sans correction</Meta>
-      <blockquote>
-        <Line text={x.proof} />
-      </blockquote>
-      {r?.notes
-        .filter((n) => n.source === x.source && x.proof.includes(n.reading))
-        .map((n, i) => (
-          <aside key={i}>
-            <Line text={n.caution} />
-          </aside>
+  const proof = (x: Link) => {
+    const key = view as Exclude<keyof Products, "passages" | "notes">;
+    const idx = r?.[key]?.indexOf(x as never) ?? -1;
+    return (
+      <details>
+        <summary>Source · passage {x.source}</summary>
+        {data.origins && <Meta>{originOf(key, idx)}</Meta>}
+        <Meta>Extrait original · sans correction</Meta>
+        <blockquote>
+          <Line text={x.proof} />
+        </blockquote>
+        {r?.notes
+          .filter((n) => n.source === x.source && x.proof.includes(n.reading))
+          .map((n, i) => (
+            <aside key={i}>
+              <Line text={n.caution} />
+            </aside>
+          ))}
+        {r?.passages[x.source - 1].constraints.map((z, i) => (
+          <p key={i}>
+            <Line text={z} />
+          </p>
         ))}
-      {r?.passages[x.source - 1].constraints.map((z, i) => (
-        <p key={i}>
-          <Line text={z} />
-        </p>
-      ))}
-      <Button
-        id={"see-" + view + "-" + x.source + "-" + x.proof.length}
-        run={() => go("source", x.source)}
-      >
-        Lire en contexte
-      </Button>
-    </details>
-  );
+        <Button
+          id={"see-" + view + "-" + idx}
+          run={() => go("source", x.source)}
+        >
+          Lire en contexte
+        </Button>
+      </details>
+    );
+  };
   const set = (i: number) => {
     select(i);
     reveal(false);
@@ -270,11 +287,21 @@ export function Reader({ data }: { data: Edition }) {
                 </div>
                 {r && (
                   <p>
-                    Version 1 · {data.editorial ? credit : data.model} ·{" "}
-                    {data.release}
+                    {data.origins ? "Édition révisée" : "Version 1"} ·{" "}
+                    {data.editorial ? credit : data.model} · {data.release}
                   </p>
                 )}
                 <p>
+                  {data.parent && (
+                    <>
+                      Les supports de Claude ont été relus et complétés par
+                      Codex. Les sources indiquent la provenance de chaque
+                      élément. Empreinte de la version reçue de Claude ·{" "}
+                      <code>{data.parent}</code>
+                      <br />
+                      <br />
+                    </>
+                  )}
                   Les passages sont des repères de lecture. Aucune source
                   religieuse externe n’a été vérifiée. Aucun contrôle audio. Les
                   fiches, schémas, explications et traductions sont des aides à
@@ -341,13 +368,14 @@ export function Reader({ data }: { data: Edition }) {
                 )}
                 {r && (
                   <div className="prose">
-                    {view === "passages" && data.editorial && (
-                      <aside>
-                        Lecture corrigée du texte fourni. Ponctuation et
-                        graphies harmonisées, hésitations conservées. Les
-                        incertitudes sont annotées. Aucune écoute audio.
-                      </aside>
-                    )}
+                    {view === "passages" &&
+                      (data.editorial || data.origins) && (
+                        <aside>
+                          Lecture corrigée du texte fourni. Ponctuation et
+                          graphies harmonisées, hésitations conservées. Les
+                          incertitudes sont annotées. Aucune écoute audio.
+                        </aside>
+                      )}
                     {view === "words" && (
                       <aside>
                         Traductions et graphies pédagogiques. Ouvrez la source
@@ -365,6 +393,7 @@ export function Reader({ data }: { data: Edition }) {
                         <div className="leaf" key={i}>
                           <Meta>
                             {b.speaker} · {i + 1} ·{" "}
+                            {data.origins && originOf("passages", i) + " · "}{" "}
                             {b.status === "teaching"
                               ? "Enseignement"
                               : b.status === "ambiguous"
