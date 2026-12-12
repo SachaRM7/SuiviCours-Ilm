@@ -1,0 +1,91 @@
+{
+  "parent": {
+    "schema": "ilm.pu2/1",
+    "synthetic": true,
+    "account": "demo",
+    "professor": "prof",
+    "module": "formes",
+    "course": "atelier",
+    "source": "fixture",
+    "revision": 1,
+    "unit": "rectangle",
+    "version": 1,
+    "voice": "teacher",
+    "reference": "unspecified",
+    "status": "available",
+    "epoch": 1
+  },
+  "passage": "Le rectangle (مُسْتَطِيل) a quatre angles droits. Son aire est longueur × largeur si les longueurs sont dans la même unité.",
+  "documentary": {
+    "schema": "ilm.evidence/1",
+    "synthetic": true,
+    "request": {
+      "schema": "ilm.search/1",
+      "synthetic": true,
+      "corpus": "museum/1",
+      "query": "زوايا المستطيل",
+      "target": {
+        "book": "Album fictif",
+        "author": "Atelier A",
+        "edition": "E1",
+        "locator": "planche 2",
+        "version": 1
+      },
+      "form": "quote",
+      "wording": "لِلْمُسْتَطِيلِ أَرْبَعُ زَوَايَا قَائِمَةٌ.",
+      "parent": {
+        "schema": "ilm.pu2/1",
+        "synthetic": true,
+        "account": "demo",
+        "professor": "prof",
+        "module": "formes",
+        "course": "atelier",
+        "source": "fixture",
+        "revision": 1,
+        "unit": "rectangle",
+        "version": 1,
+        "voice": "teacher",
+        "reference": "unspecified",
+        "status": "available",
+        "epoch": 1
+      }
+    },
+    "result": {
+      "schema": "ilm.hits/1",
+      "synthetic": true,
+      "outcome": "ok",
+      "hits": [
+        {
+          "id": "plate-2",
+          "ref": {
+            "book": "Album fictif",
+            "author": "Atelier A",
+            "edition": "E1",
+            "locator": "planche 2",
+            "version": 1
+          },
+          "snippet": "لِلْمُسْتَطِيلِ أَرْبَعُ زَوَايَا قَائِمَةٌ."
+        }
+      ]
+    },
+    "consulted": {
+      "schema": "ilm.passage/1",
+      "synthetic": true,
+      "id": "plate-2",
+      "ref": {
+        "book": "Album fictif",
+        "author": "Atelier A",
+        "edition": "E1",
+        "locator": "planche 2",
+        "version": 1
+      },
+      "text": "Exercice fictif. لِلْمُسْتَطِيلِ أَرْبَعُ زَوَايَا قَائِمَةٌ. Fin."
+    },
+    "digest": "b75cd623e842640438a6c52039e304bb2e8c6dfb31749c1b55dd16879d822e61",
+    "outcome": "simulated_match",
+    "reason": "text_only"
+  },
+  "opinion": "same",
+  "ai": "isolated",
+  "religiousVerification": false
+}

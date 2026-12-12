@@ -1,0 +1,22 @@
+test_clarity_and_divergence (test_source.Tests.test_clarity_and_divergence) ... ok
+test_denial_outage_timeout_quota (test_source.Tests.test_denial_outage_timeout_quota) ... ok
+test_exact_fiction (test_source.Tests.test_exact_fiction) ... ok
+test_identity_rights_and_strict_versions (test_source.Tests.test_identity_rights_and_strict_versions) ... ok
+test_injected_page_and_snippet (test_source.Tests.test_injected_page_and_snippet) ... ok
+test_malformed_contracts (test_source.Tests.test_malformed_contracts) ... ok
+test_no_bibliography (test_source.Tests.test_no_bibliography) ... ok
+test_not_found (test_source.Tests.test_not_found) ... ok
+test_page_substitution (test_source.Tests.test_page_substitution) ... ok
+test_paraphrase_and_diacritics (test_source.Tests.test_paraphrase_and_diacritics) ... ok
+test_requalification_and_no_tampering (test_source.Tests.test_requalification_and_no_tampering) ... ok
+test_schemas (test_source.Tests.test_schemas) ... ok
+test_snippet_cannot_change_the_text (test_source.Tests.test_snippet_cannot_change_the_text) ... ok
+test_snippet_only (test_source.Tests.test_snippet_only) ... ok
+test_two_editions_or_namesakes (test_source.Tests.test_two_editions_or_namesakes) ... ok
+test_withdraw_restore_replay (test_source.Tests.test_withdraw_restore_replay) ... ok
+test_wrong_author (test_source.Tests.test_wrong_author) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.105s
+
+OK
