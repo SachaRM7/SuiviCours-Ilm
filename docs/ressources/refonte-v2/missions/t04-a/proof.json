@@ -1,0 +1,288 @@
+{
+  "attempts": [
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 1,
+      "kind": "correction",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 2,
+      "kind": "course",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 3,
+      "kind": "knowledge",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 4,
+      "kind": "summary",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 5,
+      "kind": "sheet",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 6,
+      "kind": "exercise",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 7,
+      "kind": "graphic",
+      "maximum": 3,
+      "reason": "malformed",
+      "state": "invalid",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 8,
+      "kind": "extension",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 9,
+      "kind": "correction",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 10,
+      "kind": "course",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 11,
+      "kind": "knowledge",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 12,
+      "kind": "sheet",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 13,
+      "kind": "vocabulary",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 14,
+      "kind": "correction",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "report"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 15,
+      "kind": "course",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "report"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 16,
+      "kind": "graphic",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "area"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 17,
+      "kind": "correction",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 18,
+      "kind": "course",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 19,
+      "kind": "knowledge",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 20,
+      "kind": "sheet",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    },
+    {
+      "actual": 2,
+      "estimate": 2,
+      "id": 21,
+      "kind": "vocabulary",
+      "maximum": 3,
+      "reason": null,
+      "state": "accepted",
+      "unit": "word"
+    }
+  ],
+  "budget": {
+    "actual": 42,
+    "cap": 100,
+    "held": 0,
+    "overruns": 0,
+    "unknown": 0
+  },
+  "initial": "8bee6b2e408c67fb45d6eb639af229da7bed17d784037e34169fb41ed0f677f3",
+  "initial_supports": [
+    "correction",
+    "course",
+    "knowledge",
+    "summary",
+    "sheet",
+    "exercise",
+    "vocabulary",
+    "extension"
+  ],
+  "recovered": "aa8ca41c4a1624c46b411ba1b442e466f634d15eac0c084414b9a5bb71fc1382",
+  "recovery": {
+    "budget": {
+      "actual": 1,
+      "cap": 10,
+      "held": 3,
+      "overruns": 0,
+      "unknown": 1
+    },
+    "events": [
+      {
+        "attempt": 1,
+        "reason": null,
+        "seq": 1,
+        "state": "reserved"
+      },
+      {
+        "attempt": 1,
+        "reason": "preflight",
+        "seq": 2,
+        "state": "not_sent"
+      },
+      {
+        "attempt": 2,
+        "reason": null,
+        "seq": 3,
+        "state": "reserved"
+      },
+      {
+        "attempt": 2,
+        "reason": null,
+        "seq": 4,
+        "state": "uncertain"
+      },
+      {
+        "attempt": 3,
+        "reason": null,
+        "seq": 5,
+        "state": "reserved"
+      },
+      {
+        "attempt": 3,
+        "reason": null,
+        "seq": 6,
+        "state": "uncertain"
+      },
+      {
+        "attempt": 3,
+        "reason": "obsolete_or_denied",
+        "seq": 7,
+        "state": "late"
+      }
+    ],
+    "integrity": "ok"
+  },
+  "revised": "35f05c5e46fcd09ea1e0a938607257a55fdd62e0dd454188ea877967db5cb85e"
+}

@@ -1,0 +1,641 @@
+{
+  "latest_revision": 1,
+  "source_coverage": "partial",
+  "supports": {
+    "correction": {
+      "coverage": "partial",
+      "omitted": [
+        "gap"
+      ],
+      "parts": [
+        {
+          "attempt": 1,
+          "digest": "6e2bc9ab2d220031dc5b1253f7bee9d6a5ec84703153dfc2a658e981bb0a19eb",
+          "provenance": {
+            "contract": "correction/v1",
+            "draft": 0,
+            "intent": "faithful",
+            "kind": "correction",
+            "model": "fixture-only",
+            "parent": null,
+            "prompt": "fixture/correction/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              0,
+              161
+            ],
+            "unit": "area",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "text": "Pour un rectangle, on multiplie la longueur par la largeur seulement après avoir exprimé les deux dans la même unité de longueur. Le résultat est en unités carrées."
+            },
+            "contract": "correction/v1",
+            "input": "5e8f136d57086c93b7c4066b56b52c2019c68b23a324c9d4c6b3e1cebd5f1993",
+            "origin": "teacher_edited",
+            "source_status": "teaching"
+          },
+          "version": 1
+        },
+        {
+          "attempt": 9,
+          "digest": "8bbea72cc199cbff11f1589a17eac109e1d20331506ac1439fab69a092b2ad93",
+          "provenance": {
+            "contract": "correction/v1",
+            "draft": 0,
+            "intent": "faithful",
+            "kind": "correction",
+            "model": "fixture-only",
+            "parent": null,
+            "prompt": "fixture/correction/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              162,
+              204
+            ],
+            "unit": "word",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "text": "Le mot arabe مُسْتَطِيل signifie rectangle."
+            },
+            "contract": "correction/v1",
+            "input": "0b57945b78eb7a0ad150536c9ff5b62f7d2ddc64b1247b813905a06ad9f0c7ee",
+            "origin": "teacher_edited",
+            "source_status": "teaching"
+          },
+          "version": 1
+        },
+        {
+          "attempt": 14,
+          "digest": "83145abe473b8eac3a2c92944ea297e71f17b3a7c29b82118d07211ed601d160",
+          "provenance": {
+            "contract": "correction/v1",
+            "draft": 0,
+            "intent": "faithful",
+            "kind": "correction",
+            "model": "fixture-only",
+            "parent": null,
+            "prompt": "fixture/correction/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              205,
+              289
+            ],
+            "unit": "report",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "text": "On m’a rapporté cette formule, « mesurer avant de calculer ». Je n’en connais pas l’auteur."
+            },
+            "contract": "correction/v1",
+            "input": "c9eb239a062e961ba27b8e39748407ff147a867ad78d839f2ac00572506b992e",
+            "origin": "teacher_edited",
+            "source_status": "reported_unverified"
+          },
+          "version": 1
+        }
+      ]
+    },
+    "course": {
+      "coverage": "partial",
+      "omitted": [
+        "gap"
+      ],
+      "parts": [
+        {
+          "attempt": 2,
+          "digest": "42c70e84cb1f158849b5da781ff163b0b315802f70ec84bbe9ced6902e8d4be6",
+          "provenance": {
+            "contract": "course/v1",
+            "draft": 0,
+            "intent": "structure",
+            "kind": "course",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "6e2bc9ab2d220031dc5b1253f7bee9d6a5ec84703153dfc2a658e981bb0a19eb",
+              "id": 1,
+              "version": 1
+            },
+            "prompt": "fixture/course/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              0,
+              161
+            ],
+            "unit": "area",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "body": "Pour un rectangle, on multiplie la longueur par la largeur seulement après avoir exprimé les deux dans la même unité de longueur. Le résultat est en unités carrées.",
+              "title": "Calculer une aire"
+            },
+            "contract": "course/v1",
+            "input": "73750a116aa162aa1209ae321d4701100f3f37a1a5e5a37433d12e62a72411a3",
+            "origin": "teacher_edited",
+            "source_status": "teaching"
+          },
+          "version": 1
+        },
+        {
+          "attempt": 10,
+          "digest": "13e381b08a985e329f3b69795935585043a756c1d8aeb48e21c3bf107e97ad47",
+          "provenance": {
+            "contract": "course/v1",
+            "draft": 0,
+            "intent": "structure",
+            "kind": "course",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "8bbea72cc199cbff11f1589a17eac109e1d20331506ac1439fab69a092b2ad93",
+              "id": 9,
+              "version": 1
+            },
+            "prompt": "fixture/course/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              162,
+              204
+            ],
+            "unit": "word",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "body": "Le mot arabe مُسْتَطِيل signifie rectangle.",
+              "title": "Nommer la figure"
+            },
+            "contract": "course/v1",
+            "input": "d71b408859e820bd5e5bd9b6460b1ff97a92ec408fb1461cefe4c7b5c561abe1",
+            "origin": "teacher_edited",
+            "source_status": "teaching"
+          },
+          "version": 1
+        },
+        {
+          "attempt": 15,
+          "digest": "fd973bc0c97a72499547fc91dc151e0c2d893ccb35f66264d6bfdd4d09ff3bf4",
+          "provenance": {
+            "contract": "course/v1",
+            "draft": 0,
+            "intent": "structure",
+            "kind": "course",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "83145abe473b8eac3a2c92944ea297e71f17b3a7c29b82118d07211ed601d160",
+              "id": 14,
+              "version": 1
+            },
+            "prompt": "fixture/course/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              205,
+              289
+            ],
+            "unit": "report",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "body": "On m’a rapporté cette formule, « mesurer avant de calculer ». Je n’en connais pas l’auteur.",
+              "title": "Formule rapportée"
+            },
+            "contract": "course/v1",
+            "input": "7ff409ddd0745b4ec687c0b5d82227952b212fb948d2d9fbe444e7a964e91b07",
+            "origin": "teacher_edited",
+            "source_status": "reported_unverified"
+          },
+          "version": 1
+        }
+      ]
+    },
+    "exercise": {
+      "coverage": "complete_for_intent",
+      "omitted": [],
+      "parts": [
+        {
+          "attempt": 6,
+          "digest": "e7bc38ce74639dc5da270c5e306d51455060bd6d77ac2d660aeb5903e6154f7f",
+          "provenance": {
+            "contract": "exercise/v1",
+            "draft": 0,
+            "intent": "practice",
+            "kind": "exercise",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "143494db9d371500a25283b0547e480d88a4b232c906c1773c327330c6758d27",
+              "id": 3,
+              "version": 1
+            },
+            "prompt": "fixture/exercise/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              0,
+              161
+            ],
+            "unit": "area",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "answer": "6 cm²",
+              "criteria": [
+                "même unité",
+                "multiplication",
+                "unité carrée"
+              ],
+              "family": "application",
+              "feedback": "Pour un rectangle, on multiplie la longueur par la largeur seulement après avoir exprimé les deux dans la même unité de longueur. Le résultat est en unités carrées.",
+              "question": "Un rectangle mesure 3 cm sur 2 cm. Quelle est son aire ?"
+            },
+            "contract": "exercise/v1",
+            "input": "7f22ff5b7bc39ae632b3ee3a5e67c301538de80bfdf07a278395b9ce426bc27f",
+            "origin": "ai_application",
+            "source_status": "teaching"
+          },
+          "version": 1
+        }
+      ]
+    },
+    "extension": {
+      "coverage": "complete_for_intent",
+      "omitted": [],
+      "parts": [
+        {
+          "attempt": 8,
+          "digest": "34e559e4cabf5a187392da8abf4de6fc0285c78c66b859fb46fbd22ceada467f",
+          "provenance": {
+            "contract": "extension/v1",
+            "draft": 0,
+            "intent": "illustrate",
+            "kind": "extension",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "143494db9d371500a25283b0547e480d88a4b232c906c1773c327330c6758d27",
+              "id": 3,
+              "version": 1
+            },
+            "prompt": "fixture/extension/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              0,
+              161
+            ],
+            "unit": "area",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "example": "4 cm × 2 cm = 8 cm²",
+              "proof": {
+                "area_cm2": 8,
+                "sides_cm": [
+                  4,
+                  2
+                ]
+              }
+            },
+            "contract": "extension/v1",
+            "input": "ad5b448409f2c56661c31951bac6900dd7ae6d7f92e75e75c27cff6547879ad0",
+            "origin": "ai_example",
+            "source_status": "teaching"
+          },
+          "version": 1
+        }
+      ]
+    },
+    "graphic": {
+      "coverage": "complete_for_intent",
+      "omitted": [],
+      "parts": [
+        {
+          "attempt": 16,
+          "digest": "87a2ff672f3f5a477a383ea562e847f9bc3dec042404b55004d0b1f61d5fd005",
+          "provenance": {
+            "contract": "graphic/v1",
+            "draft": 0,
+            "intent": "relation",
+            "kind": "graphic",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "143494db9d371500a25283b0547e480d88a4b232c906c1773c327330c6758d27",
+              "id": 3,
+              "version": 1
+            },
+            "prompt": "fixture/graphic/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              0,
+              161
+            ],
+            "unit": "area",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "alt": "Aire du rectangle = longueur × largeur, après conversion dans la même unité de longueur. Résultat en unités carrées.",
+              "format": "relation",
+              "nodes": [
+                "longueur",
+                "largeur",
+                "aire"
+              ],
+              "operation": "multiply"
+            },
+            "contract": "graphic/v1",
+            "input": "0cbf325190c1cf625a0e77450fd44594bfe057d8380f7da89df260a516e0987c",
+            "origin": "derived_from_teaching",
+            "source_status": "teaching"
+          },
+          "version": 1
+        }
+      ]
+    },
+    "knowledge": {
+      "coverage": "complete_for_intent",
+      "omitted": [],
+      "parts": [
+        {
+          "attempt": 3,
+          "digest": "143494db9d371500a25283b0547e480d88a4b232c906c1773c327330c6758d27",
+          "provenance": {
+            "contract": "knowledge/v1",
+            "draft": 0,
+            "intent": "identify",
+            "kind": "knowledge",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "42c70e84cb1f158849b5da781ff163b0b315802f70ec84bbe9ced6902e8d4be6",
+              "id": 2,
+              "version": 1
+            },
+            "prompt": "fixture/knowledge/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              0,
+              161
+            ],
+            "unit": "area",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "concept": "Calculer une aire",
+              "statement": "Pour un rectangle, on multiplie la longueur par la largeur seulement après avoir exprimé les deux dans la même unité de longueur. Le résultat est en unités carrées."
+            },
+            "contract": "knowledge/v1",
+            "input": "0b032dcdb8c53c9278d63c842acd940fba241e53df2dcf7d5b9b9aa391182b7e",
+            "origin": "derived_from_teaching",
+            "source_status": "teaching"
+          },
+          "version": 1
+        },
+        {
+          "attempt": 11,
+          "digest": "8f291d02f6ed30cd4d2d53656b2a8328285c339d9a7516eebedd477db03f7b41",
+          "provenance": {
+            "contract": "knowledge/v1",
+            "draft": 0,
+            "intent": "identify",
+            "kind": "knowledge",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "13e381b08a985e329f3b69795935585043a756c1d8aeb48e21c3bf107e97ad47",
+              "id": 10,
+              "version": 1
+            },
+            "prompt": "fixture/knowledge/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              162,
+              204
+            ],
+            "unit": "word",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "concept": "Nommer la figure",
+              "statement": "Le mot arabe مُسْتَطِيل signifie rectangle."
+            },
+            "contract": "knowledge/v1",
+            "input": "7624da63583d472eb8b044a123b58ddf7aed2ddf281413b685b87d5e132d0722",
+            "origin": "derived_from_teaching",
+            "source_status": "teaching"
+          },
+          "version": 1
+        }
+      ]
+    },
+    "sheet": {
+      "coverage": "complete_for_intent",
+      "omitted": [],
+      "parts": [
+        {
+          "attempt": 5,
+          "digest": "ea418027e95e8596e60505f2446fb6287a299b1afd9b7290adf7bc2963e31215",
+          "provenance": {
+            "contract": "sheet/v1",
+            "draft": 0,
+            "intent": "recall",
+            "kind": "sheet",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "143494db9d371500a25283b0547e480d88a4b232c906c1773c327330c6758d27",
+              "id": 3,
+              "version": 1
+            },
+            "prompt": "fixture/sheet/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              0,
+              161
+            ],
+            "unit": "area",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "cue": "Comment calculer l’aire ?",
+              "recall": "Pour un rectangle, on multiplie la longueur par la largeur seulement après avoir exprimé les deux dans la même unité de longueur. Le résultat est en unités carrées."
+            },
+            "contract": "sheet/v1",
+            "input": "4e380b6299339709d591c01ee70963cccafd898b15560c90d6252b5b7fa20a03",
+            "origin": "derived_from_teaching",
+            "source_status": "teaching"
+          },
+          "version": 1
+        },
+        {
+          "attempt": 12,
+          "digest": "286d5a282e53761e11b9e19393210584ce0cbcaedeb79cd3bdf8f3a4e23a0035",
+          "provenance": {
+            "contract": "sheet/v1",
+            "draft": 0,
+            "intent": "recall",
+            "kind": "sheet",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "8f291d02f6ed30cd4d2d53656b2a8328285c339d9a7516eebedd477db03f7b41",
+              "id": 11,
+              "version": 1
+            },
+            "prompt": "fixture/sheet/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              162,
+              204
+            ],
+            "unit": "word",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "cue": "Comment dit-on rectangle en arabe ?",
+              "recall": "Le mot arabe مُسْتَطِيل signifie rectangle."
+            },
+            "contract": "sheet/v1",
+            "input": "838effe7bc1d50fc8dd4b770bf2828280fbfd84c4d2ddf5835baef75c5b19f90",
+            "origin": "derived_from_teaching",
+            "source_status": "teaching"
+          },
+          "version": 1
+        }
+      ]
+    },
+    "summary": {
+      "coverage": "complete_for_intent",
+      "omitted": [],
+      "parts": [
+        {
+          "attempt": 4,
+          "digest": "332212468c948868a5887751267c7c1a9b062bf58f9872aaecc1404efd256450",
+          "provenance": {
+            "contract": "summary/v1",
+            "draft": 0,
+            "intent": "overview",
+            "kind": "summary",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "143494db9d371500a25283b0547e480d88a4b232c906c1773c327330c6758d27",
+              "id": 3,
+              "version": 1
+            },
+            "prompt": "fixture/summary/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              0,
+              161
+            ],
+            "unit": "area",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "abstract": "Aire du rectangle = longueur × largeur, après conversion dans la même unité de longueur. Résultat en unités carrées."
+            },
+            "contract": "summary/v1",
+            "input": "1a639fb0f8058c63250ef7fecb5539367e4e3994724a329d48f5750bb9b90db0",
+            "origin": "derived_from_teaching",
+            "source_status": "teaching"
+          },
+          "version": 1
+        }
+      ]
+    },
+    "vocabulary": {
+      "coverage": "complete_for_intent",
+      "omitted": [],
+      "parts": [
+        {
+          "attempt": 13,
+          "digest": "ee7ac37dec12496116373d171b889fc728494da43e6a58fd94a207787cf21f8b",
+          "provenance": {
+            "contract": "vocabulary/v1",
+            "draft": 0,
+            "intent": "bilingual",
+            "kind": "vocabulary",
+            "model": "fixture-only",
+            "parent": {
+              "digest": "8f291d02f6ed30cd4d2d53656b2a8328285c339d9a7516eebedd477db03f7b41",
+              "id": 11,
+              "version": 1
+            },
+            "prompt": "fixture/vocabulary/v1",
+            "provider": "Claude API (simulated)",
+            "session": "fixture-geometry",
+            "source": "e6c1f4f970ce6dc76a25edbeb2201c2cd03280223e71db268dcca10781ef824d",
+            "source_revision": 1,
+            "span": [
+              162,
+              204
+            ],
+            "unit": "word",
+            "unit_revision": 1
+          },
+          "result": {
+            "body": {
+              "ar": "مُسْتَطِيل",
+              "fr": "rectangle",
+              "occurrence": "Le mot arabe مُسْتَطِيل signifie rectangle."
+            },
+            "contract": "vocabulary/v1",
+            "input": "6a179b917717896a325a01c6ce4731c8b31493031a401c05cfe938280d729d63",
+            "origin": "derived_from_teaching",
+            "source_status": "teaching"
+          },
+          "version": 1
+        }
+      ]
+    }
+  },
+  "unresolved": [
+    "gap"
+  ]
+}

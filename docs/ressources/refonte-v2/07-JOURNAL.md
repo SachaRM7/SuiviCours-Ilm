@@ -409,6 +409,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [T01-B](https://github.com/SachaRM7/SuiviCours-Ilm/blob/d3b4d08bb369980150daefc6751073ada57e195b/docs/ressources/refonte-v2/missions/T01-B-PROTOCOLE-PRIVE.md) préparé : portes B0–B4, droits temporaires, cohérence, chiffrement, restauration distincte, coûts à chiffrer avant chaque engagement ; 2 h d'accès, cible 4 h de restauration et revue 30 jours sont des propositions non actées. Aucune donnée réelle consultée, sauvegarde ni dépense.
 - Recommandation non actée : valider uniquement l'expérience T02/T03, puis qualifier les interfaces réelles par documentation et préparer une recette fictive autorisée distincte ; T04-A sur fournisseur simulé pour contrats de sortie, fidélité D018/D019, AU2/PU2, versions, contrôles et budget/reprise. T01-B à engager en B0 sur accord distinct ; T01/T02/T03/T08 restent ouverts. Aucun déploiement, fusion, modification du produit ou choix d'architecture. README, roadmap, registre, journal et mission T01-A réconciliés sans écraser P04.
 
+## 2026-12-12 — T04-A, pipeline documentaire simulé
+
+- Après J0059, validation expérimentale limitée T02/T03 et mandat T04-A (D-T02-T03). Base vérifiée `ecbe626`, branche isolée `codex/t04-a-pipeline`, code `9806da4`. P04 préservé.
+- [Rapport et preuves](missions/t04-a/README.md). Quinze tests réussis deux fois, sorties reproductibles. AU2, PU2, D018/D019 sur référence fictive annotée, révisions ciblées, contrôle du brouillon avant effet et réception, réservations concurrentes, non-envoi, incertitude et retours tardifs. Aucun résultat de fidélité réelle de Claude.
+- [Qualification documentaire](missions/t04-a/INTERFACES.md) privilégiant la liaison Dot–MCP Granola existante signalée par le propriétaire. Aucun accès au compte. Aucun appel de génération, achat, changement produit ou déploiement. T04-A pour validation uniquement. T01/T02/T03/T04/T08 et défauts D016 ouverts.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

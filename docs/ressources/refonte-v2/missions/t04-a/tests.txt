@@ -1,0 +1,20 @@
+test_ai_cannot_impersonate_teacher_or_assert_verification (test_pipeline.TestPipeline.test_ai_cannot_impersonate_teacher_or_assert_verification) ... ok
+test_au2_d019_and_partial_pu2 (test_pipeline.TestPipeline.test_au2_d019_and_partial_pu2) ... ok
+test_concurrent_maximum_and_dedup (test_pipeline.TestPipeline.test_concurrent_maximum_and_dedup) ... ok
+test_cost_unknown_overrun_and_reconciliation (test_pipeline.TestPipeline.test_cost_unknown_overrun_and_reconciliation) ... ok
+test_lineage_and_reuse (test_pipeline.TestPipeline.test_lineage_and_reuse) ... ok
+test_malformed_refused_incomplete_and_invented_outputs (test_pipeline.TestPipeline.test_malformed_refused_incomplete_and_invented_outputs) ... ok
+test_mixed_release_and_targeted_retry (test_pipeline.TestPipeline.test_mixed_release_and_targeted_retry) ... ok
+test_preflight_guards_no_send (test_pipeline.TestPipeline.test_preflight_guards_no_send) ... ok
+test_preflight_revocation_and_grant_epoch (test_pipeline.TestPipeline.test_preflight_revocation_and_grant_epoch) ... ok
+test_receipt_guards_and_revoked_publication (test_pipeline.TestPipeline.test_receipt_guards_and_revoked_publication) ... ok
+test_required_condition_blocks_dependents (test_pipeline.TestPipeline.test_required_condition_blocks_dependents) ... ok
+test_restart_unknown_delivery_and_proven_non_send (test_pipeline.TestPipeline.test_restart_unknown_delivery_and_proven_non_send) ... ok
+test_revision_and_contract_invalidation (test_pipeline.TestPipeline.test_revision_and_contract_invalidation) ... ok
+test_scoped_intentions_no_fillers (test_pipeline.TestPipeline.test_scoped_intentions_no_fillers) ... ok
+test_source_integrity_and_import_boundary (test_pipeline.TestPipeline.test_source_integrity_and_import_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.357s
+
+OK
