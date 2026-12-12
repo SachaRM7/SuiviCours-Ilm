@@ -1,0 +1,49 @@
+
+> test
+> node --test tests/*.test.mjs
+
+✔ Chaque adaptateur est obligatoire. Aucun sélecteur connecté ni paramètre supplémentaire (1.585275ms)
+✔ Remplacement du catalogue et du calcul, même read/2 et refus sans négociation (1492.772776ms)
+✔ Deux autorités du banc, une seule validation et aucun écrasement du journal concurrent (644.279522ms)
+✔ Bail interrompu, échéance forcée, refus du prédécesseur puis retrait pendant le calcul (789.631306ms)
+✔ Ambiance hostile ignorée, incident et rapprochement unique sans doublon (1359.12833ms)
+✔ Décodage strict · champs, révisions et liens de parenté (18.285098ms)
+✔ PU2 · retrait transitif sans fuite lecture / recherche / lexique / carnet / cache / export / exercice (25.304163ms)
+✔ PU2 · aucune partie différée, y compris dans l’original partiel et les versions (6.49297ms)
+✔ O3 · fermeture exacte et distincte des dépendances sur l’exercice (5.522484ms)
+✔ Commandes · intercomptes, ancre, texte, statut, type et préconditions (50.296656ms)
+✔ Liens V1 · résultat explicite pour les 21 formes dans leur ordre historique (16.317184ms)
+✔ Liens · ancien, alias, compte, parent, ancre, référence retirée, ambiguïté et échappement (12.014793ms)
+✔ Réserves hors lot · interdiction de dériver une activité ou un rendu sur un lot incomplet (30.924206ms)
+✔ Identités composites sans collision de séparateurs, révision incluse (1.148876ms)
+✔ PU2 · passage autonome, fermeture des autres parties et absence totale (5.214068ms)
+✔ A-21/22 · refus par défaut et conservation de l’enseignement non référencé (1.190259ms)
+✔ Dépendances multiples · parent périmé, mauvais passage, voix, doublon et support différé (0.594979ms)
+✔ Tentative · répétition, retrait de droit, version et rattachement après révélation (1.086923ms)
+✔ Port · annulation avant et pendant attente et erreur indépendante du vide (0.700929ms)
+✔ A-27 · panne au segment 2, reprise des seuls manquants confirmés et refus d’un fragment substitué (4.292796ms)
+✔ PE-01/05–07 fenêtre fermée, secours compatibles, doublon, pause, abandon (2175.721961ms)
+✔ PE-08–15 contrôle condition, rapprochement ciblé, silence, consentement et regroupement (1501.777283ms)
+✔ PE-14 dossier périmé, report, refus, choix explicite (1089.554358ms)
+✔ PE-15 plafond avant effet, non-envoi prouvé et reprise (1199.594934ms)
+✔ PE-16/17 révision indépendante, pins de copie et refus du contenu substitué (1651.727246ms)
+✔ PE-18–20 jeton révoqué après admission, retrait en vol, retour tardif et absence de renvoi (1594.693835ms)
+{"policy":"priority","capacity":1,"discovery":0,"picks":[["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"]]}
+{"policy":"rotate","capacity":1,"discovery":6,"picks":[["calcul","discovery"],["triangle","reinforce"],["mot","discovery"],["triangle","reinforce"],["unité","discovery"],["triangle","reinforce"],["ordre","discovery"],["triangle","reinforce"],["branche","discovery"],["triangle","reinforce"],["application","discovery"],["triangle","reinforce"]]}
+✔ T06 / T07 · refus fermé des copies altérées, retrait d’un parent transitif (41.174257ms)
+✔ R3 · variantes, faux positifs, retenue et condition (0.64867ms)
+✔ I2 · un seul effort, exposition, aide et répétition, retrait de version (0.953921ms)
+✔ P2 · froid, périmètre, report, intervalle, arbitrage et refus (9.397189ms)
+✔ P2 · risque d’affamement à capacité unitaire (4.486825ms)
+✔ V1 · table des 21 chemins, index, garde et repli (2.380667ms)
+✔ V1 · absence de changement de code, règles, livraison et dépendances (7.065736ms)
+✔ ATLAS · empreintes des sources, polices locales et gravures identiques (161.633441ms)
+✔ Isolation · entrée locale uniquement et CSP restrictive (0.411201ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9617.850297

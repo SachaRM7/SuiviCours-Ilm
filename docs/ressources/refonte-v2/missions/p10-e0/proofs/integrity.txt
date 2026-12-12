@@ -1,0 +1,33 @@
+codex/p10-e0-local
+d329812f5e0d9b25719889fc9854f771bd075c93 P10-E.0 • Pointer le guide local vers la recette du banc isolé
+0b26a423a8b0ab2f57037428cdcc7997e48aefd4 P10-E.0 • Isoler les adaptateurs et sortir les calculs fictifs de la transaction avec bail et contrôle de version
+5b1bcbfdfc7b1c3d9417aace63f07f4d3b7876b0 P10-E.0 • Reprendre exactement v2 de cebdc43 sur D060
+c58e7d0a77a845183167d1713c736f8bd331bf35 docs(refonte): acter D060 et préparer convergence, transport et préconditions
+bb7bda4cbf07a835681949e70ac0d78373e02efe
+bb7bda4cbf07a835681949e70ac0d78373e02efe
+4771b1f79731e023d6cfbce21b1f292163133137
+M	v2/LIRE-MOI.md
+A	v2/tests/adapters.test.mjs
+M	v2/tests/browser.cjs
+M	v2/tests/continuity.cjs
+M	v2/tests/cycle.cjs
+A	v2/tests/e0-evidence.mjs
+A	v2/tests/e0-network.sh
+M	v2/tests/gate.mjs
+M	v2/tests/journey.cjs
+A	v2/tests/latency.mjs
+M	v2/tests/render.cjs
+A	v2/tools/adapters/authority.mjs
+A	v2/tools/adapters/bench.mjs
+A	v2/tools/adapters/fixtures.mjs
+A	v2/tools/adapters/storage.mjs
+A	v2/tools/adapters/worker.mjs
+M	v2/tools/local.mjs
+M	v2/tools/production.mjs
+M	v2/tools/workshop.mjs
+Scope · OK
+
+> suivi-cours-ilm@0.1.0 lint
+> eslint .
+
+tsc -b + lint · OK

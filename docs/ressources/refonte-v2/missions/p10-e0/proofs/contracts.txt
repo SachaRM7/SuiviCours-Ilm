@@ -1,0 +1,89 @@
+original admis
+compte refus
+professeur refus
+module refus
+cours refus
+source refus
+révision refus
+unité refus
+version refus
+retrait refus
+réouverture refus
+attribution refus
+fausse preuve refus
+type refus
+contrat refus
+champ inconnu refus
+sortie du fictif refus
+50fa63623199428ba04df7eb3dce3661777447eadbec44a3a407a8aa2b889cb3  v5
+50fa63623199428ba04df7eb3dce3661777447eadbec44a3a407a8aa2b889cb3  v6
+50fa63623199428ba04df7eb3dce3661777447eadbec44a3a407a8aa2b889cb3  v7
+T05 parent et texte exacts. B conserve ses identités et ne fournit aucun alias implicite.
+ADMIS notions, lexique, calcul, ordre, angles référence non précisée
+REFUS schéma version
+REFUS type version
+REFUS extension champs
+REFUS champ imbriqué champs
+REFUS forme forme
+REFUS exécutable libellé
+REFUS url libellé
+REFUS fichier libellé
+REFUS contrôle bidi libellé
+REFUS trop long libellé
+REFUS charge taille
+REFUS profondeur JSON imbrication
+REFUS doublon JSON encodage
+REFUS cycle lien
+REFUS nœud sans parent lien
+REFUS trop de nœuds nœuds
+REFUS hiérarchie profondeur
+REFUS mauvais professeur dépendance
+REFUS mauvaise version dépendance
+REFUS état injecté dépendance
+REFUS ajout IA dépendance
+REFUS unité absente dépendance
+REFUS fausse vérification dépendance
+REFUS booléen pour entier dépendance
+REFUS compte droits
+REFUS glossaire absent champs
+REFUS fausse voix arabe traduction
+REFUS glossaire retiré glossaire
+REFUS traduction substituée non conforme
+REFUS lecture droits
+REFUS export droits
+REFUS retrait périmé
+REFUS réouverture périmé
+REFUS nouvelle version périmé
+REFUS changement unité périmé
+REFUS perte de condition non conforme
+REFUS support incomplet non conforme
+REFUS version dérivée non conforme
+REFUS droit périmé retiré
+REFUS retrait ciblé retiré
+ADMIS lexique autonome après retrait carte
+REFUS révocation pendant composition
+REFUS largeur 319
+REFUS largeur 1201
+REFUS largeur "390"
+44 refus attendus
+test_binding_and_rights (test_study.Study.test_binding_and_rights) ... ok
+test_crash_and_retry (test_study.Study.test_crash_and_retry) ... ok
+test_eight_contextual_rejections (test_study.Study.test_eight_contextual_rejections) ... ok
+test_free_guide_and_paused_review (test_study.Study.test_free_guide_and_paused_review) ... ok
+test_late_correction_and_version (test_study.Study.test_late_correction_and_version) ... ok
+test_local_persistence_failure_and_conflicting_writer (test_study.Study.test_local_persistence_failure_and_conflicting_writer) ... ok
+test_mental_comparison (test_study.Study.test_mental_comparison) ... ok
+test_new_corpus_and_local_scope (test_study.Study.test_new_corpus_and_local_scope) ... ok
+test_oracles_fr_ar_and_closed_domains (test_study.Study.test_oracles_fr_ar_and_closed_domains) ... ok
+test_p2_and_i2 (test_study.Study.test_p2_and_i2) ... ok
+test_pu2_targeted_refusal (test_study.Study.test_pu2_targeted_refusal) ... ok
+test_r3_is_inert_even_after_sync (test_study.Study.test_r3_is_inert_even_after_sync) ... ok
+test_recognition_repeat_and_dispute (test_study.Study.test_recognition_repeat_and_dispute) ... ok
+test_restart_requires_current_authority (test_study.Study.test_restart_requires_current_authority) ... ok
+test_self_report_is_not_measured_understanding (test_study.Study.test_self_report_is_not_measured_understanding) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.410s
+
+OK
+jsonschema 4.26.0 Draft 2020-12 · 12 acceptations, 3 rejets

@@ -1,0 +1,4 @@
+OK · ports fermés, 17 vecteurs, deux comptes, 4 unités, cours v3, source et dérivés indépendants
+Concurrence HTTP · deux demandes T07 et validation conditionnelle 81 ms [ 'confirmed', 'conflict' ]
+OK · condition indivisible, injection, concurrence, SIGKILL, reprise, rejeu, correction T07
+OK · retrait original → cours → aire → dérivés et historique filtrés, réouverture sans ancien droit, nouvelle version FE-02

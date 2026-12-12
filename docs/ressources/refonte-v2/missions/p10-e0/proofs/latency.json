@@ -1,0 +1,1358 @@
+{
+  "baseline": "cebdc4389e845a2f64eea36c8d2f8b2a947a15cc",
+  "node": "v24.22.3",
+  "samples": [
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 2.25,
+      "critical": 2.25,
+      "pulse": 2.31
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 63.82,
+      "critical": 63.82,
+      "pulse": 63.93
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 78.6,
+      "critical": 78.6,
+      "pulse": 78.67
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 60.75,
+      "critical": 60.74,
+      "pulse": 60.81
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 53.76,
+      "critical": 53.76,
+      "pulse": 53.84
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 54.38,
+      "critical": 54.37,
+      "pulse": 54.5
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 89.88,
+      "critical": 89.88,
+      "pulse": 89.94
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 75.9,
+      "critical": 75.9,
+      "pulse": 75.96
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 46.78,
+      "critical": 46.78,
+      "pulse": 46.85
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 51,
+      "critical": 51,
+      "pulse": 51.67
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 56.33,
+      "critical": 56.32,
+      "pulse": 56.42
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 62.7,
+      "critical": 62.7,
+      "pulse": 63.21
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 52.15,
+      "critical": 52.15,
+      "pulse": 52.25
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 49.92,
+      "critical": 49.92,
+      "pulse": 49.97
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 128.76,
+      "critical": 128.76,
+      "pulse": 128.81
+    },
+    {
+      "mode": "D",
+      "cycle": 1,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 109.74,
+      "critical": 109.74,
+      "pulse": 109.78
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 3.48,
+      "critical": 2.92,
+      "pulse": 3.51
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 54.19,
+      "critical": 2.63,
+      "pulse": 54.23
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 59.5,
+      "critical": 3.07,
+      "pulse": 59.58
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 57.78,
+      "critical": 3.86,
+      "pulse": 57.82
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 46.58,
+      "critical": 3.77,
+      "pulse": 46.62
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 44.46,
+      "critical": 3.22,
+      "pulse": 44.5
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 76.03,
+      "critical": 3.48,
+      "pulse": 76.07
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 65.24,
+      "critical": 3.56,
+      "pulse": 65.28
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 48.83,
+      "critical": 3.43,
+      "pulse": 48.87
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 51.3,
+      "critical": 3.67,
+      "pulse": 51.34
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 48.34,
+      "critical": 4.56,
+      "pulse": 48.38
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 65.89,
+      "critical": 4.76,
+      "pulse": 66.94
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 51.04,
+      "critical": 4.38,
+      "pulse": 51.08
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 49.69,
+      "critical": 4.34,
+      "pulse": 49.72
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 132.95,
+      "critical": 4.99,
+      "pulse": 133
+    },
+    {
+      "mode": "inline",
+      "cycle": 1,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 125.15,
+      "critical": 6.26,
+      "pulse": 125.86
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 3.99,
+      "critical": 3.41,
+      "pulse": 1.94
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 49.7,
+      "critical": 3.1,
+      "pulse": 1.45
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 43.65,
+      "critical": 3.29,
+      "pulse": 1.32
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 52.12,
+      "critical": 3.32,
+      "pulse": 1.61
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 46.06,
+      "critical": 3.2,
+      "pulse": 1.1
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 47.22,
+      "critical": 3.4,
+      "pulse": 1.51
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 71.24,
+      "critical": 3.52,
+      "pulse": 1.59
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 57.57,
+      "critical": 3.27,
+      "pulse": 1.11
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 43.53,
+      "critical": 3.76,
+      "pulse": 1.58
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 52.49,
+      "critical": 4.63,
+      "pulse": 1.96
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 50.11,
+      "critical": 4.3,
+      "pulse": 1.75
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 57.11,
+      "critical": 4.18,
+      "pulse": 1.52
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 52.14,
+      "critical": 4.55,
+      "pulse": 1.62
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 59.2,
+      "critical": 4.34,
+      "pulse": 1.48
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 154.11,
+      "critical": 4.91,
+      "pulse": 2.05
+    },
+    {
+      "mode": "worker",
+      "cycle": 1,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 139.82,
+      "critical": 5,
+      "pulse": 1.61
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 2.86,
+      "critical": 2.76,
+      "pulse": 2.92
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 51.59,
+      "critical": 3.6,
+      "pulse": 51.63
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 49.57,
+      "critical": 3.11,
+      "pulse": 49.61
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 50.87,
+      "critical": 3.2,
+      "pulse": 50.91
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 44.3,
+      "critical": 3.22,
+      "pulse": 44.33
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 47.07,
+      "critical": 2.63,
+      "pulse": 47.1
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 72.02,
+      "critical": 3.41,
+      "pulse": 72.06
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 60.53,
+      "critical": 3.15,
+      "pulse": 61.27
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 48.08,
+      "critical": 3.71,
+      "pulse": 48.14
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 52.99,
+      "critical": 3.97,
+      "pulse": 53.03
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 46.82,
+      "critical": 4.17,
+      "pulse": 46.86
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 65.75,
+      "critical": 4.73,
+      "pulse": 65.79
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 54.11,
+      "critical": 5.11,
+      "pulse": 55.25
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 50.43,
+      "critical": 4.4,
+      "pulse": 50.47
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 129.22,
+      "critical": 4.39,
+      "pulse": 129.26
+    },
+    {
+      "mode": "inline",
+      "cycle": 2,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 110.49,
+      "critical": 5.24,
+      "pulse": 110.54
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 3.45,
+      "critical": 2.98,
+      "pulse": 1.71
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 60.57,
+      "critical": 3.82,
+      "pulse": 1.57
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 46.34,
+      "critical": 3,
+      "pulse": 1.31
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 51.24,
+      "critical": 3.38,
+      "pulse": 1.38
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 44.79,
+      "critical": 3.16,
+      "pulse": 1.19
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 43.82,
+      "critical": 3.18,
+      "pulse": 1.62
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 71.27,
+      "critical": 3.99,
+      "pulse": 1.39
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 58.55,
+      "critical": 3.75,
+      "pulse": 1.39
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 56.29,
+      "critical": 3.66,
+      "pulse": 1.6
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 51.1,
+      "critical": 3.94,
+      "pulse": 1.52
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 48.52,
+      "critical": 4.12,
+      "pulse": 1.67
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 101.14,
+      "critical": 4.94,
+      "pulse": 1.67
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 58.58,
+      "critical": 4.65,
+      "pulse": 1.91
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 53.01,
+      "critical": 4.43,
+      "pulse": 1.67
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 125.61,
+      "critical": 5.5,
+      "pulse": 1.6
+    },
+    {
+      "mode": "worker",
+      "cycle": 2,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 120.68,
+      "critical": 5.25,
+      "pulse": 1.88
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 1.34,
+      "critical": 1.34,
+      "pulse": 1.38
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 51.72,
+      "critical": 51.72,
+      "pulse": 51.77
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 46.99,
+      "critical": 46.99,
+      "pulse": 47.03
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 56.11,
+      "critical": 56.11,
+      "pulse": 56.15
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 43.39,
+      "critical": 43.39,
+      "pulse": 43.43
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 43.07,
+      "critical": 43.06,
+      "pulse": 43.14
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 73.76,
+      "critical": 73.75,
+      "pulse": 73.86
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 54.45,
+      "critical": 54.45,
+      "pulse": 54.49
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 42.48,
+      "critical": 42.48,
+      "pulse": 42.53
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 49.9,
+      "critical": 49.9,
+      "pulse": 49.97
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 54.5,
+      "critical": 54.5,
+      "pulse": 56.36
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 71.21,
+      "critical": 71.21,
+      "pulse": 71.28
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 52.62,
+      "critical": 52.62,
+      "pulse": 52.67
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 48.62,
+      "critical": 48.62,
+      "pulse": 48.68
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 137.59,
+      "critical": 137.59,
+      "pulse": 137.64
+    },
+    {
+      "mode": "D",
+      "cycle": 2,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 109.85,
+      "critical": 109.84,
+      "pulse": 109.89
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 4.1,
+      "critical": 3.45,
+      "pulse": 2.07
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 50.98,
+      "critical": 3.34,
+      "pulse": 1.51
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 47.06,
+      "critical": 3.33,
+      "pulse": 1.34
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 55.24,
+      "critical": 3.38,
+      "pulse": 1.2
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 49.4,
+      "critical": 3.13,
+      "pulse": 1.48
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 46.07,
+      "critical": 2.5,
+      "pulse": 1.05
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 72.72,
+      "critical": 3.35,
+      "pulse": 1.27
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 75.51,
+      "critical": 3.49,
+      "pulse": 1.19
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 44.52,
+      "critical": 3.54,
+      "pulse": 1.53
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 49.84,
+      "critical": 4.18,
+      "pulse": 1.62
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 46.56,
+      "critical": 3.97,
+      "pulse": 1.49
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 55.22,
+      "critical": 4.32,
+      "pulse": 1.49
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 67.24,
+      "critical": 5.51,
+      "pulse": 2.16
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 52.49,
+      "critical": 6.42,
+      "pulse": 2.08
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 136.64,
+      "critical": 5.42,
+      "pulse": 2.38
+    },
+    {
+      "mode": "worker",
+      "cycle": 3,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 112.55,
+      "critical": 5.61,
+      "pulse": 1.56
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 1.06,
+      "critical": 1.06,
+      "pulse": 1.1
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 67.01,
+      "critical": 67,
+      "pulse": 67.07
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 52.18,
+      "critical": 52.18,
+      "pulse": 52.23
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 61.35,
+      "critical": 61.35,
+      "pulse": 61.4
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 48.38,
+      "critical": 48.38,
+      "pulse": 48.46
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 52.71,
+      "critical": 52.71,
+      "pulse": 52.76
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 92.42,
+      "critical": 92.42,
+      "pulse": 92.47
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 57.11,
+      "critical": 57.11,
+      "pulse": 57.14
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 45.96,
+      "critical": 45.96,
+      "pulse": 46.01
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 48.83,
+      "critical": 48.83,
+      "pulse": 48.87
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 49.76,
+      "critical": 49.75,
+      "pulse": 49.81
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 64.69,
+      "critical": 64.69,
+      "pulse": 64.74
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 51.37,
+      "critical": 51.37,
+      "pulse": 51.42
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 56.59,
+      "critical": 56.58,
+      "pulse": 56.64
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 155.66,
+      "critical": 155.66,
+      "pulse": 156.7
+    },
+    {
+      "mode": "D",
+      "cycle": 3,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 105.43,
+      "critical": 105.43,
+      "pulse": 105.48
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 1,
+      "phase": "detected",
+      "elapsed": 3.06,
+      "critical": 2.97,
+      "pulse": 3.1
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 2,
+      "phase": "stored",
+      "elapsed": 52.24,
+      "critical": 2.54,
+      "pulse": 52.28
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 3,
+      "phase": "queued",
+      "elapsed": 44.43,
+      "critical": 2.49,
+      "pulse": 44.47
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 4,
+      "phase": "reserved",
+      "elapsed": 57.49,
+      "critical": 2.7,
+      "pulse": 57.54
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 5,
+      "phase": "uncertain",
+      "elapsed": 47.17,
+      "critical": 4.26,
+      "pulse": 47.22
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 6,
+      "phase": "building",
+      "elapsed": 100.15,
+      "critical": 3.45,
+      "pulse": 100.22
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 7,
+      "phase": "done",
+      "elapsed": 77.86,
+      "critical": 3.38,
+      "pulse": 77.91
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 8,
+      "phase": "published",
+      "elapsed": 56.5,
+      "critical": 3.35,
+      "pulse": 56.55
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 9,
+      "phase": "receiving",
+      "elapsed": 47.42,
+      "critical": 3.17,
+      "pulse": 47.46
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 10,
+      "phase": "stored",
+      "elapsed": 53.13,
+      "critical": 4.21,
+      "pulse": 54.43
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 11,
+      "phase": "queued",
+      "elapsed": 66.58,
+      "critical": 4.39,
+      "pulse": 66.63
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 12,
+      "phase": "reserved",
+      "elapsed": 64.85,
+      "critical": 4.56,
+      "pulse": 64.89
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 13,
+      "phase": "uncertain",
+      "elapsed": 52.45,
+      "critical": 4.42,
+      "pulse": 52.5
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 14,
+      "phase": "building",
+      "elapsed": 51.14,
+      "critical": 4.24,
+      "pulse": 51.18
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 15,
+      "phase": "done",
+      "elapsed": 123.76,
+      "critical": 4.22,
+      "pulse": 123.8
+    },
+    {
+      "mode": "inline",
+      "cycle": 3,
+      "step": 16,
+      "phase": "published",
+      "elapsed": 121.47,
+      "critical": 4.77,
+      "pulse": 121.85
+    }
+  ],
+  "summary": {
+    "D": {
+      "count": 48,
+      "elapsed": {
+        "median": 54.38,
+        "p95": 128.76,
+        "max": 155.66
+      },
+      "critical": {
+        "median": 54.37,
+        "p95": 128.76,
+        "max": 155.66
+      },
+      "pulse": {
+        "median": 54.49,
+        "p95": 128.81,
+        "max": 156.7
+      }
+    },
+    "inline": {
+      "count": 48,
+      "elapsed": {
+        "median": 52.45,
+        "p95": 125.15,
+        "max": 132.95
+      },
+      "critical": {
+        "median": 3.67,
+        "p95": 5.11,
+        "max": 6.26
+      },
+      "pulse": {
+        "median": 52.5,
+        "p95": 125.86,
+        "max": 133
+      }
+    },
+    "worker": {
+      "count": 48,
+      "elapsed": {
+        "median": 52.14,
+        "p95": 136.64,
+        "max": 154.11
+      },
+      "critical": {
+        "median": 3.75,
+        "p95": 5.51,
+        "max": 6.42
+      },
+      "pulse": {
+        "median": 1.56,
+        "p95": 2.08,
+        "max": 2.38
+      }
+    }
+  }
+}

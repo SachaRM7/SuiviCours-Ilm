@@ -1,0 +1,14 @@
+✔ Chaque adaptateur est obligatoire. Aucun sélecteur connecté ni paramètre supplémentaire (1.285853ms)
+✔ Remplacement du catalogue et du calcul, même read/2 et refus sans négociation (2336.903484ms)
+✔ Deux autorités du banc, une seule validation et aucun écrasement du journal concurrent (803.836045ms)
+✔ Bail interrompu, échéance forcée, refus du prédécesseur puis retrait pendant le calcul (1398.592496ms)
+✔ Ambiance hostile ignorée, incident et rapprochement unique sans doublon (2445.437968ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7206.321266
+adapters.test.mjs · strace -f -e trace=network · AF_INET / AF_INET6 = 0 (Unix sockets excluded)

@@ -1,0 +1,9 @@
+planned 406 octets M1 B → C read/2 → T06 + T07 → journal → I2/P2 OK · mutations refusées
+extra 92568 octets M3 B → C read/2 → T06 + T07 → journal → I2/P2 OK · mutations refusées
+T05 aller-retour et réouverture sous nouvelle époque {
+  reasons: [ 'not_found', 'timeout', 'no_page', 'text_only' ],
+  opinion: 'differs',
+  religiousVerification: false,
+  admission: 'teacher_only'
+}
+Pont Python T07 ms [ 32, 34, 44, 37, 30, 31 ] · exécutable absent refusé, zéro écriture

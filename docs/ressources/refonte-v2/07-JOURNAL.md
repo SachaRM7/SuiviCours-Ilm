@@ -530,6 +530,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Trois mandats et coordination préparés ; flux indépendants proposés, E.0 priorité de convergence, transport désactivé et préconditions sans accès. P-F mis en attente, aucun P-L. Préparation de preview mobile fictive proposée uniquement à arbitrer, pas d'hébergement ni ouverture.
 - Aucun test réexécuté, accès privé, appel, dépense, changement de code, fusion, migration ou déploiement. Réserves J0077 conservées.
 
+### 2026-12-12 — J0079 · P10-E.0 livré localement pour revue
+
+- D060, E.0.1–4 et T08 associés. Branche codex/p10-e0-local sur c58e7d0, reprise exacte du seul arbre v2 de cebdc43 en 5b1bcbf. Les calculs bloquants de D passent hors transaction sur doubles, sans changement des ports applicatifs.
+- Adaptateurs, bail, validation conditionnelle et harnais en 0b26a42, guide d329812. [Dossier par sous-lot](missions/p10-e0/README.md), [interfaces](missions/p10-e0/INTERFACES.md) et [preuves](missions/p10-e0/T08.md). Construction et lint réussis, Node 35/35, T05–T07, négatifs, concurrence, révocation, coût inconnu, quatre arrêts du cycle, Chromium 159 et WebKit 158 contrôles, émulateurs T01-A. Témoin de latence corrigé pour mesurer les étapes éligibles. Délai du minuteur médian 54,49 → 1,56 ms, p95 de l’étape 128,76 → 136,64 ms. Archive extraite et testée.
+- [Quatre ADR](missions/p10-e0/ARCHITECTURE.md) et [décisions minimales](missions/p10-e0/RECETTE.md) proposés uniquement. Continuité Firebase conditionnelle, alternative PostgreSQL gérée. Coordination sans reprise du transport ni des préconditions parallèles.
+- Réserves D059 et D016 conservées. Pas de sécurité ou performance connectée démontrée, pas de test iPhone. Aucun accès privé, effet réel, dépense, infrastructure, exposition, migration, fusion ou déploiement. E.0 passe de préparatoire autorisé à livré pour revue indépendante. Arbitrage propriétaire attendu, D060 reste la dernière décision.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

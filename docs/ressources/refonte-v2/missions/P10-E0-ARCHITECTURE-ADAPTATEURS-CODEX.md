@@ -16,3 +16,7 @@ Proposer une cible **réellement disjointe** de V1, secrets côté serveur, isol
 
 ## Sortie
 Dossier architecture comparatif, ADR proposés, mapping/version des interfaces et risques, adaptateurs locaux et harnais reproductibles, preuves de non-régression, mesures et limites, plan de cible, preview fictive éventuelle et bulletins de décision à soumettre. Aucun service réel, accès privé, dépense, fusion, modification de production ou déploiement. Arrêt à E.0 pour revue et arbitrage, pas E connecté, F, P11–P13 ou T09 connecté.
+
+## Livraison soumise à revue · 12 décembre 2026
+
+[Réponse E.0.1 à E.0.4](p10-e0/README.md) sur codex/p10-e0-local, [mesures et contrôles](p10-e0/T08.md). Arrêt pour revue indépendante et arbitrage du propriétaire. Aucun changement de mandat.

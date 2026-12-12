@@ -1,0 +1,328 @@
+{
+  "engine": "chromium",
+  "checks": [
+    {
+      "label": "SF-05 · contexte et bidi",
+      "ok": true
+    },
+    {
+      "label": "SF-08 · attribution",
+      "ok": true
+    },
+    {
+      "label": "NT2 · retour natif et focus",
+      "y": 222,
+      "actual": [
+        222,
+        "term"
+      ],
+      "ok": true
+    },
+    {
+      "label": "Interruption avec indice",
+      "ok": true
+    },
+    {
+      "label": "FT-03 · retour indépendant",
+      "ok": true
+    },
+    {
+      "label": "Ancre de lecture",
+      "y": 222,
+      "y2": 222,
+      "y3": 222,
+      "ok": true
+    },
+    {
+      "label": "R3 · bilan sans score",
+      "ok": true
+    },
+    {
+      "label": "Une seule tentative",
+      "ok": true
+    },
+    {
+      "label": "H2 reprend la partie 3",
+      "ok": true
+    },
+    {
+      "label": "Index et filtres",
+      "ok": true
+    },
+    {
+      "label": "Supervision explicite",
+      "ok": true
+    },
+    {
+      "label": "Révision depuis S1 · deux piles",
+      "ok": true
+    },
+    {
+      "label": "Retour sans double évaluation",
+      "ok": true
+    },
+    {
+      "label": "Lecture dérivée",
+      "ok": true
+    },
+    {
+      "label": "Fiche",
+      "ok": true
+    },
+    {
+      "label": "FT-02 · pile et focus du module",
+      "ok": true
+    },
+    {
+      "label": "Préparation · séance déplacée",
+      "ok": true
+    },
+    {
+      "label": "Provenance de la séance",
+      "ok": true
+    },
+    {
+      "label": "Agrandissement du texte",
+      "ok": true
+    },
+    {
+      "label": "Zoom visuel 200 %",
+      "ok": true
+    },
+    {
+      "label": "PU2 · sommaire limité",
+      "ok": true
+    },
+    {
+      "label": "Recherche locale FR/AR",
+      "ok": true
+    },
+    {
+      "label": "FT-07 · consultation indépendante",
+      "ok": true
+    },
+    {
+      "label": "Pile Cours inchangée",
+      "ok": true
+    },
+    {
+      "label": "Aucune bascule vers la v2",
+      "ok": true
+    },
+    {
+      "label": "suspended",
+      "ok": true
+    },
+    {
+      "label": "error",
+      "ok": true
+    },
+    {
+      "label": "empty",
+      "ok": true
+    },
+    {
+      "label": "loading",
+      "ok": true
+    },
+    {
+      "label": "denied",
+      "ok": true
+    },
+    {
+      "label": "Poignée 22",
+      "ok": true
+    },
+    {
+      "label": "Poignée 110",
+      "ok": true
+    },
+    {
+      "label": "M02 animée",
+      "ok": true
+    },
+    {
+      "label": "Arrêt dynamique du mouvement",
+      "ok": true
+    },
+    {
+      "label": "CSP connect-src",
+      "ok": true
+    }
+  ],
+  "views": [
+    "320-home",
+    "320-list",
+    "320-module",
+    "320-session",
+    "320-reader",
+    "320-detail",
+    "320-zoom",
+    "320-recall",
+    "320-graphic",
+    "320-enlarged",
+    "320-versions",
+    "320-annotation",
+    "320-knowledge",
+    "320-search",
+    "320-lexicon",
+    "320-book",
+    "320-favorites",
+    "320-copies",
+    "320-sync",
+    "320-partial",
+    "320-old",
+    "320-long",
+    "390-home",
+    "390-list",
+    "390-module",
+    "390-session",
+    "390-reader",
+    "390-detail",
+    "390-zoom",
+    "390-recall",
+    "390-graphic",
+    "390-enlarged",
+    "390-versions",
+    "390-annotation",
+    "390-knowledge",
+    "390-search",
+    "390-lexicon",
+    "390-book",
+    "390-favorites",
+    "390-copies",
+    "390-sync",
+    "390-partial",
+    "390-old",
+    "390-long",
+    "430-home",
+    "430-list",
+    "430-module",
+    "430-session",
+    "430-reader",
+    "430-detail",
+    "430-zoom",
+    "430-recall",
+    "430-graphic",
+    "430-enlarged",
+    "430-versions",
+    "430-annotation",
+    "430-knowledge",
+    "430-search",
+    "430-lexicon",
+    "430-book",
+    "430-favorites",
+    "430-copies",
+    "430-sync",
+    "430-partial",
+    "430-old",
+    "430-long",
+    "844-home",
+    "844-list",
+    "844-module",
+    "844-session",
+    "844-reader",
+    "844-detail",
+    "844-zoom",
+    "844-recall",
+    "844-graphic",
+    "844-enlarged",
+    "844-versions",
+    "844-annotation",
+    "844-knowledge",
+    "844-search",
+    "844-lexicon",
+    "844-book",
+    "844-favorites",
+    "844-copies",
+    "844-sync",
+    "844-partial",
+    "844-old",
+    "844-long",
+    "1024-home",
+    "1024-list",
+    "1024-module",
+    "1024-session",
+    "1024-reader",
+    "1024-detail",
+    "1024-zoom",
+    "1024-recall",
+    "1024-graphic",
+    "1024-enlarged",
+    "1024-versions",
+    "1024-annotation",
+    "1024-knowledge",
+    "1024-search",
+    "1024-lexicon",
+    "1024-book",
+    "1024-favorites",
+    "1024-copies",
+    "1024-sync",
+    "1024-partial",
+    "1024-old",
+    "1024-long",
+    "1280-home",
+    "1280-list",
+    "1280-module",
+    "1280-session",
+    "1280-reader",
+    "1280-detail",
+    "1280-zoom",
+    "1280-recall",
+    "1280-graphic",
+    "1280-enlarged",
+    "1280-versions",
+    "1280-annotation",
+    "1280-knowledge",
+    "1280-search",
+    "1280-lexicon",
+    "1280-book",
+    "1280-favorites",
+    "1280-copies",
+    "1280-sync",
+    "1280-partial",
+    "1280-old",
+    "1280-long",
+    "1440-home",
+    "1440-list",
+    "1440-module",
+    "1440-session",
+    "1440-reader",
+    "1440-detail",
+    "1440-zoom",
+    "1440-recall",
+    "1440-graphic",
+    "1440-enlarged",
+    "1440-versions",
+    "1440-annotation",
+    "1440-knowledge",
+    "1440-search",
+    "1440-lexicon",
+    "1440-book",
+    "1440-favorites",
+    "1440-copies",
+    "1440-sync",
+    "1440-partial",
+    "1440-old",
+    "1440-long",
+    "390-suspended",
+    "390-error",
+    "390-empty",
+    "390-loading",
+    "390-denied"
+  ],
+  "errors": [],
+  "requests": [
+    "/",
+    "/assets/col-YY-iYA9X.svg",
+    "/assets/dm-sans-Xz1IZZA0.woff2",
+    "/assets/index-CnDBbRXR.js",
+    "/assets/index-D1Dwt5hp.css",
+    "/assets/noto-naskh-arabic-DIN-4rtF.woff2",
+    "/assets/signe-BImVMGZz.svg",
+    "/assets/source-serif-4-DMe4EKeb.woff2",
+    "/local"
+  ],
+  "blocked": [],
+  "version": "156.0.8078.79"
+}

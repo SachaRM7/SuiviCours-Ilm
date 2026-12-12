@@ -1,0 +1,16 @@
+6dfacabdbf3327080791b2fa2981d68357fa95a48148a96ee850672e6684cf78  App-Ilm-P10-E0.zip
+}
+Trace planned detected → stored → queued → reserved → uncertain → building → done → published
+Trace extra detected → receiving → stored → queued → reserved → uncertain → building → done → published
+Autonomous [ [ 'planned', 406, 1 ], [ 'extra', 92568, 33 ] ] {
+  actual: 60,
+  held: 0,
+  unknown: 0,
+  uncertain: 0,
+  overruns: 0,
+  effects: 30,
+  estimates: 60
+}
+HTTP race ms 16
+Deep link SF07 closed, word sheet and provenance hidden. Area sheet preserved.
+PE-06/13/18–20 isolation, withdrawal, neighbour, export denied, no implicit replay, logs OK

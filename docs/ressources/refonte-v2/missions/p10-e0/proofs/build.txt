@@ -1,0 +1,22 @@
+
+> build
+> npm run check && vite build
+
+
+> check
+> tsc --noEmit && eslint src --max-warnings 0
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 69 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.84 kB │ gzip:   0.48 kB
+dist/assets/signe-BImVMGZz.svg                  1.07 kB │ gzip:   0.21 kB
+dist/assets/col-YY-iYA9X.svg                    4.75 kB │ gzip:   1.98 kB
+dist/assets/dm-sans-Xz1IZZA0.woff2             36.93 kB
+dist/assets/source-serif-4-DMe4EKeb.woff2      50.94 kB
+dist/assets/noto-naskh-arabic-DIN-4rtF.woff2   94.03 kB
+dist/assets/index-D1Dwt5hp.css                 29.81 kB │ gzip:   8.12 kB
+dist/assets/index-CnDBbRXR.js                 349.16 kB │ gzip: 112.31 kB
+✓ built in 1.44s

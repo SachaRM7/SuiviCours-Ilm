@@ -1,0 +1,10 @@
+chromium {
+  views: 259,
+  checks: 159,
+  bundles: [ '/assets/index-CnDBbRXR.js', '/assets/index-D1Dwt5hp.css' ]
+}
+webkit {
+  views: 259,
+  checks: 158,
+  bundles: [ '/assets/index-CnDBbRXR.js', '/assets/index-D1Dwt5hp.css' ]
+}
