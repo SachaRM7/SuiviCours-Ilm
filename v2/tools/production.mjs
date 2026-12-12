@@ -1,24 +1,9 @@
-import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
+import { catalog, transition } from "./adapters/fixtures.mjs";
 import { byAnchor, check, decode, exact, ref, get } from "../src/corpus.ts";
 import { order } from "../src/operations.ts";
 import { produced } from "../src/delivered.ts";
 import { edition, fingerprint } from "./release.mjs";
 
-function python(path, input) {
-  return JSON.parse(
-    execFileSync(
-      "python3",
-      ["-B", fileURLToPath(new URL("../lab/" + path, import.meta.url))],
-      {
-        input: JSON.stringify(input),
-        timeout: 5000,
-        maxBuffer: 4 * 1024 * 1024,
-        stdio: ["pipe", "pipe", "pipe"],
-      },
-    ),
-  );
-}
 const blank = () => ({
   actual: 0,
   held: 0,
@@ -50,9 +35,10 @@ function audit(d, action, phase, actor = "worker") {
     unknown,
   });
 }
-export function init(state, mode) {
+export function init(state, mode, scope = "both") {
   const d = (state.production = {
     mode,
+    scope,
     version: 1,
     jobs: [],
     audit: [],
@@ -68,7 +54,7 @@ export function init(state, mode) {
     cap: 120,
     window: mode !== "manual",
     scans: 0,
-    proof: python("sources/proof.py", {}),
+    proof: catalog.documentary(),
   });
   check(d.proof.religiousVerification === false);
   return d;
@@ -76,6 +62,7 @@ export function init(state, mode) {
 function detect(s, source, revision = 1, via = "dot") {
   const d = s.production;
   check(d.subject && d.token && !d.paused && d.signed && !s.revoked);
+  check(catalog.list(d.scope ?? "both").includes(source));
   const prior = d.jobs.find(
     (j) => j.source === source && j.revision === revision,
   );
@@ -126,6 +113,17 @@ function eligible(s, j) {
     (j.receipt === "queued" || d.token)
   );
 }
+export function pending(s) {
+  const d = s.production;
+  return (
+    !!d &&
+    !s.revoked &&
+    d.subject &&
+    d.signed &&
+    !d.paused &&
+    ((d.window && d.token && !d.scans) || d.jobs.some((j) => eligible(s, j)))
+  );
+}
 function notify(s) {
   const d = s.production;
   const pending = d.jobs.filter(
@@ -153,7 +151,7 @@ export function tick(s) {
   if (!d || s.revoked || !d.subject || !d.signed || d.paused) return;
   if (d.window && d.token && d.scans === 0) {
     d.scans++;
-    for (const source of ["planned", "extra"]) detect(s, source);
+    for (const source of catalog.list(d.scope ?? "both")) detect(s, source);
     return;
   }
   const j = d.jobs.find((j) => eligible(s, j));
@@ -165,7 +163,7 @@ export function tick(s) {
   check(!b.overruns);
   const available = d.cap - b.actual - b.held;
   try {
-    const { gate, job } = python("chain/step.py", {
+    const { gate, job } = transition({
       gate: { blob: d.blob, mode: d.mode },
       job: j,
       available,
@@ -208,7 +206,7 @@ function abandon(s, j) {
     (j.phase === "protected" && j.previous === "reserved")
   ) {
     const d = s.production;
-    const { gate, job } = python("chain/step.py", {
+    const { gate, job } = transition({
       gate: { blob: d.blob, mode: d.mode },
       job: { ...j, phase: "release" },
       available: d.cap,

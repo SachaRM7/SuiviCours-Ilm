@@ -13,10 +13,9 @@ const report = {
   blocked: [],
 };
 const ref = "3c9f171611b21706e54353bd81cdbc0fbe2d22f6";
-const root = path.resolve(
-  __dirname,
-  "../../docs/ressources/refonte-v2/missions/p10-d",
-);
+const root =
+  process.env.P10_PROOF_ROOT ||
+  path.resolve(__dirname, "../../docs/ressources/refonte-v2/missions/p10-d");
 const snaps = process.env.P10_SHOTS;
 const base = "http://127.0.0.1:4178";
 (async () => {

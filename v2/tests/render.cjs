@@ -3,10 +3,9 @@ const fs = require("node:fs"),
   path = require("node:path"),
   assert = require("node:assert/strict");
 const engine = process.argv[2] || "chromium";
-const root = path.resolve(
-  __dirname,
-  "../../docs/ressources/refonte-v2/missions/p10-d",
-);
+const root =
+  process.env.P10_PROOF_ROOT ||
+  path.resolve(__dirname, "../../docs/ressources/refonte-v2/missions/p10-d");
 const base = "http://127.0.0.1:4178";
 const report = {
   engine,

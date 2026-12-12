@@ -18,11 +18,16 @@ import diagrams from "../lab/t06/contract.cjs";
 const script = fileURLToPath(new URL("../lab/t07/bridge.py", import.meta.url));
 function oracle(input) {
   return JSON.parse(
-    execFileSync("python3", ["-B", script, ...(input ? [] : ["catalog"])], {
-      input: JSON.stringify(input),
-      stdio: ["pipe", "pipe", "ignore"],
-      timeout: 5000,
-    }),
+    execFileSync(
+      "python3",
+      ["-B", "-E", script, ...(input ? [] : ["catalog"])],
+      {
+        input: JSON.stringify(input),
+        stdio: ["pipe", "pipe", "ignore"],
+        env: { PATH: process.env.PATH },
+        timeout: 5000,
+      },
+    ),
   );
 }
 export const { items, sources, revised } = oracle();
