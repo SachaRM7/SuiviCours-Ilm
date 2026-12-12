@@ -517,6 +517,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Trois mandats préparés, flux indépendants proposés ; C validé, D.0 porte interne préalable, P-F fictif distinct de P-L, contrat Claude sur doubles sans ouverture du transport. Fenêtres de cadrage proposées et noms de branches réversibles ; aucun choix engageant adopté.
 - Aucun test réexécuté, accès privé, appel, dépense, code modifié, fusion, migration ou déploiement. Réserves J0075 maintenues.
 
+## 2026-12-12 — J-T04-CONTRAT · qualification locale Claude sur doubles
+
+- D059, branche `codex/t04-claude-contract-local` issue de `e95206c`. Reprise sélective de B `7159324` et de la fiche D `da9335c`. [Adaptation isolée](../../../experiments/t04-claude-contract-local) en `cdf8823` et [matrice, décisions proposées et preuves](missions/t04-claude-contract-local/README.md) en `fad7f34`.
+- Le parseur filtre les blocs et limite la conservation aux candidats structurés recevables et aux métadonnées de rapprochement. Le registre suspend les nouveaux engagements en cas d'incertitude. Verrou MockTransport maintenu. Aucun changement de B, de v2 ou du générateur de P10-D.
+- Deux rejeux depuis archive propre réussis, 27 tests sur 27 chacun. Aucun appel système réseau observé, aucun marqueur retrouvé dans les surfaces inspectées. Six cas A–F identiques à B et réservés aux essais futurs.
+- Livré pour revue indépendante ChatGPT puis décision propriétaire. Compatibilité réelle, fidélité, facturation et transport connecté non qualifiés. Aucun choix de modèle, accès privé, appel Claude, coût réel, fusion ou déploiement. Demandes A et B–F distinctes, toujours sans autorisation.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
