@@ -1,0 +1,21 @@
+Sat Dec 12 14:21:41 UTC 2026
+Python 3.13.5 Qt 5.15.15 PyQt 5.15.11 X11
+a.json 3b28ca7eaee27637677578869953abe22ebea2a5eeb9118349982be32919428a
+b.json 99ba187f7814e83c82adae9bf323047fdedd2f8e232d13c2cc3b00c8ec5c063c
+fermeture OK | ouvertures 357 | socket/connect UNIX 2 | écritures fichier 0 | temporaires absent
+verrou OK | ouvertures 357 | socket/connect UNIX 2 | écritures fichier 0 | temporaires absent
+expiration OK | ouvertures 357 | socket/connect UNIX 2 | écritures fichier 0 | temporaires absent
+retrait OK | ouvertures 357 | socket/connect UNIX 2 | écritures fichier 0 | temporaires dossier vide
+SIGKILL OK | ouvertures 357 | socket/connect UNIX 2 | écritures fichier 0 | temporaires dossier vide
+réouverture OK | ouvertures 357 | socket/connect UNIX 2 | écritures fichier 0 | temporaires absent
+Altération refusée | SHA-256 et mtime inchangés | marqueurs hors entrées absents
+Python 3.13.5 Qt 5.15.15 PyQt 5.15.11 offscreen
+a.json 3b28ca7eaee27637677578869953abe22ebea2a5eeb9118349982be32919428a
+b.json 99ba187f7814e83c82adae9bf323047fdedd2f8e232d13c2cc3b00c8ec5c063c
+fermeture OK | ouvertures 288 | socket/connect UNIX 0 | écritures fichier 0 | temporaires absent
+verrou OK | ouvertures 288 | socket/connect UNIX 0 | écritures fichier 0 | temporaires absent
+expiration OK | ouvertures 288 | socket/connect UNIX 0 | écritures fichier 0 | temporaires absent
+retrait OK | ouvertures 288 | socket/connect UNIX 0 | écritures fichier 0 | temporaires dossier vide
+SIGKILL OK | ouvertures 288 | socket/connect UNIX 0 | écritures fichier 0 | temporaires dossier vide
+réouverture OK | ouvertures 288 | socket/connect UNIX 0 | écritures fichier 0 | temporaires absent
+Altération refusée | SHA-256 et mtime inchangés | marqueurs hors entrées absents

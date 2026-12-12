@@ -517,6 +517,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Trois mandats préparés, flux indépendants proposés ; C validé, D.0 porte interne préalable, P-F fictif distinct de P-L, contrat Claude sur doubles sans ouverture du transport. Fenêtres de cadrage proposées et noms de branches réversibles ; aucun choix engageant adopté.
 - Aucun test réexécuté, accès privé, appel, dépense, code modifié, fusion, migration ou déploiement. Réserves J0075 maintenues.
 
+## 2026-12-12 — P-F · Lecteur isolé sur témoins D059
+
+- Base e95206c, branche codex/pf-lecture-isolee, code e7c5c46. Port minimal du lecteur C d2062b0 en Qt, actifs ATLAS identiques, dossier pilote da9335c consulté. [Guide](../../../pilote-pf/README.md), [matrice et limites](../../../pilote-pf/QUALIFICATION.md), [relevés](../../../pilote-pf/RELEVES.txt).
+- Rejeu propre, six parcours sous X11 virtuel puis hors écran, deux cours et deux identités synthétiques. Empreintes inchangées, refus directs et arrêt brutal contrôlés, répertoire vide résiduel après signaux. Aucune écriture de fichier par le lecteur observée sur ce périmètre. Verrouillage système, captures, swap et revue indépendante restent ouverts.
+- Fin du seul pilote fictif, 0 €, aucun service réel, déploiement, fusion ni cours privé. Aucun changement de décision. P-L interdit, qualification privée refusée en l’état. Revue indépendante puis décision propriétaire distincte.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
