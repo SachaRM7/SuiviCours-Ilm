@@ -30,3 +30,8 @@ Point critique pour B/D : ilm.read/1 est une frontière de confiance fermée. Le
 ## Décision proposée
 
 Valider P10-A et les résultats T08 uniquement dans leur périmètre local, valider B uniquement expérimentalement, retenir les deux orientations logiques ci-dessus, autoriser ensuite P10-B/T08 local et préparation locale T05–T07 selon mandats, B0 documentaire séparé. Toutes ces propositions attendent accord explicite ; aucune nouvelle décision, fusion, modification de code, donnée réelle, coût ou mise en service autorisés. D016 et contrôles P11/P12/P13 maintenus.
+
+## Arbitrage propriétaire — D057
+
+D057 (12 décembre 2026) : P10-A et résultats T08 locaux validés avec réserves, chaîne B validée expérimentalement. Deux entrées V1/V2 temporaires (V1 seule production), projections de lecture et commandes distinctes sous autorité serveur ; aucun choix de stack final. P10-B/T08 local, T05-A/T06-A/T07-A documentaires ou fictifs et T01-B0 documentaire autorisés selon [coordination et cinq mandats D057](D057-COORDINATION-CODEX.md). B1–B4, services réels, P10-C–F, P11–P13, fusion, migration, dépenses et déploiement non autorisés. D016 et réserves P09/P12 maintenues ; exécution des nouveaux lots non constatée.
+Les appréciations et limites de la revue ci-dessus demeurent inchangées ; aucune preuve supplémentaire n'a été exécutée pour cet accord.

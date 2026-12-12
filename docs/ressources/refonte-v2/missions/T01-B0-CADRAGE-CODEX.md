@@ -1,0 +1,9 @@
+# Mandat et prompt Codex — T01-B0 / cadrage documentaire privé
+
+Autorisé D057 exclusivement pour préparation documentaire, aucun accès privé ni dépense. Applique [coordination commune](D057-COORDINATION-CODEX.md), D016, T01-A et [protocole B0–B4 existant](https://github.com/SachaRM7/SuiviCours-Ilm/blob/d3b4d08bb369980150daefc6751073ada57e195b/docs/ressources/refonte-v2/missions/T01-B-PROTOCOLE-PRIVE.md). Ne pas recommencer l'expérience T01-A ni effectuer B1.
+
+## Travail
+Transformer le protocole en dossier de décision B1 : rôles responsable/vérificateur à désigner en privé, périmètres et exclusions à confirmer (Firestore, Storage, versions, Auth, files/jobs, brouillons, local non synchronisé, configuration), régions, stockage chiffré/versionné, clés séparées, droits minimaux temporaires, preuves de cohérence interservices, révocation, conservation, réexamen et critères d'arrêt. Préciser ce qui relève de B1, B2, B3, B4 avec accords propres, aucune capture/inventaire réel ; ZIP ≠ sauvegarde.
+Préparer modèle de manifeste privé, grille de coûts et calcul sur volumes fictifs, documentation publique datée des tarifs/permissions à vérifier et marges. Propositions non approuvées : B1 2 € TTC et 2 h, objectif de restauration 4 h, revue 30 jours sans purge automatique ; ne pas présenter comme budget, délai garanti ou politique actée. Pas d'ouverture de console, de recherche d'identifiants, de lecture de compte, de devis engageant ni de provisionnement.
+## Livrables et arrêt
+Checklist B0 à renseigner par propriétaire en privé, demande d'autorisation B1 prête (périmètre, durée, identité, plafond et sortie), modèle expurgé de preuves et risques, inconnues explicitement marquées. Aucun détail sensible dans Git ; ne pas demander de secrets. Aucune sauvegarde réelle, B0 non déclaré clôturé avant revue ; B1–B4 interdits sans accords distincts. N'empêche pas P10-B fictif.

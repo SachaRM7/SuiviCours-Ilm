@@ -97,3 +97,7 @@ Garantir : arabe correctement façonné et orienté, absence de débordements/tr
 - Prototype d'un rendu code sur données fictives et test du texte arabe avant toute décision d'implémentation.
 - Politique des données envoyées aux fournisseurs, conservation, consentement et confidentialité des enregistrements.
 - Ne considérer aucune référence comme vérifiée sans preuve documentaire ; exceptions isolées et explicites.
+
+## Frontière d'intégration actée D057
+
+Projections de lecture filtrées et commandes engageantes sous autorité serveur (identité/compte, ressource, droits, version, idempotence, budget, publication et écritures personnelles), validation runtime et refus fermé. Pas de double écriture ; pas de CQRS lourd ou stack finale imposés. Requalification PU2 et non-propagation des dérivés inadmissibles sur toutes surfaces. T05-A/T06-A/T07-A autorisés seulement en documentation/fixtures ; B expérimentale validée sans Claude ni services réels. Voir [coordination et cinq mandats D057](missions/D057-COORDINATION-CODEX.md).

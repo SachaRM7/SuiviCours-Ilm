@@ -29,3 +29,7 @@ D056 est l'autorisation explicite du propriétaire. Commencer immédiatement le 
 ## Livraison et revue
 
 [P10-A livrée](https://github.com/SachaRM7/SuiviCours-Ilm/blob/1718983c5974a70f07432b93b655e912544346dd/docs/ressources/refonte-v2/missions/p10-a/README.md) (`1718983`, code `94a5f6a`, branche `codex/p10-a-local`) ; [revue indépendante](missions/P10-A-REVUE-INDEPENDANTE.md) favorable à la validation locale P10-A/T08 et B, deux orientations d'architecture proposées, accord du propriétaire attendu. Arrêt à la porte P10-A. Aucune validation ni lancement de la suite avant accord explicite ; préserver les branches et preuves.
+
+## Clôture de la mission A — D057
+
+P10-A et T08 local validés avec réserves, B expérimentale validée ; mission initiale terminée dans ce périmètre. Voir [coordination et mandats D057](D057-COORDINATION-CODEX.md) pour les seules suites autorisées. Les limites historiques D056 demeurent traçables ; D057 prévaut pour la suite. Aucun déploiement ni fusion.

@@ -1,0 +1,20 @@
+# Vague locale D057 — coordination des missions Codex
+
+12 décembre 2026. Accord explicite du propriétaire : P10-A/T08 local validés avec réserves, chaîne B validée expérimentalement ; coexistence temporaire V1/V2 et séparation logique lecture/commandes avec autorité serveur retenues ; P10-B/T08, T05-A/T06-A/T07-A et B0 documentaire autorisés. D016 et D055 restent applicables. Exécution non constatée.
+
+## Règles communes impératives
+Lire AGENTS.md et les six documents de pilotage obligatoires sur la dernière tête refonte/v2, D057, plan P10, revue P10-A, D016, référence ATLAS et les références fonctionnelles utiles. Relever les SHA exacts, signaler contradictions et relire avant écriture. Branche isolée par chantier ; ne pas fusionner les branches de laboratoire en bloc ni écraser les docs de pilotage. P10-B reprend v2/ depuis 1718983c5974a70f07432b93b655e912544346dd, en conservant la documentation actuelle ; la chaîne B à 715932469d3ac69b17fc0da39b0a97f777b52eca reste témoin distinct, pas d'intégration frontend B avant P10-D autorisé. Vérifier les workflows avant tout push ; ne jamais pousser main, déclencher Deploy, exposer un service, ouvrir un compte privé, faire un appel facturé, modifier des règles de production, migrer, supprimer ni dépenser. Données fictives uniquement, aucun secret ou contenu privé dans Git. Aucun choix majeur de stack, stockage, bibliothèque définitive, politique pédagogique ou coûts. Claude API reste fournisseur cible unique ; aucun appel réel. Ne pas solliciter un nouvel accord sur le travail déjà autorisé ; arrêter sur arbitrage majeur ou sortie de périmètre.
+
+## Frontière commune
+Lecture = projection filtrée par identité/compte, ressource, droits, version et admissibilité PU2, validée à l'exécution ; refus fermé des champs/versions/dépendances invalides. Commande = identité et droits vérifiés côté autorité serveur simulée, préconditions de version, idempotence, résultat explicite, journal expurgé et réconciliation ; pas de double écriture, pas d'autorité de sécurité confiée au client. Les ports et schémas sont versionnés, exemples positifs/négatifs et matrice de compatibilité fournis. Proposer des extensions rétrocompatibles à ilm.read/1 ou version suivante justifiée ; ne pas changer les contrats des autres branches sans coordination. Pas de CQRS lourd imposé. V1 seule production ; deux entrées temporaires, patrimoine unique cible. D013 reste hypothèse ; Python/SQLite témoins.
+
+## Organisation proposée
+Trois flux : P10-B/T08 (frontend isolé) ; T05-A/T06-A/T07-A (qualifications indépendantes, livraisons séparées et interfaces partagées documentées) ; B0 (documents seulement). Branches suggérées codex/p10-b-local, codex/t05-a-local, codex/t06-a-local, codex/t07-a-local, codex/t01-b0-doc ; noms adaptables sans collision. T05-A et T06-A/T07-A peuvent avancer en parallèle avec contrats fictifs explicites ; ne pas intégrer leurs moteurs dans le frontend avant P10-C/D autorisé. B0 ne bloque pas P10-B sur fixtures. Chaque mandat ci-dessous contient un prompt autonome à transmettre.
+- [P10-B/T08](P10-B-CORPUS-CONTINUITE-CODEX.md)
+- [T05-A](T05-A-SOURCES-CODEX.md)
+- [T06-A](T06-A-RENDU-CODEX.md)
+- [T07-A](T07-A-PEDAGOGIE-CODEX.md)
+- [T01-B0](T01-B0-CADRAGE-CODEX.md)
+
+## Livraison commune
+Livrer code exécutable lorsqu'autorisé, commandes reproductibles depuis checkout propre, schémas et fixtures synthétiques, matrices exigences/risques/tests, résultats bruts expurgés, écarts, non-testés, dépendances, limites et décisions proposées. Distinguer preuves de défaut, correctif local, validation propriétaire et production. Rapport avec base/branche/SHA, fichiers et instructions de reproduction ; conserver les preuves antérieures. Aucun auto-accord ni fusion ; revue ChatGPT puis décision propriétaire. Les seuils non actés restent propositions. P10-C–F, P11–P13, B1–B4 et services connectés non autorisés.

@@ -485,6 +485,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Avis favorable limité à P10-A/T08 local et B expérimentale. Recommandations non actées : V1/V2 séparées temporairement, projections filtrées et commandes sous autorité serveur, aucun choix de stack final ; P10-B/T08 et T05–T07 locaux à autoriser, B0 documentaire distinct, B1–B4 et services réels hors périmètre. Aucun nouveau défaut de V1 déclaré corrigé ni recette complète validée.
 - AGENTS.md, README, roadmap, suivi décisions, journal, plan, mandat et revue actualisés. Aucune modification du produit/branche de mission, fusion, accès privé, dépense, migration ou déploiement.
 
+## 2026-12-12 — J0072 : validation P10-A/T08/B et autorisation vague D057
+
+- Accord propriétaire explicite sur les sept décisions ; D057 actée. Base c0db958f2e4c3016c558122e22dd180e7aa95c65, têtes P10-A 1718983 et chaîne B 7159324 vérifiées. Documents de pilotage, plan, revue, mandat A, D016, protocole B0–B4, pipeline et workflow Deploy consultés.
+- D057 (12 décembre 2026) : P10-A et résultats T08 locaux validés avec réserves, chaîne B validée expérimentalement. Deux entrées V1/V2 temporaires (V1 seule production), projections de lecture et commandes distinctes sous autorité serveur ; aucun choix de stack final. P10-B/T08 local, T05-A/T06-A/T07-A documentaires ou fictifs et T01-B0 documentaire autorisés selon [coordination et cinq mandats D057](missions/D057-COORDINATION-CODEX.md). B1–B4, services réels, P10-C–F, P11–P13, fusion, migration, dépenses et déploiement non autorisés. D016 et réserves P09/P12 maintenues ; exécution des nouveaux lots non constatée.
+- Mandats et prompts autonomes P10-B/T08, T05-A, T06-A, T07-A, T01-B0 préparés ; trois flux coordonnés, branches de mission disjointes, contrats versionnés et arrêt pour revue. Les noms de branches et l'organisation sont des recommandations opérationnelles.
+- Aucune réexécution des essais, nouveau test, accès privé, dépense, changement de code, fusion des branches de mission, migration ni déploiement. Réserves de la revue J0071 conservées ; les nouvelles missions restent à lancer dans Codex.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
