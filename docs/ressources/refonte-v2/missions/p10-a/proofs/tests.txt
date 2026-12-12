@@ -1,0 +1,43 @@
++ node -v
+v24.22.3
++ npm -v
+11.19.1
++ node_modules/.bin/tsc -b
++ npm run lint
+
+> suivi-cours-ilm@0.1.0 lint
+> eslint .
+
++ npm --prefix v2 test
+
+> test
+> node --test tests/*.test.mjs
+
+✔ Identités composites sans collision de séparateurs, révision incluse (1.342919ms)
+✔ PU2 · passage autonome, fermeture des autres parties et absence totale (2.426364ms)
+✔ A-21/22 · refus par défaut et conservation de l’enseignement non référencé (0.862693ms)
+✔ Dépendances multiples · parent périmé, mauvais passage, voix, doublon et support différé (0.829653ms)
+✔ Tentative · répétition, retrait de droit, version et rattachement après révélation (1.057918ms)
+✔ Port · annulation avant et pendant attente et erreur indépendante du vide (0.98652ms)
+✔ A-27 · panne au segment 2, reprise des seuls manquants confirmés et refus d’un fragment substitué (4.538595ms)
+✔ V1 · table des 21 chemins, index, garde et repli (2.312363ms)
+✔ V1 · absence de changement de code, règles, livraison et dépendances (5.496041ms)
+✔ ATLAS · empreintes des sources, polices locales et gravures identiques (107.753434ms)
+✔ Isolation · entrée locale uniquement et CSP restrictive (0.471712ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.839773
++ sha256sum v2/dist/assets/col-YY-iYA9X.svg v2/dist/assets/dm-sans-Xz1IZZA0.woff2 v2/dist/assets/index-BB09to25.css v2/dist/assets/index-uExef0Bt.js v2/dist/assets/noto-naskh-arabic-DIN-4rtF.woff2 v2/dist/assets/signe-BImVMGZz.svg v2/dist/assets/source-serif-4-DMe4EKeb.woff2 v2/dist/index.html
+fe4286d609f3e41cc1d27075e41c0983e0bc642cd2ca81761be29dd31262d076  v2/dist/assets/col-YY-iYA9X.svg
+9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543  v2/dist/assets/dm-sans-Xz1IZZA0.woff2
+d9ab479230b6630e11f04eebfc62f2c41e4c895b15f5482b8448f0078e289311  v2/dist/assets/index-BB09to25.css
+0da2f0a9eb78ded51735b328793ae99f73dc1185dee4d403a8289026d9d8c5fc  v2/dist/assets/index-uExef0Bt.js
+2a10d33e1f7129ab2b6ec76666e82ac5b509fbcfa7b4a3a1289bff42d2d64cd7  v2/dist/assets/noto-naskh-arabic-DIN-4rtF.woff2
+01b5827dc5c703dc7b29b022bfcd9f07d20b7be7e841fef0d9762f8aed01167e  v2/dist/assets/signe-BImVMGZz.svg
+382475f38242c52d42a3e5ff8dc69b5d73f10d0d21e4550b5fe232984688779a  v2/dist/assets/source-serif-4-DMe4EKeb.woff2
+00c0005bfcec8ad21d28dea588acbfe0a88942d668926c91e9165c40f4232058  v2/dist/index.html

@@ -1,0 +1,95 @@
+{
+  "chromium": [
+    {
+      "label": "SF-05 · contexte et bidi",
+      "ok": false
+    },
+    {
+      "label": "Index et filtres",
+      "ok": false
+    },
+    {
+      "label": "Agrandissement du texte",
+      "ok": false
+    }
+  ],
+  "webkit": [
+    {
+      "label": "SF-05 · contexte et bidi",
+      "ok": false
+    },
+    {
+      "label": "Index et filtres",
+      "ok": false
+    },
+    {
+      "label": "Agrandissement du texte",
+      "ok": false
+    }
+  ],
+  "recallBefore": {
+    "1024-recall": {
+      "size": [
+        1024,
+        930
+      ],
+      "bbox": [
+        51,
+        133,
+        973,
+        707
+      ],
+      "meanRGB": [
+        5.1306,
+        4.2675,
+        4.0284
+      ],
+      "sha256": [
+        "b0d3d7ff8db5410efecd229a251f3c5147472b70be17a08b7af0d079dd554f2c",
+        "5d55b11c82dc8ac8e7f7fd5c2f735e5169fa6310490875606d73ac204075ef33"
+      ]
+    },
+    "1280-recall": {
+      "size": [
+        1280,
+        930
+      ],
+      "bbox": [
+        64,
+        23,
+        1216,
+        726
+      ],
+      "meanRGB": [
+        8.133,
+        6.6451,
+        6.3574
+      ],
+      "sha256": [
+        "1a5fe25234d49d841383e65577ad0331ea47ad2974b11f7a19275362576c792a",
+        "422929f42755b8a8b10bfb3053c22a54a63cf43597c129db0a8f1ecc9ba0f365"
+      ]
+    },
+    "1440-recall": {
+      "size": [
+        1440,
+        930
+      ],
+      "bbox": [
+        140,
+        23,
+        1300,
+        726
+      ],
+      "meanRGB": [
+        7.3851,
+        6.0313,
+        5.7686
+      ],
+      "sha256": [
+        "f62978b00105dd6df582c83f46352db2cf8cca48d459a118c06da9dff0b15a36",
+        "da23f3909a3ae09924981c3cbda450a232926a56fbc640588004115423bca12c"
+      ]
+    }
+  }
+}

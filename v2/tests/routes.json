@@ -1,0 +1,107 @@
+[
+  [
+    "/login",
+    "SF-27",
+    "AuthGate V1 uniquement, aucun contournement par la démo"
+  ],
+  [
+    "/",
+    "SF-01",
+    "Index HomePage sous AuthGate et AppShell"
+  ],
+  [
+    "cours",
+    "SF-02",
+    "Bibliothèque, préserver filtres"
+  ],
+  [
+    "modules/:moduleId",
+    "SF-03",
+    "Résoudre professeur et module sans ambiguïté"
+  ],
+  [
+    "modules/:moduleId/a-terminer",
+    "SF-03/28",
+    "Conserver la liste historique et le filtre des séances en attente"
+  ],
+  [
+    "modules/:moduleId/:rayon",
+    "SF-03",
+    "Rayon historique explicite ou refus"
+  ],
+  [
+    "cours/:courseId/ressources",
+    "SF-04",
+    "Sommaire, inventaire historique et médias"
+  ],
+  [
+    "cours/:courseId/complet",
+    "SF-04/05",
+    "Conserver vue complète composite et position"
+  ],
+  [
+    "cours/:courseId",
+    "SF-04/05",
+    "Alias V1 du cours complet"
+  ],
+  [
+    "cours/:courseId/traitement",
+    "SF-28",
+    "Contrôle autorisé, aucune relance automatique"
+  ],
+  [
+    "cours/:courseId/sources",
+    "SF-08/29",
+    "Attributions et arbitrage avec droits"
+  ],
+  [
+    "cours/:courseId/:type",
+    "SF-05/06/07",
+    "Résoudre type et version exacts ou repli explicite"
+  ],
+  [
+    "cours/:courseId/:type/edit",
+    "SF-06/29",
+    "Conserver éditeur V1 et brouillon tant que sans équivalent"
+  ],
+  [
+    "cours/:courseId/images/new",
+    "SF-28",
+    "Import manuel à conserver dans V1"
+  ],
+  [
+    "images/:courseId/:imageId",
+    "SF-07",
+    "Image d’origine et chemin objet, mêmes droits"
+  ],
+  [
+    "nouveau-cours",
+    "SF-28/29",
+    "Secours manuel autorisé uniquement"
+  ],
+  [
+    "recherche",
+    "SF-09",
+    "Restituer requête, type et origine"
+  ],
+  [
+    "revision",
+    "SF-16",
+    "Préserver historique et activité, sans conversion de score"
+  ],
+  [
+    "vocabulaire",
+    "SF-10",
+    "Garder terme, occurrence, graphie et source"
+  ],
+  [
+    "prompts",
+    "SF-27/28",
+    "Administration V1 protégée, aucune substitution de consigne"
+  ],
+  [
+    "*",
+    "SF-01",
+    "Repli V1 vers /, ne pas rediriger un identifiant ambigu vers un cours"
+  ]
+]
