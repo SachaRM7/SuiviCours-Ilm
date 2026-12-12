@@ -104,6 +104,12 @@ Les IDs D-Fxx restent stables et distincts de la série Dxxx pour éviter les co
 
 | D-F03 | Actée (12 décembre 2026) | Q-F03 : le propriétaire retient CR2 — Recette à plusieurs niveaux, reliée aux risques. Matrice centrale besoins/scénarios/surfaces/états/contrôles/preuves, dossiers spécialisés visuels, fonctionnels et techniques ; mutualisation seulement si preuve probante pour chaque exigence et variante. Priorisation par risque et dépendances sans réduction de couverture ni report au-delà des jalons D016. Distinguer preuve documentaire, prototype, test exécuté, validation et mise en service. CR1 non retenue comme organisation générale. D-F01/D-F02, D016/D018/D019 et D028–D045 maintenues. Aucun seuil, outil, technologie, coût, priorité de livraison ou test produit validé. [F.3 § 7](design/P03-F3-COUVERTURE-RECETTE.md#7-q-f03-actée--cr2-d-f03-12-décembre-2026). |
 
+## Décisions techniques de mission
+
+| ID | Statut | Décision |
+|---|---|---|
+| D-T01-A | Actée selon le mandat du propriétaire consigné par Codex le 12 décembre 2026 | Validation de T01-A limitée aux preuves et limites expérimentales ; autorisation de la mission T02/T03 sur interfaces factices et de la préparation documentaire T01-B. Trace du mandat dans le [registre de la branche Codex](https://github.com/SachaRM7/SuiviCours-Ilm/blob/d3b4d08bb369980150daefc6751073ada57e195b/docs/ressources/refonte-v2/06-DECISIONS.md), décision réconciliée ici sans nouvelle autorisation. T01/T08 et D016 ouverts. La livraison T02/T03 reste à valider ; aucune architecture, connexion réelle, dépense, migration, fusion ou mise en service approuvée. |
+
 ## Questions ouvertes
 
 - P03-F : IF2/D-F01, NT2/D-F02 et CR2/D-F03 actées. [F.4 référence finale](design/P03-F4-CONSOLIDATION.md) et P03-F/P03 validés D051 ; P04 engagé. Aucune DA sélectionnée ; comparaison et sélection explicite restent dues.
