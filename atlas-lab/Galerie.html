@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>ATLAS · Revue de conception</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #203651;
+      background: #edece6;
+      font: 15px/1.5 system-ui;
+    }
+    header {
+      display: flex;
+      align-items: end;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #fffef9;
+      padding: 16px 3%;
+      border-bottom: 1px solid #bec9c8;
+    }
+    b {
+      font:
+        600 24px Georgia,
+        serif;
+      letter-spacing: 1px;
+    }
+    small {
+      display: block;
+      color: #52647a;
+    }
+    label {
+      flex: 1;
+      min-width: 145px;
+      font-weight: 600;
+    }
+    select,
+    a {
+      font: inherit;
+      color: inherit;
+      padding: 9px 10px;
+      border: 1px solid #52647a;
+      border-radius: 8px;
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      height: 46px;
+      background: #fffef9;
+    }
+    label:first-of-type,
+    label:nth-of-type(2) {
+      flex: 1.55;
+    }
+    a {
+      display: inline-block;
+      width: auto;
+      text-decoration: none;
+      background: #12616a;
+      color: white;
+      border: none;
+      padding: 11px 16px;
+    }
+    main {
+      padding: 24px;
+      overflow: auto;
+      max-height: calc(100dvh - 128px);
+    }
+    iframe {
+      display: block;
+      background: white;
+      border: none;
+      margin: auto;
+      box-shadow: 0 10px 24px #263b5714;
+    }
+    @media (max-width: 850px) {
+      header {
+        gap: 7px;
+      }
+      main {
+        max-height: none;
+        padding: 8px;
+      }
+      header div {
+        width: 100%;
+      }
+      small {
+        display: inline;
+        margin-left: 12px;
+      }
+    }
+  </style>
+  <header>
+    <div><b>ATLAS</b><small>P05 · Données fictives</small></div>
+    <label>Surface<select id="sf"></select></label
+    ><label>État<select id="state"></select></label>
+    <label
+      >Dimensions<select id="device">
+        <option>390 × 844</option>
+        <option>320 × 844</option>
+        <option>430 × 844</option>
+        <option>844 × 390</option>
+        <option>1024 × 930</option>
+        <option>1280 × 930</option>
+        <option>1440 × 930</option>
+      </select></label
+    >
+    <label
+      >Composition<select id="look">
+        <option value="atlas">Panorama</option>
+        <option value="editorial">Frontispice · H2</option>
+        <option value="night">Nuit</option>
+        <option value="typography">Noto Sans</option>
+      </select></label
+    >
+    <a id="go" href="Ilm.html" target="_blank" rel="noopener"
+      >Ouvrir en plein écran</a
+    >
+  </header>
+  <main>
+    <iframe id="preview" title="Maquette" width="390" height="844"></iframe>
+  </main>
+  <script src="index.js"></script>
+  <script>
+    const pick = (id) => document.getElementById(id);
+    const surface = pick("sf"),
+      variant = pick("state");
+    index.surfaces.forEach((s, i) =>
+      surface.add(
+        new Option("SF-" + String(i + 1).padStart(2, "0") + " · " + s, i + 1),
+      ),
+    );
+    function list() {
+      variant.replaceChildren(new Option("Nominal", ""));
+      for (let [k, [n, t]] of Object.entries(index.variants))
+        if (+n === +surface.value) variant.add(new Option(k + " · " + t, k));
+      show();
+    }
+    function show() {
+      const [w, h] = pick("device").value.split(" × "),
+        view = pick("preview");
+      view.width = w;
+      view.height = h;
+      view.src = pick("go").href =
+        "Ilm.html?" +
+        new URLSearchParams({
+          sf: surface.value,
+          state: variant.value,
+          look: pick("look").value,
+        });
+    }
+    for (let e of document.querySelectorAll("select")) e.onchange = show;
+    surface.onchange = list;
+    list();
+  </script>
+</html>
