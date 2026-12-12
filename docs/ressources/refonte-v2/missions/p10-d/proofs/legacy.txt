@@ -1,0 +1,74 @@
+docs/ressources/refonte-v2/audit/P01-A1-RECETTE.md: OK
+✔ A-17 — le ZIP de consultation ne fournit pas les documents requis (2.147775ms)
+✔ A-23 / PE-06 — double livraison, coupure avant envoi et rejeu (0.905599ms)
+✔ A-24 / PE-16 — résultat tardif conservé sans effacer le brouillon (0.328166ms)
+✔ A-25 / PE-16 — lot indivisible, correction et restauration non destructives (4.987947ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 75.752888
+Fixture écrite ; Auth nominale ; règles Firestore et Storage vérifiées pour propriétaire, anonyme et autre compte.
+{
+  "creationDoublon": {
+    "avant": null,
+    "retours": [
+      "m-audit-40",
+      "m-audit-40"
+    ],
+    "apres": "Concurrent B"
+  },
+  "compteur": {
+    "ordre": [
+      43,
+      42
+    ],
+    "compteurs": [
+      43,
+      42
+    ],
+    "deuxDocuments": true
+  },
+  "versionsConcurrentes": {
+    "avant": [
+      "v1",
+      "v2"
+    ],
+    "v3Intermediaire": "Sauvegarde A",
+    "v3Final": "Sauvegarde B",
+    "apres": [
+      "v1",
+      "v2",
+      "v3"
+    ]
+  },
+  "recreation": {
+    "restentSansTete": [
+      "v1",
+      "v2",
+      "v3"
+    ],
+    "v1Ecrasee": "Recréation C",
+    "v2Ecrasee": "Première version fictive.",
+    "restaureeDepuis": 1
+  },
+  "interruptionVersion": {
+    "tete": "Tête sans historique",
+    "historiqueV3": "Sauvegarde B",
+    "fait": false
+  },
+  "audio": {
+    "objetsAvant": 0,
+    "objetsApresUploadInterrompu": 1,
+    "partiesApresUploadInterrompu": 0,
+    "objetsApresSuppressionInterrompue": 1,
+    "partiePointeVersFichierSupprime": true
+  }
+}
+T08 emulator: atomic create, concurrent update, old version, stale refusal and rollback OK
+T08 emulator: 2 → 1 references, obsolete restoration denied, version 3 restored without rewriting v2
+T08 emulator: delayed Storage completion, stale link rejected, residual synthetic object reconciled
+P01-A.1: old failure signatures match T01-A (not fixes)

@@ -1,0 +1,96 @@
+{
+  "engine": "chromium",
+  "checks": [
+    "FE-01 · même question",
+    "FE-02 · même question",
+    "FE-04 · même question",
+    "FE-07 · même question",
+    "notions · 320 px à 200 %",
+    "lexique · 320 px à 200 %",
+    "calcul · 320 px à 200 %",
+    "Témoin 3 578 px · description inchangée",
+    "ordre · 320 px à 200 %",
+    "angles · 320 px à 200 %",
+    "Repli typographique signalé",
+    "Révocation entre mesure et insertion",
+    "Aucune réouverture après retrait",
+    "Retrait au dernier contrôle E2"
+  ],
+  "views": [
+    "320-FE-01",
+    "390-FE-01",
+    "430-FE-01",
+    "1024-FE-01",
+    "1280-FE-01",
+    "1440-FE-01",
+    "320-FE-02",
+    "390-FE-02",
+    "430-FE-02",
+    "1024-FE-02",
+    "1280-FE-02",
+    "1440-FE-02",
+    "320-FE-04",
+    "390-FE-04",
+    "430-FE-04",
+    "1024-FE-04",
+    "1280-FE-04",
+    "1440-FE-04",
+    "320-FE-07",
+    "390-FE-07",
+    "430-FE-07",
+    "1024-FE-07",
+    "1280-FE-07",
+    "1440-FE-07"
+  ],
+  "errors": [],
+  "external": [],
+  "requests": {
+    "/": 6,
+    "/assets/index-CnDBbRXR.js": 6,
+    "/assets/index-D1Dwt5hp.css": 6,
+    "/local": 41,
+    "/assets/signe-BImVMGZz.svg": 12,
+    "/assets/dm-sans-Xz1IZZA0.woff2": 6,
+    "/assets/source-serif-4-DMe4EKeb.woff2": 6,
+    "/assets/col-YY-iYA9X.svg": 6,
+    "/reference": 4,
+    "/assets/noto-naskh-arabic-DIN-4rtF.woff2": 2
+  },
+  "metrics": [
+    {
+      "id": "notions",
+      "w": 320,
+      "h": 2048,
+      "outside": 0,
+      "overlap": 0
+    },
+    {
+      "id": "lexique",
+      "w": 320,
+      "h": 1370,
+      "outside": 0,
+      "overlap": 0
+    },
+    {
+      "id": "calcul",
+      "w": 320,
+      "h": 2946,
+      "outside": 0,
+      "overlap": 0
+    },
+    {
+      "id": "ordre",
+      "w": 320,
+      "h": 2172,
+      "outside": 0,
+      "overlap": 0
+    },
+    {
+      "id": "angles",
+      "w": 320,
+      "h": 1321,
+      "outside": 0,
+      "overlap": 0
+    }
+  ]
+}

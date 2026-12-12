@@ -1,0 +1,62 @@
+SIGKILL {
+  at: '2026-12-12T14:35:37.183Z',
+  version: 4,
+  action: 'planned',
+  phase: 'stored',
+  reason: '',
+  actor: 'worker',
+  effects: 0,
+  actual: 0,
+  held: 0,
+  unknown: 0
+}
+SIGKILL {
+  at: '2026-12-12T14:35:37.696Z',
+  version: 5,
+  action: 'planned',
+  phase: 'queued',
+  reason: '',
+  actor: 'worker',
+  effects: 0,
+  actual: 0,
+  held: 0,
+  unknown: 0
+}
+SIGKILL {
+  at: '2026-12-12T14:35:38.586Z',
+  version: 7,
+  action: 'planned',
+  phase: 'uncertain',
+  reason: '',
+  actor: 'worker',
+  effects: 1,
+  actual: 0,
+  held: 3,
+  unknown: 1
+}
+SIGKILL {
+  at: '2026-12-12T14:35:39.414Z',
+  version: 9,
+  action: 'planned',
+  phase: 'done',
+  reason: '',
+  actor: 'worker',
+  effects: 15,
+  actual: 30,
+  held: 0,
+  unknown: 0
+}
+Trace planned detected → stored → queued → reserved → uncertain → building → done → published
+Trace extra detected → receiving → stored → queued → reserved → uncertain → building → done → published
+Autonomous [ [ 'planned', 406, 1 ], [ 'extra', 92568, 33 ] ] {
+  actual: 60,
+  held: 0,
+  unknown: 0,
+  uncertain: 0,
+  overruns: 0,
+  effects: 30,
+  estimates: 60
+}
+HTTP race ms 14
+Deep link SF07 closed, word sheet and provenance hidden. Area sheet preserved.
+PE-06/13/18–20 isolation, withdrawal, neighbour, export denied, no implicit replay, logs OK

@@ -1,0 +1,41 @@
+58dc896d49c2313e524c0e5296f1f8c94f47f773
+e9dfd3756e1bc0053f05f1c798874c9c4c97ea5b
+e9dfd3756e1bc0053f05f1c798874c9c4c97ea5b
+V1, root dependencies, rules and workflows unchanged
+ATLAS, T06 and composition unchanged
+im2.py OK
+import.sql OK
+lesson.py OK
+schema.sql OK
+pipeline.py OK
+corpus.py OK
+v24.22.3
+11.19.1
+Python 3.12.14
+
+added 370 packages in 5s
+
+> build
+> npm run check && vite build
+
+
+> check
+> tsc --noEmit && eslint src --max-warnings 0
+
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 69 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.84 kB │ gzip:   0.48 kB
+dist/assets/signe-BImVMGZz.svg                  1.07 kB │ gzip:   0.21 kB
+dist/assets/col-YY-iYA9X.svg                    4.75 kB │ gzip:   1.98 kB
+dist/assets/dm-sans-Xz1IZZA0.woff2             36.93 kB
+dist/assets/source-serif-4-DMe4EKeb.woff2      50.94 kB
+dist/assets/noto-naskh-arabic-DIN-4rtF.woff2   94.03 kB
+dist/assets/index-D1Dwt5hp.css                 29.81 kB │ gzip:   8.12 kB
+dist/assets/index-CnDBbRXR.js                 349.16 kB │ gzip: 112.31 kB
+✓ built in 1.27s
+Fresh git archive build identical
+f56cc62a541c608a5ff1b07e4c3f5d2b271dfb4cd034888657c3f77206933dbc  App-Ilm-P10-D.zip
+ZIP extracted and started. M3 reader and condition OK

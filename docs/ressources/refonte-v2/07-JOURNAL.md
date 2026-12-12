@@ -517,6 +517,13 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Trois mandats préparés, flux indépendants proposés ; C validé, D.0 porte interne préalable, P-F fictif distinct de P-L, contrat Claude sur doubles sans ouverture du transport. Fenêtres de cadrage proposées et noms de branches réversibles ; aucun choix engageant adopté.
 - Aucun test réexécuté, accès privé, appel, dépense, code modifié, fusion, migration ou déploiement. Réserves J0075 maintenues.
 
+## 2026-12-12 — J0077 · livraison P10-D et recette T08 locale pour revue
+
+- D059 e95206c, branche isolée `codex/p10-d-local`. v2 identique à d2062b0 en 7daf2c7. [Concordance D.0](missions/p10-d/D0.md) franchie en 15c8bb7 avant D.1–5. Code testé 58dc896, aucune fusion.
+- [Guide et parcours](missions/p10-d/README.md). Originaux IM2, traitements durables sur doubles, admissibilité par partie, supervision et exceptions. Les séances produites alimentent le lecteur, le moteur graphique et le journal C sans ressaisie.
+- [Rapport](missions/p10-d/T08.md) et [reproduction](missions/p10-d/REJOUER.md). Quatre arrêts brutaux du serveur D, deux comptes, 30 tests Node, 8 négatifs Python D, contrats T05–T07, émulateurs isolés T01-A. 259 vues par moteur, 159/158 contrôles, 192 paires comparées. Chevauchement mobile, raccourci hors ligne et état de version recontrôlés.
+- P10-D autorisé → livré localement pour revue. D016 et T08 global ouverts. Aucune validation implicite du stockage, des droits réels, du coût, de la fidélité Claude ou de l’iPhone. Aucun déploiement, service externe, cours privé ou dépense. Revue indépendante puis décision du propriétaire. Aucun engagement de E/F ni des qualifications connectées.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

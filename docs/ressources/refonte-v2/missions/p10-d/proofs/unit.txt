@@ -1,0 +1,44 @@
+
+> test
+> node --test tests/*.test.mjs
+
+✔ Décodage strict · champs, révisions et liens de parenté (19.562722ms)
+✔ PU2 · retrait transitif sans fuite lecture / recherche / lexique / carnet / cache / export / exercice (27.511473ms)
+✔ PU2 · aucune partie différée, y compris dans l’original partiel et les versions (4.590406ms)
+✔ O3 · fermeture exacte et distincte des dépendances sur l’exercice (2.182158ms)
+✔ Commandes · intercomptes, ancre, texte, statut, type et préconditions (38.278594ms)
+✔ Liens V1 · résultat explicite pour les 21 formes dans leur ordre historique (16.961771ms)
+✔ Liens · ancien, alias, compte, parent, ancre, référence retirée, ambiguïté et échappement (19.817887ms)
+✔ Réserves hors lot · interdiction de dériver une activité ou un rendu sur un lot incomplet (28.632407ms)
+✔ Identités composites sans collision de séparateurs, révision incluse (1.108044ms)
+✔ PU2 · passage autonome, fermeture des autres parties et absence totale (4.247739ms)
+✔ A-21/22 · refus par défaut et conservation de l’enseignement non référencé (1.374827ms)
+✔ Dépendances multiples · parent périmé, mauvais passage, voix, doublon et support différé (0.766078ms)
+✔ Tentative · répétition, retrait de droit, version et rattachement après révélation (1.254175ms)
+✔ Port · annulation avant et pendant attente et erreur indépendante du vide (0.808782ms)
+✔ A-27 · panne au segment 2, reprise des seuls manquants confirmés et refus d’un fragment substitué (5.143192ms)
+✔ PE-01/05–07 fenêtre fermée, secours compatibles, doublon, pause, abandon (1727.453722ms)
+✔ PE-08–15 contrôle condition, rapprochement ciblé, silence, consentement et regroupement (1238.54272ms)
+✔ PE-14 dossier périmé, report, refus, choix explicite (1165.924479ms)
+✔ PE-15 plafond avant effet, non-envoi prouvé et reprise (1397.769976ms)
+✔ PE-16/17 révision indépendante, pins de copie et refus du contenu substitué (1880.965285ms)
+✔ PE-18–20 jeton révoqué après admission, retrait en vol, retour tardif et absence de renvoi (1472.447753ms)
+{"policy":"priority","capacity":1,"discovery":0,"picks":[["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"]]}
+{"policy":"rotate","capacity":1,"discovery":6,"picks":[["calcul","discovery"],["triangle","reinforce"],["mot","discovery"],["triangle","reinforce"],["unité","discovery"],["triangle","reinforce"],["ordre","discovery"],["triangle","reinforce"],["branche","discovery"],["triangle","reinforce"],["application","discovery"],["triangle","reinforce"]]}
+✔ T06 / T07 · refus fermé des copies altérées, retrait d’un parent transitif (24.634606ms)
+✔ R3 · variantes, faux positifs, retenue et condition (0.596702ms)
+✔ I2 · un seul effort, exposition, aide et répétition, retrait de version (0.660909ms)
+✔ P2 · froid, périmètre, report, intervalle, arbitrage et refus (6.807827ms)
+✔ P2 · risque d’affamement à capacité unitaire (1.357891ms)
+✔ V1 · table des 21 chemins, index, garde et repli (1.642532ms)
+✔ V1 · absence de changement de code, règles, livraison et dépendances (4.740172ms)
+✔ ATLAS · empreintes des sources, polices locales et gravures identiques (138.711499ms)
+✔ Isolation · entrée locale uniquement et CSP restrictive (0.645395ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9146.540969

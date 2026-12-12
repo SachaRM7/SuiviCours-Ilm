@@ -1,0 +1,120 @@
+{
+  "engine": "chromium",
+  "checks": [
+    "Copie O3 · quatre unités et huit familles",
+    "T06 notions · description bilingue et provenance",
+    "T06 lexique · description bilingue et provenance",
+    "T06 ordre · description bilingue et provenance",
+    "T06 angles · description bilingue et provenance",
+    "T06 calcul · description bilingue et provenance",
+    "Retour exact au passage",
+    "Repère clavier 320",
+    "Repère clavier 390",
+    "Repère clavier 430",
+    "Repère clavier 1024",
+    "Repère clavier 1280",
+    "Repère clavier 1440",
+    "Alternative intégrale",
+    "E2 · aperçu autorisé et alternative",
+    "Retour déterministe FE-03",
+    "Passage du calcul",
+    "Recommandation motivée",
+    "Petit volume",
+    "Consultation et rappel distincts",
+    "FE-01 · appréciation sans note",
+    "FE-04",
+    "FE-05",
+    "FE-06",
+    "FE-07",
+    "FE-08",
+    "Lecture du schéma préparé sans réseau",
+    "Reprise à froid · report et indice",
+    "FE-02",
+    "I2 · dénominateurs et évaluation bornée",
+    "Neuf observations indépendantes",
+    "Aucun rejeu à la reconnexion",
+    "29 opérations confirmées",
+    "PU2 · retrait transitif dans la copie",
+    "PU2 · supports retirés",
+    "PU2 · sélection réduite",
+    "Historique protégé",
+    "Réouverture sans recopie implicite",
+    "Historique rétabli",
+    "Aucun crédit FE-02 v1 vers v2",
+    "Abstention",
+    "Contestation locale suspensive",
+    "Contestation confirmée et projection filtrée",
+    "Sélection figée · reprise exacte à froid",
+    "Report volontaire sans perte de la question",
+    "Fin effective de sélection",
+    "Ciblage par connaissance"
+  ],
+  "views": [
+    "320-diagram",
+    "390-diagram",
+    "430-diagram",
+    "1024-diagram",
+    "1280-diagram",
+    "1440-diagram",
+    "390-alternative",
+    "390-guided",
+    "390-feedback1",
+    "390-feedback4",
+    "390-feedback5",
+    "390-feedback6",
+    "390-feedback7",
+    "390-feedback8",
+    "390-arabic",
+    "390-feedback2",
+    "390-progress",
+    "390-observations",
+    "390-withdrawn",
+    "390-targeted"
+  ],
+  "errors": [],
+  "external": [],
+  "requests": {
+    "/": 13,
+    "/assets/index-CnDBbRXR.js": 12,
+    "/assets/index-D1Dwt5hp.css": 12,
+    "/offline.js": 1,
+    "/assets/dm-sans-Xz1IZZA0.woff2": 12,
+    "/assets/source-serif-4-DMe4EKeb.woff2": 12,
+    "/local": 129,
+    "/assets/signe-BImVMGZz.svg": 23,
+    "/assets/col-YY-iYA9X.svg": 12,
+    "/assets/noto-naskh-arabic-DIN-4rtF.woff2": 3
+  },
+  "heights": {
+    "320": {
+      "width": "320",
+      "height": "2946",
+      "painted": 2946
+    },
+    "390": {
+      "width": "351",
+      "height": "2770",
+      "painted": 2770
+    },
+    "430": {
+      "width": "387",
+      "height": "2304",
+      "painted": 2304
+    },
+    "1024": {
+      "width": "795",
+      "height": "1463",
+      "painted": 1463
+    },
+    "1280": {
+      "width": "795",
+      "height": "1463",
+      "painted": 1463
+    },
+    "1440": {
+      "width": "795",
+      "height": "1463",
+      "painted": 1463
+    }
+  }
+}

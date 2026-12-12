@@ -1,0 +1,20 @@
+test_PE02_PE03_content (__main__.Conformance.test_PE02_PE03_content) ... ok
+test_PE02_restart_from_page (__main__.Conformance.test_PE02_restart_from_page) ... ok
+test_PE05_PE07_identity_and_audio (__main__.Conformance.test_PE05_PE07_identity_and_audio) ... ok
+test_PE08_PE12 (__main__.Conformance.test_PE08_PE12) ... ok
+test_PE11_injected_excerpt (__main__.Conformance.test_PE11_injected_excerpt) ... ok
+test_PE15_concurrent_reservations (__main__.Conformance.test_PE15_concurrent_reservations) ... ok
+test_PE15_effect_without_receipt (__main__.Conformance.test_PE15_effect_without_receipt) ... ok
+test_PE16_PE19_before_after (__main__.Conformance.test_PE16_PE19_before_after) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.209s
+
+OK
+mismatch index 0
+mismatch index 0
+mismatch index 0
+mismatch index 3
+mismatch index 1
+mismatch index 2
+mismatch index 0

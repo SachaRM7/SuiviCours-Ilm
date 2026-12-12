@@ -16,3 +16,7 @@ Exécuter les oracles PE-01–20 du dossier D, attendus indépendants, non-régr
 
 ## Livraison et arrêt
 Application locale exécutable, guide court, démonstration de détection simulée→étude sans arbitrage ordinaire, variantes exception et reprise, dossier D.0, matrice SF/états/PE/RC et preuves, rapport T08, commandes et résultats bruts, limites/écarts et choix à arbitrer. Corriger défauts dans périmètre, pas de nouvel audit général. Aucun appel Claude réel (transport verrouillé), Granola/Dot/MCP distant, accès privé, dépenses, migration, fusion ou déploiement. Arrêt après D.5 pour revue ; ne pas engager E/F ni T09 connecté.
+
+## État de livraison sur la branche isolée
+
+[Guide](p10-d/README.md), [porte D.0](p10-d/D0.md), [rapport de recette et réserves](p10-d/T08.md), [preuves ATLAS](p10-d/Comparaisons.pdf). Code 58dc896 soumis à revue. Aucune décision propriétaire présumée.
