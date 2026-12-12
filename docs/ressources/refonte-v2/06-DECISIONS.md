@@ -142,3 +142,7 @@ Les IDs D-Fxx restent stables et distincts de la série Dxxx pour éviter les co
 - Stratégie de test, environnement de recette, migration et mise en service.
 
 Pour une nouvelle décision : créer un ID stable, date, statut, contexte, alternatives, choix et conséquences. En cas de changement, marquer l'ancienne décision remplacée et relier la nouvelle. Ne pas supprimer l'historique.
+
+## Réception de la vague D057 (aucune nouvelle décision)
+
+Cinq livraisons D057 reçues : P10-B/T08 `640484c`, T05-A `1eb3c55`, T06-A `5ed3848`, T07-A `31c56d9`, T01-B0 `5f66d69`. [Revue indépendante documentaire](missions/D057-REVUE-INDEPENDANTE.md) favorable à validations limitées avec réserves, accords propriétaire attendus. Concordance `ilm.read/2` / `ilm.pu2/1` à éprouver avant intégration. B0 documentaire livré, préconditions privées inconnues ; B1–B4 interdits. P10-C/D et services réels non autorisés.

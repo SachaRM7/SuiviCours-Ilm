@@ -16,7 +16,7 @@ Dernière mise à jour : 12 décembre 2026 — P00/P01/P02 validés, P03-A valid
 | P07 | Design system | [P07](https://github.com/SachaRM7/SuiviCours-Ilm/blob/cd8ac75be99cca3931570536e42e66e904ad286e/docs/ressources/refonte-v2/design/atlas/P07.md), 37 exemples, tokens et contrats, [revue](design/P06-P09-REVUE-INDEPENDANTE-ATLAS.md) | Validé dans le périmètre de conception (D055) ; réserves maintenues |
 | P08 | Motion design | [P08](https://github.com/SachaRM7/SuiviCours-Ilm/blob/cd8ac75be99cca3931570536e42e66e904ad286e/docs/ressources/refonte-v2/design/atlas/P08.md), 20 interactions, démonstrations et film, [revue](design/P06-P09-REVUE-INDEPENDANTE-ATLAS.md) | Validé dans le périmètre de conception (D055) ; réserves maintenues |
 | P09 | Prototype interactif | [Recette](https://github.com/SachaRM7/SuiviCours-Ilm/blob/cd8ac75be99cca3931570536e42e66e904ad286e/docs/ressources/refonte-v2/design/atlas/tests/RECETTE.md), prototype local, chemins témoins et EX partiels, [revue](design/P06-P09-REVUE-INDEPENDANTE-ATLAS.md) | Validé dans le périmètre de conception (D055) ; réserves maintenues |
-| P10 | Intégration V2 | [Plan intégration/reprise](P10-PLAN-INTEGRATION-REPRISE.md), [première mission P10-A](missions/P10-A-SOCLE-INTEGRATION-CODEX.md), lots A–F planifiés | Plan validé D056 ; P10-A/T08 local validés D057 avec réserves ; P10-B/T08 autorisés en local ; P10-C–F non autorisés |
+| P10 | Intégration V2 | [Plan intégration/reprise](P10-PLAN-INTEGRATION-REPRISE.md), [première mission P10-A](missions/P10-A-SOCLE-INTEGRATION-CODEX.md), lots A–F planifiés | Plan validé D056 ; P10-A/T08 local validés D057 avec réserves ; P10-B/T08 livrés pour validation locale ; P10-C–F non autorisés |
 | P11 | Fidélité visuelle | Comparatifs maquette/rendu, écarts corrigés et preuves | À faire |
 | P12 | Recette finale | iPhone, ordinateur, PWA, données, performances, sources, E2E | À faire |
 | P13 | Mise en service | Sauvegarde, migration validée si nécessaire, rollback, accord explicite de déploiement | À faire |
@@ -59,14 +59,14 @@ Les études techniques peuvent se dérouler en parallèle de la conception ; auc
 
 | ID | Travail | Dépendance / validation | État |
 |---|---|---|---|
-| T01 | Inventaire et sauvegarde des données | Vérifier export, versions et restauration sur environnement isolé | T01-A validé sur fixtures selon mandat Codex ; protocole T01-B livré, B0 documentaire autorisé D057 ; B1–B4 à autoriser ; T01 ouvert |
+| T01 | Inventaire et sauvegarde des données | Vérifier export, versions et restauration sur environnement isolé | T01-A validé sur fixtures selon mandat Codex ; protocole T01-B livré, B0 documentaire livré pour validation D057 ; B1–B4 à autoriser ; T01 ouvert |
 | T02 | Granola + Dot | Vérifier import intégral, détection, identification et idempotence | Expérience T02/T03 validée ; chaîne B validée expérimentalement D057 ; accès/cadence réels non qualifiés — pause maintenue |
 | T03 | Contrats MCP et sécurité | Scopes, authentification, permissions, journaux, tests | Expérience locale validée ; MCP HTTP B validé expérimentalement D057 ; émetteur OAuth et compatibilité distante à qualifier — pause maintenue |
 | T04 | Claude exclusif | Prototype de pipeline, modèles/quotas/coûts, reprise et conformité | T04-A validé expérimentalement ; T04-B validé expérimentalement D057 ; fidélité, coûts et interface réelle à qualifier — pause maintenue |
-| T05 | Sources Kutub/Qaf | Accès réel, fiabilité des citations, politique d'exceptions | T05-A autorisé documentation/cas fictifs D057 ; accès réel non autorisé |
-| T06 | Rendu graphique par code | Prototype FR/AR, qualité visuelle, exports, validation | T06-A autorisé sur fixtures D057 |
-| T07 | Révision et suivi des acquis | Modèle pédagogique, fiabilité et parcours | T07-A autorisé sur fixtures D057 |
-| T08 | Qualité technique | Tests, CI hors production, accessibilité, performance, résilience | Preuves expérimentales T01-A, T02/T03, T04-A et chaîne B ; T08 local P10-A validé avec réserves D057 ; T08 P10-B autorisé localement ; preuves et réserves dans [revue](missions/P10-A-REVUE-INDEPENDANTE.md) ; T08 global ouvert |
+| T05 | Sources Kutub/Qaf | Accès réel, fiabilité des citations, politique d'exceptions | T05-A livré pour validation documentation/cas fictifs D057 ; accès réel non autorisé |
+| T06 | Rendu graphique par code | Prototype FR/AR, qualité visuelle, exports, validation | T06-A livré pour validation sur fixtures D057 |
+| T07 | Révision et suivi des acquis | Modèle pédagogique, fiabilité et parcours | T07-A livré pour validation sur fixtures D057 |
+| T08 | Qualité technique | Tests, CI hors production, accessibilité, performance, résilience | Preuves expérimentales T01-A, T02/T03, T04-A et chaîne B ; T08 local P10-A validé avec réserves D057 ; T08 P10-B livré pour validation locale ; preuves et réserves dans [revue](missions/P10-A-REVUE-INDEPENDANTE.md) ; T08 global ouvert |
 | T09 | Recette d'autonomie | Import jusqu'à publication sans geste manuel ordinaire ; tests d'erreurs, ambiguïtés et doublons | À faire |
 
 ## Prochain lot
@@ -88,3 +88,7 @@ Préservation des données, traçabilité religieuse, autonomie observable, desi
 ## État actif et prochaine vague — D057
 
 D057 (12 décembre 2026) : P10-A et résultats T08 locaux validés avec réserves, chaîne B validée expérimentalement. Deux entrées V1/V2 temporaires (V1 seule production), projections de lecture et commandes distinctes sous autorité serveur ; aucun choix de stack final. P10-B/T08 local, T05-A/T06-A/T07-A documentaires ou fictifs et T01-B0 documentaire autorisés selon [coordination et cinq mandats D057](missions/D057-COORDINATION-CODEX.md). B1–B4, services réels, P10-C–F, P11–P13, fusion, migration, dépenses et déploiement non autorisés. D016 et réserves P09/P12 maintenues ; exécution des nouveaux lots non constatée.
+
+## Réception de la vague D057
+
+Cinq livraisons D057 reçues : P10-B/T08 `640484c`, T05-A `1eb3c55`, T06-A `5ed3848`, T07-A `31c56d9`, T01-B0 `5f66d69`. [Revue indépendante documentaire](missions/D057-REVUE-INDEPENDANTE.md) favorable à validations limitées avec réserves, accords propriétaire attendus. Concordance `ilm.read/2` / `ilm.pu2/1` à éprouver avant intégration. B0 documentaire livré, préconditions privées inconnues ; B1–B4 interdits. P10-C/D et services réels non autorisés.

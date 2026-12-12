@@ -38,3 +38,7 @@ P03-F : [plan de consolidation](design/P03-F-PLAN.md) et [F.1 inventaire des éc
 ## Point de reprise actif — D057
 
 D057 (12 décembre 2026) : P10-A et résultats T08 locaux validés avec réserves, chaîne B validée expérimentalement. Deux entrées V1/V2 temporaires (V1 seule production), projections de lecture et commandes distinctes sous autorité serveur ; aucun choix de stack final. P10-B/T08 local, T05-A/T06-A/T07-A documentaires ou fictifs et T01-B0 documentaire autorisés selon [coordination et cinq mandats D057](missions/D057-COORDINATION-CODEX.md). B1–B4, services réels, P10-C–F, P11–P13, fusion, migration, dépenses et déploiement non autorisés. D016 et réserves P09/P12 maintenues ; exécution des nouveaux lots non constatée.
+
+## Réception de la vague D057 (aucune nouvelle décision)
+
+Cinq livraisons D057 reçues : P10-B/T08 `640484c`, T05-A `1eb3c55`, T06-A `5ed3848`, T07-A `31c56d9`, T01-B0 `5f66d69`. [Revue indépendante documentaire](missions/D057-REVUE-INDEPENDANTE.md) favorable à validations limitées avec réserves, accords propriétaire attendus. Concordance `ilm.read/2` / `ilm.pu2/1` à éprouver avant intégration. B0 documentaire livré, préconditions privées inconnues ; B1–B4 interdits. P10-C/D et services réels non autorisés.

@@ -492,6 +492,11 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Mandats et prompts autonomes P10-B/T08, T05-A, T06-A, T07-A, T01-B0 préparés ; trois flux coordonnés, branches de mission disjointes, contrats versionnés et arrêt pour revue. Les noms de branches et l'organisation sont des recommandations opérationnelles.
 - Aucune réexécution des essais, nouveau test, accès privé, dépense, changement de code, fusion des branches de mission, migration ni déploiement. Réserves de la revue J0071 conservées ; les nouvelles missions restent à lancer dans Codex.
 
+## 2026-12-12 — J0073 : réception des cinq livraisons D057
+
+- Base f8da162c9aa2a2e771808b2dd761bc3dff40d98c, têtes et arbres complets vérifiés ; 95/18/39/19/6 chemins respectivement, exclusivement dans périmètres locaux/docs. Cinq livraisons D057 reçues : P10-B/T08 `640484c`, T05-A `1eb3c55`, T06-A `5ed3848`, T07-A `31c56d9`, T01-B0 `5f66d69`. [Revue indépendante documentaire](missions/D057-REVUE-INDEPENDANTE.md) favorable à validations limitées avec réserves, accords propriétaire attendus. Concordance `ilm.read/2` / `ilm.pu2/1` à éprouver avant intégration. B0 documentaire livré, préconditions privées inconnues ; B1–B4 interdits. P10-C/D et services réels non autorisés.
+- Relevés, contrats et rapports ciblés examinés, trois blobs de compatibilité identiques. Aucun rejeu indépendant, examen des captures/PDF, vérification externe des tarifs ou sources, audit exhaustif, accès privé, dépense, modification applicative, fusion ou déploiement. Recommandations non actées, D057 dernière décision.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

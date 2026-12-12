@@ -18,3 +18,7 @@ Trois flux : P10-B/T08 (frontend isolé) ; T05-A/T06-A/T07-A (qualifications ind
 
 ## Livraison commune
 Livrer code exécutable lorsqu'autorisé, commandes reproductibles depuis checkout propre, schémas et fixtures synthétiques, matrices exigences/risques/tests, résultats bruts expurgés, écarts, non-testés, dépendances, limites et décisions proposées. Distinguer preuves de défaut, correctif local, validation propriétaire et production. Rapport avec base/branche/SHA, fichiers et instructions de reproduction ; conserver les preuves antérieures. Aucun auto-accord ni fusion ; revue ChatGPT puis décision propriétaire. Les seuils non actés restent propositions. P10-C–F, P11–P13, B1–B4 et services connectés non autorisés.
+
+## Réception
+
+Cinq livraisons D057 reçues : P10-B/T08 `640484c`, T05-A `1eb3c55`, T06-A `5ed3848`, T07-A `31c56d9`, T01-B0 `5f66d69`. [Revue indépendante documentaire](D057-REVUE-INDEPENDANTE.md) favorable à validations limitées avec réserves, accords propriétaire attendus. Concordance `ilm.read/2` / `ilm.pu2/1` à éprouver avant intégration. B0 documentaire livré, préconditions privées inconnues ; B1–B4 interdits. P10-C/D et services réels non autorisés.
