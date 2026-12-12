@@ -6,13 +6,15 @@ const fs = require("node:fs"),
 const root = path.join(os.homedir(), ".ilm-d061");
 const file = path.join(root, process.argv[2] || "Etude.html");
 assert(
-  /^Etude(-[0-9]+)?\.html$/.test(path.basename(file)) &&
+  /^Etude(-[0-9]+|-Claude)?\.html$/.test(path.basename(file)) &&
     path.dirname(file) === root,
 );
 const original = fs.readFileSync(path.join(root, "source.txt"), "utf8");
-const result = JSON.parse(
-  fs.readFileSync(path.join(root, "editorial.json"), "utf8"),
-).result;
+const fromAPI = path.basename(file) === "Etude-Claude.html";
+const result = fromAPI
+  ? JSON.parse(fs.readFileSync(path.join(root, "candidate.json"), "utf8"))
+  : JSON.parse(fs.readFileSync(path.join(root, "editorial.json"), "utf8"))
+      .result;
 async function verify(engine) {
   const browser = await engine.launch(
     engine === chromium
@@ -42,6 +44,10 @@ async function verify(engine) {
     await p.goto(engine === webkit ? local : "https://ilm.invalid/");
     const click = (id) => p.click("#" + id);
     await p.waitForSelector("#read");
+    if (fromAPI)
+      assert(
+        (await p.locator("main").textContent()).includes("préparé par Claude"),
+      );
     for (const v of [
       "source",
       "passages",
@@ -72,8 +78,12 @@ async function verify(engine) {
         assert(
           (await p.locator(".leaf aside").count()) === result.notes.length,
         );
-        await click("raw-46");
-        assert(await p.locator("#part-47.chosen").count());
+        await click("raw-" + (result.passages.length - 1));
+        assert(
+          await p
+            .locator("#part-" + result.passages.length + ".chosen")
+            .count(),
+        );
         await click("back");
       } else if (v === "practice") {
         await click("reveal");

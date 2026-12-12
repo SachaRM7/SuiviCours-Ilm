@@ -28,6 +28,11 @@ def asset(name):
 
 def book(data):
     r = data["result"]
+    byline = (
+        "Codex, sans appel API"
+        if data.get("editorial")
+        else "Claude · " + data["model"]
+    )
     pages = []
 
     def page(tag, section, body, trail=""):
@@ -103,7 +108,7 @@ def book(data):
             "Le texte reçu du propriétaire est déclaré issu de Granola. Il n’a pas été confronté à l’enregistrement ni au service d’origine. Les numéros de passage suivent le texte, sans horodatage."
         )
         + para(
-            "Les supports sont une reformulation pédagogique par Codex, sans appel API. Les deux transcriptions distinguent l’original de la lecture corrigée. Les incertitudes sont annotées. Aucune référence religieuse n’est authentifiée."
+            f"Les supports sont une reformulation pédagogique par {byline}. Les deux transcriptions distinguent l’original de la lecture corrigée. Les incertitudes sont annotées. Aucune référence religieuse n’est authentifiée."
         )
         + para(
             "Pour réviser, répondez sans les notes avant de toucher « Voir le corrigé ». Marquez les pages à reprendre dans votre lecteur."
@@ -281,7 +286,12 @@ def book(data):
 
 
 if __name__ == "__main__":
-    data = load()
+    if sys.argv[1] == "Etude-Claude.html":
+        from direct import published
+
+        data = published()
+    else:
+        data = load()
     html = (HOME / sys.argv[1]).read_text()
     check(base64.b64encode(canonical(data).encode()).decode() in html)
     sys.stdout.write(book(data))

@@ -27,6 +27,7 @@ from course import (
 )
 
 MODEL = "claude-haiku-5-5"
+READER = "Etude-Claude.html"
 MAX_OUTPUT = 40000
 # Upper tier, applied to *all* input (full window) plus output, even for
 # short prompts. Integer micro-USD. A count estimate is not a spending limit.
@@ -93,7 +94,19 @@ def request(src):
     blocks = [dict(id=i, **block) for i, block in enumerate(src["blocks"], 1)]
     return dict(
         model=MODEL,
-        system=PROMPT,
+        system=PROMPT
+        + """
+Vérifie avant de conclure que le dernier bloc est inclus ainsi que tous les autres,
+même les interventions très courtes. Conserve les mentions Speaker A: ou Speaker B:
+lorsqu'elles figurent dans le texte, et intactes les séquences arabes de l'original.
+Inscris les formes suspectes dans notes, avec reading extrait LITTÉRALEMENT de la source.
+Chaque proof est une sous-chaîne exacte d'au moins huit caractères du texte ORIGINAL
+du seul bloc indiqué, ponctuation, accents, espaces et apostrophes inclus. Ne prends
+pas une correction comme preuve. Ne fais aucune élision au milieu d'une preuve.
+Dans les exercices, distingue les réponses simplement annoncées et les conclusions
+étayées. N'inclus pas les noms propres ni de citation incertaine dans les exercices.
+Pour les contenus bilingues, précise les traductions pédagogiques ajoutées.
+Garde des paragraphes de cours lisibles sur mobile.""",
         messages=[dict(role="user", content=canonical(blocks))],
         thinking={"type": "adaptive", "display": "omitted"},
         output_config={"format": {"type": "json_schema", "schema": schema}},
@@ -109,9 +122,7 @@ def call(client, route, payload=None):
         content=None if payload is None else canonical(payload).encode(),
     ) as response:
         if response.status_code != 200:
-            raise SystemExit(
-                f"Claude HTTP {response.status_code}. Arrêt sans relance."
-            )
+            raise SystemExit(f"Claude HTTP {response.status_code}. Arrêt sans relance.")
         h = response.headers
         check(
             response.status_code == 200
@@ -224,19 +235,38 @@ def client():
 def available(api):
     model, _ = call(api, "models/" + MODEL)
     check(model["id"] == MODEL)
+    check(model["max_input_tokens"] <= 1_000_000 and model["max_tokens"] >= MAX_OUTPUT)
+    caps = model["capabilities"]
+    check(caps["structured_outputs"]["supported"] is True)
+    check(caps["thinking"]["types"]["adaptive"]["supported"] is True)
 
 
-def send(db, src):
+def send(db, src, *, count_only=False):
     check(not db.execute("SELECT id FROM receipt").fetchone())
-    check(not (HOME / "candidate.json").exists() and not (HOME / "Etude.html").exists())
+    # Keep the owner's independent offline edition intact. An old API
+    # export or receipt still prevents another billable submission.
+    check(
+        not any(
+            (HOME / f).exists()
+            for f in ("candidate.json", READER, "Etude-Claude.pdf", "response.json")
+        )
+    )
+    if (HOME / "Etude.html").exists():
+        from editorial import load
+        import base64
+
+        offline = base64.b64encode(canonical(load()).encode()).decode("ascii")
+        check(
+            '<template id="private">' + offline + "</template>"
+            in (HOME / "Etude.html").read_text()
+        )
     check(
         0 < RESERVE_EUR <= LIMIT_EUR
         and os.getenv("ILM_RATE_CHECKED") == datetime.date.today().isoformat()
+        and os.getenv("ILM_D061_AUTHORIZED") == "1"
     )
-    check(
-        os.getenv("ILM_D061_AUTHORIZED") == "1"
-        and os.getenv("ILM_PREPAID_BOUND") == "2"
-    )
+    if not count_only:
+        check(os.getenv("ILM_PREPAID_BOUND") == "2")
     start = time.monotonic()
     active(src, start)
     req = request(src)
@@ -248,9 +278,35 @@ def send(db, src):
     with client() as api:
         available(api)
         active(src, start)
-        count, _ = call(api, "messages/count_tokens", req)
-        n = count["input_tokens"]
+        # Counting is free but sends the text. Reuse only a same-day estimate
+        # for the identical source, model, contract, budget and prompt.
+        stamp = HOME / ("count-" + datetime.date.today().isoformat() + ".json")
+        if stamp.exists():
+            count = decode(stamp.read_bytes())
+            check(
+                count["operation"] == operation
+                and count["date"] == datetime.date.today().isoformat()
+            )
+            n = count["input_tokens"]
+        else:
+            count, _ = call(api, "messages/count_tokens", req)
+            n = count["input_tokens"]
+            check(t04.exact_int(n, 1, 80000))
+            once(
+                stamp,
+                canonical(
+                    dict(
+                        input_tokens=n,
+                        operation=operation,
+                        date=datetime.date.today().isoformat(),
+                    )
+                ).encode(),
+            )
         check(t04.exact_int(n, 1, 80000))
+        if count_only:
+            print("Comptage gratuit, jetons estimés en entrée :", n)
+            return
+        active(src, start)
         with tx(db):
             db.execute(
                 "INSERT INTO receipt(id,original,operation,state,held_eur,input_estimate) VALUES(1,?,?,?,?,?)",
@@ -279,6 +335,22 @@ def send(db, src):
             )
             raise
         body, ref = call(api, "messages", {**req, "max_tokens": MAX_OUTPUT})
+        # Quarantine only final text and metering, never hidden thinking,
+        # signatures, credentials or response headers. A failed check must
+        # not cause a working copy to be lost or trigger a second request.
+        content = body.get("content")
+        if isinstance(content, list):
+            evidence = dict(
+                model=body.get("model"),
+                usage=body.get("usage"),
+                stop=body.get("stop_reason"),
+                text=[
+                    b.get("text")
+                    for b in content
+                    if isinstance(b, dict) and b.get("type") == "text"
+                ],
+            )
+            once(HOME / "response.json", canonical(evidence).encode())
         msg = t04.reference(body.get("id"), "msg")
         usage, over = t04.measure(
             body, {"model": MODEL, "max_in": 100000, "max_out": MAX_OUTPUT}
@@ -306,7 +378,7 @@ def send(db, src):
         print("Candidat privé à relire. Aucun renvoi.")
 
 
-def release(db, src):
+def reviewed(db, src):
     row = db.execute("SELECT * FROM receipt").fetchone()
     check(
         row and row["original"] == src["sha"] and row["state"] in ("review", "released")
@@ -314,13 +386,40 @@ def release(db, src):
     raw = (HOME / "candidate.json").read_bytes()
     check(row["version"] == digest(raw) and not (HOME / "STOP").exists())
     result = validate(src, decode(raw))
-    check(os.getenv("ILM_REVIEWED_SHA256") == row["version"])
-    with tx(db):
-        check(not (HOME / "STOP").exists() and src == read_source())
-        db.execute("UPDATE receipt SET state='released' WHERE state='review'")
-    render(
-        dict(**src, result=result, model=MODEL, release=row["version"]), "Etude.html"
+    # Only use the cover metadata bound to this same source.
+    header = (
+        decode((HOME / "editorial.json").read_bytes())
+        if (HOME / "editorial.json").exists()
+        else {}
     )
+    if header:
+        check(header["sha"] == src["sha"])
+    return dict(
+        **src,
+        result=result,
+        model=MODEL,
+        release=row["version"],
+        title=header.get("title", "Cours"),
+        subtitle=header.get("subtitle", "Étude privée"),
+    )
+
+
+def release(db, src):
+    with tx(db):
+        data = reviewed(db, src)
+        check(os.getenv("ILM_REVIEWED_SHA256") == data["release"])
+        check(not (HOME / "STOP").exists() and src == read_source())
+        render(data, READER)
+        db.execute("UPDATE receipt SET state='released' WHERE state='review'")
+
+
+def published():
+    db = registry()
+    try:
+        check(db.execute("SELECT id FROM receipt WHERE state='released'").fetchone())
+        return reviewed(db, read_source())
+    finally:
+        db.close()
 
 
 if __name__ == "__main__":
@@ -335,7 +434,9 @@ if __name__ == "__main__":
             sys.exit(0)
         src = read_source()
         db = registry()
-        if action == "generate":
+        if action == "count":
+            send(db, src, count_only=True)
+        elif action == "generate":
             print(TERMS)
             send(db, src)
         elif action == "release":

@@ -5,7 +5,7 @@ const home = path.join(require("node:os").homedir(), ".ilm-d061");
 (async () => {
   process.umask(0o077);
   const name = process.argv[2] || "Etude.html";
-  if (!/^Etude(-[0-9]+)?\.html$/.test(name)) throw Error();
+  if (!/^Etude(-[0-9]+|-Claude)?\.html$/.test(name)) throw Error();
   const html = require("node:child_process").execFileSync(
     "python3",
     ["-B", "private/book.py", name],

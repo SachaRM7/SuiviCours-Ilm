@@ -562,6 +562,11 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Contrôles réussis sur la copie privée. Types et lint, construction, conformité des extraits et des voix, égalité des octets de l’original, lecture bilingue, liens, rappel, reprise et fin de session. WebKit en fichier local et Chromium en mémoire, sans requête externe du lecteur. Rendu de toutes les pages du PDF et vérification de chaque destination interne après export.
 - Aucune écoute audio ni authentification religieuse. Pas de test sur appareil physique ni de suivi intersessions. Aucun changement de V1, hébergement, fusion ou déploiement. La génération directe reste distincte et suspendue.
 
+## 2026-12-12 — J0085 · D061, reprise du traitement direct
+
+- Reprise demandée par le propriétaire. Métadonnées vérifiées et transmission autorisée au comptage gratuit d’Anthropic. Résultat conservé hors dépôt pour cette opération. Aucune génération payante à cette étape. Les paramètres de facturation restent à confirmer pour exclure une recharge qui dépasserait le plafond.
+- Séparation des fichiers de sortie pour préserver l’édition de lecture. Contrôles de syntaxe et de schéma, concordance de la copie existante et refus de l’export avant libération. Aucune écriture V1 ni ouverture de service.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé
