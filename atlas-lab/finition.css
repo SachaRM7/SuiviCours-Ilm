@@ -22,3 +22,12 @@
  .atlas .sf1 .hero .panorama{height:clamp(170px,30vw,245px);background-position:82% 55%}
 }
 .night{--warning:#ffe3bf;--warningBg:#46342f}
+
+dialog .heading{display:grid;grid-template-columns: minmax(0,1fr) 44px;align-items:start}
+.mapWindow{max-width:100%;overflow:auto;overscroll-behavior-inline:contain}
+.mapWindow:focus-visible{outline:2px solid var(--focus)}
+.mapWindow .tree.large{min-width: max(580px,130%)}
+.detail .back{touch-action:pan-y pinch-zoom}
+@media (max-width:1023px){
+.detail .back::after{content:"";width:32px;height:4px;border-radius:4px;background:var(--line);margin-inline-start:10px}
+}

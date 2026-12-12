@@ -1,0 +1,201 @@
+{
+  "name": "chromium",
+  "engine": "156.0.8078.79",
+  "results": [
+    {
+      "id": "M01",
+      "msDispatch": 10.2,
+      "page": 16,
+      "modal": false,
+      "frames": [
+        245,
+        245
+      ]
+    },
+    {
+      "id": "M02",
+      "msDispatch": 20.5,
+      "page": 5,
+      "modal": false,
+      "frames": [
+        265
+      ]
+    },
+    {
+      "id": "M03",
+      "msDispatch": 5.5,
+      "page": 5,
+      "modal": false,
+      "frames": [
+        190
+      ]
+    },
+    {
+      "id": "M04",
+      "msDispatch": 4.8,
+      "page": 8,
+      "modal": false,
+      "frames": [
+        305,
+        267
+      ]
+    },
+    {
+      "id": "M05",
+      "msDispatch": 2.3,
+      "page": 5,
+      "modal": true,
+      "frames": [
+        200
+      ]
+    },
+    {
+      "id": "M06",
+      "msDispatch": 3.4,
+      "page": 14,
+      "modal": false,
+      "frames": [
+        220
+      ]
+    },
+    {
+      "id": "M07",
+      "msDispatch": 1.9,
+      "page": 5,
+      "modal": true,
+      "frames": [
+        225
+      ]
+    },
+    {
+      "id": "M08",
+      "msDispatch": 1.9,
+      "page": 5,
+      "modal": true,
+      "frames": [
+        175
+      ]
+    },
+    {
+      "id": "M09",
+      "msDispatch": 4,
+      "page": 5,
+      "modal": false,
+      "frames": [
+        240
+      ]
+    },
+    {
+      "id": "M10",
+      "msDispatch": 5.4,
+      "page": 18,
+      "modal": false,
+      "frames": [
+        270,
+        232
+      ]
+    },
+    {
+      "id": "M11",
+      "msDispatch": 5.3,
+      "page": 19,
+      "modal": false,
+      "frames": [
+        235
+      ]
+    },
+    {
+      "id": "M12",
+      "msDispatch": 4.2,
+      "page": 15,
+      "modal": false,
+      "frames": [
+        220
+      ]
+    },
+    {
+      "id": "M13",
+      "msDispatch": 9.6,
+      "page": 7,
+      "modal": false,
+      "frames": [
+        260
+      ]
+    },
+    {
+      "id": "M14",
+      "msDispatch": 2.3,
+      "page": 29,
+      "modal": true,
+      "frames": [
+        220
+      ]
+    },
+    {
+      "id": "M15",
+      "msDispatch": 2.6,
+      "page": 29,
+      "modal": false,
+      "frames": [
+        185
+      ]
+    },
+    {
+      "id": "M16",
+      "msDispatch": 3.3,
+      "page": 23,
+      "modal": true,
+      "frames": [
+        210
+      ]
+    },
+    {
+      "id": "M17",
+      "msDispatch": 2.5,
+      "page": 15,
+      "modal": false,
+      "frames": [
+        220
+      ]
+    },
+    {
+      "id": "M18",
+      "msDispatch": 4.2,
+      "page": 5,
+      "modal": false,
+      "frames": [
+        175,
+        175
+      ]
+    },
+    {
+      "id": "M19",
+      "msDispatch": 2.3,
+      "page": 6,
+      "modal": true,
+      "frames": [
+        225
+      ]
+    },
+    {
+      "id": "M20",
+      "msDispatch": 2.6,
+      "page": 17,
+      "modal": false,
+      "frames": [
+        165
+      ]
+    }
+  ],
+  "checks": [
+    "interruptions 3 espaces",
+    "réduction dynamique et 20 actions",
+    "Entrée",
+    "glisser 24/117 px avec souris",
+    "historique arrière/avant",
+    "Échap + focus",
+    "déplacement carte",
+    "atelier M04"
+  ],
+  "errors": []
+}

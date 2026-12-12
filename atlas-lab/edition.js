@@ -59,6 +59,7 @@ window.addEventListener("popstate", (e) => {
   historyStack = slot.trail.slice();
   tabs = { ...slot.tabs };
   restore(slot.at);
+  enterMotion('back');
 });
 function entryButton() {
   if (page === space) return "";

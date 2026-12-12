@@ -182,7 +182,7 @@ main {
   margin: auto;
   width: min(calc(100% - 2 * var(--pad)), var(--width));
   padding: 32px 0 96px;
-  animation: open 0.24s ease-out;
+
 }
 @keyframes open {
   from {
@@ -500,7 +500,7 @@ dialog {
   border-radius: 18px;
   max-height: 86dvh;
   padding: var(--space6);
-  animation: open 0.2s ease-out;
+
 }
 dialog::backdrop {
   background: #172a4099;

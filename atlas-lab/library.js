@@ -121,6 +121,7 @@ function graphic() {
       "Relations du cours · Partie 2",
       "Schéma · v2",
     ) +
+    (S.zoom?'<div class="mapWindow" tabindex="0" role="region" aria-label="Schéma agrandi, utilisez les flèches horizontales">':"")+
     '<figure class="tree ' +
     (S.zoom ? "large" : "") +
     '"><figcaption>Notion ' +
@@ -129,9 +130,11 @@ function graphic() {
     Ar("التعريف") +
     "</span><span>Elle est illustrée par<b>Un exemple</b>" +
     Ar("المثال") +
-    "</span></div></figure>" +
+    "</span></div></figure>" + (S.zoom?"</div>":"")+
     actions(
       btn("zoom", S.zoom ? "Réduire" : "Agrandir", S.zoom?"minus":"zoom"),
+      S.zoom?btn("panLeft","Gauche","back"):"",
+      S.zoom?btn("panRight","Droite","arr"):"",
       btn("alt", "Lire en texte", "list"),
       btn("graph", "Exporter le visuel", "down"),
     ) +
@@ -289,6 +292,8 @@ function libraryAction(a) {
   if (a === "zoom") {
     S.zoom = !S.zoom;
     draw(scrollY, "zoom");
+    const viewport = app.querySelector(".mapWindow");
+    if (viewport) viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
     return true;
   }
   if (a === "edit") {

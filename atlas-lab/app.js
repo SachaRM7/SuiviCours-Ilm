@@ -205,7 +205,7 @@ function modal(title, html) {
   lab.showModal();
   lab.scrollTop = 0;
 }
-function act(a) {
+function dispatch(a) {
   a = String(a);
   if (a === "dismiss") return lab.close();
   if (a === "gallery") return gallery();
@@ -372,7 +372,7 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && S.scene === "lock") return;
-  if (e.key === "Escape" && !lab.open) pop();
+  if (e.key === "Escape" && !lab.open) act("back");
   if (e.key === "Enter" && e.target.tagName === "INPUT") {
     e.preventDefault();
     if (e.target.dataset.key === "attempt") act("reveal");

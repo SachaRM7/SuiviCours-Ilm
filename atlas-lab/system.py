@@ -52,4 +52,3 @@ data=dict(version='1.0-candidat',colors=colors,roles=roles,metrics=metrics,break
 Path('system.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 def rules(d):return ''.join('--'+k+':'+str(v)+';\n' for k,v in d.items())
 Path('roles.css').write_text(':root{\n'+rules({'p-'+k:v for k,v in colors.items()})+rules({k:'var(--p-'+v+')' for k,v in roles.items()})+rules(metrics)+'}\n')
-
