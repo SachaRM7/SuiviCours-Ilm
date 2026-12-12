@@ -188,3 +188,7 @@ Le propriétaire confirme l’accès D062 sur iPhone et reporte les retouches vi
 ## D063 — accord explicite d’activation après réception
 
 Le propriétaire autorise la sauvegarde et la mise à jour privée avec MCP, la surveillance temporaire ciblée et le traitement du seul prochain cours par Claude à concurrence de 1,20 EUR TTC, sans abonnement ni recharge automatique. Arrêt dès publication ou exception bloquante, au plus tard 24 heures après le cours. Aucune récurrence ultérieure, ouverture publique ou modification V1. J0093 constate la mise en place, pas la réception future.
+
+## D064 — accord direct du propriétaire sur la reprise privée
+
+Après la proposition du référentiel 85369e9, le propriétaire autorise l’inventaire et la sauvegarde en lecture seule de son patrimoine V1, la vérification isolée de la restauration et la copie additive vers la V2 privée. Préserver les données existantes ainsi que la configuration, la cible et la programmation de D063. Aucune régénération, dépense supplémentaire, suppression, modification de V1 ou bascule de l’adresse. Attendre la validation explicite du bilan avant toute bascule.

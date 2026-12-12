@@ -11,3 +11,7 @@ Le [mandat unique D061](docs/ressources/refonte-v2/missions/D061-PREMIER-COURS-R
 ## D062 — V2 privée sur iPhone
 
 Le [mandat unique D062](docs/ressources/refonte-v2/missions/D062-V2-PRIVEE-CODEX.md) autorise l'intégration du seul cours D061 et le déploiement d'une instance privée authentifiée distincte, sur capacité existante sans surcoût. Aucun workflow Deploy V1, push main, migration, accès public ou dépense nouvelle. D016 et D060/D061 restent applicables ailleurs.
+
+## D063 — activation temporaire rapportée
+
+Accord propriétaire consigné sur branche de mission a92d1aa, mise à jour V2 privée, une seule séance, une seule génération plafonnée à 1,20 EUR TTC, arrêt à publication/exception ou 24 h après la fin du cours. Aucune récurrence ni modification V1. La recette réelle de l'import reste à confirmer ; pas de second planificateur.

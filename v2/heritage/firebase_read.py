@@ -1,0 +1,354 @@
+"""One project, one user. Only documented read operations. No ADC fallback or writes."""
+
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+from urllib.parse import quote
+
+import httpx
+from mapping import inspect_archive
+from vault import BASE, Vault, check, get, private_bytes, raw, restore
+
+ROOT = Path(__file__).resolve().parents[2]
+PROJECT = json.loads((ROOT / ".firebaserc").read_text())["projects"]["default"]
+check(re.fullmatch(r"[a-z][a-z0-9-]{4,29}", PROJECT))
+DATABASE = f"projects/{PROJECT}/databases/(default)"
+FIRE = "https://firestore.googleapis.com/v1/" + DATABASE
+GCS = "https://storage.googleapis.com/storage/v1/b/"
+OWNER = re.findall(
+    r'request.auth.uid == "([^"]+)"', (ROOT / "firestore.rules").read_text()
+)
+check(
+    len(OWNER) == 1
+    and (ROOT / "storage.rules").read_text().count('"' + OWNER[0] + '"') == 1
+)
+
+
+def q(s):
+    check(isinstance(s, str) and s not in ("", ".", "..") and "\0" not in s)
+    return quote(s, safe="")
+
+
+def session():
+    # Only the temporary session initiated for this operation. No account listing.
+    path = private_bytes(BASE / "session").decode().strip()
+    check(re.fullmatch(r"/dev/shm/ilm-reprise\.[a-zA-Z0-9]{8}", path))
+    check(Path(path).is_dir() and not Path(path).is_symlink())
+    proc = subprocess.run(
+        [
+            "gcloud",
+            "auth",
+            "print-access-token",
+            "--quiet",
+            "--verbosity=error",
+            "--project=" + PROJECT,
+        ],
+        check=False,
+        capture_output=True,
+        stdin=subprocess.DEVNULL,
+        timeout=40,
+        env={
+            **os.environ,
+            "CLOUDSDK_CONFIG": path,
+            "CLOUDSDK_CORE_DISABLE_FILE_LOGGING": "true",
+            "CLOUDSDK_CORE_DISABLE_USAGE_REPORTING": "true",
+            "CLOUDSDK_CORE_DISABLE_PROMPTS": "true",
+        },
+    )
+    check(proc.returncode == 0 and proc.stdout.strip())
+    return proc.stdout.decode().strip()
+
+
+def metadata():
+    with httpx.Client(timeout=20, follow_redirects=False) as c:
+        config = (
+            c.get(f"https://{PROJECT}.web.app/__/firebase/init.json")
+            .raise_for_status()
+            .json()
+        )
+        check(config["projectId"] == PROJECT)
+        bucket = config["storageBucket"]
+        check(bucket in (PROJECT + ".firebasestorage.app", PROJECT + ".appspot.com"))
+        c.headers["Authorization"] = "Bearer " + session()
+        # IAM test only. Does not list documents, accounts, buckets or projects.
+        perms = [
+            "datastore.databases.getMetadata",
+            "datastore.entities.get",
+            "datastore.entities.list",
+            "storage.buckets.get",
+            "storage.objects.list",
+            "storage.objects.get",
+        ]
+        url = (
+            "https://cloudresourcemanager.googleapis.com/v1/projects/"
+            + PROJECT
+            + ":testIamPermissions"
+        )
+        r = c.post(url, json={"permissions": perms})
+        check(r.status_code == 200)
+        return bucket, sorted(set(perms) - set(r.json().get("permissions", [])))
+
+
+class Source:
+    def __init__(self, bucket, limits):
+        check(
+            limits["project"] == PROJECT
+            and limits["bucket"] == bucket
+            and limits["extra_cost"] == 0
+        )
+        self.limits = limits
+        self.left = {k: limits[k] for k in ("reads", "list", "get", "bytes")}
+        check(all(type(n) is int and n >= 0 for n in self.left.values()))
+        self.client = httpx.Client(
+            timeout=45,
+            follow_redirects=False,
+            headers={
+                "Authorization": "Bearer " + session(),
+                "Accept-Encoding": "identity",
+            },
+        )
+        self.bucket = bucket
+        self.start = time.time()
+        self.stamp = (
+            dt.datetime.fromtimestamp(self.start - 3, dt.UTC)
+            .isoformat(timespec="microseconds")
+            .replace("+00:00", "Z")
+        )
+        self.v = Vault("v1")
+        self.paths = set()
+
+    def charge(self, kind, n=1):
+        check(time.time() < min(self.start + 3000, self.limits["expires"]))
+        check(self.left[kind] >= n)
+        self.left[kind] -= n
+
+    def walk(self, parent=()):
+        check(len(parent) <= 200)
+        root = FIRE + "/documents" + "".join("/" + q(s) for s in parent)
+        cursor = ""
+        ids = set()
+        while True:
+            self.charge("reads")
+            res = (
+                self.client.post(
+                    root + ":listCollectionIds",
+                    json={"readTime": self.stamp, "pageSize": 100, "pageToken": cursor},
+                )
+                .raise_for_status()
+                .json()
+            )
+            ids.update(res.get("collectionIds", []))
+            cursor = res.get("nextPageToken")
+            if not cursor:
+                break
+        # A document can be missing while its subcollections remain.
+        if not parent:
+            ids.add("users")
+        for group in sorted(ids):
+            path = root + "/" + q(group)
+            if not parent and group == "users":
+                self.charge("reads")
+                r = self.client.get(
+                    path + "/" + q(OWNER[0]), params={"readTime": self.stamp}
+                )
+                if r.status_code != 404:
+                    user = r.raise_for_status().json()
+                    check(user["name"] == DATABASE + "/documents/users/" + OWNER[0])
+                    self.v.save("documents/users/" + OWNER[0], raw(user))
+                self.walk(("users", OWNER[0]))
+                continue
+            cursor = ""
+            while True:
+                cap = min(100, self.left["reads"])
+                check(cap > 0)
+                self.charge("reads", cap)
+                res = (
+                    self.client.get(
+                        path,
+                        params={
+                            "readTime": self.stamp,
+                            "showMissing": "true",
+                            "pageSize": cap,
+                            "pageToken": cursor,
+                        },
+                    )
+                    .raise_for_status()
+                    .json()
+                )
+                rows = res.get("documents", [])
+                self.left["reads"] += cap - max(1, len(rows))
+                for doc in rows:
+                    prefix = DATABASE + "/documents/"
+                    check(doc["name"].startswith(prefix))
+                    relative = doc["name"][len(prefix) :]
+                    parts = tuple(relative.split("/"))
+                    check(
+                        parts[:-1] == parent + (group,) and relative not in self.paths
+                    )
+                    self.paths.add(relative)
+                    key = "documents/" if "updateTime" in doc else "missing/"
+                    self.v.save(key + relative, raw(doc))
+                    self.walk(parts)
+                cursor = res.get("nextPageToken")
+                if not cursor:
+                    break
+
+    def objects(self):
+        token = ""
+        rows = {}
+        while True:
+            self.charge("list")
+            data = (
+                self.client.get(
+                    GCS + q(self.bucket) + "/o",
+                    params={
+                        "versions": "true",
+                        "projection": "noAcl",
+                        "maxResults": 500,
+                        "pageToken": token,
+                    },
+                )
+                .raise_for_status()
+                .json()
+            )
+            for item in data.get("items", []):
+                ref = (item["name"], item["generation"])
+                check(item["bucket"] == self.bucket and ref not in rows)
+                rows[ref] = item
+            token = data.get("nextPageToken")
+            if not token:
+                return rows
+
+    def download(self, item):
+        import base64
+
+        import google_crc32c
+
+        generation = item["generation"]
+        size = int(item["size"])
+        check(item["storageClass"] == "STANDARD" and size >= 0)
+        self.charge("get")
+        self.charge("bytes", size)
+        endpoint = GCS + q(self.bucket) + "/o/" + q(item["name"])
+        # Keep the encoded bytes, never resolve tokenised download URLs.
+        key = "objects/" + generation + "/" + item["name"]
+        checksum = google_crc32c.Checksum()
+        strong = hashlib.sha256()
+        total = chunks = 0
+        with self.client.stream(
+            "GET",
+            endpoint,
+            params={
+                "generation": generation,
+                "ifGenerationMatch": generation,
+                "alt": "media",
+            },
+            headers={
+                "Accept-Encoding": "gzip"
+                if item.get("contentEncoding") == "gzip"
+                else "identity"
+            },
+        ) as res:
+            check(
+                res.status_code == 200
+                and res.headers.get("x-goog-generation") == generation
+            )
+            for block in res.iter_raw(chunk_size=512 * 1024):
+                total += len(block)
+                check(total <= size)
+                checksum.update(block)
+                strong.update(block)
+                self.v.save(key + "/" + str(chunks), block)
+                chunks += 1
+        check(
+            total == size
+            and base64.b64encode(checksum.digest()).decode() == item["crc32c"]
+        )
+        self.v.save(
+            key + "/meta",
+            raw({"metadata": item, "sha": strong.hexdigest(), "chunks": chunks}),
+        )
+
+    def capture(self):
+        try:
+            objects = self.objects()
+            check(
+                len(objects) <= self.left["get"]
+                and sum(int(o["size"]) for o in objects.values()) <= self.left["bytes"]
+            )
+            check(all(o["storageClass"] == "STANDARD" for o in objects.values()))
+            # Encrypted files on disk and the isolated in-memory restoration
+            # must both fit. Leave room for Firestore, metadata and the live app.
+            reserve = sum(int(o["size"]) for o in objects.values()) * 2
+            check(reserve < shutil.disk_usage(BASE).free)
+            cgroup = Path("/sys/fs/cgroup")
+            if (cgroup / "memory.max").is_file():
+                capacity = (cgroup / "memory.max").read_text().strip()
+                if capacity.isdigit():
+                    check(
+                        reserve
+                        < int(capacity) - int((cgroup / "memory.current").read_text())
+                    )
+            self.walk()
+            for item in objects.values():
+                self.download(item)
+            check(objects == self.objects())
+            self.v.save(
+                "source",
+                raw(
+                    {
+                        "project": PROJECT,
+                        "owner": OWNER[0],
+                        "readTime": self.stamp,
+                        "bucket": self.bucket,
+                        "versions": True,
+                    }
+                ),
+            )
+            root = self.v.finish()
+        finally:
+            self.client.close()
+        db = restore(root)
+        for path, blob in db.execute(
+            "SELECT path,contents FROM restored WHERE path LIKE 'objects/%/meta'"
+        ):
+            data = json.loads(blob)
+            digest = hashlib.sha256()
+            n = 0
+            for i in range(data["chunks"]):
+                block = get(db, path[:-4] + str(i))
+                digest.update(block)
+                n += len(block)
+            check(
+                n == int(data["metadata"]["size"]) and digest.hexdigest() == data["sha"]
+            )
+        return inspect_archive(db)
+
+
+if __name__ == "__main__":
+    os.umask(0o077)
+    try:
+        if not (BASE / "session").is_file():
+            sys.exit("Session Google temporaire requise.")
+        bucket, missing = metadata()
+        if missing:
+            print("Droits de projet non confirmés :", missing)
+            sys.exit(2)
+        if sys.argv[1] == "access":
+            print("Accès de lecture au projet confirmé. Aucun document parcouru.")
+        elif sys.argv[1] == "capture":
+            bounds = json.loads(private_bytes(BASE / "verified-free.json"))
+            print(json.dumps(Source(bucket, bounds).capture()))
+        else:
+            sys.exit(2)
+    except httpx.HTTPStatusError as ex:
+        sys.exit("Lecture interrompue (HTTP " + str(ex.response.status_code) + ").")
+    except Exception:  # noqa: BLE001 - prevent disclosure of private payloads or URLs
+        sys.exit("Capture non validée. Ne pas importer.")
