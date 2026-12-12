@@ -92,6 +92,12 @@ Initialisé le 11 décembre 2026. Les décisions actées ci-dessous sont issues 
 
 | D051 | Actée (12 décembre 2026) | Le propriétaire valide explicitement P03-F.4, sa [référence fonctionnelle](design/P03-F4-CONSOLIDATION.md), son [catalogue IF2](design/P03-F4-CATALOGUE-IF2.md), sa [matrice CR2](design/P03-F4-MATRICE-RECETTE.md), son [index des états](design/P03-F4-ETATS-RECETTE.md) et l'ensemble de P03 comme architecture d'expérience documentée. Il autorise explicitement l'engagement de [P04](design/P04-PLAN.md). D050 et D-F01–03 maintenues ; 29 SF, 66 PC/PD/PE/FT, 126 états, 37 besoins/24 scénarios, 35 constats et dix principes reliés. Aucun design final, test produit, architecture technique, droit, coût, migration, intégration ou déploiement validé. |
 
+## Décisions techniques expérimentales
+
+| ID | Statut | Décision |
+|---|---|---|
+| D-T01-A | Actée le 12 décembre 2026 | Le propriétaire valide strictement [T01-A](missions/T01-A-SOCLE-INTEGRITE-CODEX.md) avec ses preuves et limites expérimentales. T01, T08 et les défauts D016 restent ouverts. Il autorise l’[expérience T02/T03](missions/t02-t03/README.md) sur interfaces factices et la préparation documentaire de T01-B. Aucune validation des résultats T02/T03, architecture, connexion réelle, dépense, migration, fusion ou mise en service. |
+
 ## Décisions du lot F (identifiants réservés au travail parallèle)
 
 Les IDs D-Fxx restent stables et distincts de la série Dxxx pour éviter les collisions avec D/E ; aucun renumérotage des décisions antérieures.

@@ -1,0 +1,31 @@
+{
+  "receive": [
+    "duplicate",
+    "stored"
+  ],
+  "resume": {
+    "state": "queued",
+    "item": 1,
+    "course": "M3"
+  },
+  "interrupt": [
+    73,
+    ""
+  ],
+  "restart": [
+    "uncertain",
+    [
+      0,
+      "skipped"
+    ],
+    "accepted",
+    "duplicate"
+  ],
+  "counts": {
+    "inbox": 1,
+    "jobs": 1,
+    "provider": 1,
+    "receipts": 1
+  },
+  "integrity": "ok"
+}

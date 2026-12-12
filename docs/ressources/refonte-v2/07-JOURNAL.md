@@ -395,6 +395,12 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - [Rapport et preuves T01-A](https://github.com/SachaRM7/SuiviCours-Ilm/blob/e3f1bb7/docs/ressources/refonte-v2/missions/t01-a/README.md) consultés : inventaire fermé de 17 collections/sous-collections, 30 documents, 4 objets ; sortie avec empreintes avant/après identiques, refus de dump incomplet, 11 anomalies détectées. Deux exécutions complètes et build réussis rapportés par Codex ; extraits publiés, pas de réexécution indépendante lors de cette revue. A-13/14/16/17 reproduits, non corrigés ; A-23/24/25 contrats synchrones en mémoire, non intégrés. Couverture des données réelles, types natifs et cohérence interservices non démontrées.
 - Recommandation de ChatGPT, non actée : valider T01-A au seul niveau expérimental, conserver sa branche et ses preuves ; préparer T01-B (sauvegarde privée autorisée et restauration distincte) et proposer T02/T03 sur interfaces factices en parallèle de P04, sans connecter les services réels. D013 reste une hypothèse ; D016, T01 et T08 restent ouverts. Pas de décision d'architecture, accès privé, dépense, fusion, migration ou déploiement. README, roadmap et fiche de mission actualisés uniquement pour la réception et l'état de validation.
 
+## 2026-12-12 — T02/T03 sur interfaces factices
+
+- Suite à J0057, le propriétaire valide T01-A uniquement dans son périmètre expérimental (D-T01-A). T01/T08 et défauts D016 ouverts. P04 poursuit son cours séparément.
+- [Mission et preuves T02/T03](missions/t02-t03/README.md) sur `codex/t02-t03-simulation`, base vérifiée `7ee9111`, code `38f685f`. Source fictive paginée, IM2, deux clients MCP stdio, file SQLite et reprises après arrêts forcés. Neuf tests réussis deux fois, deux traces de rejeu identiques. Rôles locaux et fournisseur simulé. Aucun service réel.
+- [Modalités T01-B](missions/T01-B-PROTOCOLE-PRIVE.md) préparées, sans inventaire privé ni sauvegarde. Aucun changement de production ou d'architecture. Arrêt pour validation du lot expérimental, sans clôture T02/T03.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

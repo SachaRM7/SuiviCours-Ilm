@@ -1,0 +1,14 @@
+test_ambiguous_defer_revalidate_concurrent_decisions (test_lab.Lab.test_ambiguous_defer_revalidate_concurrent_decisions) ... ok
+test_concurrent_import_creation_and_dispatch (test_lab.Lab.test_concurrent_import_creation_and_dispatch) ... ok
+test_conflict_new_version_late_result_and_local_edit (test_lab.Lab.test_conflict_new_version_late_result_and_local_edit) ... ok
+test_conflict_quarantine_and_wrong_order (test_lab.Lab.test_conflict_quarantine_and_wrong_order) ... ok
+test_grants_revocation_pause_and_redaction (test_lab.Lab.test_grants_revocation_pause_and_redaction) ... ok
+test_pagination_scope_completeness_and_im2 (test_lab.Lab.test_pagination_scope_completeness_and_im2) ... ok
+test_restart_after_import_and_rolled_back_claim (test_lab.Lab.test_restart_after_import_and_rolled_back_claim) ... ok
+test_revocation_before_arbitration_and_after_restart (test_lab.Lab.test_revocation_before_arbitration_and_after_restart) ... ok
+test_uncertain_receipt_no_blind_retry_and_revoke (test_lab.Lab.test_uncertain_receipt_no_blind_retry_and_revoke) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.405s
+
+OK

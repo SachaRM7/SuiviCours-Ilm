@@ -1,0 +1,25 @@
+{"state": "stored", "item": 1, "pages": 3}
+{"state": "queued", "item": 1, "course": "M1"}
+{"state": "stored", "item": 2, "pages": 3}
+{"state": "queued", "item": 2, "course": "M3"}
+{"state": "summary", "pages": 1}
+{"state": "incomplete", "pages": 2}
+{"state": "stored", "item": 3, "pages": 3}
+{"state": "held", "item": 3, "reason": "ambiguous"}
+{"state": "stored", "item": 4, "pages": 3}
+{"state": "held", "item": 4, "reason": "creation_disabled"}
+{"state": "stored", "item": 5, "pages": 3}
+{"state": "queued", "item": 5, "course": "M2"}
+{"state": "stored", "item": 6, "pages": 3}
+{"state": "held", "item": 6, "reason": "collision"}
+{"state": "stored", "item": 7, "pages": 3}
+{"state": "held", "item": 7, "reason": "context"}
+{"state": "stored", "item": 8, "pages": 3}
+{"state": "held", "item": 8, "reason": "context"}
+{"state": "stored", "item": 9, "pages": 3}
+{"state": "held", "item": 9, "reason": "identity"}
+{"state": "incomplete", "pages": 1}
+{"state": "incomplete", "pages": 3}
+(0, 'accepted')
+(0, 'accepted')
+(0, 'accepted')
