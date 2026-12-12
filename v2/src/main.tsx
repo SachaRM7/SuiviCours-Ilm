@@ -9,8 +9,14 @@ const option = new URLSearchParams(location.search).get("case") ?? "normal";
 const scenario = Object.hasOwn(scenarios, option)
   ? (option as Scenario)
   : "normal";
-const entry: Page | undefined =
-  scenario === "old"
+const entry: Page | undefined = [
+  "production",
+  "incident",
+  "manual",
+  "ambiguous",
+].includes(scenario)
+  ? { sf: 28 }
+  : scenario === "old"
     ? { sf: 5, part: 2, kind: "course" }
     : scenario === "partial" || scenario === "suspended"
       ? { sf: 4 }

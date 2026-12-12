@@ -238,7 +238,8 @@ export function Home({ study: s }: { study: Study }) {
   const book = bookId(s.book);
   const ready =
     (!reading?.book || reading.book === book) && canOpen(s.data, kind, part);
-  const prepare = () => go({ sf: 3, module: "module-0" });
+  const made = l.id.professor === "T";
+  const prepare = () => go({ sf: 3, module: made ? l.id.module : "module-0" });
   const open = (kind: Kind) => go({ sf: 5, book, kind, part: 2 });
   const current = l.fragments.find((p) => p.part === part);
   const title =
@@ -314,11 +315,17 @@ export function Home({ study: s }: { study: Study }) {
           run={recall ? s.start : () => s.nav.tab(16)}
         >
           <b>Réviser</b>
-          <small>{recall ? "Distinctions" : "Indisponible"}</small>
+          <small>
+            {recall
+              ? made
+                ? "Calcul de l’aire"
+                : "Distinctions"
+              : "Indisponible"}
+          </small>
         </Button>
         <Button id="prepare" cls="shortcut" icon="cal" run={prepare}>
           <b>Préparer</b>
-          <small>15 déc. · 18 h</small>
+          <small>{made ? "Le module" : "15 déc. · 18 h"}</small>
         </Button>
         <Button
           id="discover"
@@ -352,7 +359,7 @@ export function Home({ study: s }: { study: Study }) {
             ) : (
               <Meta>Aucun dérivé disponible pour cette version.</Meta>
             )}
-            {get(s.book, "image") && !s.data.partial && (
+            {get(s.book, "image") && (made || !s.data.partial) && (
               <Row
                 id="graph"
                 cover={0}
@@ -382,7 +389,11 @@ export function Home({ study: s }: { study: Study }) {
                 <Row
                   id="now"
                   icon="cards"
-                  desc="Distinctions revues avec un indice"
+                  desc={
+                    made
+                      ? "Exercice d’application"
+                      : "Distinctions revues avec un indice"
+                  }
                   run={s.start}
                 >
                   Réviser maintenant
@@ -391,7 +402,9 @@ export function Home({ study: s }: { study: Study }) {
               <Row
                 id="date"
                 icon="cal"
-                desc="Mardi 15 déc. · 18 h, Paris"
+                desc={
+                  made ? "Cours et supports" : "Mardi 15 déc. · 18 h, Paris"
+                }
                 run={prepare}
               >
                 Préparer la séance

@@ -1,5 +1,7 @@
 import { ports } from "./learning.ts";
 import { exact, token, check } from "./corpus.ts";
+export const operational = (scenario: string) =>
+  ["production", "ambiguous", "manual", "incident"].includes(scenario);
 export const opsPorts = [...ports, "ilm.production/1", "ilm.operation/1"];
 export const actions = [
   "pause",
@@ -21,8 +23,6 @@ export const actions = [
   "signout",
   "signin",
   "fallback",
-  "allowCreate",
-  "demonstrate",
 ] as const;
 export type Action = (typeof actions)[number];
 export type Order = {

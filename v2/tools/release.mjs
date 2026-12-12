@@ -265,6 +265,8 @@ export function edition(packet, account, epoch, blocked = []) {
     g = body("area/graphic");
   if (voc) add("term", 2, voc.ar, voc.fr, "mustaṭīl · " + voc.occurrence);
   if (summary) add("summary", 2, "Calcul de l’aire", summary.abstract);
+  const word = body("word/sheet");
+  if (word) add("sheet", 1, word.cue, word.recall);
   if (sheet) add("sheet", 2, sheet.cue, sheet.recall);
   if (q) add("recall", 2, q.question, q.answer, q.criteria.join(" · "));
   if (g)

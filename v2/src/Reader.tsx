@@ -167,7 +167,9 @@ export function Reader({
       <Meta>
         {s.model.offline
           ? "Seules les parties conservées et leurs dépendances sont disponibles."
-          : "Seule la partie 2 peut être étudiée. L’attribution d’un autre passage reste ambiguë."}
+          : l.id.professor === "T"
+            ? "Seuls les passages autonomes et autorisés sont disponibles. La condition inaudible est écartée."
+            : "Seule la partie 2 peut être étudiée. L’attribution d’un autre passage reste ambiguë."}
       </Meta>,
     );
   return (
@@ -309,11 +311,22 @@ export function Reader({
         </div>
         <Meta>
           {local
-            ? "Enseignement du professeur · Texte structuré"
+            ? l.id.professor === "T" && part === 3
+              ? "Parole rapportée · auteur inconnu"
+              : "Enseignement du professeur · Texte structuré"
             : "Support dérivé de l’enseignement du professeur"}{" "}
           · {label(c)}
         </Meta>
         <div className="actions">
+          {l.id.professor === "T" && (
+            <Button
+              id={id("go-delivery")}
+              cls="primary"
+              run={() => n.go({ sf: 4 })}
+            >
+              Étudier cette séance
+            </Button>
+          )}
           {l.id.course === "atelier" && (
             <Button
               id={id("study-block")}
@@ -390,6 +403,19 @@ export function Detail({ study: s }: { study: Study }) {
       </h1>
       <p className="lead">{l.definition}</p>
       <Meta>Sens dans cette séance · Enseignement du professeur</Meta>
+      {l.id.professor === "T" && (
+        <Group title="Contrôle documentaire fictif">
+          <Meta>
+            Aucune référence fournie par le professeur. Attribution du passage 3
+            inconnue. La règle ambiguë reste écartée.
+          </Meta>
+          <Meta>
+            Essais T05 indépendants du cours · recherche sans résultat, panne,
+            passage non consulté puis texte seul avec avis divergent. Aucune
+            preuve transférée. Les ajouts exigeant une preuve restent suspendus.
+          </Meta>
+        </Group>
+      )}
       <Group title="Autres occurrences">
         <Meta>{get(s.book, "term")?.body[1]}</Meta>
         {s.model.data.books
@@ -420,8 +446,14 @@ export function Detail({ study: s }: { study: Study }) {
         <Row
           id="source"
           icon="book"
-          desc="Texte structuré · Partie 2"
-          run={() => s.nav.go({ sf: 5, part: 2, kind: "course" })}
+          desc={"Texte structuré · Partie " + (l.id.professor === "T" ? 1 : 2)}
+          run={() =>
+            s.nav.go({
+              sf: 5,
+              part: l.id.professor === "T" ? 1 : 2,
+              kind: "course",
+            })
+          }
         >
           {l.title}
         </Row>

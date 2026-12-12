@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { strict as assert } from "node:assert";
 import { fileURLToPath } from "node:url";
 const root = new URL(
-  "../../docs/ressources/refonte-v2/missions/p10-c/",
+  "../../docs/ressources/refonte-v2/missions/p10-d/",
   import.meta.url,
 );
 const bytes = (f) => readFileSync(new URL(f, root));
@@ -18,6 +18,7 @@ for (const engine of ["chromium", "webkit"]) {
   let checks = 0,
     views = 0;
   for (const [prefix, count, expected] of [
+    ["cycle-", 53, 25],
     ["", 159, engine === "chromium" ? 35 : 34],
     ["continuity-", 3, 38],
     ["journey-", 20, 47],
@@ -56,7 +57,7 @@ for (const engine of ["chromium", "webkit"]) {
   );
 }
 const pairs = proof("comparison");
-assert.equal(Object.keys(pairs).length, 164);
+assert.equal(Object.keys(pairs).length, 192);
 const sha = (buf) => createHash("sha256").update(buf).digest("hex");
 for (const name of readdirSync(new URL("captures/", root))) {
   const key = name.replace(/(-atlas)?\.png$/, "");
@@ -67,10 +68,10 @@ for (const name of readdirSync(new URL("captures/", root))) {
     );
 }
 console.log(
-  "164 paires dont 24 à énoncé commun · empreintes des paires publiées contrôlées",
+  "192 paires dont 24 à énoncé commun et 28 de supervision · empreintes des paires publiées contrôlées",
 );
 for (const [f, n] of [
-  ["Comparaisons.pdf", 14],
+  ["Comparaisons.pdf", 20],
   ["Graphique.pdf", 2],
   ["Lecture.pdf", null],
 ]) {

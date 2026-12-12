@@ -1,5 +1,14 @@
 // One loopback process for the compiled app and the fictional authority. Node 24.
 import { present, enable, accept, authorize } from "./workshop.mjs";
+import {
+  attach,
+  init,
+  operate,
+  publicStatus,
+  tick,
+  permit,
+} from "./production.mjs";
+import { opsPorts, operational } from "../src/operations.ts";
 import { ports } from "../src/learning.ts";
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, mkdtempSync } from "node:fs";
@@ -14,6 +23,7 @@ process.umask(0o077);
 const dir =
   process.env.ILM_LAB_DIR || mkdtempSync(join(tmpdir(), "ilm-local-"));
 const db = new DatabaseSync(join(dir, "p10b-fixtures.sqlite"));
+db.exec("PRAGMA busy_timeout=10000; PRAGMA synchronous=FULL");
 db.exec(
   "CREATE TABLE IF NOT EXISTS demo (session TEXT PRIMARY KEY, payload TEXT NOT NULL)",
 );
@@ -21,6 +31,25 @@ const read = db.prepare("SELECT payload FROM demo WHERE session=?");
 const save = db.prepare(
   "INSERT INTO demo VALUES (?,?) ON CONFLICT(session) DO UPDATE SET payload=excluded.payload",
 );
+const work = db.prepare(
+  "SELECT session FROM demo WHERE session LIKE '%.production' OR session LIKE '%.incident' OR session LIKE '%.ambiguous' OR session LIKE '%.manual'",
+);
+setInterval(() => {
+  for (const { session } of work.all()) {
+    db.exec("BEGIN IMMEDIATE");
+    try {
+      const s = JSON.parse(read.get(session).payload);
+      const version = s.production?.version;
+      tick(s);
+      if (s.production?.version !== version)
+        save.run(session, JSON.stringify(s));
+      db.exec("COMMIT");
+    } catch {
+      db.exec("ROLLBACK");
+      console.error("Transition locale interrompue");
+    }
+  }
+}, 300).unref();
 const host = "127.0.0.1:4178";
 const files = new Map(
   ["/", ...readdirSync("dist/assets").map((x) => "/assets/" + x)].map((k) => [
@@ -80,7 +109,13 @@ createServer(async (req, res) => {
     const msg = JSON.parse(raw);
     const joined = Object.hasOwn(msg, "ports");
     exact(msg, joined ? "type scenario body ports" : "type scenario body");
-    if (joined) check(JSON.stringify(msg.ports) === JSON.stringify(ports));
+    const production = operational(msg.scenario);
+    if (production) check(joined);
+    if (joined)
+      check(
+        JSON.stringify(msg.ports) ===
+          JSON.stringify(production ? opsPorts : ports),
+      );
     check(Object.hasOwn(scenarios, msg.scenario));
     const { type, scenario, body } = msg;
     let sid = req.headers.cookie?.match(
@@ -103,16 +138,25 @@ createServer(async (req, res) => {
       const scope = sid + "." + scenario;
       const row = read.get(scope);
       const state = row ? JSON.parse(row.payload) : fresh(randomUUID());
+      if (production && !state.production) init(state, scenario);
+      const extended = () =>
+        attach(state, {
+          data: enable(state, snapshot(state, scenario)),
+          entries: [],
+        }).data;
       if (type === "read") check(body === null);
+      else if (production && type === "operation")
+        result = operate(state, body);
+      else if (production && type === "status") {
+        check(body === null);
+        result = publicStatus(state);
+      } else if (production && type === "permit")
+        result = permit(state, extended(), body);
+      else if (production && !["command", "qualify"].includes(type))
+        throw Error();
       else if (type === "command")
         result = joined
-          ? execute(
-              state,
-              scenario,
-              body,
-              enable(state, snapshot(state, scenario)),
-              accept,
-            )
+          ? execute(state, scenario, body, extended(), accept)
           : execute(state, scenario, body);
       else if (joined && type === "qualify") {
         exact(body, "account epoch edition kind id");
@@ -151,7 +195,7 @@ createServer(async (req, res) => {
       if (!result)
         result = {
           ...(joined
-            ? present(state, snapshot(state, scenario))
+            ? attach(state, present(state, snapshot(state, scenario)))
             : snapshot(state, scenario)),
           revoked: state.revoked || scenario === "denied",
         };

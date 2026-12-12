@@ -138,7 +138,10 @@ export function projection(s, c) {
   w.suspended = new Set(
     s.entries
       .filter(
-        (x) => x.value.kind === "practice" && !w.items[practice(x).cmd.item],
+        (x) =>
+          x.value.kind === "practice" &&
+          !x.value.anchor.startsWith('["T","M",') &&
+          !w.items[practice(x).cmd.item],
       )
       .map((x) => practice(x).cmd.attempt),
   ).size;
@@ -166,6 +169,7 @@ export function accept(s, c, a) {
   const hit = byAnchor(c, q.item);
   const app = hit && application(hit.e, c);
   if (app) {
+    check(hit.e.current === hit.e.version);
     check(
       !s.entries.some(
         (x) =>

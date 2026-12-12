@@ -32,8 +32,13 @@ export type Page = {
     | 22
     | 23
     | 24
-    | 25;
+    | 25
+    | 26
+    | 27
+    | 28
+    | 29;
   book?: string;
+  shipment?: string;
   figure?: string;
   unit?: import("./learning").Unit;
   exercise?: string;

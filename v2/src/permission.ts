@@ -1,6 +1,6 @@
 import { call, current, type Model, load } from "./store";
 import { verify } from "./learning";
-import { check, exact } from "./corpus";
+import { byAnchor, ref, check, exact } from "./corpus";
 export async function qualify(
   m: Model,
   kind: "graphic" | "exercise" | "unit",
@@ -30,5 +30,23 @@ export async function qualify(
     }
   }
   await verify(c, w);
+  check(current(c));
+}
+
+export async function requireDelivery(m: Model, id: string) {
+  const c = m.data,
+    h = byAnchor(c, id);
+  check(h && h.e.id.professor === "T" && current(c));
+  if (!m.offline) {
+    const r = await call("permit", {
+      account: c.account,
+      epoch: c.epoch,
+      edition: ref(h.e, "course"),
+      kind: h.r.kind,
+      id,
+    });
+    exact(r, "status epoch");
+    check(r.status === "available" && r.epoch === c.epoch);
+  }
   check(current(c));
 }

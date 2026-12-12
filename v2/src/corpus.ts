@@ -201,7 +201,9 @@ export function decode(
         kinds.includes(r.kind) &&
           integer(r.part) &&
           r.part <= e.count &&
-          (["original", "course"].includes(r.kind) || r.part === 2) &&
+          (["original", "course"].includes(r.kind) ||
+            r.part === 2 ||
+            (e.id.professor === "T" && r.kind === "sheet" && r.part === 1)) &&
           e.revisions[r.kind] === r.revision,
       );
       check(
@@ -333,7 +335,12 @@ export function asCatalog(c: Projection, e: Edition): Catalog {
             kind,
             revision: e.version,
             parents: parts.map(
-              (r) => key(e.id) + "@" + e.version + "/" + r.part,
+              (r) =>
+                key(e.id) +
+                "@" +
+                e.version +
+                "/" +
+                (kind === "term" && e.id.professor === "T" ? 1 : r.part),
             ),
             voice:
               kind === "term" || kind === "course"

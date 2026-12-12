@@ -9,6 +9,7 @@ import {
   type Entry,
   type Change,
 } from "./corpus.ts";
+import deliveries from "./production.json" with { type: "json" };
 import pins from "./pins.json" with { type: "json" };
 export const ports = [
   "ilm.read/2",
@@ -81,12 +82,12 @@ export type Bound = {
   epoch: number;
   order: number;
 };
-export type Workshop = {
+export type Workshop<B extends string = Unit> = {
   ports: string[];
   account: string;
   epoch: number;
   edition: string;
-  items: Record<string, Exercise>;
+  items: Record<string, Exercise<B>>;
   graphics: Graphic[];
   edges: string[][];
   suspended: number;
@@ -149,6 +150,21 @@ export async function digest(o: unknown) {
   ).join("");
 }
 export async function verify(c: Projection, w: Workshop) {
+  for (const candidate of c.books) {
+    if (
+      candidate.id.professor !== "T" &&
+      candidate.id.module !== "M" &&
+      !["planned", "extra"].includes(candidate.id.source)
+    )
+      continue;
+    const { items, current, ...identity } = candidate;
+    const allowed = (deliveries as Record<string, string[]>)[
+      await digest(identity)
+    ];
+    check(allowed && current <= (candidate.id.course === "M1" ? 2 : 1));
+    for (const resource of items)
+      check(allowed.includes(await digest(resource)));
+  }
   exact(w, "ports account epoch edition items graphics edges suspended day");
   check(
     encode(w.ports) === encode(ports) &&

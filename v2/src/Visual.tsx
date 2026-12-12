@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { compose } from "../lab/compose.js";
 import type { Study } from "./study";
-import { qualify } from "./permission";
+import { ref as reference } from "./corpus";
+import { requireDelivery, qualify } from "./permission";
 import { Arabic, Back, Button, Meta, Notice, Row, Group } from "./ui";
 import { bookId } from "./corpus";
 import { geometry, type Graphic } from "./learning";
@@ -58,8 +59,13 @@ export function Visual({ s, spec }: { s: Study; spec: Graphic }) {
     [text, toggle] = useState(false),
     [status, signal] = useState(""),
     [height, measure] = useState(0);
+  const made = spec.id === "produit";
   const m = s.model,
     print = s.nav.page.sf === 24;
+  const refresh = () =>
+    made
+      ? requireDelivery(m, reference(s.book, "image"))
+      : qualify(m, "graphic", spec.id);
   useEffect(() => {
     let generation = 0;
     const box = ref.current!;
@@ -72,7 +78,9 @@ export function Visual({ s, spec }: { s: Study; spec: Graphic }) {
         "position:fixed;inset:0 auto auto 0;visibility:hidden;pointer-events:none";
       let checked = false;
       try {
-        await qualify(m, "graphic", spec.id);
+        await (made
+          ? requireDelivery(m, reference(s.book, "image"))
+          : qualify(m, "graphic", spec.id));
         if (generation !== ticket) return;
         checked = true;
         let fallback = false;
@@ -103,7 +111,9 @@ export function Visual({ s, spec }: { s: Study; spec: Graphic }) {
           fallback,
         });
         checked = false;
-        await qualify(m, "graphic", spec.id);
+        await (made
+          ? requireDelivery(m, reference(s.book, "image"))
+          : qualify(m, "graphic", spec.id));
         if (generation !== ticket) return;
         svg.setAttribute("data-scale", String(print ? 1 : zoom));
         box.replaceChildren(svg);
@@ -132,7 +142,7 @@ export function Visual({ s, spec }: { s: Study; spec: Graphic }) {
       cancelAnimationFrame(frame);
       resize.disconnect();
     };
-  }, [spec, m, print, zoom]);
+  }, [spec, m, print, zoom, made, s.book]);
   const allowed = ["ready", "fallback", "large"].includes(status);
   const alt = text || status === "large";
   return (
@@ -148,7 +158,7 @@ export function Visual({ s, spec }: { s: Study; spec: Graphic }) {
         <>
           <div className="title">
             <div className="cap">
-              Géométrie · Cours v3 · Schéma v{spec.version}
+              Géométrie · Cours v{s.book.version} · Schéma v{spec.version}
             </div>
             <h1>{alt ? spec.title : forms[spec.kind]}</h1>
             <Meta>
@@ -217,7 +227,13 @@ export function Visual({ s, spec }: { s: Study; spec: Graphic }) {
             <>
               {(alt || print) && <Alternative spec={spec} />}
               <Meta>
-                Source fictive r1 · Rectangle v1 · Glossaire atelier-ar v1
+                {made
+                  ? "Source fictive " +
+                    s.book.id.source +
+                    " r" +
+                    s.book.id.revision +
+                    " · area et word v1"
+                  : "Source fictive r1 · Rectangle v1 · Glossaire atelier-ar v1"}
               </Meta>
               <div className="actions no-print">
                 {print ? (
@@ -225,7 +241,7 @@ export function Visual({ s, spec }: { s: Study; spec: Graphic }) {
                     id="pdf"
                     cls="primary"
                     run={() =>
-                      void qualify(m, "graphic", spec.id)
+                      void refresh()
                         .then(() => window.print())
                         .catch(() => signal("denied"))
                     }
@@ -237,21 +253,38 @@ export function Visual({ s, spec }: { s: Study; spec: Graphic }) {
                     <Button
                       id="visual-origin"
                       icon="book"
-                      run={() => s.nav.go({ sf: 5, part: 1, kind: "course" })}
+                      run={() =>
+                        s.nav.go({
+                          sf: 5,
+                          book: bookId(s.book),
+                          part: made ? 2 : 1,
+                          kind: "course",
+                        })
+                      }
                     >
                       Passage d’origine
                     </Button>
                     <Button
                       id="visual-practice"
                       cls="primary"
-                      run={() => s.nav.go({ sf: 15, unit: "aire" })}
+                      run={() =>
+                        made
+                          ? s.nav.go({ sf: 15, book: bookId(s.book) })
+                          : s.nav.go({ sf: 15, unit: "aire" })
+                      }
                     >
                       Étudier le calcul
                     </Button>
                     <Button
                       id="visual-export"
                       icon="down"
-                      run={() => s.nav.go({ sf: 24, figure: spec.id })}
+                      run={() =>
+                        s.nav.go({
+                          sf: 24,
+                          book: bookId(s.book),
+                          figure: spec.id,
+                        })
+                      }
                     >
                       Exporter avec le texte
                     </Button>

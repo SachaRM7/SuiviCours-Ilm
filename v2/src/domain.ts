@@ -84,9 +84,12 @@ export function documentFor(c: Catalog, kind: DocumentKind) {
     new Set(l.fragments.map((p) => p.part)).size !== l.fragments.length ||
     !["unverified", "unspecified"].includes(l.reference) ||
     !["course", "summary", "sheet", "recall", "term"].includes(kind) ||
-    (kind !== "course" && !l.definition.trim()) ||
+    (kind !== "course" &&
+      !l.definition.trim() &&
+      (l.id.professor !== "T" || kind === "term")) ||
     (kind === "recall" && (!l.question.trim() || !l.hint.trim())) ||
-    ((kind === "term" || kind === "sheet") && !l.term.trim()) ||
+    ((kind === "term" || (kind === "sheet" && l.id.professor !== "T")) &&
+      !l.term.trim()) ||
     !Number.isSafeInteger(l.partCount) ||
     l.partCount < 1 ||
     (c.partial
@@ -118,6 +121,13 @@ export function documentFor(c: Catalog, kind: DocumentKind) {
   return doc;
 }
 export function canOpen(c: Catalog, kind: DocumentKind, part: number) {
+  if (kind === "term" && c.lesson.id.professor === "T")
+    return (
+      part === 2 &&
+      !!documentFor(c, kind) &&
+      !!documentFor(c, "course") &&
+      c.lesson.fragments.some((p) => p.part === 1)
+    );
   return (
     !!documentFor(c, kind)?.parents.includes(
       key(c.lesson.id) + "@" + c.lesson.version + "/" + part,

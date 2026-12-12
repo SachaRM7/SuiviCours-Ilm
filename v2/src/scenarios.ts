@@ -8,5 +8,9 @@ export const scenarios = {
   loading: "Chargement en attente",
   error: "Erreur de lecture",
   denied: "Accès refusé",
+  production: "Production autonome",
+  incident: "Coût incertain et reprise",
+  ambiguous: "Rattachement à préciser",
+  manual: "Secours volontaires",
 };
 export type Scenario = keyof typeof scenarios;

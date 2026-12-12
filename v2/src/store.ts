@@ -1,3 +1,4 @@
+import { operational, opsPorts } from "./operations.ts";
 import {
   ports,
   compatible,
@@ -58,7 +59,12 @@ export async function call(type: string, body: unknown = null) {
   const r = await fetch("/local", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ type, body, scenario, ports }),
+    body: JSON.stringify({
+      type,
+      body,
+      scenario,
+      ports: operational(scenario) ? opsPorts : ports,
+    }),
     redirect: "error",
     cache: "no-store",
   });
@@ -116,7 +122,9 @@ export function pin(m: Model, pins: string[], auto = false) {
   const entries = m.entries.filter(
     (e) =>
       byAnchor(data, e.value.anchor) &&
-      (e.value.kind !== "practice" || lab.items[practice(e).cmd.item]),
+      (e.value.kind !== "practice" ||
+        lab.items[practice(e).cmd.item] ||
+        byAnchor(data, e.value.anchor)?.e.id.professor === "T"),
   );
   write(name, {
     pins: [...new Set(pins.filter((id) => byAnchor(c, id)))],
@@ -146,7 +154,9 @@ export async function load(type = "read", body: unknown = null) {
   if (same) check(m.data.epoch >= d.epoch);
   // Invalidate before doing any potentially quota-limited writes.
   if (d && (!same || d.epoch !== m.data.epoch)) localStorage.removeItem(name);
-  pin(m, same ? d.pins : [], same && d.auto && !m.revoked);
+  const qualified =
+    same && (!operational(scenario) || d.epoch === m.data.epoch);
+  pin(m, qualified ? d.pins : [], qualified && d.auto && !m.revoked);
   return m;
 }
 const queueKey = (a: Change) => name + "." + a.account + ".op." + a.op;

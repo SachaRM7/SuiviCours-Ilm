@@ -1,5 +1,7 @@
 import { Diagram } from "./Directory";
-import { qualify } from "./permission";
+import { operational } from "./operations";
+import { scenario } from "./store";
+import { requireDelivery, qualify } from "./permission";
 import { geometry, parts } from "./learning";
 import { useState } from "react";
 import landscape from "./atlas/paysage-2.svg?url";
@@ -411,7 +413,10 @@ export function Downloads({ s }: { s: Study }) {
                   disabled={m.offline}
                   onChange={() => toggle([ids[i]])}
                 />
-                {names[r.kind]} · partie {r.part} · v{r.revision}{" "}
+                {e.id.professor === "T" && r.kind === "recall"
+                  ? "Application"
+                  : names[r.kind]}{" "}
+                · partie {r.part} · v{r.revision}{" "}
                 {byAnchor(saved, ids[i]) ? " · local" : ""}
               </label>
             ))}
@@ -540,7 +545,7 @@ export function Continuity({ s }: { s: Study }) {
           {m.offline ? "Revenir en ligne" : "Étudier hors connexion"}
         </Button>
       </div>
-      {!m.offline && (
+      {!m.offline && !operational(scenario) && (
         <Group title="Recette des droits">
           <Meta>Ces actions ne concernent que ce scénario fictif.</Meta>
           <div className="lab-actions">
@@ -670,7 +675,12 @@ export function PrintView({ s }: { s: Study }) {
                   );
                 }),
               );
-              void Promise.all(units.map((u) => qualify(s.model, "unit", u)))
+              void Promise.all([
+                ...units.map((u) => qualify(s.model, "unit", u)),
+                ...anchorsToCheck
+                  .filter((a) => byAnchor(data, a)?.e.id.professor === "T")
+                  .map((a) => requireDelivery(s.model, a)),
+              ])
                 .then(() => {
                   if (!current(data)) throw Error();
                   window.print();

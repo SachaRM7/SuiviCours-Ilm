@@ -18,7 +18,7 @@ export function grade(i: Exercise<string>, value: string) {
     return ["rule", "incorrect"];
   return ["abstain", "unlisted_or_ambiguous"];
 }
-export function groups(entries: Entry[], w: Workshop) {
+export function groups(entries: Entry[], w: Workshop<string>) {
   const map = new Map<string, Bound[]>();
   const events = entries
     .filter((e) => e.value.kind === "practice")
@@ -43,7 +43,7 @@ export function groups(entries: Entry[], w: Workshop) {
 }
 export function observations(
   map: Map<string, Bound[]>,
-  w: Workshop,
+  w: Workshop<string>,
   confirmed: Set<string>,
 ) {
   const events = [...map.values()].flat();
@@ -102,7 +102,7 @@ export type Observation = ReturnType<typeof observations>[number];
 export const complete = (l: Bound[]) =>
   l.some((b) => ["correct", "reveal", "read"].includes(b.cmd.action));
 export function plan(
-  w: Workshop,
+  w: Workshop<string>,
   rows: Observation[],
   waiting: string[] = [],
   capacity = 3,

@@ -15,7 +15,7 @@ const report = {
 const ref = "3c9f171611b21706e54353bd81cdbc0fbe2d22f6";
 const root = path.resolve(
   __dirname,
-  "../../docs/ressources/refonte-v2/missions/p10-c",
+  "../../docs/ressources/refonte-v2/missions/p10-d",
 );
 const snaps = process.env.P10_SHOTS;
 const base = "http://127.0.0.1:4178";
@@ -388,6 +388,8 @@ const base = "http://127.0.0.1:4178";
       ["denied", "Accès refusé"],
     ]) {
       await start(scenario);
+      // The first main can still be the loading view while HTTP is pending.
+      await p.locator("main").filter({ hasText: needle }).waitFor();
       await viz(scenario);
       const text = await p.locator("main").innerText();
       report.checks.push({

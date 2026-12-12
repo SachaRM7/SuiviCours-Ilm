@@ -22,6 +22,12 @@ import {
   setMode,
   queue,
 } from "./store";
+import { useControl } from "./useControl";
+import { ControlRoom } from "./Control";
+import { Published, Recent } from "./Published";
+import { produced, diagram } from "./delivered";
+import { operational } from "./operations";
+import { scenario } from "./store";
 import { Visual } from "./Visual";
 import { Workshop, Entrance } from "./Workshop";
 import { geometry } from "./learning";
@@ -185,6 +191,7 @@ function Workspace({
   model,
   update,
 }: Props & { model: Model; update: (m: Model) => void }) {
+  const control = useControl(model, update);
   const catalog = model.data,
     store = storageKey(catalog) + "." + catalog.epoch;
   const n = useNavigation(entry ?? { sf: 1 }, long, store + ".position");
@@ -273,6 +280,7 @@ function Workspace({
         });
     },
     start() {
+      if (produced(book)) return n.go({ sf: 15, book: bookId(book) });
       if (n.pending) return n.tab(16);
       if (canOpen(c, "recall", 2))
         n.go({
@@ -328,6 +336,21 @@ function Workspace({
           Revenez aux cours pour choisir une version accessible.
         </Notice>
       );
+    if (sf >= 26)
+      return <ControlRoom s={s} control={control} key={page.shipment ?? sf} />;
+    if (produced(book) && sf === 16 && !page.workshop) return null;
+    if (produced(book) && page.book) {
+      if ([4, 15, 17, 18, 19, 21].includes(sf))
+        return <Published s={s} key={page.trial ?? sf} />;
+      if (sf === 7 || page.figure === "produit") {
+        const g = diagram(book, catalog);
+        return g ? (
+          <Visual s={s} spec={g} />
+        ) : (
+          <Meta>Schéma indisponible.</Meta>
+        );
+      }
+    }
     if (page.figure) {
       const spec = model.lab.graphics.find((g) => g.id === page.figure);
       return spec ? (
@@ -477,10 +500,32 @@ function Workspace({
                     <Button id="sync" icon="time" run={() => open(23)}>
                       Continuité · {queue(catalog).length} en attente
                     </Button>
-                    <Notice title="Supervision indisponible">
-                      Aucune connexion, importation ou production active. Les
-                      cours et les révisions utilisent des données fictives.
-                    </Notice>
+                    {operational(scenario) ? (
+                      <Button
+                        id="control"
+                        run={() => {
+                          close();
+                          n.go({ sf: 28 });
+                        }}
+                      >
+                        Centre de production
+                      </Button>
+                    ) : (
+                      <Button
+                        id="open-production"
+                        run={() => {
+                          location.search = "?case=production";
+                        }}
+                      >
+                        Production simulée
+                      </Button>
+                    )}{" "}
+                    {!operational(scenario) && (
+                      <Notice title="Supervision indisponible">
+                        Aucune connexion, importation ou production active. Les
+                        cours et les révisions utilisent des données fictives.
+                      </Notice>
+                    )}
                     {options}
                   </>,
                 )
@@ -512,7 +557,9 @@ function Workspace({
           {sf === 16 && !page.workshop && geometry(catalog) && (
             <Entrance s={s} />
           )}
+          {sf === 16 && !page.workshop && <Recent s={s} />}
           {screen()}
+          {sf === 1 && <Recent s={s} />}
         </div>
       </main>
       {status && (

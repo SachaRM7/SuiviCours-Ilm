@@ -82,3 +82,92 @@ assert.equal(
 console.log(
   "T08 emulator: atomic create, concurrent update, old version, stale refusal and rollback OK",
 );
+
+// Shorter reference batches replace a versioned manifest, never the older records.
+const manifest = id + "/docs/sources";
+const batch = (revision, refs) => JSON.stringify({ revision, refs });
+const pair = batch(1, ["a", "b"]);
+assert(
+  await commit(write(manifest, pair), write(manifest + "/versions/1", pair)),
+);
+const firstTime = (await read(manifest)).updateTime;
+const short = batch(2, ["b"]);
+assert(
+  await commit(
+    write(manifest, short, { updateTime: firstTime }),
+    write(manifest + "/versions/2", short),
+  ),
+);
+assert(
+  !(await commit(
+    write(manifest, pair, { updateTime: firstTime }),
+    write(manifest + "/versions/3", pair),
+  )),
+);
+const current = await read(manifest);
+assert.deepEqual(JSON.parse(current.fields.value.stringValue).refs, ["b"]);
+const restored = batch(
+  3,
+  JSON.parse((await read(manifest + "/versions/1")).fields.value.stringValue)
+    .refs,
+);
+assert(
+  await commit(
+    write(manifest, restored, { updateTime: current.updateTime }),
+    write(manifest + "/versions/3", restored),
+  ),
+);
+assert.equal(
+  (await read(manifest + "/versions/2")).fields.value.stringValue,
+  short,
+);
+assert.equal((await read(manifest)).fields.value.stringValue, restored);
+console.log(
+  "T08 emulator: 2 → 1 references, obsolete restoration denied, version 3 restored without rewriting v2",
+);
+
+// Delay the completion handler until the user has replaced the pending draft.
+// This exercises the real loopback emulator with a controlled interleaving.
+assert.equal(process.env.FIREBASE_STORAGE_EMULATOR_HOST, "127.0.0.1:19199");
+const objects = "http://127.0.0.1:19199/v0/b/demo-ilm-audit.appspot.com/o";
+const intent = id + "/docs/attachment";
+assert(await commit(write(intent, "pending")));
+const earlier = await read(intent);
+const resume = Promise.withResolvers();
+const staged = Promise.withResolvers();
+const put = async () => {
+  const saved = await fetch(objects + "?name=t08-part-1", {
+    method: "POST",
+    headers: {
+      Authorization: headers.Authorization,
+      "Content-Type": "application/octet-stream",
+    },
+    redirect: "error",
+    body: "synthetic",
+  });
+  assert(saved.ok, "Storage emulator did not accept synthetic bytes");
+  await saved.arrayBuffer();
+  staged.resolve();
+  await resume.promise;
+  return commit(write(intent, "attached", { updateTime: earlier.updateTime }));
+};
+const late = put().catch((e) => {
+  staged.reject(e);
+  return false;
+});
+await staged.promise;
+assert(
+  await commit(write(intent, "superseded", { updateTime: earlier.updateTime })),
+);
+resume.resolve();
+assert.equal(await late, false);
+assert.equal((await read(intent)).fields.value.stringValue, "superseded");
+const object = objects + "/t08-part-1";
+const storage = (method) =>
+  fetch(object, { method, headers, redirect: "error" });
+assert.equal((await storage("GET")).status, 200);
+assert((await storage("DELETE")).ok);
+assert.equal((await storage("GET")).status, 404);
+console.log(
+  "T08 emulator: delayed Storage completion, stale link rejected, residual synthetic object reconciled",
+);
