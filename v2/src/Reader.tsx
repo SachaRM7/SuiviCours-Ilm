@@ -258,7 +258,7 @@ export function Reader({
           </div>
         )}
         <div className="cap">
-          {local ? "Partie 0" + part + " / 03 · " : ""}
+          {local ? "Partie 0" + part + " / 0" + l.partCount + " · " : ""}
           {label(c)}
         </div>
         <h1>{r.title}</h1>
@@ -314,6 +314,22 @@ export function Reader({
           · {label(c)}
         </Meta>
         <div className="actions">
+          {l.id.course === "atelier" && (
+            <Button
+              id={id("study-block")}
+              cls="primary"
+              run={() =>
+                n.go({
+                  sf: 15,
+                  unit: (["rectangle", "aire", "lexique", "arbre"] as const)[
+                    part - 1
+                  ],
+                })
+              }
+            >
+              Étudier ce passage
+            </Button>
+          )}
           <Button
             id={id("keep")}
             retainSelection

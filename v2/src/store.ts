@@ -106,6 +106,11 @@ export function pin(m: Model, pins: string[], auto = false) {
     ))
       for (const r of e.items)
         if (r.kind === "recall") chosen.push(ref(e, r.kind));
+  for (const id of chosen.slice()) {
+    const hit = byAnchor(c, id);
+    if (hit?.e.id.course === "atelier" && hit.r.part === 2)
+      chosen.push(ref(hit.e, "course", 1));
+  }
   const data = subset(c, chosen);
   const lab = compatible(data, m.lab);
   const entries = m.entries.filter(
@@ -236,7 +241,10 @@ export async function sync(m: Model) {
   const next = await load();
   check(next.data.account === m.data.account);
   for (const a of done)
-    if (next.entries.some((e) => e.id === a.id && e.rev >= a.base + 1))
+    if (
+      a.value.kind === "practice" ||
+      next.entries.some((e) => e.id === a.id && e.rev >= a.base + 1)
+    )
       localStorage.removeItem(queueKey(a));
   return next;
 }

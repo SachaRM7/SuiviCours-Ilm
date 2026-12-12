@@ -1,4 +1,6 @@
 import { Diagram } from "./Directory";
+import { qualify } from "./permission";
+import { geometry, parts } from "./learning";
 import { useState } from "react";
 import landscape from "./atlas/paysage-2.svg?url";
 import { Back, Button, Group, Meta, Notice } from "./ui";
@@ -452,7 +454,14 @@ export function Continuity({ s }: { s: Study }) {
       const next =
         type === "sync"
           ? await sync(m)
-          : await load(type, type === "withdraw" ? ref(s.book, "term") : null);
+          : await load(
+              type === "unit" ? "withdraw" : type,
+              type === "unit"
+                ? ref(geometry(m.data)!, "original", 1)
+                : type === "withdraw"
+                  ? ref(s.book, "term")
+                  : null,
+            );
       s.refresh(next);
       set("Accusés reçus · vérifiez les opérations restantes.");
     } catch {
@@ -500,7 +509,9 @@ export function Continuity({ s }: { s: Study }) {
               </p>
               <Meta>
                 Version confirmée ·{" "}
-                {m.entries.find((x) => x.id === p.a!.id)?.value.text}
+                {p.a.value.kind === "practice"
+                  ? "conservée séparément"
+                  : m.entries.find((x) => x.id === p.a!.id)?.value.text}
               </Meta>
               {!p.a.remove &&
                 !["attempt", "practice"].includes(p.a.value.kind) && (
@@ -536,6 +547,18 @@ export function Continuity({ s }: { s: Study }) {
             {get(s.book, "term") && (
               <Button id="withdraw" run={() => void run("withdraw")}>
                 Retirer le terme et ses dérivés
+              </Button>
+            )}
+            {geometry(m.data) && get(geometry(m.data)!, "course", 1) && (
+              <Button id="withdraw-unit" run={() => void run("unit")}>
+                Retirer le rectangle et ses dérivés
+              </Button>
+            )}
+            {Object.values(m.lab.items).some(
+              (i) => i.family === "FE-02" && i.version === 1,
+            ) && (
+              <Button id="revise" run={() => void run("revise")}>
+                Passer le vocabulaire en v2
               </Button>
             )}
             <Button id="revoke" run={() => void run("revoke")}>
@@ -633,8 +656,26 @@ export function PrintView({ s }: { s: Study }) {
             id="pdf"
             cls="primary"
             run={() => {
-              if (current(data)) window.print();
-              else s.message("Droits à vérifier");
+              const anchorsToCheck = [
+                ...anchors,
+                ...marks.map((m) => m.value.anchor),
+              ];
+              const units = Object.keys(parts).filter((k) =>
+                anchorsToCheck.some((a) => {
+                  const h = byAnchor(data, a);
+                  return (
+                    h &&
+                    h.e.id.course === "atelier" &&
+                    h.r.part === parts[k as keyof typeof parts]
+                  );
+                }),
+              );
+              void Promise.all(units.map((u) => qualify(s.model, "unit", u)))
+                .then(() => {
+                  if (!current(data)) throw Error();
+                  window.print();
+                })
+                .catch(() => s.message("Droits à vérifier"));
             }}
           >
             Imprimer ou enregistrer

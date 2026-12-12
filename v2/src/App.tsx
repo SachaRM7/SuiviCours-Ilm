@@ -22,6 +22,9 @@ import {
   setMode,
   queue,
 } from "./store";
+import { Visual } from "./Visual";
+import { Workshop, Entrance } from "./Workshop";
+import { geometry } from "./learning";
 import { legacy } from "./links";
 const params = new URLSearchParams(location.search);
 const link = params.get("legacy");
@@ -325,6 +328,28 @@ function Workspace({
           Revenez aux cours pour choisir une version accessible.
         </Notice>
       );
+    if (page.figure) {
+      const spec = model.lab.graphics.find((g) => g.id === page.figure);
+      return spec ? (
+        <Visual s={s} spec={spec} key={page.figure + sf} />
+      ) : (
+        <Meta>Schéma indisponible.</Meta>
+      );
+    }
+    if (
+      page.workshop ||
+      page.exercise ||
+      sf === 15 ||
+      sf === 20 ||
+      sf === 21 ||
+      (sf === 4 && book.id.course === "atelier")
+    )
+      return (
+        <Workshop
+          key={sf + String(page.trial) + String(page.unit) + String(page.scope)}
+          s={s}
+        />
+      );
     switch (sf) {
       case 1:
         return <Home study={s} />;
@@ -434,6 +459,18 @@ function Workspace({
                 s.show(
                   "Menu",
                   <>
+                    {geometry(catalog) && (
+                      <Button
+                        id="open-workshop"
+                        icon="tree"
+                        run={() => {
+                          close();
+                          n.go({ sf: 4, book: bookId(geometry(catalog)!) });
+                        }}
+                      >
+                        Atelier de géométrie
+                      </Button>
+                    )}
                     <Button id="downloads" icon="down" run={() => open(22)}>
                       Copies locales
                     </Button>
@@ -471,6 +508,9 @@ function Workspace({
             <Button id="local-state" icon="down" run={() => open(23)}>
               Copie locale · Continuité
             </Button>
+          )}
+          {sf === 16 && !page.workshop && geometry(catalog) && (
+            <Entrance s={s} />
           )}
           {screen()}
         </div>

@@ -1,4 +1,5 @@
 import { bookId, get, names } from "./corpus";
+import { Entrance } from "./Workshop";
 import { useState } from "react";
 import { canOpen, type Module } from "./domain";
 import { Back, Button, Cover, Group, Icon, Meta, Notice, Row } from "./ui";
@@ -372,6 +373,7 @@ export function Home({ study: s }: { study: Study }) {
               </Row>
             )}
           </Group>
+          <Entrance s={s} home />
         </div>
         <aside>
           <Group title="À votre rythme">

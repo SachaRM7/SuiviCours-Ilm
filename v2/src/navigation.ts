@@ -23,6 +23,9 @@ export type Page = {
     | 12
     | 13
     | 14
+    | 15
+    | 20
+    | 21
     | 17
     | 18
     | 19
@@ -31,6 +34,12 @@ export type Page = {
     | 24
     | 25;
   book?: string;
+  figure?: string;
+  unit?: import("./learning").Unit;
+  exercise?: string;
+  trial?: string;
+  lane?: import("./learning").Lane;
+  workshop?: boolean;
   rayon?: string;
   q?: string;
   scope?: string;
@@ -103,15 +112,19 @@ export function useNavigation(initial: Page, long = false, resumeKey = "") {
   }
   function go(to: Page, m: Move = "M09") {
     const cur = snapshot();
-    if ([4, 5, 6, 7, 8, 13, 14, 17, 18, 19, 24].includes(to.sf) && !to.book)
+    if (
+      [4, 5, 6, 7, 8, 13, 14, 15, 17, 18, 19, 20, 21, 24].includes(to.sf) &&
+      !to.book
+    )
       to = { ...to, book: page.book };
-    if (to.sf === 17 && space !== 16) {
+    if (to.sf === 17 && !to.exercise && space !== 16) {
       const nextTabs = { ...tabs, [space]: cur.stack };
       delete nextTabs[16];
       commit(cur, { space: 16, stack: [{ sf: 16 }, to], tabs: nextTabs }, m);
       return;
     }
-    const dest = page.sf === 1 ? 2 : space;
+    const dest =
+      page.sf === 1 ? ([16, 20, 21].includes(to.sf) ? 16 : 2) : space;
     commit(cur, { ...cur, space: dest, stack: [...cur.stack, to] }, m);
   }
   function tab(n: Space, root = false) {

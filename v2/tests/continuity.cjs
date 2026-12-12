@@ -5,7 +5,7 @@ const fs = require("node:fs"),
 const engine = process.argv[2] || "chromium";
 const root = path.resolve(
   __dirname,
-  "../../docs/ressources/refonte-v2/missions/p10-b",
+  "../../docs/ressources/refonte-v2/missions/p10-c",
 );
 const base = "http://127.0.0.1:4178";
 const report = {

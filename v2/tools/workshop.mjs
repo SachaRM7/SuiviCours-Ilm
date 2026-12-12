@@ -1,3 +1,4 @@
+import { grade } from "../src/pedagogy.ts";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual as same } from "node:util";
@@ -172,8 +173,21 @@ export function accept(s, c, a) {
     (prior.at(-1)?.cmd.operation ?? null) !== b.previous
   )
     return false;
-  check(!prior.length || prior.at(-1).day <= b.day);
-  oracle({ prior: prior.map((x) => x.cmd), cmd: q });
+  check(
+    !prior.length ||
+      (prior.at(-1).day <= b.day && prior.at(-1).order < b.order),
+  );
+  const outcome = oracle({ prior: prior.map((x) => x.cmd), cmd: q });
+  if (q.action === "correct")
+    check(
+      same(
+        outcome,
+        grade(
+          w.items[q.item],
+          prior.find((x) => x.cmd.action === "submit").cmd.value,
+        ),
+      ),
+    );
   return true;
 }
 export function authorize(s, c, body) {

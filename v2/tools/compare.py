@@ -28,11 +28,11 @@ for name, font, weight in [('Ui','dm-sans',450),('Bold','dm-sans',700),('Display
     pdfmetrics.registerFont(TTFont(name, buf))
 
 shots = Path(sys.argv[1])
-root = Path(__file__).resolve().parents[2] / "docs/ressources/refonte-v2/missions/p10-b"
+root = Path(__file__).resolve().parents[2] / "docs/ressources/refonte-v2/missions/p10-c"
 (root / "captures").mkdir(exist_ok=True)
 metrics = {}
 for width in (320, 390, 430, 844, 1024, 1280, 1440):
-    for name in "home long list module session reader detail partial old recall graphic versions annotation knowledge search lexicon book favorites copies sync".split():
+    for name in ("home long list module session reader detail partial old recall graphic versions annotation knowledge search lexicon book favorites copies sync".split() + ([] if width==844 else ["FE-01","FE-02","FE-04","FE-07"])):
         key = f"{width}-{name}"
         pair = [shots / (key + s + ".png") for s in ("-atlas", "")]
         a, b = [Image.open(p).convert("RGB") for p in pair]
@@ -44,35 +44,23 @@ for width in (320, 390, 430, 844, 1024, 1280, 1440):
 (root / "proofs/comparison.json").write_text(json.dumps(metrics, indent=2) + "\n")
 
 pages = [
-    ("390-home", "Reprendre le fil", "H2", "Panorama, reprise, accès rapides et navigation basse. Accès aux supports admissibles."),
-    ("320-home", "Petit écran", "H2", "Date courte et actions compactes. Le panorama conserve son point focal."),
-    ("430-long", "Un intitulé long", "H2", "La partie 3 change le titre et la hauteur du panorama."),
-    ("390-list", "Choisir un module", "M1-R", "Filtrage local. Les chevrons distinguent une entrée de liste des actions principales."),
-    ("390-module", "Retrouver la séance", "SF-03", "Les quatre séances sont consultables."),
-    ("390-session", "Choisir un support", "S1", "Schéma local et versions disponibles. Le texte, la synthèse et la fiche sont lisibles."),
-    ("390-partial", "Extrait autonome", "PU2", "Seule la partie 2 est lisible. Le sommaire interne exclut les deux parties différées."),
-    ("430-reader", "Deux langues", "L1", "Texte HTML, diacritiques et alternance des directions. Recherche limitée à la partie."),
-    ("390-old", "Version conservée", "L1", "La v1 reste lisible. La v2 est signalée sans substitution implicite."),
-    ("390-detail", "Un terme en contexte", "A1", "Retour au passage et au contrôle. Occurrences du corpus fictif."),
-    ("390-versions", "Remonter à l’original", "SF-06", "L’original fictif et les révisions liées sont consultables par partie."),
-    ("390-graphic", "Lire un schéma", "SF-07", "Diagramme local agrandissable avec alternative textuelle. Aucun moteur de production."),
-    ("430-search", "Chercher par nature", "SF-09", "Requête vide, suggestion calculée sur la projection et filtre par famille."),
-    ("390-lexicon", "Du mot à la séance", "SF-10", "Treize entrées courantes et recherche directe. La référence illustre trois termes."),
-    ("320-book", "Un premier carnet", "SF-11", "Le navigateur neuf ouvre un carnet vide. Les supports de cours restent dans Cours."),
-    ("390-favorites", "Retrouver un passage", "SF-12", "État vide initial. Le signet agit depuis la lecture."),
-    ("390-knowledge", "Conserver un passage", "K2", "Saisie personnelle. Assistance K3 indisponible dans cette livraison."),
-    ("390-annotation", "Relire une note", "N3", "Citation, version et brouillon local. La sélection précise est testée séparément."),
+    ("390-FE-02", "Retrouver un mot", "F2 · FE-02", "Même question dans ATLAS et Ilm. La saisie accepte les variantes attestées de l’atelier."),
+    ("320-FE-01", "De mémoire", "F2 · FE-01", "Le rappel mental précède la révélation. Les critères apparaissent après l’effort."),
+    ("430-FE-04", "Reconnaître une forme", "F2 · FE-04", "Les deux choix sont identiques. Une sélection se vérifie explicitement."),
+    ("390-FE-07", "Expliquer avec ses mots", "F2 · FE-07", "Critères et comparaison sans verdict automatique. La réponse reste locale."),
+    ("1024-FE-01", "Entrer dans l’exercice", "F2 · FE-01", "Lecture centrée. Le cours d’origine reste accessible avec aide."),
+    ("1280-FE-04", "Choisir au clavier", "F2 · FE-04", "La reconnaissance reste une observation distincte du rappel."),
+    ("1440-FE-02", "Se concentrer", "F2 · FE-02", "Les contrôles de saisie restent près de la consigne sur grand écran."),
+    ("390-home", "Reprendre le fil", "H2", "Panorama et navigation. L’atelier est accessible plus bas dans la page."),
+    ("390-session", "Choisir un support", "S1", "Séance de référence conservée. L’atelier possède ses propres sources."),
+    ("430-reader", "Deux langues", "L1", "Texte HTML, diacritiques et alternance des directions."),
     ("390-copies", "Choisir les copies", "O3", "Aucun téléchargement initial. Sélection explicite et ajout des dépendances."),
-    ("390-sync", "Distinguer les états", "U3", "File initialement vide. Les actions de recette ne touchent que les données fictives."),
-    ("390-recall", "Rappel libre", "FE-01", "Indice facultatif avant révélation. La comparaison et le bilan restent locaux."),
-    ("1280-recall", "Concentration", "FE-01", "Largeur limitée à 795 px après correction de la règle de composition sur grand écran."),
+    ("390-sync", "Distinguer les états", "U3", "La file commune distingue opérations en attente et observations confirmées."),
     ("844-reader", "Lecture en paysage", "L1", "Hauteur de 390 pixels CSS. Contrôle du repli et des outils du lecteur."),
-    ("1024-detail", "Deux volets", "A1", "Le passage reste visible et inerte à gauche pendant la consultation du terme."),
-    ("1280-list", "Bibliothèque large", "M1-R", "Sept modules fictifs. Filtrage par groupe et discipline, sans requête réseau."),
     ("1440-home", "Accueil large", "H2", "Le contenu est plafonné en largeur. La colonne de droite regroupe les suggestions."),
 ]
 pdf = Canvas(str(root / "Comparaisons.pdf"), invariant=1, pageCompression=1)
-pdf.setTitle("App Ilm V2 | ATLAS et P10-B")
+pdf.setTitle("App Ilm V2 | ATLAS et P10-C")
 ink, sea, rust = "#1D3856", "#0B646C", "#A74424"
 
 def text(x, y, label, size=10, color=ink, face="Ui"):
@@ -87,12 +75,12 @@ for i, (key, title, family, note) in enumerate(pages, 1):
     pdf.setPageSize((W, H))
     pdf.bookmarkPage(key)
     pdf.addOutlineEntry(title, key)
-    text(32, H-34, f"ILM    /    ATLAS                                      P10-B     ·     {family}", 11, sea, "Bold")
+    text(32, H-34, f"ILM    /    ATLAS                                      P10-C     ·     {family}", 11, sea, "Bold")
     text(W-95, H-34, f"{i:02}   /   {len(pages)}", 11, rust)
     text(32, H-72, title, 26, ink, "Display")
     text(32, H-94, note, 11)
     scale = min((W-94)/2/w, (H-182)/h) if mobile else min((W-64)/w, (H-220)/2/h)
-    for j, (suffix, label) in enumerate([("-atlas", "01    ATLAS    /    3c9f171"), ("", "02    APP ILM V2    /    REACT")]):
+    for j, (suffix, label) in enumerate([("-atlas", "01    ATLAS    /    3c9f171" + ("    ·    Question adaptée" if "-FE-" in key else "")), ("", "02    APP ILM V2    /    REACT")]):
         x = (W/2-w*scale-12 if j==0 else W/2+12) if mobile else (W-w*scale)/2
         y = H-137-h*scale-(0 if mobile else j*(h*scale+40))
         text(x, y+h*scale+9, label, 9, sea if not j else rust, "Bold")
@@ -102,5 +90,5 @@ for i, (key, title, family, note) in enumerate(pages, 1):
     text(32, 19, f"{w} × {h} px CSS     /     Chromium     /     Données fictives     /     Mouvement réduit", 9, sea)
     pdf.showPage()
 pdf.save()
-for key in ["320-home","390-home","390-partial","390-zoom","390-recall","430-reader","1024-detail","1440-home","390-sync","390-versions","390-graphic","390-lexicon","390-copies","390-export","390-notebook-filled","390-notebook-export","390-annotation","320-book"]:
+for key in ["320-diagram","390-diagram","390-alternative","390-guided","390-arabic","390-feedback2","390-feedback7","390-progress","390-observations","390-withdrawn","390-targeted","390-FE-02-atlas","390-FE-02","390-FE-04","390-FE-07","390-export","390-notebook-export"]:
     shutil.copyfile(shots/(key+".png"), root/"captures"/(key+".png"))

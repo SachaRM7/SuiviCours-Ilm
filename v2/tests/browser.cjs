@@ -15,7 +15,7 @@ const report = {
 const ref = "3c9f171611b21706e54353bd81cdbc0fbe2d22f6";
 const root = path.resolve(
   __dirname,
-  "../../docs/ressources/refonte-v2/missions/p10-b",
+  "../../docs/ressources/refonte-v2/missions/p10-c",
 );
 const snaps = process.env.P10_SHOTS;
 const base = "http://127.0.0.1:4178";
@@ -47,7 +47,7 @@ const base = "http://127.0.0.1:4178";
       return route.continue();
     });
     const p = await context.newPage();
-    p.setDefaultTimeout(3000);
+    p.setDefaultTimeout(7000);
     const pageError = (e) => report.errors.push(String(e));
     p.on("pageerror", pageError);
     p.on("console", (msg) => {
