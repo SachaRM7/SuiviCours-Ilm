@@ -1,0 +1,11 @@
+5861af55021325d8c2b757cf7061223165484f74 P10-C.1–5 • Intégrer le rendu T06, les huit familles T07 et la continuité d’étude à la tranche B
+b8e0c599706210b86b863bbf2a762200a0594322 P10-C.0 • Négocier les contrats et éprouver les dépendances sur l’autorité locale
+134db0eeb77f648c0fc3f3256bfbd91314d3c6df P10-C • Reprendre exactement v2 de 640484c sur D058
+aa60dbd7e32b72d85a0655d66fe8790604a0e26a docs(refonte): acter D058 et préparer P10-C et qualifications externes
+v2 · 640484c → 134db0e identique
+aa60dbd → 5861af5 · aucune modification hors docs/ et v2/
+ATLAS, contrat épinglé et composition T06 régénérés à l’identique
+b7eaca75e0debdc35d41a6d87ddfc89822a732b7749e545c071515a7432b650b  v2/dist/index.html
+c66f0cedb507cbad2327be4f5d2a5ac2baf16a6c022966571b2055bcbb0d7fde  v2/dist/assets/index-2lbFABVa.js
+91a38a35b4ef29917e8a2b351b532cb8047e289cab8b0c4c1f31df5cdbb7d1a4  v2/dist/assets/index-CZ5cSR74.css
+git diff --check · OK

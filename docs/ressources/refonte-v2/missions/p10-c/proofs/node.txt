@@ -1,0 +1,38 @@
+
+> test
+> node --test tests/*.test.mjs
+
+✔ Décodage strict · champs, révisions et liens de parenté (18.917999ms)
+✔ PU2 · retrait transitif sans fuite lecture / recherche / lexique / carnet / cache / export / exercice (32.037921ms)
+✔ PU2 · aucune partie différée, y compris dans l’original partiel et les versions (6.490542ms)
+✔ O3 · fermeture exacte et distincte des dépendances sur l’exercice (3.668856ms)
+✔ Commandes · intercomptes, ancre, texte, statut, type et préconditions (39.619554ms)
+✔ Liens V1 · résultat explicite pour les 21 formes dans leur ordre historique (13.046122ms)
+✔ Liens · ancien, alias, compte, parent, ancre, référence retirée, ambiguïté et échappement (10.936153ms)
+✔ Réserves hors lot · interdiction de dériver une activité ou un rendu sur un lot incomplet (31.171703ms)
+✔ Identités composites sans collision de séparateurs, révision incluse (1.575172ms)
+✔ PU2 · passage autonome, fermeture des autres parties et absence totale (3.276302ms)
+✔ A-21/22 · refus par défaut et conservation de l’enseignement non référencé (1.664407ms)
+✔ Dépendances multiples · parent périmé, mauvais passage, voix, doublon et support différé (0.891548ms)
+✔ Tentative · répétition, retrait de droit, version et rattachement après révélation (1.601932ms)
+✔ Port · annulation avant et pendant attente et erreur indépendante du vide (1.031259ms)
+✔ A-27 · panne au segment 2, reprise des seuls manquants confirmés et refus d’un fragment substitué (4.581276ms)
+{"policy":"priority","capacity":1,"discovery":0,"picks":[["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"],["triangle","reinforce"]]}
+{"policy":"rotate","capacity":1,"discovery":6,"picks":[["calcul","discovery"],["triangle","reinforce"],["mot","discovery"],["triangle","reinforce"],["unité","discovery"],["triangle","reinforce"],["ordre","discovery"],["triangle","reinforce"],["branche","discovery"],["triangle","reinforce"],["application","discovery"],["triangle","reinforce"]]}
+✔ T06 / T07 · refus fermé des copies altérées, retrait d’un parent transitif (25.777017ms)
+✔ R3 · variantes, faux positifs, retenue et condition (0.651845ms)
+✔ I2 · un seul effort, exposition, aide et répétition, retrait de version (0.637524ms)
+✔ P2 · froid, périmètre, report, intervalle, arbitrage et refus (6.80059ms)
+✔ P2 · risque d’affamement à capacité unitaire (1.409771ms)
+✔ V1 · table des 21 chemins, index, garde et repli (2.367038ms)
+✔ V1 · absence de changement de code, règles, livraison et dépendances (9.278787ms)
+✔ ATLAS · empreintes des sources, polices locales et gravures identiques (130.694601ms)
+✔ Isolation · entrée locale uniquement et CSP restrictive (0.387496ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 332.926689

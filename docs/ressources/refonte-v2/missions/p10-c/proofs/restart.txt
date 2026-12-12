@@ -1,0 +1,4 @@
+OK · Origine refusée et deux identités cloisonnées
+OK · Deux écritures concurrentes, un seul succès à base 0. Révision 2 sans accusé consommé, SIGKILL, redémarrage, rejeu unique et collision refusée
+OK · Retrait transitif, révocation persistante au second SIGKILL, restauration sans réutilisation de l’ancienne autorisation
+OK · Aucun cookie, compte, chemin de ressource, texte ni marque témoin dans stdout

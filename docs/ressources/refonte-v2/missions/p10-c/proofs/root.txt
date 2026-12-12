@@ -1,0 +1,6 @@
+tsc -b · OK
+
+> suivi-cours-ilm@0.1.0 lint
+> eslint .
+
+npm run lint · OK

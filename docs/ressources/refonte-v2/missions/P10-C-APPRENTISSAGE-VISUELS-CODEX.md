@@ -22,3 +22,7 @@ I2 par connaissance, observations de consultation, rappel, reconnaissance, aide,
 
 ## Livraison et arrêt
 Application locale exécutable avec un guide de lancement simple reproductible, démonstration de parcours d'étude complet fictif, éventuelles dépendances de test isolées, preuves de concordance C.0, matrice SF/états/risques, captures et rapport T08, commandes et résultats bruts, limites, propositions pédagogiques et d'architecture. Prioriser ce parcours inspectable, sans réduire la recette ni changer le périmètre pour une échéance. Toute fonction non implémentée clairement indiquée. Préserver V1, fichiers historiques et workflow. Aucun accès aux vrais cours, Granola, Dot, Claude, Kutub/Qaf, aucune exposition ni dépense. Arrêt pour revue P10-C/T08 ; ne pas engager P10-D, P10-E/F, B1 ou déploiement.
+
+## Livraison pour revue · 12 décembre 2026
+
+[Application et guide](p10-c/README.md) · [C.0](p10-c/C0.md) · [C.1 à C.4](p10-c/Apprentissage.md) · [C.5](p10-c/T08.md). Code local 5861af5. Statut à valider. Aucune extension du mandat.

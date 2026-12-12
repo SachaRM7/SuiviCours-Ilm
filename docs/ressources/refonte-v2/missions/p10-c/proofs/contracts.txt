@@ -83,7 +83,7 @@ test_restart_requires_current_authority (test_study.Study.test_restart_requires_
 test_self_report_is_not_measured_understanding (test_study.Study.test_self_report_is_not_measured_understanding) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.182s
+Ran 15 tests in 0.198s
 
 OK
 jsonschema 4.26.0 Draft 2020-12 · 12 acceptations, 3 rejets

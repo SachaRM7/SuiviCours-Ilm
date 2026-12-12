@@ -504,6 +504,14 @@ Journal chronologique append-only. Ne consigner que des faits vérifiés, propos
 - Mandat P10-C/T08 local C.0–C.5 et mandat documentaire P10-D/qualifications préparés. Organisation proposée : deux flux parallèles, priorité à un parcours local inspectable, aucune échéance ne dispense des portes ni ne vaut autorisation de données réelles. B0 reste ouvert pour paramètres privés.
 - Aucune réexécution des essais, aucun accès privé, coût, changement de code, fusion, migration ni déploiement ; missions à transmettre à Codex. Réserves J0073 conservées.
 
+## 2026-12-12 — J0075 · livraison P10-C et T08 local à la revue
+
+- D058, base documentaire aa60dbd. Branche isolée `codex/p10-c-local`. Reprise exacte de v2 depuis 640484c en 134db0e puis [concordance C.0](missions/p10-c/C0.md) en b8e0c59 avant raccordement.
+- Code et harnais 5861af5 dans v2. [Atelier bilingue](missions/p10-c/README.md), cinq graphiques T06, huit familles T07, G2, sélection mixte, reprise, progression et historique sur l’autorité locale de B. T05-A et chaîne B en témoins seulement.
+- [Recette](missions/p10-c/T08.md) et [planches](missions/p10-c/Comparaisons.pdf). Construction, lint, typage, 24 tests Node, contrats et émulateurs. Chromium et WebKit, 206 vues par moteur. Correction des repères graphiques, de la recomposition, du texte imprimé et de la reprise de sélection.
+- T08 global, D016, appareil physique, politique de copie, accessibilité et qualification pédagogique restent ouverts. Aucune donnée privée, connexion réelle, dépense, modification V1, fusion ou mise en service.
+- Autorisé localement → à valider. Prochaine action, revue indépendante puis décision du propriétaire. Aucun engagement P10-D ou ultérieur.
+
 ## Modèle pour les prochaines entrées
 
 ### AAAA-MM-JJ — JXXXX : intitulé

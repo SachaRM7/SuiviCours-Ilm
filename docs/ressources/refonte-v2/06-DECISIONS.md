@@ -152,3 +152,7 @@ Cinq livraisons D057 reçues : P10-B/T08 `640484c`, T05-A `1eb3c55`, T06-A `5ed3
 ## État actif — D058
 
 D058 (12 décembre 2026) : P10-B/T08 locaux validés avec réserves (640484c), T05-A documentaire/expérimental (1eb3c55), T06-A graphique expérimental (5ed3848), T07-A pédagogique expérimental (31c56d9) validés dans leurs limites ; dossier T01-B0 validé (5f66d69), préconditions privées ouvertes, B1–B4 non autorisés. P10-C/T08 local autorisés avec concordance préalable read/2–pu2/1 et ports associés ; préparation documentaire P10-D et qualifications externes autorisée sans accès ni dépense. [Coordination et mandats D058](missions/D058-COORDINATION-CODEX.md). D016 et réserves D055/D057/P09/P11/P12 maintenues. Exécution P10-D, P10-E/F, P11–P13, services réels, fusion, migration et déploiement non autorisés. Exécution nouvelle non constatée.
+
+### D058 · propositions à examiner, aucune décision supplémentaire
+
+[Livraison locale P10-C](missions/p10-c/README.md). [Comparaison et limites](missions/p10-c/Apprentissage.md) pour l’alternance des intentions à faible volume, la qualification des observations, la séparation entre validation autoritaire et aperçu local et les conditions de copie. Les paramètres du démonstrateur, SQLite local et le pont Python restent réversibles. Aucune validation pédagogique, technique ou de mise en service déduite.
