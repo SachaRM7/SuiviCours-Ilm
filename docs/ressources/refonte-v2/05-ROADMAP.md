@@ -146,3 +146,7 @@ La V2 privée reçoit les liens de compatibilité et le journal d’étude des a
 ## D064 — bascule réversible réalisée
 
 J0101 remplace le statut d’attente de J0100. L’entrée historique ouvre désormais la V2 privée. La version V1 reste disponible pour un retour arrière contrôlé. Pas de nouvelle autorité d’écriture dans V1. La recette D063 reste indépendante et programmée sur sa cible initiale.
+
+## 2026-12-13 — Import par collage
+
+J0102. D063 est désormais en pause. La saisie privée par séance est livrée sur la même V2. La première publication réelle via ce parcours attend une transcription complète et le consentement spécifique du propriétaire dans l’application. Ne pas réarmer la surveillance ni réutiliser son autorisation.

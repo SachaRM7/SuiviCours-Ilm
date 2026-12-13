@@ -1,3 +1,4 @@
+import { Manual, AddButton } from "./Manual";
 import { Heritage } from "./Heritage";
 import { Line } from "./Line";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -32,6 +33,7 @@ import "./atlas/foundation.css";
 import "./local.css";
 import "./private.css";
 import "./online.css";
+import "./manual.css";
 
 const root = createRoot(document.getElementById("app")!);
 const secHeaders = { "X-Ilm": "2" };
@@ -108,9 +110,10 @@ export function App({
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+  const manual = route === "#add";
   const archived = route.startsWith("#v1/");
   const leave = () => {
-    if (archived) {
+    if (archived || manual) {
       window.history.replaceState(null, "", location.pathname);
       move("");
     }
@@ -377,7 +380,9 @@ export function App({
           ? "Texte original"
           : b.origins[item.section][item.i][0] === "claude"
             ? automatic
-              ? "Claude · contrôle automatique"
+              ? b.model === "claude-opus-5-5"
+                ? "Opus 5.5 · contrôle automatique"
+                : "Claude · contrôle automatique"
               : "Claude · révision Codex"
             : "Édition Codex";
       const source = (
@@ -682,6 +687,7 @@ export function App({
               </Group>
               {stats}
             </div>
+            <AddButton />
             {sessions}
             <Heritage />
           </>
@@ -691,6 +697,7 @@ export function App({
           <>
             <div className="cap">Bibliothèque</div>
             <h1>Cours</h1>
+            <AddButton />
             {sessions ?? (
               <ModuleList matches={catalog.modules} open={openSession} />
             )}
@@ -882,7 +889,7 @@ export function App({
             </button>
           </div>
           <Spaces
-            space={archived ? 2 : n.space}
+            space={archived || manual ? 2 : n.space}
             tab={(s) => {
               leave();
               search("");
@@ -921,7 +928,18 @@ export function App({
             <button onClick={() => location.reload()}>Recharger</button>
           </Notice>
         )}
-        {archived ? (
+        {manual ? (
+          <Manual
+            exit={() => {
+              leave();
+              n.tab(2, true);
+            }}
+            select={(version) => {
+              leave();
+              void select(version);
+            }}
+          />
+        ) : archived ? (
           <Heritage route={route} leave={leave} exit={() => n.tab(2, true)} />
         ) : (
           page()
@@ -969,9 +987,11 @@ export function App({
             Les écrits sont conservés par version.
           </p>
           <p>
-            {automatic
-              ? "Verbatim Granola. Supports Claude contrôlés automatiquement."
-              : "Copie fournie par le propriétaire. Supports Claude relus et complétés par Codex."}{" "}
+            {b.model === "claude-opus-5-5"
+              ? "Transcription collée par le propriétaire. Supports Opus 5.5 contrôlés automatiquement."
+              : automatic
+                ? "Verbatim Granola. Supports Claude contrôlés automatiquement."
+                : "Copie fournie par le propriétaire. Supports Claude relus et complétés par Codex."}{" "}
             Aucun contrôle audio ou religieux externe. Les références restent à
             vérifier.
           </p>

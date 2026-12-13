@@ -43,3 +43,27 @@ Le premier test injecte uniquement les réponses du connecteur et du canal priv�
 ### Activation D063
 
 La version 5 et une seule tâche privée ont été activées après accord (J0093). Le contrôle signé de prévol vérifie la copie et le déchiffrement sans exporter d’événement. Le client accepte les réponses structurées et les enveloppes XML bornées. Seule la recherche vide a été observée sur Granola à l’activation. Les cas non reconnus doivent rester fermés. Une fois la publication annoncée, recharger puis ouvrir **Cours**, choisir la nouvelle séance et vérifier le Carnet de chaque séance. Ne pas déclencher une nouvelle génération en cas de retard.
+
+## Ajouter un cours dans la V2 privée
+
+Depuis Accueil ou Cours, ouvrir **Ajouter un cours** (#add), choisir le module, renseigner le titre et coller le texte complet. Vérifier la première et la dernière phrase. Confirmer l’intégralité puis **Enregistrer et continuer**. L’original et le libellé sont chiffrés sur le serveur. Le contrôle automatique ne peut pas savoir si le presse-papiers contenait toute la séance. Un même texte normalisé ressaisi par ce canal retrouve le premier dépôt. Cela ne détecte pas toutes les variantes ni toutes les archives.
+
+Sur la fiche du brouillon, confirmer séparément le comptage et une génération. Deux possibilités si la clé est réservée au fil Cloud.
+
+- **Via mon fil Codex** puis **Confier à Codex**. Écrire « prêt » dans le fil de travail dans les 24 h. Le fil traite une seule offre via le relais signé. Le retrait est possible avant la prise en charge, sans annuler rétroactivement une lecture ou un comptage. Le délai limite le droit de prise en charge, pas la conservation du brouillon. Actualiser le statut ou revenir dans Cours.
+- **Ici avec ma clé Anthropic**. Saisir la clé seulement dans l’application privée puis **Générer avec Opus 5.5**. Garder la page ouverte. Le serveur transmet la clé à Anthropic pour cette opération sans la persister. Ne pas envoyer de clé au fil.
+
+Pour le relais, après demande explicite seulement, vérifier l’audience, l’origine, la cible et la présence du secret HTTP dans le même environnement autorisé. Depuis v2, exécuter une seule fois `python3 -B heritage/manual_relay.py approved-paste` avec l’accès technique Sites fourni sur stdin non journalisé, sans écho (objet JSON origin, project, token). La signature privée de livraison est hors dépôt. Le comptage transmet le texte au fournisseur. La réservation atomique précède la génération. Une réponse incertaine exige un rapprochement avant toute autre tentative. Ni planificateur ni réessai. Après confirmation du premier envoi, ne jamais répéter la commande pour contourner un contrôle.
+
+Le modèle est claude-opus-5-5, au tarif standard retenu de 4 et 20 USD par million de jetons en entrée et sortie. Revérifier tarif et crédit prépayé avant usage. La borne de 0,60 USD correspond à 1,20 € TTC sous l’hypothèse confirmée de 2 € TTC maximum par USD. Le plafond de sortie est calculé après comptage majoré, au plus 28 000 jetons. Aucun outil, cache demandé ou recharge. Il s’agit d’une estimation conditionnelle, la facture reste celle du fournisseur. Un texte trop long peut rester en brouillon. Les contrôles de structure et d’appui textuel ne garantissent pas la fidélité sémantique ou l’authenticité religieuse.
+
+Contrôle ciblé hors ligne depuis v2 dans l’environnement privé équipé (Node 24, Playwright WebKit, Python avec httpx et cryptography). Utiliser l’assemblage privé local incluant le vrai vérificateur de signature et le paquet Online fraîchement construit, sans remplacer les fichiers publics de vérification spécifiques à la cible par les fichiers neutres du dépôt.
+
+```sh
+npm run check
+node host/build.mjs
+# Après assemblage local avec pack.mjs dans le répertoire privé
+ILM_TEST_WORKER="$SITE/dist/server/index.js" node host/manual.test.cjs
+```
+
+Le test invoque test_manual_relay.py en local sur des tubes et remplace les appels au fournisseur. La commande de génération réelle n’est jamais nécessaire au test. Pour actualiser le contrat partagé après révision de D061, exécuter `python3 -B private/manual_contract.py` puis vérifier les différences.

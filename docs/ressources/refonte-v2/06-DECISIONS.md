@@ -200,3 +200,7 @@ Le propriétaire a donné un accord distinct plafonné à 0,01 € TTC pour la v
 ### D064 — accord direct du propriétaire sur la bascule réversible
 
 Le propriétaire valide le principe de la reprise et autorise le rapprochement final, la vérification des anciens liens et la redirection de l’adresse Firebase vers la V2 privée existante. Conserver V1, sa dernière version Hosting et ses données comme recours. Préserver la cible, la configuration et la programmation de D063. Étendre l’étude, les notes, les révisions et le suivi aux anciens supports sans les régénérer. Aucun effacement ni coût supplémentaire autorisé. L’accord ne vaut pas constat de bascule.
+
+### Import manuel — accord direct du propriétaire
+
+Accord pour ajouter à la V2 privée la saisie manuelle de prochains cours et le traitement à la demande avec Opus 5.5, limité à 1,20 € TTC par séance confirmée. Aucune autorisation permanente d’émission. Le dépôt d’un brouillon seul ne déclenche aucun transfert au fournisseur. D063 reste suspendue. La V1 et les cours existants ne sont pas modifiés.

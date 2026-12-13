@@ -1,3 +1,4 @@
+import { manual } from "./manual.mjs";
 import legacy from "./legacy-index.mjs";
 import { heritage } from "./heritage.mjs";
 import { mcp } from "./intake.mjs";
@@ -178,7 +179,7 @@ async function loadEntries(db, key, account, version) {
   );
   return entries;
 }
-async function route(req, env) {
+async function route(req, env, ctx) {
   const u = new URL(req.url),
     path = u.pathname,
     h = req.headers;
@@ -238,7 +239,19 @@ async function route(req, env) {
       key,
       first: documentOf,
     });
-  if (!id || !env.ILM_ORIGIN) return deny();
+  if (!env.ILM_ORIGIN || (!id && path !== "/api/manual/relay")) return deny();
+  if (path === "/api/manual" || path === "/api/manual/relay")
+    return manual(req, env, ctx, {
+      key,
+      seal,
+      open,
+      sha,
+      reply,
+      deny,
+      headers,
+      documentOf,
+      raw,
+    });
   if (req.method === "GET" && /^\/r\/[a-f0-9]{64}$/.test(path)) {
     const target = legacy.targets[path.slice(3)] || "unknown";
     return new Response(null, {
@@ -344,9 +357,9 @@ async function route(req, env) {
   return record(db, key, account, version, book, input);
 }
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     try {
-      return await route(req, env);
+      return await route(req, env, ctx);
     } catch {
       return reply({}, 503);
     }
