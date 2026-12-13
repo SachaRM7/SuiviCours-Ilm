@@ -12,7 +12,7 @@ from vault import KEYS, check, private_bytes, raw
 
 MODEL = "claude-opus-5-5"
 API = "https://api.anthropic.com/v1/"
-LIMIT = 1200000
+LIMIT = 10000000
 
 
 def relay(origin, site, signer, op, **params):
@@ -67,7 +67,7 @@ def process(call, api):
     )
     check(type(count) is int and 0 < count <= 80000)
     upper = max(len(raw(req)) + 2048, (count * 5 + 3) // 4 + 2048)
-    maximum = min(28000, (600000 - 4 * upper) // 20)
+    maximum = min(64000, (5000000 - 4 * upper) // 20)
     if maximum < max(3000, (107 * count + 99) // 100):
         return "length"
     check(info["max_tokens"] >= maximum and info["max_input_tokens"] >= upper)
@@ -76,7 +76,7 @@ def process(call, api):
     check(
         claim["state"] == "once"
         and claim["limit"] == maximum
-        and claim["held"] == 4 * upper + 20 * maximum <= 600000
+        and claim["held"] == 4 * upper + 20 * maximum <= 5000000
         and time.monotonic() - started < 30
     )
     # From here on a connection failure must never lead to a second generation.

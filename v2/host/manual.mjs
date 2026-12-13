@@ -1,6 +1,7 @@
 import publicKey from "./heritage-public.mjs";
 import {
   admit,
+  contextualize,
   model,
   split,
   size,
@@ -335,7 +336,7 @@ export async function manual(
     });
   if (
     (!relay && !["generate", "offer"].includes(a.op)) ||
-    a.cap !== 1200000 ||
+    a.cap !== 10000000 ||
     a.consent !== true ||
     a.model !== model
   )
@@ -391,7 +392,12 @@ export async function manual(
       env.ILM_LOCK !== "1"
     ) {
       try {
-        const admitted = await admit(source, blocks, JSON.parse(r.text), sha);
+        const admitted = await admit(
+          source,
+          blocks,
+          contextualize(JSON.parse(r.text), blocks),
+          sha,
+        );
         const text = JSON.stringify(admitted);
         check(size(text) < 1050000);
         const version = await sha(text);
@@ -431,6 +437,58 @@ export async function manual(
   }
   if (relay) {
     if (a.op === "finish") {
+      // Recheck the sealed response only. No replacement content or second charge.
+      if (
+        row.state === "review" &&
+        row.operation === a.ticket &&
+        row.operation?.startsWith("relay:") &&
+        a.recheck === true
+      ) {
+        const saved = await sql(
+          "SELECT evidence FROM intake WHERE grant_id=?",
+          id,
+        ).first();
+        const r = JSON.parse(await open(key, "receipt:" + id, saved.evidence));
+        check(
+          r.model === model &&
+            r.stop === "end_turn" &&
+            r.input <= r.plan.input &&
+            r.output <= r.plan.limit &&
+            row.actual === 4 * r.input + 20 * r.output &&
+            row.actual <= r.plan.held &&
+            r.plan.held <= 5000000,
+        );
+        const admitted = await admit(
+          source,
+          blocks,
+          contextualize(JSON.parse(r.text), blocks),
+          sha,
+        );
+        const text = JSON.stringify(admitted);
+        check(size(text) < 1050000);
+        const edition = await sha(text);
+        const result = await sql(
+          "UPDATE intake SET state='published',edition=?,body=?,label=? WHERE grant_id=? AND raw_id=? AND operation=? AND state='review' AND evidence=?",
+          edition,
+          await seal(key, "book:" + edition, text),
+          await seal(
+            key,
+            "label:" + edition,
+            source.module + " · " + source.title,
+          ),
+          id,
+          row.raw_id,
+          row.operation,
+          saved.evidence,
+        ).run();
+        check(result.meta.changes === 1);
+        return reply({
+          state: "published",
+          edition,
+          actual: row.actual,
+          withheld: admitted.withheld,
+        });
+      }
       if (
         row.state !== "uncertain" ||
         row.operation !== a.ticket ||

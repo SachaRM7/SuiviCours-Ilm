@@ -204,3 +204,7 @@ Le propriétaire valide le principe de la reprise et autorise le rapprochement f
 ### Import manuel — accord direct du propriétaire
 
 Accord pour ajouter à la V2 privée la saisie manuelle de prochains cours et le traitement à la demande avec Opus 5.5, limité à 1,20 € TTC par séance confirmée. Aucune autorisation permanente d’émission. Le dépôt d’un brouillon seul ne déclenche aucun transfert au fournisseur. D063 reste suspendue. La V1 et les cours existants ne sont pas modifiés.
+
+### Import manuel — révision explicite du plafond
+
+Le propriétaire porte le plafond à 10 € TTC pour chaque cours manuel, y compris la séance déjà confiée. La confirmation reste individuelle. Aucun changement de la surveillance suspendue, de son budget, des recharges ou des droits.

@@ -150,3 +150,5 @@ J0101 remplace le statut d’attente de J0100. L’entrée historique ouvre dés
 ## 2026-12-13 — Import par collage
 
 J0102. D063 est désormais en pause. La saisie privée par séance est livrée sur la même V2. La première publication réelle via ce parcours attend une transcription complète et le consentement spécifique du propriétaire dans l’application. Ne pas réarmer la surveillance ni réutiliser son autorisation.
+
+J0103 actualise le plafond de J0102 pour les cours manuels. Les automatisations restent distinctes.

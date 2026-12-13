@@ -30,7 +30,7 @@ const messages: Record<string, string> = {
   count: "Comptage indisponible. Aucune génération lancée.",
   unavailable: "Accès à Opus 5.5 non confirmé. Aucune génération lancée.",
   length:
-    "Le texte est trop long pour garantir le traitement dans la limite de 1,20 €. Aucun appel de génération.",
+    "Le texte est trop long pour garantir le traitement dans la limite de 10 €. Aucun appel de génération.",
   invalid: "Vérifiez le titre et la transcription intégrale.",
   rejected:
     "Requête refusée par Anthropic. Vérifiez l’accès et le crédit. Aucun nouvel essai automatique.",
@@ -166,7 +166,7 @@ export function Manual({
           op: assisted ? "offer" : "generate",
           id: draft.id,
           consent: true,
-          cap: 1200000,
+          cap: 10000000,
           model: "claude-opus-5-5",
           credential: secret,
         });
@@ -306,7 +306,7 @@ export function Manual({
             <>
               <div className="manualCost">
                 <b>Claude Opus 5.5</b>
-                <strong>1,20 € TTC max.</strong>
+                <strong>10 € TTC max.</strong>
               </div>
               <Meta>
                 Cours structuré, correction, synthèse, fiches, schémas,

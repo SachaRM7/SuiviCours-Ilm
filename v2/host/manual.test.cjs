@@ -178,7 +178,7 @@ let mode = "ok",
     assert(
       req.stream &&
         req.model === model &&
-        req.max_tokens * 20 + 4500 * 4 <= 600000,
+        req.max_tokens * 20 + 4500 * 4 <= 5000000,
     );
     const data = candidate(blocks);
     if (mode === "badproof") data.chapters[0].proof = "Absent du texte";
@@ -220,7 +220,7 @@ let mode = "ok",
   const send = (id) => ({
     id,
     op: "generate",
-    cap: 1200000,
+    cap: 10000000,
     model,
     credential,
     consent: true,
@@ -399,9 +399,9 @@ let mode = "ok",
     3,
   );
   assert.equal(budget({}, 80000), null);
-  for (const n of [100, 15000, 20000]) {
+  for (const n of [100, 15000, 20000, 24125, 49000]) {
     const p = budget({}, n);
-    assert(p.held <= 600000 && p.held === p.input * 4 + p.limit * 20);
+    assert(p.held <= 5000000 && p.held === p.input * 4 + p.limit * 20);
   }
   console.log(
     "OK WebKit 390 · draft/reload/withdraw/signed relay/Opus mock/publication/read · isolation, budgets, duplicates, concurrent, truncation, proof, uncertainty",

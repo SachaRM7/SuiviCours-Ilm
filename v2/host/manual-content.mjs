@@ -35,7 +35,7 @@ export function prompt(blocks) {
     model,
     system:
       contract.system +
-      " Les constraints sont des extraits littéraux du bloc brut, repris dans chaque support issu du bloc, y compris le contexte graphique et la réponse aux exercices. Préserve les négations, conditions, nombres et l’arabe. Ne complète aucun texte religieux. Garde des supports concis sans raccourcir les passages.",
+      " Les constraints sont des extraits littéraux du bloc brut, repris dans chaque support issu du bloc, y compris le contexte graphique et la réponse aux exercices. Préserve les négations, conditions, nombres et l’arabe. Ne complète aucun texte religieux. Traite toute la séance. Développe les chapitres, la synthèse, les fiches, les schémas, le vocabulaire bilingue et les exercices variés, chacun étayé. Pour chaque support, reprends dans la formulation des termes du bloc original. Ne raccourcis aucun passage.",
     messages: [
       {
         role: "user",
@@ -56,7 +56,7 @@ export function budget(req, count) {
     size(JSON.stringify(req)) + 2048,
     Math.ceil(count * 1.25) + 2048,
   );
-  const limit = Math.min(28000, Math.floor((600000 - input * 4) / 20));
+  const limit = Math.min(64000, Math.floor((5000000 - input * 4) / 20));
   if (limit < Math.max(3000, Math.ceil(count * 1.07))) return null;
   return { input, limit, held: input * 4 + limit * 20 };
 }
@@ -203,4 +203,48 @@ export async function admit(source, blocks, candidate, sha) {
     parent: await sha(JSON.stringify(candidate)),
     release: await sha(JSON.stringify([digest, result, origins])),
   };
+}
+
+export function contextualize(data, blocks) {
+  const fields = {
+    cards: "explanation",
+    chapters: "body",
+    graphics: "context",
+    practice: "answer",
+    synthesis: "point",
+    words: "use",
+  };
+  for (const [k, field] of Object.entries(fields)) {
+    for (const item of data[k]) {
+      const i = item.source - 1;
+      const p = data.passages[i];
+      if (!p || !blocks[i] || p.status !== "teaching") continue;
+      const raw = blocks[i].text;
+      if (!raw.includes(item.proof) || item.proof.trim().length < 8) continue;
+      const excerpts = [item.proof, ...p.constraints].filter((c) =>
+        raw.includes(c),
+      );
+      item.proof = raw.slice(
+        Math.min(...excerpts.map((c) => raw.indexOf(c))),
+        Math.max(...excerpts.map((c) => raw.indexOf(c) + c.length)),
+      );
+      if (
+        guards(
+          Object.entries(item)
+            .filter(([k]) => k !== "source")
+            .map(([, s]) => s)
+            .join(" "),
+        ).some((g) => !guards(item.proof).includes(g))
+      )
+        item.proof = raw;
+      const missing = p.constraints.filter(
+        (c) => blocks[i].text.includes(c) && !item[field].includes(c),
+      );
+      if (missing.length)
+        item[field] +=
+          "\nContexte original · " +
+          missing.map((c) => "« " + c + " »").join(" … ");
+    }
+  }
+  return data;
 }
