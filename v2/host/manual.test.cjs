@@ -104,6 +104,20 @@ let mode = "ok",
 (async () => {
   const worker = (await import(process.env.ILM_TEST_WORKER)).default;
   const { model, split, admit, budget } = await import("./manual-content.mjs");
+  const { contextualize, readingResult } = await import("./manual-content.mjs");
+  const blocks = split(source),
+    plain = candidate(blocks);
+  plain.passages[0].constraints = ["العلم"];
+  const old = contextualize(structuredClone(plain), blocks);
+  const sealed = JSON.stringify(old);
+  assert.deepEqual(readingResult(old), plain);
+  assert.equal(JSON.stringify(old), sealed);
+  const future = await admit({ raw: source }, blocks, old, hash);
+  assert.deepEqual(future.result, plain);
+  assert.deepEqual(readingResult(future.result), plain);
+  const unrelated = structuredClone(plain);
+  unrelated.synthesis[0].point += "\nContexte original · citation volontaire";
+  assert.deepEqual(readingResult(unrelated), unrelated);
   const original = await admit(
     { raw: source, module: "Module initial", title: "Introduction" },
     split(source),

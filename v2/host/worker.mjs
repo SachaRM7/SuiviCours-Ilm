@@ -1,3 +1,4 @@
+import { readingResult } from "./manual-content.mjs";
 import { manual } from "./manual.mjs";
 import legacy from "./legacy-index.mjs";
 import { heritage } from "./heritage.mjs";
@@ -341,7 +342,10 @@ async function route(req, env, ctx) {
           subtitle: await open(key, "label:" + v.edition, v.label),
         });
     }
-    return reply({ version, book, entries, catalog });
+    const view = book.manual
+      ? { ...book, result: readingResult(book.result) }
+      : book;
+    return reply({ version, book: view, entries, catalog });
   }
   if (
     req.method !== "POST" ||

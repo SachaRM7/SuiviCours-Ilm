@@ -391,9 +391,11 @@ export function App({
           <blockquote>
             <Line text={item.proof} />
           </blockquote>
-          {b.result.passages[item.source - 1].constraints.map((x, i) => (
-            <Meta key={i}>{x}</Meta>
-          ))}
+          {b.result.passages[item.source - 1].constraints
+            .filter((x) => !item.proof.includes(x))
+            .map((x, i) => (
+              <Meta key={i}>{x}</Meta>
+            ))}
           <Button id="source" run={() => go(of("blocks")[item.source - 1])}>
             Lire en contexte
           </Button>

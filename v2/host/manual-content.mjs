@@ -35,7 +35,7 @@ export function prompt(blocks) {
     model,
     system:
       contract.system +
-      " Les constraints sont des extraits littéraux du bloc brut, repris dans chaque support issu du bloc, y compris le contexte graphique et la réponse aux exercices. Préserve les négations, conditions, nombres et l’arabe. Ne complète aucun texte religieux. Traite toute la séance. Développe les chapitres, la synthèse, les fiches, les schémas, le vocabulaire bilingue et les exercices variés, chacun étayé. Pour chaque support, reprends dans la formulation des termes du bloc original. Ne raccourcis aucun passage.",
+      " Les constraints sont des extraits littéraux du bloc brut, repris dans chaque support issu du bloc, y compris le contexte graphique et la réponse aux exercices. Préserve les négations, conditions, nombres et l’arabe. Ne complète aucun texte religieux. Intègre les conditions et exceptions indispensables dans la rédaction naturelle. Ne joins ni bloc de contexte original ni répétition des preuves à la fin des supports. Traite toute la séance. Développe les chapitres, la synthèse, les fiches, les schémas, le vocabulaire bilingue et les exercices variés, chacun étayé. Pour chaque support, reprends dans la formulation des termes du bloc original. Ne raccourcis aucun passage.",
     messages: [
       {
         role: "user",
@@ -188,6 +188,7 @@ export async function admit(source, blocks, candidate, sha) {
         (k) => result[k].length,
       ),
   );
+  const reading = readingResult(result);
   const digest = await sha(source.raw);
   return {
     title: source.module,
@@ -196,24 +197,51 @@ export async function admit(source, blocks, candidate, sha) {
     moduleId: source.moduleId,
     sha: digest,
     blocks,
-    result,
+    result: reading,
     origins,
     withheld,
     model,
     parent: await sha(JSON.stringify(candidate)),
-    release: await sha(JSON.stringify([digest, result, origins])),
+    release: await sha(JSON.stringify([digest, reading, origins])),
   };
 }
 
+const fields = {
+  cards: "explanation",
+  chapters: "body",
+  graphics: "context",
+  practice: "answer",
+  synthesis: "point",
+  words: "use",
+};
+
+function appendix(missing) {
+  return (
+    "\nContexte original · " + missing.map((c) => "« " + c + " »").join(" … ")
+  );
+}
+
+// Only remove an exact legacy attachment reproducible from this passage.
+// Never modify the sealed book, proof, transcript or study identifiers.
+export function readingResult(result) {
+  const clean = { ...result };
+  for (const [section, field] of Object.entries(fields)) {
+    clean[section] = result[section].map((item) => {
+      const value = item[field];
+      const at = value.indexOf("\nContexte original · ");
+      if (at <= 0) return item;
+      const body = value.slice(0, at);
+      const missing = result.passages[item.source - 1].constraints.filter(
+        (c) => !body.includes(c),
+      );
+      if (!missing.length || value.slice(at) !== appendix(missing)) return item;
+      return { ...item, [field]: body };
+    });
+  }
+  return clean;
+}
+
 export function contextualize(data, blocks) {
-  const fields = {
-    cards: "explanation",
-    chapters: "body",
-    graphics: "context",
-    practice: "answer",
-    synthesis: "point",
-    words: "use",
-  };
   for (const [k, field] of Object.entries(fields)) {
     for (const item of data[k]) {
       const i = item.source - 1;
@@ -240,10 +268,7 @@ export function contextualize(data, blocks) {
       const missing = p.constraints.filter(
         (c) => blocks[i].text.includes(c) && !item[field].includes(c),
       );
-      if (missing.length)
-        item[field] +=
-          "\nContexte original · " +
-          missing.map((c) => "« " + c + " »").join(" … ");
+      if (missing.length) item[field] += appendix(missing);
     }
   }
   return data;
