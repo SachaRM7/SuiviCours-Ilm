@@ -9,6 +9,7 @@ import {
 import { choices, type Edition as Reviewed } from "./Edition";
 export type Book = Required<Omit<Reviewed, "editorial">> & {
   withheld?: Record<string, number>;
+  previous?: Record<string, string[]>;
 };
 export type Section = "blocks" | (typeof choices)[number][0];
 export type Kind = "note" | "star" | "read" | "position" | "attempt";
@@ -16,6 +17,7 @@ export type Event = { at: string; kind: Kind; value: string };
 export type Entry = { op: string; seq: number; time: number; event: Event };
 export type Session = {
   tutor?: boolean;
+  assisted?: boolean;
   catalog: { version: string; subtitle: string }[];
   book: Book;
   version: string;

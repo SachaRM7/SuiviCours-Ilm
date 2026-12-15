@@ -325,6 +325,24 @@ let mode = "ok",
     await page.click("#tab2");
     await page.click("#edition-1");
     await page.waitForSelector("#chapters");
+    await page.click("#tab16");
+    await page.click("#train");
+    await page.fill("textarea", "Les mots");
+    await page.waitForSelector("#ask-opus");
+    assert(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    if (process.env.ILM_TUTOR_SCREEN)
+      await page.screenshot({
+        path: process.env.ILM_TUTOR_SCREEN,
+        fullPage: true,
+      });
+    await page.click("#ask-opus");
+    await page.getByText("Retirer la demande").click();
+    await page.getByText(/Demande retirée/).waitFor();
+    assert.equal(sent, 1);
   } finally {
     await browser.close();
   }
@@ -440,6 +458,7 @@ let mode = "ok",
     graded++;
     return Response.json({
       model,
+      role: "assistant",
       stop_reason: "end_turn",
       content: [
         {
@@ -465,6 +484,69 @@ let mode = "ok",
     true,
   );
   assert.equal(graded, 2);
+  delete env.ANTHROPIC_API_KEY;
+  const propose = (base) => ({
+    ...attempt,
+    op: "feedface-" + crypto.randomUUID().slice(9),
+    base,
+    consent: "opus-020",
+  });
+  const withdrawn = propose(2),
+    asked = propose(3);
+  assert.equal((await submit(withdrawn)).rating, "requested");
+  const cancel = (op) =>
+    call("/api/record", { cancel: op, version: env.ILM_DIGEST });
+  assert.equal((await cancel(withdrawn.op)).status, 200);
+  assert.equal((await submit(asked)).rating, "requested");
+  assert.equal(
+    (await call("/api/tutor/relay", { action: "list" })).status,
+    403,
+  );
+  const tutor = require("node:child_process").spawn(
+    "python3",
+    ["-B", "heritage/test_manual_relay.py", "tutor"],
+    { stdio: ["pipe", "pipe", "inherit"] },
+  );
+  const exit = new Promise((resolve) => tutor.on("exit", resolve));
+  tutor.stdin.write(
+    JSON.stringify({
+      niveau: "partiel",
+      acquis: "Les mots",
+      precision: "La méthode manque.",
+      relance: "Comment ?",
+      preuve: source,
+    }) + "\n",
+  );
+  for await (const line of require("node:readline").createInterface({
+    input: tutor.stdout,
+  })) {
+    const packet = JSON.parse(line);
+    const forward = () =>
+      worker.fetch(
+        new Request(base + "/api/tutor/relay", {
+          method: "POST",
+          headers: {
+            "X-Ilm": "2",
+            "X-Ilm-Proof": packet.proof,
+            "content-type": "application/json",
+          },
+          body: packet.data,
+        }),
+        env,
+      );
+    const res = await forward();
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    if (data.request || data.state) assert.equal((await forward()).status, 403);
+    tutor.stdin.write(JSON.stringify(data) + "\n");
+  }
+  assert.equal(await exit, 0);
+  assert.equal((await cancel(asked.op)).status, 409);
+  const history = (await (await call("/api/session")).json()).entries.map((e) =>
+    JSON.parse(e.event.value),
+  );
+  assert.equal(history[2].rating, "cancelled");
+  assert.equal(history[3].feedback.preuve, source);
   console.log(
     "OK WebKit 390 · draft/reload/withdraw/signed relay/Opus mock/publication/read · isolation, budgets, duplicates, concurrent, truncation, proof, uncertainty",
   );

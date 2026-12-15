@@ -142,3 +142,28 @@ button:disabled {
     padding-top: 22px;
   }
 }
+.online .checkPanel {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 15px;
+  margin-block: 18px;
+}
+.online .practice button,
+.online .checkPanel button {
+  display: block;
+  max-width: 100%;
+  min-height: 44px;
+  height: auto;
+  white-space: normal;
+  line-height: 1.35;
+  padding: 12px;
+  margin-block: 8px;
+}
+.online .checkPanel h3 {
+  margin: 0 0 8px;
+  font-size: 1.12em;
+}
+.online .checkPanel p {
+  font: 400 17px/1.55 var(--sans);
+}

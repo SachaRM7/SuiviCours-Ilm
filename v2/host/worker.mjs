@@ -1,4 +1,5 @@
-import { evaluate } from "./tutor.mjs";
+import { coaching, available, prefix } from "./coach.mjs";
+import { evaluate, tutorRequest } from "./tutor.mjs";
 import { edited } from "./reading.mjs";
 import { readingResult } from "./manual-content.mjs";
 import { manual } from "./manual.mjs";
@@ -229,6 +230,31 @@ async function route(req, env, ctx) {
       return reply({}, 503);
     return new Response(null, { status: 204, headers });
   }
+  const read = async (version) => {
+    const { book } = await documentOf(
+      db,
+      key,
+      version === env.ILM_DIGEST ? null : version,
+    );
+    return edited(
+      book.manual ? { ...book, result: readingResult(book.result) } : book,
+      version,
+      open,
+    );
+  };
+  const coach = coaching({
+    db,
+    key,
+    seal,
+    open,
+    sha,
+    read,
+    deny,
+    reply,
+    raw,
+    env,
+  });
+  if (path === "/api/tutor/relay") return coach.relay(req);
   const id = owner(h, env);
   if (path === "/api/heritage")
     return heritage(req, env, id, { deny, reply, seal, open, key, raw, sha });
@@ -324,7 +350,11 @@ async function route(req, env, ctx) {
   const { book, version } = doc;
   const tutor = env.ILM_TUTOR === "1" && !!env.ANTHROPIC_API_KEY;
   if (path === "/api/session" && req.method === "GET") {
-    const entries = await loadEntries(db, key, account, version);
+    const entries = await coach.merge(
+      account,
+      version,
+      await loadEntries(db, key, account, version),
+    );
     const catalog = [
       {
         version: env.ILM_DIGEST,
@@ -345,10 +375,19 @@ async function route(req, env, ctx) {
           subtitle: await open(key, "label:" + v.edition, v.label),
         });
     }
-    const view = book.manual
-      ? { ...book, result: readingResult(book.result) }
-      : await edited(book, version, open);
-    return reply({ version, book: view, entries, catalog, tutor });
+    const view = await edited(
+      book.manual ? { ...book, result: readingResult(book.result) } : book,
+      version,
+      open,
+    );
+    return reply({
+      version,
+      book: view,
+      entries,
+      catalog,
+      tutor,
+      assisted: available && !tutor,
+    });
   }
   if (
     req.method !== "POST" ||
@@ -361,6 +400,35 @@ async function route(req, env, ctx) {
   if (body.length > 24000) return reply({}, 413);
   const input = JSON.parse(body);
   if (input.version !== version) return reply({}, 409);
+  if (input.cancel) return coach.cancel(account, version, input.cancel);
+  if (input.consent === "opus-020") {
+    const { op, event } = input;
+    if (
+      !available ||
+      tutor ||
+      !input.evaluate ||
+      typeof op !== "string" ||
+      !op.startsWith(prefix) ||
+      !validEvent(event, book) ||
+      event.kind !== "attempt"
+    )
+      return deny();
+    const { rating, answer } = JSON.parse(event.value);
+    if (rating !== "written") return deny();
+    const index = Number(event.at.split(":")[1]);
+    const request = tutorRequest(await read(version), index, answer);
+    if (enc.encode(JSON.stringify(request)).length > 12000)
+      return reply({}, 413);
+    event.value = JSON.stringify({
+      rating: "requested",
+      index,
+      answer,
+      digest: await sha(JSON.stringify(request)),
+      consent: "opus-020",
+    });
+    return record(db, key, account, version, book, input, true);
+  }
+  if (input.op?.startsWith?.(prefix)) return deny();
   if (input.evaluate === true) {
     const { base, op, event } = input;
     if (
@@ -391,9 +459,7 @@ async function route(req, env, ctx) {
       .run();
     if (claim.meta.changes !== 1) return reply({}, 409);
     try {
-      const reading = book.manual
-        ? { ...book, result: readingResult(book.result) }
-        : await edited(book, version, open);
+      const reading = await read(version);
       const feedback = await evaluate(
         reading,
         Number(event.at.split(":")[1]),

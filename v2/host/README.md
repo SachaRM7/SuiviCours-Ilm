@@ -67,3 +67,15 @@ ILM_TEST_WORKER="$SITE/dist/server/index.js" node host/manual.test.cjs
 ```
 
 Le test invoque test_manual_relay.py en local sur des tubes et remplace les appels au fournisseur. La commande de génération réelle n’est jamais nécessaire au test. Pour actualiser le contrat partagé après révision de D061, exécuter `python3 -B private/manual_contract.py` puis vérifier les différences.
+
+## Réponses aux exercices de la V2 privée
+
+L’élève peut enregistrer sa réponse sans note ou choisir **Préparer la correction avec Opus**. Le second choix enregistre une demande privée révocable pendant 24 h, tant que le relais ne l’a pas prise en charge. Pour la traiter, le propriétaire écrit « corrige mes réponses » dans son fil Codex Ilm. Dans **Révisions**, utiliser **Actualiser les corrections** puis **Historique**. Un exemple de réponse reste accessible indépendamment de l’analyse.
+
+Depuis v2, avec le profil de livraison privé, fournir sur l’entrée standard protégée le même objet d’accès Sites que pour le contrôle de livraison (origin, project, token). Ne placer aucun secret en argument, dans le dépôt ou dans les journaux.
+
+- Utiliser `python3 -B heritage/tutor_relay.py status` pour compter les demandes en attente sans appel au fournisseur.
+- Uniquement après demande explicite du propriétaire, utiliser `python3 -B heritage/tutor_relay.py approved-answers N` pour au plus N réponses (1 à 10). Le relais vérifie le modèle, réserve la demande et compte les jetons avant l’envoi. Une tentative par réponse, arrêt à la première incertitude, sans relance automatique. Entrée limitée à 5 000 jetons et sortie à 1 200. Vérifier le barème de 4 et 20 USD par million de jetons et la borne de 2 EUR TTC pour 1 USD avant utilisation du plafond de 0,20 EUR TTC par réponse.
+- Le passage source, la question, les attendus, la réponse de référence et celle de l’élève sont transmis. Les annotations et les autres cours restent privés. Une citation absente du passage invalide la correction.
+
+La publication privée utilise le dépôt Git du Site. Conserver ses modules privés lors de la mise à jour, dont editorial.mjs. Le fichier du dépôt public est intentionnellement vide de contenu de cours. Le workflow Firebase de la V1 est indépendant.

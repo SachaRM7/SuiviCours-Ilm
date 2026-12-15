@@ -682,3 +682,11 @@ Un commit ne prouve pas qu'une fonctionnalité a été testée. Ne jamais prése
 ## 2026-12-15 — J0105 · Relecture pédagogique locale
 
 Six gabarits actifs de la copie V1 rapprochés de prompts-pipeline-ilm.md. Distinction correction, rédaction, lexique, références, mémorisation, représentation dans les instructions de la génération manuelle. Une requête structurée, sans relancer les étapes audio ou image de V1. Le vocabulaire interséances reste à raccorder. Essai éditorial privé de lecture séparé du document. Réponse enregistrable sans note et correction conditionnelle désactivée. TypeScript, lint, build, WebKit mobile et réouverture SQLite réussis. Évaluation sur double local uniquement, avec refus sans activation, rejeu bloqué et preuve étrangère rejetée. Aucun appel de génération ni publication. Le coût des corrections, la connexion du fournisseur et la qualité sur cours réel restent à qualifier avant activation.
+
+## 2026-12-15 — J0106 · Publication privée des corrections sur demande
+
+Version 13 publiée sur le Worker privé après vérification de la version 12. Accès propriétaire inchangé, MCP présent et D063 toujours suspendue. La branche GitHub de travail conserve le code sans les éditions privées. Aucun lancement du déploiement Firebase.
+
+Sur les deux séances, 33 éléments disposent d’une rédaction comparable à la première. Contrôle local des blocs et des 21 questions inchangées. Sur les futurs imports manuels, six consignes spécialisées issues de l’étude de la V1 sont réunies dans une requête. Enregistrement sans auto-évaluation et relais signé sur demande explicite, révocable avant prise en charge. Le traitement direct par clé serveur reste désactivé sur le Site.
+
+TypeScript, lint, assemblage, contrôles du tuteur et du journal, WebKit mobile et réouverture réussis. Fournisseur simulé. Après publication, contrôle de présence de la bibliothèque, refus anonyme HTTP 401 et lecture signée de la file vide réussis. Aucune régénération, aucun appel facturable. La qualité des futures générations et des corrections réelles ainsi que le rendu sur iPhone physique restent à observer.
