@@ -58,5 +58,10 @@ with (
     def call(op, **params):
         return relay(base, site, signer, op, **params)
 
+    if sys.argv[1:] == ["tutor"]:
+        from tutor_relay import run
+        check(run(base, site, signer, api, 1)["states"] == ["assessed"])
+        check(run(base, site, signer, api, 1)["pending"] == 0)
+        sys.exit(0)
     check(process(call, api) == "published")
     check(process(call, api) == "empty")
