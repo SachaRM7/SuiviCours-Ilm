@@ -15,6 +15,7 @@ export type Kind = "note" | "star" | "read" | "position" | "attempt";
 export type Event = { at: string; kind: Kind; value: string };
 export type Entry = { op: string; seq: number; time: number; event: Event };
 export type Session = {
+  assisted?: boolean;
   catalog: { version: string; subtitle: string }[];
   book: Book;
   version: string;
