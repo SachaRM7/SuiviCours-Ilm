@@ -1,3 +1,4 @@
+import { connection } from "./provider.mjs";
 import { coaching, available, prefix } from "./coach.mjs";
 import { evaluate, tutorRequest } from "./tutor.mjs";
 import { edited } from "./reading.mjs";
@@ -269,8 +270,12 @@ async function route(req, env, ctx) {
       first: documentOf,
     });
   if (!env.ILM_ORIGIN || (!id && path !== "/api/manual/relay")) return deny();
+  const account = id ? await sha(env.ILM_KEY + ":user:" + id) : null;
+  const provider = connection({ db, key, account, seal, open, reply, deny });
+  if (path === "/api/provider") return provider.manage(req, env.ILM_ORIGIN);
   if (path === "/api/manual" || path === "/api/manual/relay")
     return manual(req, env, ctx, {
+      provider,
       key,
       seal,
       open,
@@ -307,7 +312,7 @@ async function route(req, env, ctx) {
     (h.has("Sec-Fetch-Site") && h.get("Sec-Fetch-Site") !== "same-origin")
   )
     return deny();
-  const account = await sha(env.ILM_KEY + ":user:" + id);
+
   if (path === "/api/study") {
     const edition = legacy.edition;
     if (
@@ -348,7 +353,12 @@ async function route(req, env, ctx) {
   const doc = await documentOf(db, key, extra ? selected : null);
   if (!doc || doc.version !== selected) return reply({}, extra ? 403 : 503);
   const { book, version } = doc;
-  const tutor = env.ILM_TUTOR === "1" && !!env.ANTHROPIC_API_KEY;
+  const secret =
+    path === "/api/session" || path === "/api/record"
+      ? (env.ILM_TUTOR === "1" && env.ANTHROPIC_API_KEY) ||
+        (await provider.get())
+      : null;
+  const tutor = !!secret;
   if (path === "/api/session" && req.method === "GET") {
     const entries = await coach.merge(
       account,
@@ -444,41 +454,36 @@ async function route(req, env, ctx) {
       return deny();
     const { rating, answer } = JSON.parse(event.value);
     if (rating !== "written") return deny();
-    // Reservation is separate from study history. Only one call for this journal position.
-    const ledger = await sha(account + ":tutor:" + version);
-    const lock = await seal(
-      key,
-      ledger + ":" + version + ":" + (base + 1) + ":" + op,
-      JSON.stringify({ time: Date.now(), event }),
-    );
-    const claim = await db
-      .prepare(
-        "INSERT OR IGNORE INTO journal(account,edition,seq,op,body) SELECT ?,?,?,?,? WHERE (SELECT COALESCE(MAX(seq),0) FROM journal WHERE account=? AND edition=?)=?",
-      )
-      .bind(ledger, version, base + 1, op, lock, account, version, base)
-      .run();
-    if (claim.meta.changes !== 1) return reply({}, 409);
-    try {
-      const reading = await read(version);
-      const feedback = await evaluate(
-        reading,
-        Number(event.at.split(":")[1]),
-        answer,
-        env.ANTHROPIC_API_KEY,
-      );
-      event.value = JSON.stringify({
-        rating: feedback.niveau,
-        answer,
-        feedback,
-      });
-    } catch {
-      event.value = JSON.stringify({
-        rating: "written",
-        answer,
-        interrupted: true,
-      });
+    // Commit the attempt first, so another tab or a disconnect cannot lose it.
+    // The signed relay only handles "requested", never direct corrections.
+    event.value = JSON.stringify({ rating: "processing", answer });
+    const receipt = await record(db, key, account, version, book, input, true);
+    if (!receipt.ok) return receipt;
+    const entry = await receipt.json();
+    const row = { account, edition: version, op };
+    if (!(await coach.append(row, 1, { state: "processing" })))
+      return reply({}, 409);
+    async function correct() {
+      let result;
+      try {
+        result = {
+          feedback: await evaluate(
+            await read(version),
+            Number(event.at.split(":")[1]),
+            answer,
+            secret,
+          ),
+        };
+      } catch {
+        result = { state: "unconfirmed" };
+      }
+      if (!(await coach.append(row, 2, result))) throw Error();
+      await coach.merge(account, version, [entry]);
+      return reply(entry);
     }
-    return record(db, key, account, version, book, input, true);
+    const job = correct();
+    ctx?.waitUntil?.(job.then(() => {}));
+    return job;
   }
   return record(db, key, account, version, book, input);
 }

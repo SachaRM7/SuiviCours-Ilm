@@ -173,6 +173,17 @@ let mode = "ok",
   const credential = "sk-ant-" + randomBytes(35).toString("hex");
   global.fetch = async (url, options) => {
     calls++;
+    assert.equal(options.redirect, "manual");
+    if (mode === "redirect")
+      return new Response(null, {
+        status: 307,
+        headers: { Location: "https://other.invalid/" },
+      });
+    if (mode === "refused")
+      return Response.json(
+        { error: { type: "authentication_error" } },
+        { status: 401 },
+      );
     assert.equal(options.headers["x-api-key"], credential);
     assert.equal(new URL(url).origin, "https://api.anthropic.com");
     if (url.endsWith("/models/" + model))
@@ -185,6 +196,25 @@ let mode = "ok",
     if (url.endsWith("/count_tokens"))
       return Response.json({ input_tokens: mode === "length" ? 80001 : 4500 });
     assert(url.endsWith("/messages"));
+    if (JSON.parse(options.body).max_tokens === 1200) {
+      return Response.json({
+        role: "assistant",
+        model,
+        stop_reason: "end_turn",
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify({
+              niveau: "partiel",
+              acquis: "Les mots",
+              precision: "La méthode manque.",
+              relance: "Comment ?",
+              preuve: source,
+            }),
+          },
+        ],
+      });
+    }
     sent++;
     if (mode === "uncertain") throw Error("interrupted");
     const req = JSON.parse(options.body),
@@ -289,7 +319,62 @@ let mode = "ok",
         body: await res.text(),
       });
     });
-    await page.goto(base);
+    const connect = { action: "connect", credential };
+    for (const h of [
+      { Origin: "https://other.invalid" },
+      { "oai-authenticated-user-id": "" },
+      { "Sec-Fetch-Site": "cross-site" },
+    ]) {
+      assert.equal((await call("/api/provider", connect, h)).status, 403);
+    }
+    assert.equal(calls, 0);
+    page.on("response", async (r) => {
+      if (r.url().includes("/api/"))
+        assert(!(await r.text()).includes(credential));
+    });
+    await page.goto(base + "/#opus");
+    await page.waitForSelector("#provider-key");
+    if (process.env.ILM_TUTOR_SCREEN)
+      await page.screenshot({
+        path: process.env.ILM_TUTOR_SCREEN + ".start.png",
+        fullPage: true,
+      });
+    await page.fill("#provider-key", credential);
+    await page.click("#provider-connect");
+    await page.waitForSelector("#provider-remove");
+    assert.equal(calls, 1);
+    assert(!db.serialize().includes(Buffer.from(credential)));
+    assert.equal((await manual()).connected, true);
+    assert.equal(
+      (
+        await (
+          await call("/api/manual", null, {
+            "oai-authenticated-user-id": "other",
+          })
+        ).json()
+      ).connected,
+      false,
+    );
+    mode = "redirect";
+    assert.equal(
+      (await (await call("/api/provider", connect)).json()).state,
+      "offline",
+    );
+    mode = "refused";
+    assert.equal(
+      (await (await call("/api/provider", connect)).json()).state,
+      "key",
+    );
+    mode = "ok";
+    await page.reload();
+    await page.waitForSelector("#provider-remove");
+    assert.equal(await page.locator("#provider-key").count(), 0);
+    assert(
+      await page.evaluate(
+        () => localStorage.length === 0 && sessionStorage.length === 0,
+      ),
+    );
+    await page.goto(base + "/");
     await page.click("#tab2");
     await page.click("#add-course");
     await page.waitForSelector("#manual-module");
@@ -304,20 +389,7 @@ let mode = "ok",
     );
     if (process.env.ILM_SCREEN)
       await page.screenshot({ path: process.env.ILM_SCREEN, fullPage: true });
-    await page.click("#manual-store");
-    await page.waitForSelector("#manual-mode");
-    assert.equal(calls, 0);
-    await page.reload();
-    await page.click("#manual-draft-0");
-    await page.check("#manual-agree");
-    await page.click("#manual-generate");
-    await page.waitForSelector("#manual-withdraw");
-    assert.equal(calls, 0);
-    await page.click("#manual-withdraw");
-    await page.selectOption("#manual-mode", "direct");
-    await page.fill("#manual-credential", credential);
-    await page.check("#manual-agree");
-    await page.click("#manual-generate");
+    await page.click("#manual-create");
     await page.waitForSelector("#chapters");
     assert.equal(sent, 1);
     assert.equal(await page.textContent("main h1"), "Langue arabe");
@@ -340,8 +412,27 @@ let mode = "ok",
         fullPage: true,
       });
     await page.click("#ask-opus");
-    await page.getByText("Retirer la demande").click();
-    await page.getByText(/Demande retirée/).waitFor();
+    await page.getByText("La méthode manque.").waitFor();
+    await page.click("#menu");
+    await page.click("#provider-settings");
+    await page.click("#provider-remove");
+    await page.click("#provider-confirm");
+    await page.waitForSelector("#provider-key");
+    assert.equal((await manual()).connected, false);
+    await page.goto(base + "/#add");
+    await page.fill("#manual-title", "Brouillon");
+    await page.fill("#manual-source", args.raw + " brouillon sans traitement");
+    await page.check("#manual-complete");
+    await page.click("#manual-store");
+    await page.waitForSelector("#manual-status");
+    await page.reload();
+    await page.click("#manual-draft-0");
+    await page.waitForSelector("#provider-key");
+    await page.fill("#provider-key", credential);
+    await page.click("#provider-connect");
+    await page.waitForSelector("#manual-generate");
+    assert.equal(await page.locator("#provider-key").count(), 0);
+    await call("/api/provider", { action: "disconnect" });
     assert.equal(sent, 1);
   } finally {
     await browser.close();
@@ -354,6 +445,13 @@ let mode = "ok",
   assert.equal(published.book.blocks.map((b) => b.text).join(""), args.raw);
   assert.equal(published.book.result.graphics.length, 1);
   assert.equal(published.book.model, model);
+  assert(
+    published.entries.some(
+      (e) =>
+        e.event.kind === "attempt" &&
+        JSON.parse(e.event.value).feedback?.niveau === "partiel",
+    ),
+  );
   assert(
     !JSON.stringify(db.prepare("SELECT * FROM intake").all()).includes(
       credential,
@@ -452,6 +550,7 @@ let mode = "ok",
   env.ANTHROPIC_API_KEY = credential;
   let graded = 0;
   global.fetch = async (url, options) => {
+    assert.equal(options.redirect, "manual");
     if (url.endsWith("count_tokens"))
       return Response.json({ input_tokens: 800 });
     assert.equal(url, "https://api.anthropic.com/v1/messages");
@@ -548,7 +647,7 @@ let mode = "ok",
   assert.equal(history[2].rating, "cancelled");
   assert.equal(history[3].feedback.preuve, source);
   console.log(
-    "OK WebKit 390 · draft/reload/withdraw/signed relay/Opus mock/publication/read · isolation, budgets, duplicates, concurrent, truncation, proof, uncertainty",
+    "OK WebKit 390 · connect/isolate/reload/revoke/draft/signed relay/Opus mock/publication/direct feedback/read · isolation, budgets, duplicates, concurrent, truncation, proof, uncertainty",
   );
 })().catch((err) => {
   console.error(

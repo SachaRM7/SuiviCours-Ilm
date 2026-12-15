@@ -24,7 +24,7 @@ async function anthropic(secret, route, body) {
       "content-type": "application/json",
     },
     body: body ? JSON.stringify(body) : undefined,
-    redirect: "error",
+    redirect: "manual", // Workers support manual. Reject redirects via res.ok.
     signal: AbortSignal.timeout(route === "messages" ? 780000 : 35000),
   });
 }
@@ -123,7 +123,7 @@ export async function manual(
   req,
   env,
   ctx,
-  { key, seal, open, sha, reply, deny, headers, documentOf, raw },
+  { key, seal, open, sha, reply, deny, headers, documentOf, raw, provider },
 ) {
   const db = env.DB,
     h = req.headers;
@@ -190,7 +190,7 @@ export async function manual(
     ).results;
     return reply({
       modules: await modules(),
-      connected: !!env.ANTHROPIC_API_KEY,
+      connected: !!(env.ANTHROPIC_API_KEY || (await provider.get())),
       drafts: await Promise.all(
         drafts.map(async (row) => ({
           id: row.grant_id,
@@ -355,7 +355,8 @@ export async function manual(
     return reply({ state: changed.meta.changes === 1 ? "offered" : "busy" });
   }
   if (!relay && offered(row)) return reply({ state: "offered" });
-  const secret = env.ANTHROPIC_API_KEY || a.credential;
+  const secret =
+    !relay && (env.ANTHROPIC_API_KEY || (await provider.get()) || a.credential);
   if (
     !relay &&
     (typeof secret !== "string" ||

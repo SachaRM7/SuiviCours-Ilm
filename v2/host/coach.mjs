@@ -1,3 +1,4 @@
+import { networkCheck } from "./provider.mjs";
 import publicKey from "./heritage-public.mjs";
 import { tutorRequest, feedbackOf } from "./tutor.mjs";
 
@@ -57,10 +58,11 @@ export function coaching({
   }
   async function merge(account, edition, entries) {
     for (const entry of entries) {
-      if (!entry.op.startsWith(prefix) || entry.event.kind !== "attempt")
-        continue;
+      if (entry.event.kind !== "attempt") continue;
       const v = JSON.parse(entry.event.value);
-      if (v.rating !== "requested") continue;
+      const direct = v.rating === "processing";
+      if (!direct && (v.rating !== "requested" || !entry.op.startsWith(prefix)))
+        continue;
       const current = await status({ account, edition, op: entry.op });
       if (current?.feedback)
         Object.assign(v, {
@@ -68,14 +70,16 @@ export function coaching({
           rating: current.feedback.niveau,
         });
       else if (
-        current?.state === "processing" &&
-        current.time < Date.now() - 900000
+        (direct && !current && entry.time < Date.now() - 900000) ||
+        (current?.state === "processing" && current.time < Date.now() - 900000)
       )
         v.rating = "unconfirmed";
       else
         v.rating =
           current?.state ??
+          (direct ? "processing" : undefined) ??
           (entry.time < Date.now() - ttl ? "expired" : "requested");
+      if (direct && v.rating === "unconfirmed") v.interrupted = true;
       entry.event.value = JSON.stringify(v);
     }
     return entries;
@@ -138,6 +142,7 @@ export function coaching({
       a.until > now + 120000
     )
       return deny();
+    if (a.action === "network") return reply(await networkCheck());
     if (a.action === "list") {
       const rows = await db
         .prepare(
@@ -194,5 +199,5 @@ export function coaching({
     if (!(await append(r, 2, data))) return deny();
     return reply({ state: data.state ?? "assessed" });
   }
-  return { merge, relay, cancel };
+  return { merge, relay, cancel, append };
 }

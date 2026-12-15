@@ -1,3 +1,4 @@
+import { Provider } from "./Provider";
 import { useEffect, useRef, useState } from "react";
 import { Back, Button, Group, Meta, Notice, Row } from "./ui";
 import "./manual.css";
@@ -70,7 +71,9 @@ export function AddButton() {
 export function Manual({
   exit,
   select,
+  change,
 }: {
+  change: (on: boolean) => void;
   exit: () => void;
   select: (v: string) => void;
 }) {
@@ -83,8 +86,7 @@ export function Manual({
     [busy, wait] = useState(""),
     [error, tell] = useState(""),
     [agree, approve] = useState(false);
-  const credential = useRef<HTMLInputElement>(null),
-    lock = useRef(false);
+  const lock = useRef(false);
   const bytes = new TextEncoder().encode(raw).length;
   const valid =
     complete &&
@@ -130,7 +132,7 @@ export function Manual({
     approve(false);
     window.scrollTo(0, 0);
   }
-  function store() {
+  function store(generateNow = false) {
     if (!valid) return;
     void action("Conservation de l’original…", async () => {
       const d = await request<Draft>({
@@ -147,40 +149,52 @@ export function Manual({
         }
         if (d.id) await detail(d.id);
         tell(messages.duplicate);
-      } else if (d.id) await detail(d.id);
-      else tell(messages[d.state] ?? "Enregistrement non confirmé.");
+      } else if (d.id) {
+        if (generateNow && d.state === "queued" && catalog?.connected) {
+          show({
+            ...d,
+            title,
+            module: catalog.modules.find((x) => x.id === moduleId)?.name ?? "",
+            raw,
+          });
+          wait("Préparation des supports… Gardez cette page ouverte.");
+          await processDraft(d.id);
+        } else await detail(d.id);
+      } else tell(messages[d.state] ?? "Enregistrement non confirmé.");
     });
   }
-  const [direct, mode] = useState(false);
+  async function processDraft(id: string) {
+    const r = await request<Draft>({
+      op: "generate",
+      id,
+      consent: true,
+      cap: 10000000,
+      model: "claude-opus-5-5",
+    });
+    if (r.edition) {
+      select(r.edition);
+      return;
+    }
+    await detail(id);
+    tell(messages[r.state] ?? "Vérifiez le statut du cours.");
+  }
   function generate() {
-    if (!agree || !draft || draft.state !== "queued") return;
-    const assisted = !catalog?.connected && !direct;
-    const secret = credential.current?.value.trim();
-    if (credential.current) credential.current.value = "";
-    void action(
-      assisted
-        ? "Préparation…"
-        : "Vérification du plafond et préparation des supports…",
-      async () => {
-        const r = await request<Draft>({
-          op: assisted ? "offer" : "generate",
-          id: draft.id,
-          consent: true,
-          cap: 10000000,
-          model: "claude-opus-5-5",
-          credential: secret,
-        });
-        if (r.edition) {
-          show({ ...draft, ...r });
-          select(r.edition);
-          return;
-        }
-        await detail(draft.id);
-        if (r.state !== "offered")
-          tell(messages[r.state] ?? "Vérifiez le statut du cours.");
-      },
+    if (!agree || !catalog?.connected || !draft || draft.state !== "queued")
+      return;
+    void action("Préparation des supports… Gardez cette page ouverte.", () =>
+      processDraft(draft.id),
     );
   }
+  const connect =
+    catalog && !catalog.connected ? (
+      <Provider
+        connected={false}
+        change={(on) => {
+          change(on);
+          set({ ...catalog, connected: on });
+        }}
+      />
+    ) : null;
   return (
     <div className="manual study" aria-busy={!!busy}>
       <Back run={exit} />
@@ -260,16 +274,35 @@ export function Manual({
               />
               J’ai collé toute la transcription, du début à la fin.
             </label>
+            {connect}
+            {catalog.connected && (
+              <>
+                <Meta>
+                  Opus 5.5 recevra la transcription pour créer les supports. Une
+                  génération sur votre crédit existant, sans recharge. 10 € TTC
+                  maximum si 1 $ revient à 2 € TTC maximum. Gardez cette page
+                  ouverte.
+                </Meta>
+                <button
+                  className="primary"
+                  id="manual-create"
+                  disabled={!valid || !!busy}
+                  onClick={() => store(true)}
+                >
+                  Créer les supports avec Opus
+                </button>
+              </>
+            )}
             <button
-              className="primary"
+              className={catalog.connected ? "link" : "primary"}
               id="manual-store"
-              onClick={store}
+              onClick={() => store()}
               disabled={!valid || !!busy}
             >
-              Enregistrer et continuer
+              Enregistrer le brouillon
             </button>
             <Meta>
-              Copie privée chiffrée. Aucun envoi à Claude à cette étape.
+              Le brouillon reste privé et chiffré, sans envoi à Claude.
             </Meta>
           </div>
           {catalog.drafts.length > 0 && (
@@ -313,80 +346,33 @@ export function Manual({
                 vocabulaire et exercices selon les passages fiables. Les
                 éléments incertains restent à vérifier.
               </Meta>
-              {!catalog.connected && (
+              {connect}
+              {catalog.connected && (
                 <>
-                  <label>
-                    Traitement
-                    <select
-                      id="manual-mode"
-                      value={direct ? "direct" : "assisted"}
-                      onChange={(e) => {
-                        mode(e.target.value === "direct");
-                        approve(false);
-                      }}
-                    >
-                      <option value="assisted">
-                        Via mon fil Codex · sans ressaisie
-                      </option>
-                      <option value="direct">Ici avec ma clé Anthropic</option>
-                    </select>
+                  <label className="confirm">
+                    <input
+                      type="checkbox"
+                      id="manual-agree"
+                      checked={agree}
+                      onChange={(e) => approve(e.target.checked)}
+                    />
+                    J’autorise le comptage et une génération pour ce texte avec
+                    mon crédit existant, sans recharge. Frais et taxes compris,
+                    1 $ me coûte au maximum 2 €.
                   </label>
-                  {direct ? (
-                    <>
-                      <label>
-                        Clé API Anthropic
-                        <input
-                          ref={credential}
-                          id="manual-credential"
-                          type="password"
-                          autoComplete="off"
-                          spellCheck={false}
-                          autoCorrect="off"
-                          autoCapitalize="off"
-                          placeholder="Clé à usage ponctuel"
-                        />
-                      </label>
-                      <Meta>
-                        Votre clé passe uniquement par le serveur privé vers
-                        Anthropic. Elle n’est pas enregistrée. Vous pouvez
-                        revenir plus tard.
-                      </Meta>
-                    </>
-                  ) : (
-                    <Meta>
-                      Après confirmation, écrivez « prêt » dans votre fil Codex
-                      Ilm. Ce fil pourra alors récupérer uniquement cette copie
-                      pendant 24 heures et utiliser la clé déjà protégée.
-                    </Meta>
-                  )}
+                  <button
+                    id="manual-generate"
+                    className="primary"
+                    disabled={!agree || !!busy}
+                    onClick={generate}
+                  >
+                    Créer les supports avec Opus
+                  </button>
+                  <Meta>
+                    Gardez la page ouverte pendant le traitement. Aucun renvoi
+                    automatique.
+                  </Meta>
                 </>
-              )}
-              <label className="confirm">
-                <input
-                  type="checkbox"
-                  id="manual-agree"
-                  checked={agree}
-                  onChange={(e) => approve(e.target.checked)}
-                />
-                J’autorise le comptage et une génération pour ce texte avec mon
-                crédit existant, sans recharge. Frais et taxes compris, 1 $ me
-                coûte au maximum 2 €.
-              </label>
-              <button
-                id="manual-generate"
-                className="primary"
-                disabled={!agree || !!busy}
-                onClick={generate}
-              >
-                {!catalog.connected && !direct
-                  ? "Confier à Codex"
-                  : "Générer avec Opus 5.5"}
-              </button>
-              {(catalog.connected || direct) && (
-                <Meta>
-                  Gardez la page ouverte pendant le traitement. Aucun renvoi
-                  automatique.
-                </Meta>
               )}
             </>
           ) : draft.state === "offered" ? (

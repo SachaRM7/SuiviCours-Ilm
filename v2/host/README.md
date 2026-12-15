@@ -46,12 +46,11 @@ La version 5 et une seule tâche privée ont été activées après accord (J009
 
 ## Ajouter un cours dans la V2 privée
 
-Depuis Accueil ou Cours, ouvrir **Ajouter un cours** (#add), choisir le module, renseigner le titre et coller le texte complet. Vérifier la première et la dernière phrase. Confirmer l’intégralité puis **Enregistrer et continuer**. L’original et le libellé sont chiffrés sur le serveur. Le contrôle automatique ne peut pas savoir si le presse-papiers contenait toute la séance. Un même texte normalisé ressaisi par ce canal retrouve le premier dépôt. Cela ne détecte pas toutes les variantes ni toutes les archives.
+Depuis le menu du compte, choisir **Connecter Opus 5.5** (#opus). La saisie se fait uniquement dans la V2 privée. Le serveur vérifie le modèle auprès d’Anthropic puis enregistre la clé dans provider_connection, séparée des cours, chiffrée avec AES-GCM et liée au compte. Aucun accès en lecture depuis le navigateur. Le menu permet de remplacer ou retirer la clé. Le retrait ne révoque pas la clé chez Anthropic et ne peut pas interrompre un traitement déjà envoyé. Le secret HTTP du fil Cloud reste indépendant.
 
-Sur la fiche du brouillon, confirmer séparément le comptage et une génération. Deux possibilités si la clé est réservée au fil Cloud.
+Depuis Accueil ou Cours, ouvrir **Ajouter un cours** (#add), choisir le module, renseigner le titre et coller le texte complet. Vérifier la première et la dernière phrase. Confirmer l’intégralité puis choisir **Créer les supports avec Opus** pour sauvegarder et traiter en une action, ou **Enregistrer le brouillon** pour différer l’envoi. Garder la page ouverte pendant la génération. Une transcription identique après normalisation retrouve le premier dépôt sans nouvelle génération. Cette détection ne couvre pas toutes les variantes ni toutes les archives.
 
-- **Via mon fil Codex** puis **Confier à Codex**. Écrire « prêt » dans le fil de travail dans les 24 h. Le fil traite une seule offre via le relais signé. Le retrait est possible avant la prise en charge, sans annuler rétroactivement une lecture ou un comptage. Le délai limite le droit de prise en charge, pas la conservation du brouillon. Actualiser le statut ou revenir dans Cours.
-- **Ici avec ma clé Anthropic**. Saisir la clé seulement dans l’application privée puis **Générer avec Opus 5.5**. Garder la page ouverte. Le serveur transmet la clé à Anthropic pour cette opération sans la persister. Ne pas envoyer de clé au fil.
+### Anciennes demandes en attente
 
 Pour le relais, après demande explicite seulement, vérifier l’audience, l’origine, la cible et la présence du secret HTTP dans le même environnement autorisé. Depuis v2, exécuter une seule fois `python3 -B heritage/manual_relay.py approved-paste` avec l’accès technique Sites fourni sur stdin non journalisé, sans écho (objet JSON origin, project, token). La signature privée de livraison est hors dépôt. Le comptage transmet le texte au fournisseur. La réservation atomique précède la génération. Une réponse incertaine exige un rapprochement avant toute autre tentative. Ni planificateur ni réessai. Après confirmation du premier envoi, ne jamais répéter la commande pour contourner un contrôle.
 
@@ -70,7 +69,9 @@ Le test invoque test_manual_relay.py en local sur des tubes et remplace les appe
 
 ## Réponses aux exercices de la V2 privée
 
-L’élève peut enregistrer sa réponse sans note ou choisir **Préparer la correction avec Opus**. Le second choix enregistre une demande privée révocable pendant 24 h, tant que le relais ne l’a pas prise en charge. Pour la traiter, le propriétaire écrit « corrige mes réponses » dans son fil Codex Ilm. Dans **Révisions**, utiliser **Actualiser les corrections** puis **Historique**. Un exemple de réponse reste accessible indépendamment de l’analyse.
+Choisir **Corriger ma réponse** après connexion à Opus ou enregistrer sans note. L’essai est conservé avant l’appel. La correction est rattachée à l’essai dans un journal chiffré distinct, avec réservation unique et sans réémission automatique. En cas de coupure, consulter **Révisions** puis **Historique** avant toute nouvelle tentative. Un exemple reste accessible indépendamment de l’analyse. Les corrections directes sont exclues de la file du relais.
+
+### Demandes de correction antérieures par relais
 
 Depuis v2, avec le profil de livraison privé, fournir sur l’entrée standard protégée le même objet d’accès Sites que pour le contrôle de livraison (origin, project, token). Ne placer aucun secret en argument, dans le dépôt ou dans les journaux.
 

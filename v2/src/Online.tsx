@@ -1,3 +1,4 @@
+import { Provider } from "./Provider";
 import { Manual, AddButton } from "./Manual";
 import { Heritage } from "./Heritage";
 import { Line } from "./Line";
@@ -121,10 +122,12 @@ export function App({
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
   }, []);
+  const settings = route === "#opus";
+  const [connected, change] = useState(!!session.tutor);
   const manual = route === "#add";
   const archived = route.startsWith("#v1/");
   const leave = () => {
-    if (archived || manual) {
+    if (archived || manual || settings) {
       window.history.replaceState(null, "", location.pathname);
       move("");
     }
@@ -193,7 +196,7 @@ export function App({
     questions.find((x) => latest.get(x.at) === "written") ??
     questions[0];
   const send = (event: Event, evaluate = false) => {
-    const assisted = evaluate && session.assisted;
+    const assisted = evaluate && !connected && session.assisted;
     const op = assisted
       ? "feedface-" + crypto.randomUUID().slice(9)
       : crypto.randomUUID();
@@ -508,15 +511,15 @@ export function App({
             {item.section === "practice" ? (
               <Practice
                 key={item.at}
-                tutor={!!session.tutor}
-                assisted={!!session.assisted}
+                tutor={connected}
+                change={change}
                 refresh={refreshAttempts}
                 x={item}
                 source={source}
                 save={send}
                 busy={busy}
                 next={advance}
-                last={item.i === peers.length}
+                last={item.i + 1 === peers.length}
                 finish={() => n.tab(16, true)}
                 attempt={attempt}
               />
@@ -1000,7 +1003,7 @@ export function App({
             </button>
           </div>
           <Spaces
-            space={archived || manual ? 2 : n.space}
+            space={archived || manual || settings ? 2 : n.space}
             tab={(s) => {
               leave();
               search("");
@@ -1039,8 +1042,34 @@ export function App({
             <button onClick={() => location.reload()}>Recharger</button>
           </Notice>
         )}
-        {manual ? (
+        {settings ? (
+          <div className="manual study">
+            <div className="cap">Compte privé</div>
+            <h1>Claude dans Ilm</h1>
+            <Provider connected={connected} change={change} />
+            {connected && (
+              <>
+                <button
+                  className="manualLaunch"
+                  onClick={() => (location.hash = "add")}
+                >
+                  Ajouter un cours →
+                </button>
+                <button
+                  className="link"
+                  onClick={() => {
+                    leave();
+                    n.tab(16, true);
+                  }}
+                >
+                  Réviser mes cours
+                </button>
+              </>
+            )}
+          </div>
+        ) : manual ? (
           <Manual
+            change={change}
             exit={() => {
               leave();
               n.tab(2, true);
@@ -1093,6 +1122,16 @@ export function App({
       )}
       {panel === "info" && (
         <Dialog title="Ilm · Espace privé" close={close}>
+          <button
+            id="provider-settings"
+            className="manualLaunch"
+            onClick={() => {
+              close();
+              location.hash = "opus";
+            }}
+          >
+            {connected ? "Opus 5.5 · Gérer ma clé" : "Connecter Opus 5.5"}
+          </button>
           <p>
             Accès réservé à votre compte ChatGPT. Le hors-ligne est désactivé.
             Les écrits sont conservés par version.
@@ -1120,7 +1159,7 @@ export function App({
 function Practice({
   x,
   tutor,
-  assisted,
+  change,
   refresh,
   source,
   save,
@@ -1132,7 +1171,7 @@ function Practice({
 }: {
   x: Item;
   tutor: boolean;
-  assisted: boolean;
+  change: (on: boolean) => void;
   refresh: (op?: string) => Promise<void>;
   source: ReactNode;
   save: (e: Event, evaluate?: boolean) => Promise<boolean>;
@@ -1192,32 +1231,29 @@ function Practice({
             autoComplete="off"
             onChange={(e) => set(e.target.value)}
           />
-          {(tutor || assisted) && answer.trim() && (
+          {!tutor && answer.trim() && (
+            <Provider compact connected={false} change={change} />
+          )}
+          {tutor && answer.trim() && (
             <div className="checkPanel">
-              <Meta>
-                {assisted
-                  ? "Après validation dans le fil Codex, Opus reçoit cette réponse, la question, les critères et le passage associé."
-                  : "Opus reçoit cette réponse, la question, les critères et le passage associé."}{" "}
-                Un seul essai sur votre crédit API, au plus 0,20 € TTC si 1 $
-                revient à 2 € TTC maximum.
-              </Meta>
               <button
                 className="primary"
                 id="ask-opus"
                 disabled={busy}
                 onClick={() => rate(true)}
               >
-                {assisted
-                  ? "Préparer la correction avec Opus"
-                  : "Analyser avec Opus"}
+                {busy ? "Analyse en cours…" : "Corriger ma réponse"}
               </button>
+              <Meta>
+                Opus compare vos mots au passage du cours, à la question et à la
+                réponse attendue. Jusqu’à 0,20 € TTC par correction si 1 $
+                revient à 2 € TTC maximum.
+              </Meta>
             </div>
           )}
           <button
             id="reveal"
-            className={
-              (tutor || assisted) && answer.trim() ? "link" : "primary"
-            }
+            className={answer.trim() ? "link" : "primary"}
             disabled={busy}
             onClick={() => rate()}
           >

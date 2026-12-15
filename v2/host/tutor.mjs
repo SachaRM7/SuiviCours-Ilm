@@ -86,7 +86,7 @@ export async function evaluate(book, index, answer, key, call = fetch) {
         "content-type": "application/json",
       },
       body: JSON.stringify(payload),
-      redirect: "error",
+      redirect: "manual", // Workers support manual. Reject redirects via res.ok.
       signal: AbortSignal.timeout(90000),
     });
     if (!r.ok) throw Error();

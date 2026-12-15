@@ -98,3 +98,21 @@
   border-radius: 12px;
   color: var(--sea);
 }
+.linkProvider > summary,
+.providerOk {
+  color: var(--sea);
+  cursor: pointer;
+  font:
+    650 16px/1.5 system-ui,
+    sans-serif;
+  padding-block: 10px;
+}
+.linkProvider .manualPage,
+.manualPage [role="status"] {
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+}
+.manualPage .actions {
+  flex-wrap: wrap;
+}
