@@ -40,7 +40,18 @@ const secHeaders = { "X-Ilm": "2" };
 const tidy = (t: string) =>
   t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const ratings: Record<string, string> = {
-  seen: "Corrigé consulté",
+  seen: "Exemple consulté",
+  written: "Réponse non évaluée",
+  requested: "Correction en attente",
+  processing: "Analyse en cours",
+  cancelled: "Demande retirée",
+  expired: "Demande expirée",
+  review: "Analyse à vérifier",
+  unconfirmed: "Envoi incertain",
+  compris: "Compris sur cet essai",
+  partiel: "À préciser",
+  confusion: "À retravailler",
+  indéterminé: "À éclaircir",
   alone: "Retrouvé seul",
   partial: "En partie",
   again: "À revoir",
@@ -166,17 +177,19 @@ export function App({
     chapters[0] ??
     of("passages")[0];
   const pending = questions.filter((q) =>
-    ["again", "partial", "seen"].includes(latest.get(q.at) ?? ""),
+    ["again", "partial", "seen", "partiel", "confusion", "indéterminé"].includes(latest.get(q.at) ?? ""),
   );
   const todo = questions.filter((q) => !latest.has(q.at));
   const first = pending[0] ?? todo[0] ?? questions[0];
-  const send = (event: Event) => {
-    const op = crypto.randomUUID();
+  const send = (event: Event, evaluate = false) => {
+    const op = evaluate ? "feedface-" + crypto.randomUUID().slice(9) : crypto.randomUUID();
     const run = async () => {
       setBusy(true);
       const base = current.current.length;
       const body = JSON.stringify({
         event,
+        evaluate,
+        consent: evaluate ? "opus-020" : undefined,
         op,
         base,
         version: session.version,
@@ -235,6 +248,27 @@ export function App({
     queue.current = queue.current.then((ok) => (ok ? run() : false));
     return queue.current;
   };
+  async function refreshAttempts(cancel?: string) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (!(await queue.current)) throw Error();
+      if (cancel) {
+        const res = await fetch("/api/record", {
+          method: "POST",
+          headers: {...secHeaders, "X-Ilm-Edition": session.version, "Content-Type":"application/json"},
+          body: JSON.stringify({version:session.version,cancel}),
+          redirect: "error",
+        });
+        if (!res.ok) warn("Retrait non confirmé. Vérifiez le statut de la demande.");
+      }
+      const updated = await load(session.version);
+      if (updated.entries.length < current.current.length) throw Error();
+      current.current = updated.entries;
+      apply(updated.entries);
+    } catch { warn("Actualisation impossible. Rouvrez la séance."); }
+    finally { setBusy(false); }
+  }
   const go = (x: Item, area?: Space) => {
     const target =
       area ?? (x.section === "practice" ? 16 : x.section === "words" ? 10 : 2);
@@ -344,7 +378,7 @@ export function App({
         </Meta>
         <Meta>
           {questions.filter((x) => latest.get(x.at) === "alone").length} rappels
-          déclarés autonomes. La maîtrise n’a pas été évaluée.
+          déclarés autonomes. Un seul essai ne suffit pas à établir la maîtrise.
         </Meta>
       </div>
     </Group>
@@ -451,7 +485,9 @@ export function App({
             <Meta>{voice}</Meta>
             {item.section === "practice" ? (
               <Practice
-                key={item.at + attempt.length}
+                key={item.at}
+                assisted={!!session.assisted}
+                refresh={refreshAttempts}
                 x={item}
                 source={source}
                 save={send}
@@ -833,7 +869,7 @@ export function App({
                       ? todo.length + " à découvrir"
                       : "Revoir à votre rythme"}
                 </h2>
-                <p>Essayez sans regarder, puis comparez votre réponse.</p>
+                <p>Expliquez avec vos mots. Vous pourrez consulter la source après avoir répondu.</p>
                 {first ? (
                   <Button id="train" cls="primary" run={() => go(first)}>
                     Commencer
@@ -845,8 +881,15 @@ export function App({
               <Cover num={3} />
             </div>
             {stats}
+            {history.some(h=>["requested","processing"].includes(JSON.parse(h.event.value).rating)) && (
+              <section className="progress">
+                <h3>Corrections en attente</h3>
+                <p>Écrivez « corrige mes réponses » dans votre fil Codex Ilm, puis actualisez ici. Les retours apparaîtront dans l’historique.</p>
+                <button className="link" disabled={busy} onClick={()=>refreshAttempts()}>Actualiser les corrections</button>
+              </section>
+            )}
             <Group title="Exercices">
-              {questions.map((x) => row(x, x.body[0]))}
+              {questions.map((x) => row(x, (ratings[latest.get(x.at) ?? ""] ?? "À essayer") + " · " + x.body[0]))}
             </Group>
             <Group title="Historique">
               {history.length ? (
@@ -862,6 +905,7 @@ export function App({
                       <p className="mine">
                         <Line text={x.answer || "Sans réponse"} />
                       </p>
+                      <Feedback value={x} op={h.op} busy={busy} refresh={refreshAttempts} />
                     </details>
                   );
                 })
@@ -1010,6 +1054,8 @@ export function App({
 }
 function Practice({
   x,
+  assisted,
+  refresh,
   source,
   save,
   busy,
@@ -1019,8 +1065,10 @@ function Practice({
   attempt,
 }: {
   x: Item;
+  assisted: boolean;
+  refresh: (op?:string) => Promise<void>;
   source: ReactNode;
-  save: (e: Event) => Promise<boolean>;
+  save: (e: Event, evaluate?: boolean) => Promise<boolean>;
   busy: boolean;
   next: () => void;
   last: boolean;
@@ -1030,74 +1078,87 @@ function Practice({
   const [answer, set] = useState(""),
     [revealed, reveal] = useState(false);
   const guard = useRef(false);
-  async function rate(rating: string) {
-    if (guard.current) return;
+  const lastEntry = attempt[attempt.length - 1];
+  async function submit(evaluate = false) {
+    if (guard.current || busy) return;
     guard.current = true;
-    if (
-      await save({
-        kind: "attempt",
-        at: x.at,
-        value: JSON.stringify({ answer, rating }),
-      })
-    ) {
-      if (last) finish();
-      else next();
-    } else guard.current = false;
+    try {
+      const rating = answer.trim() ? "written" : "seen";
+      if (await save({kind:"attempt", at:x.at, value:JSON.stringify({answer,rating})},evaluate))
+        reveal(true);
+    } finally { guard.current = false; }
   }
   return (
     <div className="practice">
-      <Meta>Auto-évaluation · {attempt.length} essais</Meta>
-      <p>
-        <Line text={x.body[0]} />
-      </p>
+      <Meta>{attempt.length ? attempt.length + (attempt.length===1 ? " essai" : " essais") : "Premier essai"}</Meta>
+      <p><Line text={x.body[0]}/></p>
       {!revealed ? (
         <>
-          <textarea
-            maxLength={3000}
-            aria-label="Votre réponse"
-            value={answer}
-            autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
-            onChange={(e) => set(e.target.value)}
-          />
-          <Button id="reveal" cls="primary" run={() => reveal(true)}>
-            Comparer ma réponse
-          </Button>
+          <textarea maxLength={3000} aria-label="Votre réponse" placeholder="Avec vos mots…"
+            value={answer} disabled={busy} autoComplete="off" onChange={e=>set(e.target.value)}/>
+          {assisted && answer.trim() && (
+            <div className="checkPanel">
+              <Meta>Après validation dans le fil Codex, Opus reçoit cette réponse, la question, les critères et le passage associé. Un seul essai sur votre crédit API, au plus 0,20 € TTC si 1 $ revient à 2 € TTC maximum.</Meta>
+              <button className="primary" id="ask-opus" disabled={busy} onClick={()=>submit(true)}>
+                Préparer la correction avec Opus
+              </button>
+            </div>
+          )}
+          <button id="reveal" className={assisted && answer.trim() ? "link" : "primary"}
+            disabled={busy} onClick={()=>submit()}>
+            {answer.trim() ? "Enregistrer sans note et voir un exemple" : "Voir un exemple de réponse"}
+          </button>
         </>
       ) : (
         <>
-          <Meta>Votre réponse</Meta>
-          <p>
-            <Line text={answer || "Sans réponse"} />
-          </p>
-          {x.body.slice(1).map((v, i) => (
-            <div key={i}>
-              <Meta>{["Corrigé", "Critères", "Explication"][i]}</Meta>
-              <p>
-                <Line text={v} />
-              </p>
-            </div>
-          ))}
+          {!!answer.trim() && <><Meta>Votre réponse</Meta><p><Line text={answer}/></p></>}
+          {lastEntry && <Feedback value={JSON.parse(lastEntry.event.value)} op={lastEntry.op} busy={busy} refresh={refresh}/>}
+          <Meta>Exemple de réponse</Meta>
+          <p><Line text={x.body[1]}/></p>
+          <details>
+            <summary>Approfondir</summary>
+            <p><Line text={x.body[3]}/></p>
+            <Meta>{x.body[2]}</Meta>
+          </details>
           {source}
           <div className="actions">
-            {(answer.trim() ? ["again", "partial", "alone"] : ["seen"]).map(
-              (k) => (
-                <button
-                  key={k}
-                  className="link"
-                  id={k}
-                  disabled={busy}
-                  onClick={() => rate(k)}
-                >
-                  {ratings[k]}
-                </button>
-              ),
-            )}
+            <button className="link" onClick={()=>{set("");reveal(false)}}>Réessayer</button>
+            <button id="continue" className="primary" onClick={last?finish:next}>
+              {last?"Terminer":"Suivant"}
+            </button>
           </div>
         </>
       )}
     </div>
+  );
+}
+
+function Feedback({value, op, refresh, busy}:{
+  value:{rating:string;feedback?:{acquis:string;precision:string;relance:string;preuve:string}};
+  op:string;
+  refresh:(op?:string)=>Promise<void>;
+  busy:boolean;
+}) {
+  const f=value.feedback;
+  if (["requested","processing"].includes(value.rating)) return (
+    <section className="checkPanel" aria-live="polite">
+      <h3>{ratings[value.rating]}</h3>
+      {value.rating==="requested" && <p>Dans les 24 h, écrivez « corrige mes réponses » dans votre fil Codex Ilm. Vous pouvez regrouper plusieurs réponses. Aucun envoi à Claude avant cette étape.</p>}
+      <button disabled={busy} className="link" onClick={()=>refresh()}>Actualiser la correction</button>
+      {value.rating==="requested" && <button disabled={busy} className="link" onClick={()=>refresh(op)}>Retirer la demande</button>}
+    </section>
+  );
+  if (!f) return ["expired","cancelled","review","unconfirmed"].includes(value.rating)
+    ? <Meta>{ratings[value.rating]} · Réponse conservée sans note.</Meta> : null;
+  return (
+    <section className="checkPanel">
+      <Meta>Analyse d’Opus · {ratings[value.rating]}</Meta>
+      <p><Line text={f.acquis}/></p>
+      <p><Line text={f.precision}/></p>
+      <details><summary>Extrait utilisé</summary><Line text={f.preuve}/></details>
+      <h3>Pour aller plus loin</h3>
+      <Line text={f.relance}/>
+    </section>
   );
 }
 void load()
