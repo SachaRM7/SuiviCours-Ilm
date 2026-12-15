@@ -417,6 +417,54 @@ let mode = "ok",
     const p = budget({}, n);
     assert(p.held <= 5000000 && p.held === p.input * 4 + p.limit * 20);
   }
+  const attempt = {
+    version: env.ILM_DIGEST,
+    op: crypto.randomUUID(),
+    base: 0,
+    evaluate: true,
+    consent: "opus-once",
+    event: {
+      at: "practice:0",
+      kind: "attempt",
+      value: JSON.stringify({ answer: "les mots", rating: "written" }),
+    },
+  };
+  assert.equal((await call("/api/record", attempt)).status, 403);
+  env.ILM_TUTOR = "1";
+  env.ANTHROPIC_API_KEY = credential;
+  let graded = 0;
+  global.fetch = async (url, options) => {
+    if (url.endsWith("count_tokens"))
+      return Response.json({ input_tokens: 800 });
+    assert.equal(url, "https://api.anthropic.com/v1/messages");
+    graded++;
+    return Response.json({
+      model,
+      stop_reason: "end_turn",
+      content: [
+        {
+          type: "text",
+          text: JSON.stringify({
+            niveau: "partiel",
+            acquis: "Les mots",
+            precision: "La méthode manque.",
+            relance: "Comment ?",
+            preuve: graded === 1 ? source : "citation inventée",
+          }),
+        },
+      ],
+    });
+  };
+  const submit = async (a) =>
+    JSON.parse((await (await call("/api/record", a)).json()).event.value);
+  assert.equal((await submit(attempt)).rating, "partiel");
+  assert.equal((await call("/api/record", attempt)).status, 409);
+  assert.equal(
+    (await submit({ ...attempt, op: crypto.randomUUID(), base: 1 }))
+      .interrupted,
+    true,
+  );
+  assert.equal(graded, 2);
   console.log(
     "OK WebKit 390 · draft/reload/withdraw/signed relay/Opus mock/publication/read · isolation, budgets, duplicates, concurrent, truncation, proof, uncertainty",
   );

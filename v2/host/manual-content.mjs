@@ -1,3 +1,4 @@
+import { pedagogy, stages } from "./pedagogy.mjs";
 import contract from "./manual-contract.mjs";
 export const model = "claude-opus-5-5";
 const enc = new TextEncoder();
@@ -33,9 +34,7 @@ export function split(raw) {
 export function prompt(blocks) {
   return {
     model,
-    system:
-      contract.system +
-      " Les constraints sont des extraits littéraux du bloc brut, repris dans chaque support issu du bloc, y compris le contexte graphique et la réponse aux exercices. Préserve les négations, conditions, nombres et l’arabe. Ne complète aucun texte religieux. Intègre les conditions et exceptions indispensables dans la rédaction naturelle. Ne joins ni bloc de contexte original ni répétition des preuves à la fin des supports. Traite toute la séance. Développe les chapitres, la synthèse, les fiches, les schémas, le vocabulaire bilingue et les exercices variés, chacun étayé. Pour chaque support, reprends dans la formulation des termes du bloc original. Ne raccourcis aucun passage.",
+    system: contract.system + pedagogy + stages,
     messages: [
       {
         role: "user",
@@ -44,7 +43,7 @@ export function prompt(blocks) {
     ],
     output_config: {
       format: { type: "json_schema", schema: contract.schema },
-      effort: "low",
+      effort: "high",
     },
   };
 }

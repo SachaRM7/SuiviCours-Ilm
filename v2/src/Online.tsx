@@ -40,7 +40,12 @@ const secHeaders = { "X-Ilm": "2" };
 const tidy = (t: string) =>
   t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const ratings: Record<string, string> = {
-  seen: "Corrigé consulté",
+  seen: "Exemple consulté",
+  written: "Réponse non évaluée",
+  compris: "Compris sur cet essai",
+  partiel: "À préciser",
+  confusion: "À retravailler",
+  indéterminé: "À éclaircir",
   alone: "Retrouvé seul",
   partial: "En partie",
   again: "À revoir",
@@ -166,17 +171,30 @@ export function App({
     chapters[0] ??
     of("passages")[0];
   const pending = questions.filter((q) =>
-    ["again", "partial", "seen"].includes(latest.get(q.at) ?? ""),
+    [
+      "again",
+      "partial",
+      "seen",
+      "partiel",
+      "confusion",
+      "indéterminé",
+    ].includes(latest.get(q.at) ?? ""),
   );
   const todo = questions.filter((q) => !latest.has(q.at));
-  const first = pending[0] ?? todo[0] ?? questions[0];
-  const send = (event: Event) => {
+  const first =
+    todo[0] ??
+    pending[0] ??
+    questions.find((x) => latest.get(x.at) === "written") ??
+    questions[0];
+  const send = (event: Event, evaluate = false) => {
     const op = crypto.randomUUID();
     const run = async () => {
       setBusy(true);
       const base = current.current.length;
       const body = JSON.stringify({
         event,
+        evaluate,
+        consent: evaluate ? "opus-once" : undefined,
         op,
         base,
         version: session.version,
@@ -344,7 +362,7 @@ export function App({
         </Meta>
         <Meta>
           {questions.filter((x) => latest.get(x.at) === "alone").length} rappels
-          déclarés autonomes. La maîtrise n’a pas été évaluée.
+          déclarés autonomes. Un seul essai ne suffit pas à établir la maîtrise.
         </Meta>
       </div>
     </Group>
@@ -451,7 +469,8 @@ export function App({
             <Meta>{voice}</Meta>
             {item.section === "practice" ? (
               <Practice
-                key={item.at + attempt.length}
+                key={item.at}
+                tutor={!!session.tutor}
                 x={item}
                 source={source}
                 save={send}
@@ -833,7 +852,10 @@ export function App({
                       ? todo.length + " à découvrir"
                       : "Revoir à votre rythme"}
                 </h2>
-                <p>Essayez sans regarder, puis comparez votre réponse.</p>
+                <p>
+                  Expliquez avec vos mots. Vous pourrez consulter le passage
+                  après avoir répondu.
+                </p>
                 {first ? (
                   <Button id="train" cls="primary" run={() => go(first)}>
                     Commencer
@@ -862,6 +884,7 @@ export function App({
                       <p className="mine">
                         <Line text={x.answer || "Sans réponse"} />
                       </p>
+                      <Feedback value={x} />
                     </details>
                   );
                 })
@@ -1010,6 +1033,7 @@ export function App({
 }
 function Practice({
   x,
+  tutor,
   source,
   save,
   busy,
@@ -1019,8 +1043,9 @@ function Practice({
   attempt,
 }: {
   x: Item;
+  tutor: boolean;
   source: ReactNode;
-  save: (e: Event) => Promise<boolean>;
+  save: (e: Event, evaluate?: boolean) => Promise<boolean>;
   busy: boolean;
   next: () => void;
   last: boolean;
@@ -1030,23 +1055,35 @@ function Practice({
   const [answer, set] = useState(""),
     [revealed, reveal] = useState(false);
   const guard = useRef(false);
-  async function rate(rating: string) {
-    if (guard.current) return;
+  const [submitted, mark] = useState(false);
+  const lastAnswer = attempt.length
+    ? JSON.parse(attempt[attempt.length - 1].event.value)
+    : null;
+  async function rate(ai = false) {
+    if (guard.current || busy) return;
     guard.current = true;
-    if (
-      await save({
-        kind: "attempt",
-        at: x.at,
-        value: JSON.stringify({ answer, rating }),
-      })
-    ) {
-      if (last) finish();
-      else next();
-    } else guard.current = false;
+    const rating = answer.trim() ? "written" : "seen";
+    try {
+      if (
+        await save(
+          {
+            kind: "attempt",
+            at: x.at,
+            value: JSON.stringify({ answer, rating }),
+          },
+          ai,
+        )
+      ) {
+        mark(true);
+        reveal(true);
+      }
+    } finally {
+      guard.current = false;
+    }
   }
   return (
     <div className="practice">
-      <Meta>Auto-évaluation · {attempt.length} essais</Meta>
+      <Meta>{attempt.length} essai(s)</Meta>
       <p>
         <Line text={x.body[0]} />
       </p>
@@ -1055,49 +1092,124 @@ function Practice({
           <textarea
             maxLength={3000}
             aria-label="Votre réponse"
+            placeholder="Avec vos mots…"
             value={answer}
+            disabled={busy}
             autoComplete="off"
-            autoCorrect="off"
-            spellCheck={false}
             onChange={(e) => set(e.target.value)}
           />
-          <Button id="reveal" cls="primary" run={() => reveal(true)}>
-            Comparer ma réponse
-          </Button>
+          {tutor && answer.trim() && (
+            <>
+              <Meta>
+                Une analyse envoie votre réponse, la question et le passage à
+                Anthropic sur votre crédit API. Aucun renvoi automatique.
+              </Meta>
+              <button
+                className="primary"
+                disabled={busy}
+                onClick={() => rate(true)}
+              >
+                Analyser avec Opus 5.5
+              </button>
+            </>
+          )}
+          <button
+            id="reveal"
+            className={tutor && answer.trim() ? "link" : "primary"}
+            disabled={busy}
+            onClick={() => rate()}
+          >
+            {answer.trim()
+              ? "Enregistrer sans note et voir un exemple"
+              : "Voir un exemple de réponse"}
+          </button>
+          {busy && <Meta>Enregistrement en cours…</Meta>}
         </>
       ) : (
         <>
-          <Meta>Votre réponse</Meta>
-          <p>
-            <Line text={answer || "Sans réponse"} />
-          </p>
-          {x.body.slice(1).map((v, i) => (
-            <div key={i}>
-              <Meta>{["Corrigé", "Critères", "Explication"][i]}</Meta>
+          {answer.trim() && (
+            <>
+              <Meta>Votre réponse</Meta>
               <p>
-                <Line text={v} />
+                <Line text={answer} />
               </p>
-            </div>
-          ))}
+            </>
+          )}
+          {submitted && lastAnswer && <Feedback value={lastAnswer} />}
+          <Meta>Exemple de réponse</Meta>
+          <p>
+            <Line text={x.body[1]} />
+          </p>
+          <details>
+            <summary>Approfondir</summary>
+            <p>
+              <Line text={x.body[3]} />
+            </p>
+            <Meta>{x.body[2]}</Meta>
+          </details>
           {source}
           <div className="actions">
-            {(answer.trim() ? ["again", "partial", "alone"] : ["seen"]).map(
-              (k) => (
-                <button
-                  key={k}
-                  className="link"
-                  id={k}
-                  disabled={busy}
-                  onClick={() => rate(k)}
-                >
-                  {ratings[k]}
-                </button>
-              ),
-            )}
+            <button
+              className="link"
+              onClick={() => {
+                set("");
+                reveal(false);
+                mark(false);
+              }}
+            >
+              Réessayer
+            </button>
+            <button
+              id="continue"
+              className="primary"
+              onClick={last ? finish : next}
+            >
+              {last ? "Terminer" : "Suivant"}
+            </button>
           </div>
         </>
       )}
     </div>
+  );
+}
+function Feedback({
+  value,
+}: {
+  value: {
+    rating: string;
+    interrupted?: boolean;
+    feedback?: {
+      acquis: string;
+      precision: string;
+      relance: string;
+      preuve: string;
+    };
+  };
+}) {
+  const f = value.feedback;
+  if (!f)
+    return value.interrupted ? (
+      <Meta>
+        Analyse non confirmée. Réponse conservée sans note. Ne relancez pas
+        avant vérification.
+      </Meta>
+    ) : null;
+  return (
+    <section>
+      <Meta>Analyse d’Opus · {ratings[value.rating]}</Meta>
+      <p>
+        <Line text={f.acquis} />
+      </p>
+      <p>
+        <Line text={f.precision} />
+      </p>
+      <details>
+        <summary>Extrait utilisé</summary>
+        <Line text={f.preuve} />
+      </details>
+      <h3>Pour aller plus loin</h3>
+      <Line text={f.relance} />
+    </section>
   );
 }
 void load()

@@ -1,3 +1,5 @@
+import { evaluate } from "./tutor.mjs";
+import { edited } from "./reading.mjs";
 import { readingResult } from "./manual-content.mjs";
 import { manual } from "./manual.mjs";
 import legacy from "./legacy-index.mjs";
@@ -118,21 +120,21 @@ function validEvent(event, book) {
     return (
       typeof v?.answer === "string" &&
       v.answer.length <= 3000 &&
-      ["again", "partial", "alone", "seen"].includes(v.rating) &&
+      ["again", "partial", "alone", "seen", "written"].includes(v.rating) &&
       (v.rating === "seen" || v.answer.trim().length > 0) &&
       Object.keys(v).length === 2
     );
   }
   return false;
 }
-async function record(db, key, account, version, book, input) {
+async function record(db, key, account, version, book, input, server = false) {
   const { base, op, event } = input;
   if (
     !Number.isSafeInteger(base) ||
     base < 0 ||
     typeof op !== "string" ||
     !/^[a-f0-9-]{36}$/.test(op) ||
-    !validEvent(event, book)
+    (!server && !validEvent(event, book))
   )
     return reply({}, 400);
   const aad = account + ":" + version + ":" + (base + 1) + ":" + op;
@@ -320,6 +322,7 @@ async function route(req, env, ctx) {
   const doc = await documentOf(db, key, extra ? selected : null);
   if (!doc || doc.version !== selected) return reply({}, extra ? 403 : 503);
   const { book, version } = doc;
+  const tutor = env.ILM_TUTOR === "1" && !!env.ANTHROPIC_API_KEY;
   if (path === "/api/session" && req.method === "GET") {
     const entries = await loadEntries(db, key, account, version);
     const catalog = [
@@ -344,8 +347,8 @@ async function route(req, env, ctx) {
     }
     const view = book.manual
       ? { ...book, result: readingResult(book.result) }
-      : book;
-    return reply({ version, book: view, entries, catalog });
+      : await edited(book, version, open);
+    return reply({ version, book: view, entries, catalog, tutor });
   }
   if (
     req.method !== "POST" ||
@@ -358,6 +361,59 @@ async function route(req, env, ctx) {
   if (body.length > 24000) return reply({}, 413);
   const input = JSON.parse(body);
   if (input.version !== version) return reply({}, 409);
+  if (input.evaluate === true) {
+    const { base, op, event } = input;
+    if (
+      !tutor ||
+      input.consent !== "opus-once" ||
+      !Number.isSafeInteger(base) ||
+      base < 0 ||
+      typeof op !== "string" ||
+      !/^[a-f0-9-]{36}$/.test(op) ||
+      !validEvent(event, book) ||
+      event.kind !== "attempt"
+    )
+      return deny();
+    const { rating, answer } = JSON.parse(event.value);
+    if (rating !== "written") return deny();
+    // Reservation is separate from study history. Only one call for this journal position.
+    const ledger = await sha(account + ":tutor:" + version);
+    const lock = await seal(
+      key,
+      ledger + ":" + version + ":" + (base + 1) + ":" + op,
+      JSON.stringify({ time: Date.now(), event }),
+    );
+    const claim = await db
+      .prepare(
+        "INSERT OR IGNORE INTO journal(account,edition,seq,op,body) SELECT ?,?,?,?,? WHERE (SELECT COALESCE(MAX(seq),0) FROM journal WHERE account=? AND edition=?)=?",
+      )
+      .bind(ledger, version, base + 1, op, lock, account, version, base)
+      .run();
+    if (claim.meta.changes !== 1) return reply({}, 409);
+    try {
+      const reading = book.manual
+        ? { ...book, result: readingResult(book.result) }
+        : await edited(book, version, open);
+      const feedback = await evaluate(
+        reading,
+        Number(event.at.split(":")[1]),
+        answer,
+        env.ANTHROPIC_API_KEY,
+      );
+      event.value = JSON.stringify({
+        rating: feedback.niveau,
+        answer,
+        feedback,
+      });
+    } catch {
+      event.value = JSON.stringify({
+        rating: "written",
+        answer,
+        interrupted: true,
+      });
+    }
+    return record(db, key, account, version, book, input, true);
+  }
   return record(db, key, account, version, book, input);
 }
 export default {

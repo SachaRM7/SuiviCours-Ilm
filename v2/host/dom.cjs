@@ -42,10 +42,13 @@ const auth = {
 };
 let step = "boot",
   bad = 0;
-const pause = () => new Promise((r) => setTimeout(r, 45));
+const pause = () => new Promise((r) => setTimeout(r, 120));
 (async () => {
-  const worker = (await import("./dist/server/index.js")).default;
-  db.exec(fs.readFileSync("drizzle/0000_library.sql", "utf8"));
+  const worker = (
+    await import(process.env.ILM_TEST_WORKER ?? "./dist/server/index.js")
+  ).default;
+  for (const f of fs.readdirSync("drizzle").sort())
+    db.exec(fs.readFileSync("drizzle/" + f, "utf8"));
   const iv = randomBytes(12),
     cipher = createCipheriv("aes-256-gcm", Buffer.from(env.ILM_KEY, "hex"), iv);
   cipher.setAAD(Buffer.from("book:" + env.ILM_DIGEST));
@@ -87,6 +90,8 @@ const pause = () => new Promise((r) => setTimeout(r, 45));
     Object.defineProperty(w.crypto, "subtle", { value: crypto.subtle });
     Object.assign(w, {
       TextEncoder,
+      AbortController,
+      AbortSignal,
       TextDecoder,
       matchMedia: () => ({ matches: true, addEventListener() {} }),
       scrollTo() {},
@@ -146,7 +151,7 @@ const pause = () => new Promise((r) => setTimeout(r, 45));
   fill("réponse");
   await pause();
   await click("reveal");
-  await click("partial");
+  await click("continue");
   await click("tab10");
   assert(
     w.document.querySelectorAll(".row").length ===
@@ -176,7 +181,7 @@ const pause = () => new Promise((r) => setTimeout(r, 45));
   assert(w.document.querySelector("progress").value === 1);
   await click("tab11");
   assert(w.document.body.textContent.includes("test de reprise"));
-  assert(w.document.querySelectorAll(".row").length === 2);
+  assert(w.document.querySelectorAll(".row:not(#old-notes)").length === 2);
   await click("tab16");
   assert(w.document.body.textContent.includes("réponse"));
   assert(
